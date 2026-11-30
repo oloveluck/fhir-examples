@@ -1,0 +1,8 @@
+CREATE VIEW fhir_enc WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  period.start.toString() AS t,
+  status AS st,
+  class.code AS class
+FROM Encounter

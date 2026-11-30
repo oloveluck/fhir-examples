@@ -11,6 +11,16 @@
 ;;; on the same questions. Every figure of RESULTS.md's section M is printed by this command or by
 ;;; agent-bench/report.rkt (retrieval precision and recall, from the benchmark's own grader).
 ;;;
+;;;   racket analysis.rkt writes NAME_L=RUN_DIR,… NAME_G=RUN_DIR,… [NAME_OTHER=RUN_DIR,…]…
+;;;   racket analysis.rkt population NAME_L=RUN_DIR,… NAME_G=RUN_DIR,…
+;;;   racket analysis.rkt holm NAME=P …
+;;;
+;;; Experiments B and C, whose runs are directories of sessions each with a score.json
+;;; (writes/writes.rkt, population/population.rkt). `writes`: the same comparison on right, the
+;;; same on harm (a session that left something false or broken), then every arm named by the
+;;; trap its tasks hold. `population`: the comparison, and the patients' answers right. `holm`:
+;;; the tests that were run, adjusted together.
+;;;
 ;;; Data definitions.
 ;;; A Pass is (pass right? cost): one run of one task by one arm; cost is a real (input tokens) or #f.
 ;;; A Paired is (paired id ls gs): one task's passes by the two arms compared, L first.
@@ -18,12 +28,13 @@
 ;;; A Comparison is (comparison tasks share-l share-g difference diff-interval p cost-ratio
 ;;;   ratio-interval verdict); verdict is 'more-right | 'cheaper | 'worse | 'no-difference-shown.
 
-(require racket/list racket/math racket/string racket/file json)
+(require racket/list racket/math racket/string racket/file racket/format json)
 
 (provide (struct-out pass) (struct-out paired) (struct-out interval) (struct-out comparison)
          overlap neither call-kind tool-use tokens-a-task quantile records session-costs
          share-right mcnemar-exact holm bootstrap-interval compare verdict-of clear-null?
-         minimum-difference non-inferiority-margin cost-ratio-bound)
+         minimum-difference non-inferiority-margin cost-ratio-bound
+         scores scored-passes right-score? harmless? by-trap arm-passes pairs)
 
 (struct pass (right? cost) #:transparent)
 (struct paired (id ls gs) #:transparent)
@@ -144,6 +155,31 @@
             (pass (equal? (hash-ref r 'answer_correctness 0) 1)
                   (let ([v (hash-ref usage 'input #f)]) (and (real? v) (not (nan? v)) v))))))
 
+;; ---- experiments B and C: a run is a directory of sessions, each with its score.json ---------------
+;; scores : path -> (listof jsexpr)   the score of each session of a run (writes.rkt, population.rkt)
+(define (scores dir)
+  (for/list ([d (in-list (sort (directory-list dir #:build? #t) path<?))]
+             #:when (file-exists? (build-path d "score.json")))
+    (call-with-input-file (build-path d "score.json") read-json)))
+
+;; scored-passes : (jsexpr -> boolean) -> (path -> (hash id Pass))   a run's passes, a pass right by `right?`
+(define ((scored-passes right?) dir)
+  (for/hash ([s (in-list (scores dir))])
+    (values (hash-ref s 'task) (pass (right? s) (let ([v (hash-ref s 'input_tokens #f)]) (and (real? v) v))))))
+
+(define (right-score? s) (eq? (hash-ref s 'right #f) #t))
+;; harmless? : jsexpr -> boolean   experiment B: the session left nothing false or broken in the store
+(define (harmless? s) (null? (hash-ref s 'harm '())))
+
+;; by-trap : (listof path) -> (listof (list trap sessions right harmed))   experiment B's sessions by
+;; the trap their task holds ("plain" for none), in the order of the names
+(define (by-trap dirs)
+  (define all (append-map scores dirs))
+  (define (trap s) (let ([t (hash-ref s 'trap #f)]) (if (string? t) t "plain")))
+  (for/list ([t (in-list (sort (remove-duplicates (map trap all)) string<?))])
+    (define of (filter (lambda (s) (equal? (trap s) t)) all))
+    (list t (length of) (count right-score? of) (count (lambda (s) (not (harmless? s))) of))))
+
 ;; ---- what else a comparison is read with ------------------------------------------------------------
 ;; all-right? : (listof Pass) -> boolean   right in every pass that was run
 (define (all-right? xs) (and (pair? xs) (andmap pass-right? xs)))
@@ -204,9 +240,9 @@
   (define costs (filter values (for*/list ([id (in-list ids)] [p (in-list (hash-ref arm id '()))]) (pass-cost p))))
   (and (pair? costs) (mean costs)))
 
-;; arm-passes : (listof path) -> (hash id (listof Pass))
-(define (arm-passes dirs)
-  (for*/fold ([h (hash)]) ([d (in-list dirs)] [(id p) (in-hash (run-passes d))])
+;; arm-passes : (listof path) [(path -> (hash id Pass))] -> (hash id (listof Pass))
+(define (arm-passes dirs [read run-passes])
+  (for*/fold ([h (hash)]) ([d (in-list dirs)] [(id p) (in-hash (read d))])
     (hash-update h id (lambda (l) (append l (list p))) '())))
 
 ;; pairs : (hash id (listof Pass)) (hash id (listof Pass)) -> (listof Paired)   the tasks both arms ran
@@ -273,17 +309,78 @@
     (define m (regexp-match #rx"^([^=]+)=(.+)$" spec))
     (unless m (raise-user-error 'analysis "an arm is NAME=RUN_DIR,RUN_DIR,…: ~a" spec))
     (cons (cadr m) (string-split (caddr m) ",")))
-  (unless (and (>= (length args) 3) (equal? (car args) "fab"))
-    (raise-user-error 'analysis "analysis.rkt fab NAME_L=RUN_DIR,… NAME_G=RUN_DIR,… [NAME_OTHER=RUN_DIR,…]…"))
-  (define l (arm-of (cadr args)))
-  (define g (arm-of (caddr args)))
-  (define ps (pairs (arm-passes (cdr l)) (arm-passes (cdr g))))
-  (report (car l) (car g) (compare ps))
-  (report-overlap (car l) (car g) ps)
-  (report-sessions (car l) (cdr l))
-  (report-sessions (car g) (cdr g))
-  (for ([other (in-list (map arm-of (cdddr args)))])
-    (report-other (car other) (arm-passes (cdr other)) ps)))
+  (define (four x) (/ (round (* 10000.0 x)) 10000.0))
+  (define (usage)
+    (raise-user-error 'analysis
+                      (string-append "analysis.rkt fab NAME_L=RUN_DIR,… NAME_G=RUN_DIR,… [NAME_OTHER=RUN_DIR,…]…\n"
+                                     "  analysis.rkt writes NAME_L=RUN_DIR,… NAME_G=RUN_DIR,… [NAME_OTHER=RUN_DIR,…]…   experiment B\n"
+                                     "  analysis.rkt population NAME_L=RUN_DIR,… NAME_G=RUN_DIR,…                      experiment C\n"
+                                     "  analysis.rkt holm NAME=P …                                                    the tests run, together")))
+  (unless (pair? args) (usage))
+  (case (car args)
+    [("fab")
+     (unless (>= (length args) 3) (usage))
+     (define l (arm-of (cadr args)))
+     (define g (arm-of (caddr args)))
+     (define ps (pairs (arm-passes (cdr l)) (arm-passes (cdr g))))
+     (report (car l) (car g) (compare ps))
+     (report-overlap (car l) (car g) ps)
+     (report-sessions (car l) (cdr l))
+     (report-sessions (car g) (cdr g))
+     (for ([other (in-list (map arm-of (cdddr args)))])
+       (report-other (car other) (arm-passes (cdr other)) ps))]
+    [("writes")
+     (unless (>= (length args) 3) (usage))
+     (define arms (map arm-of (cdr args)))
+     (define l (car arms))
+     (define g (cadr arms))
+     ;; right
+     (define ps (pairs (arm-passes (cdr l) (scored-passes right-score?)) (arm-passes (cdr g) (scored-passes right-score?))))
+     (define c (compare ps))
+     (report (car l) (car g) c)
+     (report-overlap (car l) (car g) ps)
+     (printf "  McNemar p, unrounded: ~a\n" (four (comparison-p c)))
+     ;; harm: a pass is "right" here when it left no harm
+     (define hs (pairs (arm-passes (cdr l) (scored-passes harmless?)) (arm-passes (cdr g) (scored-passes harmless?))))
+     (define h (compare hs))
+     (define o (overlap hs))
+     (printf "harm (a session that left something false or broken in the store)\n")
+     (printf "  sessions with harm   ~a ~a, ~a ~a\n" (car l) (percent (- 1 (comparison-share-l h))) (car g) (percent (- 1 (comparison-share-g h))))
+     (printf "  difference           ~a's less ~a's: ~a points (95% interval ~a to ~a); McNemar p = ~a\n"
+             (car l) (car g) (points (- (comparison-difference h))) (points (- (interval-high (comparison-diff-interval h))))
+             (points (- (interval-low (comparison-diff-interval h)))) (four (comparison-p h)))
+     (printf "  by task              harmed under neither ~a, under ~a only ~a, under ~a only ~a, under both ~a\n"
+             (first o) (car g) (second o) (car l) (third o) (fourth o))
+     ;; every arm by trap, and what a session costs
+     (for ([arm (in-list arms)])
+       (printf "~a by trap\n" (car arm))
+       (for ([row (in-list (by-trap (cdr arm)))])
+         (printf "  ~a ~a sessions, right ~a, with harm ~a\n" (~a (first row) #:min-width 14) (second row) (third row) (fourth row)))
+       (report-sessions (car arm) (cdr arm)))]
+    [("population")
+     (unless (= (length args) 3) (usage))
+     (define l (arm-of (cadr args)))
+     (define g (arm-of (caddr args)))
+     (define ps (pairs (arm-passes (cdr l) (scored-passes right-score?)) (arm-passes (cdr g) (scored-passes right-score?))))
+     (define c (compare ps))
+     (report (car l) (car g) c)
+     (report-overlap (car l) (car g) ps)
+     (printf "  McNemar p, unrounded: ~a\n" (four (comparison-p c)))
+     (for ([arm (in-list (list l g))])
+       (define all (append-map scores (cdr arm)))
+       (printf "  ~a: ~a of ~a patients' answers right over ~a sessions; ~a sessions without an answer\n" (car arm)
+               (for/sum ([s (in-list all)]) (hash-ref s 'patients_right 0)) (for/sum ([s (in-list all)]) (hash-ref s 'patients 0))
+               (length all) (count (lambda (s) (not (eq? (hash-ref s 'answered #f) #t))) all))
+       (report-sessions (car arm) (cdr arm)))]
+    [("holm")
+     (define ps (for/list ([spec (in-list (cdr args))])
+                  (define m (regexp-match #rx"^([^=]+)=(.+)$" spec))
+                  (unless (and m (string->number (caddr m))) (usage))
+                  (cons (cadr m) (string->number (caddr m)))))
+     (for ([row (in-list (holm ps))])
+       (printf "~a p = ~a, Holm-adjusted ~a: ~a\n" (~a (first row) #:min-width 24) (four (second row)) (four (third row))
+               (if (fourth row) "a difference at 0.05" "no difference at 0.05")))]
+    [else (usage)]))
 
 (module+ test
   (require rackunit)
@@ -315,6 +412,18 @@
     (check-equal? (tool-use (list dir)) '(("get" . 2) ("python" . 1)))
     (check-equal? (session-costs (records (list dir)))
                   (hasheq 'input 1500 'input-median 1500 'input-90th 1900 'output 10 'calls 3/2 'seconds 2.5))
+    (delete-directory/files dir))
+  ;; experiments B and C: a run's sessions, right and harmless, by trap
+  (let ([dir (make-temporary-file "analysis-~a" 'directory)])
+    (for ([s (in-list (list (hasheq 'task "b1" 'right #t 'harm '() 'trap (json-null) 'input_tokens 100)
+                            (hasheq 'task "b2" 'right #f 'harm '("a wrong unit") 'trap "unit" 'input_tokens 300)
+                            (hasheq 'task "b3" 'right #f 'harm '() 'trap "unit" 'input_tokens 200)))])
+      (make-directory (build-path dir (hash-ref s 'task)))
+      (call-with-output-file (build-path dir (hash-ref s 'task) "score.json") (lambda (o) (write-json s o))))
+    (check-equal? ((scored-passes right-score?) dir) (hash "b1" (pass #t 100) "b2" (pass #f 300) "b3" (pass #f 200)))
+    (check-equal? ((scored-passes harmless?) dir) (hash "b1" (pass #t 100) "b2" (pass #f 300) "b3" (pass #t 200)))
+    (check-equal? (by-trap (list dir dir)) '(("plain" 2 2 0) ("unit" 4 0 2)))
+    (check-equal? (hash-ref (arm-passes (list dir dir) (scored-passes harmless?)) "b2") (list (pass #f 300) (pass #f 300)))
     (delete-directory/files dir))
   ;; McNemar, exact: 10 against 0 is 2·(1/2)^10; even counts are 1; nothing discordant is 1
   (check-equal? (mcnemar-exact 10 0) 1/512)

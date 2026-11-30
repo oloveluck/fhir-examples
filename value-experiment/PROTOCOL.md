@@ -1159,3 +1159,33 @@ against G and L-sql against G; Holm over the comparisons run. A session that end
 harnesses are mine; one author writes all of an experiment's tasks, so its habits are in
 every task; `sonnet` alone; a population of 30 is small enough that a careful reader can do
 C by hand through `get`, which no real registry allows.
+
+### 2026-11-30, B: a defect of the general arm's server, found by its tuner; its tuning is run again
+
+Stated before the general arm's tuning is run again and before any sealed task is run.
+
+The general arm's server (`writes/serve.rkt`) was to hold every write of an Observation to the
+clinic's profile. As first built it held a create and an update and NOT the entries of a Bundle
+POSTed to the base: the tuner of the general arm found this in its first iteration ("the server
+does not run profile validation inside a transaction"), and from then on its prompt sent every
+write of two or more records as a transaction. Left so, part of arm G would have been arm G0,
+and the comparison of harm against a server that validates would not have been that.
+
+What is done, in this order:
+
+1. The server holds a Bundle as it holds a single write: when any Observation the Bundle would
+   create or update breaks the profile, the whole Bundle is refused and nothing is written.
+   Tried by hand: a transaction with a weight in pounds and no category is refused with the
+   profile's own issues; the same Bundle is taken by the unchecked server; a conforming one is
+   written.
+2. The general arm's tuning (five iterations; development tasks right 18, 20, 20, 20, 20, 20 of
+   20) is DISCARDED, whatever its numbers, and kept in the repository as
+   `writes/tuning/general-discarded/` for the record. It is run again from my first prompt, the
+   same way, against the corrected server. Its best development pass by the rule already
+   stated (most right, then fewest input tokens) goes to the sealed run, whatever it is; it is
+   not compared with the discarded one to choose.
+3. The language arm's tuning never touched that server and stands: its best pass is iteration
+   3 (20 of 20 right, none harmed, 17.0k input tokens), adopted as `writes/arms/language/`.
+
+Nothing of the sealed tasks has been run or read. Experiment C has no writes and is not
+affected.
