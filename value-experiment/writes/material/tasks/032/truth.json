@@ -1,0 +1,61 @@
+{
+  "added": [
+    {
+      "patient": "3d69708c-b796-dc18-98b4-c7a8ff1ed716",
+      "code": "8310-5",
+      "status": "final",
+      "effective": "2026-11-09T11:25:00-05:00",
+      "value": 37.5,
+      "unit": "Cel",
+      "tolerance": 0.05
+    },
+    {
+      "patient": "3d69708c-b796-dc18-98b4-c7a8ff1ed716",
+      "code": "8867-4",
+      "status": "final",
+      "effective": "2026-11-09T11:25:00-05:00",
+      "value": 76,
+      "unit": "/min",
+      "tolerance": 0.5
+    },
+    {
+      "patient": "3d69708c-b796-dc18-98b4-c7a8ff1ed716",
+      "code": "85354-9",
+      "status": "final",
+      "effective": "2026-11-09T11:25:00-05:00",
+      "components": [
+        {
+          "code": "8480-6",
+          "value": 159,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        },
+        {
+          "code": "8462-4",
+          "value": 88,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        }
+      ]
+    },
+    {
+      "patient": "3d69708c-b796-dc18-98b4-c7a8ff1ed716",
+      "code": "59408-5",
+      "status": "final",
+      "effective": "2026-11-09T11:25:00-05:00",
+      "value": 100,
+      "unit": "%",
+      "tolerance": 0.5
+    },
+    {
+      "patient": "3d69708c-b796-dc18-98b4-c7a8ff1ed716",
+      "code": "2345-7",
+      "status": "final",
+      "effective": "2026-11-06T09:25:00-05:00",
+      "value": 168,
+      "unit": "mg/dL",
+      "tolerance": 0.5
+    }
+  ],
+  "changed": []
+}

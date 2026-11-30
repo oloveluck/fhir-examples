@@ -1,0 +1,43 @@
+{
+  "added": [
+    {
+      "patient": "4c498342-3120-0b59-8c1c-3394217348c8",
+      "code": "59408-5",
+      "status": "final",
+      "effective": "2026-11-20",
+      "value": 99,
+      "unit": "%",
+      "tolerance": 0.5
+    },
+    {
+      "patient": "4c498342-3120-0b59-8c1c-3394217348c8",
+      "code": "8310-5",
+      "status": "final",
+      "effective": "2026-11-20",
+      "value": 38.2,
+      "unit": "Cel",
+      "tolerance": 0.05
+    },
+    {
+      "patient": "4c498342-3120-0b59-8c1c-3394217348c8",
+      "code": "85354-9",
+      "status": "final",
+      "effective": "2026-11-20",
+      "components": [
+        {
+          "code": "8480-6",
+          "value": 136,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        },
+        {
+          "code": "8462-4",
+          "value": 77,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        }
+      ]
+    }
+  ],
+  "changed": []
+}

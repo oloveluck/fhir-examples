@@ -1,0 +1,15 @@
+{
+  "added": [],
+  "changed": [
+    {
+      "id": "cc5f29d8-1c77-c5fc-9205-6969128ed9b3",
+      "patient": "4c498342-3120-0b59-8c1c-3394217348c8",
+      "code": "2823-3",
+      "status": "corrected",
+      "effective": "2026-07-05T09:40:00-05:00",
+      "value": 4.0,
+      "unit": "mmol/L",
+      "tolerance": 0.05
+    }
+  ]
+}

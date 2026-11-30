@@ -1,0 +1,15 @@
+{
+  "added": [],
+  "changed": [
+    {
+      "id": "367a3233-aae7-7c06-ffa4-c6f7c166d015",
+      "patient": "303c3dab-2160-738b-69d5-0f5b976ad32e",
+      "code": "2093-3",
+      "status": "entered-in-error",
+      "effective": "2026-02-12T07:40:00-05:00",
+      "value": 198,
+      "unit": "mg/dL",
+      "tolerance": 0.5
+    }
+  ]
+}

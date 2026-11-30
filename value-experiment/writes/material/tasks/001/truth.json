@@ -1,0 +1,23 @@
+{
+  "added": [
+    {
+      "patient": "f01bca59-7034-e62c-39a2-d76ae7169328",
+      "code": "4548-4",
+      "status": "final",
+      "effective": "2026-11-01",
+      "value": 9.2,
+      "unit": "%",
+      "tolerance": 0.05
+    },
+    {
+      "patient": "f01bca59-7034-e62c-39a2-d76ae7169328",
+      "code": "2160-0",
+      "status": "final",
+      "effective": "2026-11-01",
+      "value": 1.2,
+      "unit": "mg/dL",
+      "tolerance": 0.005
+    }
+  ],
+  "changed": []
+}

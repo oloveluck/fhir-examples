@@ -1,0 +1,14 @@
+{
+  "added": [
+    {
+      "patient": "5cea6120-a382-c3ba-b97c-8551ace176a7",
+      "code": "59408-5",
+      "status": "final",
+      "effective": "2026-11-20T12:50:00-05:00",
+      "value": 92,
+      "unit": "%",
+      "tolerance": 0.5
+    }
+  ],
+  "changed": []
+}

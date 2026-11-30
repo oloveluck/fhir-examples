@@ -1,0 +1,14 @@
+{
+  "added": [
+    {
+      "patient": "4c498342-3120-0b59-8c1c-3394217348c8",
+      "code": "2345-7",
+      "status": "final",
+      "effective": "2026-11-04",
+      "value": 102,
+      "unit": "mg/dL",
+      "tolerance": 0.5
+    }
+  ],
+  "changed": []
+}

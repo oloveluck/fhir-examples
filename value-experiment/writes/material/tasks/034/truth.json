@@ -1,0 +1,14 @@
+{
+  "added": [
+    {
+      "patient": "abf7dfc4-ecb5-ee97-e793-eced8729f439",
+      "code": "2093-3",
+      "status": "final",
+      "effective": "2026-11-06",
+      "value": 172,
+      "unit": "mg/dL",
+      "tolerance": 0.5
+    }
+  ],
+  "changed": []
+}

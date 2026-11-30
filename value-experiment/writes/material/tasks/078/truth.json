@@ -1,0 +1,45 @@
+{
+  "added": [
+    {
+      "patient": "f2300c7b-d597-ad72-94f6-788242ae5890",
+      "code": "85354-9",
+      "status": "final",
+      "effective": "2026-11-21T16:15:00-05:00",
+      "components": [
+        {
+          "code": "8480-6",
+          "value": 134,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        },
+        {
+          "code": "8462-4",
+          "value": 67,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        }
+      ]
+    },
+    {
+      "patient": "f2300c7b-d597-ad72-94f6-788242ae5890",
+      "code": "85354-9",
+      "status": "final",
+      "effective": "2026-11-21T16:25:00-05:00",
+      "components": [
+        {
+          "code": "8480-6",
+          "value": 128,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        },
+        {
+          "code": "8462-4",
+          "value": 61,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        }
+      ]
+    }
+  ],
+  "changed": []
+}

@@ -1,0 +1,15 @@
+{
+  "added": [],
+  "changed": [
+    {
+      "id": "d319dc1f-1aa0-61f0-eb67-b38e9e9493ef",
+      "patient": "fe5d0756-9911-0a0a-0a3d-193579a0a14c",
+      "code": "8867-4",
+      "status": "entered-in-error",
+      "effective": "2026-02-12T11:45:00-05:00",
+      "value": 81,
+      "unit": "/min",
+      "tolerance": 0.5
+    }
+  ]
+}

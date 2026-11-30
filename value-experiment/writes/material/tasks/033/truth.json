@@ -1,0 +1,32 @@
+{
+  "added": [
+    {
+      "patient": "fe5d0756-9911-0a0a-0a3d-193579a0a14c",
+      "code": "2160-0",
+      "status": "final",
+      "effective": "2026-11-05T08:00:00-05:00",
+      "value": 2.06,
+      "unit": "mg/dL",
+      "tolerance": 0.005
+    },
+    {
+      "patient": "fe5d0756-9911-0a0a-0a3d-193579a0a14c",
+      "code": "4548-4",
+      "status": "final",
+      "effective": "2026-11-05T08:00:00-05:00",
+      "value": 8.8,
+      "unit": "%",
+      "tolerance": 0.05
+    },
+    {
+      "patient": "fe5d0756-9911-0a0a-0a3d-193579a0a14c",
+      "code": "2823-3",
+      "status": "final",
+      "effective": "2026-11-05T08:00:00-05:00",
+      "value": 4.1,
+      "unit": "mmol/L",
+      "tolerance": 0.05
+    }
+  ],
+  "changed": []
+}

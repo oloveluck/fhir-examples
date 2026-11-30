@@ -1,0 +1,14 @@
+{
+  "added": [
+    {
+      "patient": "abf7dfc4-ecb5-ee97-e793-eced8729f439",
+      "code": "8310-5",
+      "status": "final",
+      "effective": "2026-11-23T11:25:00-05:00",
+      "value": 37.3,
+      "unit": "Cel",
+      "tolerance": 0.05
+    }
+  ],
+  "changed": []
+}

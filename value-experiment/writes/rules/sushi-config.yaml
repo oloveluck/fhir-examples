@@ -1,0 +1,8 @@
+id: clinic.rules
+canonical: http://clinic.example.org/fhir
+name: ClinicRules
+title: The clinic's rules for recording measurements
+status: active
+version: 1.0.0
+fhirVersion: 4.0.1
+FSHOnly: true

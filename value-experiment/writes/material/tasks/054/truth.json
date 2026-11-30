@@ -1,0 +1,14 @@
+{
+  "added": [
+    {
+      "patient": "f2300c7b-d597-ad72-94f6-788242ae5890",
+      "code": "29463-7",
+      "status": "final",
+      "effective": "2026-11-15",
+      "value": 100.4,
+      "unit": "kg",
+      "tolerance": 0.05
+    }
+  ],
+  "changed": []
+}

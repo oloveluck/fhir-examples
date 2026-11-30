@@ -1,0 +1,15 @@
+{
+  "added": [],
+  "changed": [
+    {
+      "id": "d327d5f3-fe45-bc20-c5b3-ae6754997735",
+      "patient": "7d43f393-27f7-0a8b-20da-c9c86c932e4d",
+      "code": "29463-7",
+      "status": "corrected",
+      "effective": "2026-06-29T12:50:00-05:00",
+      "value": 77.6,
+      "unit": "kg",
+      "tolerance": 0.05
+    }
+  ]
+}

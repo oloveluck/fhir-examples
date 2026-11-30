@@ -1,0 +1,25 @@
+{
+  "added": [
+    {
+      "patient": "f2300c7b-d597-ad72-94f6-788242ae5890",
+      "code": "85354-9",
+      "status": "final",
+      "effective": "2026-11-22",
+      "components": [
+        {
+          "code": "8480-6",
+          "value": 141,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        },
+        {
+          "code": "8462-4",
+          "value": 83,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        }
+      ]
+    }
+  ],
+  "changed": []
+}

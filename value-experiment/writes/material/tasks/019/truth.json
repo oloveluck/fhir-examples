@@ -1,0 +1,14 @@
+{
+  "added": [
+    {
+      "patient": "89ccec53-9c2e-1986-2fa2-9db13c72c401",
+      "code": "2823-3",
+      "status": "final",
+      "effective": "2026-10-31",
+      "value": 4.5,
+      "unit": "mmol/L",
+      "tolerance": 0.05
+    }
+  ],
+  "changed": []
+}

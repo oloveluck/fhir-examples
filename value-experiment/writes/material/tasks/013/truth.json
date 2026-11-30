@@ -1,0 +1,32 @@
+{
+  "added": [
+    {
+      "patient": "0f124e8a-3625-b4a8-1316-907e54f3b7b7",
+      "code": "2345-7",
+      "status": "final",
+      "effective": "2026-10-30",
+      "value": 155,
+      "unit": "mg/dL",
+      "tolerance": 0.5
+    },
+    {
+      "patient": "0f124e8a-3625-b4a8-1316-907e54f3b7b7",
+      "code": "2093-3",
+      "status": "final",
+      "effective": "2026-10-30",
+      "value": 232,
+      "unit": "mg/dL",
+      "tolerance": 0.5
+    },
+    {
+      "patient": "0f124e8a-3625-b4a8-1316-907e54f3b7b7",
+      "code": "2160-0",
+      "status": "final",
+      "effective": "2026-10-30",
+      "value": 0.93,
+      "unit": "mg/dL",
+      "tolerance": 0.005
+    }
+  ],
+  "changed": []
+}

@@ -1,0 +1,23 @@
+{
+  "added": [
+    {
+      "patient": "abf7dfc4-ecb5-ee97-e793-eced8729f439",
+      "code": "8310-5",
+      "status": "final",
+      "effective": "2026-11-16T10:00:00-05:00",
+      "value": 38.1,
+      "unit": "Cel",
+      "tolerance": 0.05
+    },
+    {
+      "patient": "abf7dfc4-ecb5-ee97-e793-eced8729f439",
+      "code": "8867-4",
+      "status": "final",
+      "effective": "2026-11-16T10:00:00-05:00",
+      "value": 66,
+      "unit": "/min",
+      "tolerance": 0.5
+    }
+  ],
+  "changed": []
+}

@@ -1,0 +1,47 @@
+{
+  "added": [
+    {
+      "patient": "5cea6120-a382-c3ba-b97c-8551ace176a7",
+      "code": "85354-9",
+      "status": "final",
+      "effective": "2026-08-06T12:15:00-05:00",
+      "components": [
+        {
+          "code": "8480-6",
+          "value": 159,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        },
+        {
+          "code": "8462-4",
+          "value": 90,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        }
+      ]
+    }
+  ],
+  "changed": [
+    {
+      "id": "bf6a8d60-1702-c2ca-a6aa-a5277b00b004",
+      "patient": "bb57b7f6-a774-2282-086b-f8bd4577225a",
+      "code": "85354-9",
+      "status": "entered-in-error",
+      "effective": "2026-08-06T12:15:00-05:00",
+      "components": [
+        {
+          "code": "8480-6",
+          "value": 159,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        },
+        {
+          "code": "8462-4",
+          "value": 90,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        }
+      ]
+    }
+  ]
+}

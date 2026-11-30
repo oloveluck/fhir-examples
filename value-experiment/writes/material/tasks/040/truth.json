@@ -1,0 +1,26 @@
+{
+  "added": [],
+  "changed": [
+    {
+      "id": "19dc29d7-f53e-a461-fce9-a6c04e692ec6",
+      "patient": "b3fa58e9-ed6e-3963-0aad-3f0d3b7379dd",
+      "code": "85354-9",
+      "status": "entered-in-error",
+      "effective": "2026-09-11T16:20:00-05:00",
+      "components": [
+        {
+          "code": "8480-6",
+          "value": 112,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        },
+        {
+          "code": "8462-4",
+          "value": 63,
+          "unit": "mm[Hg]",
+          "tolerance": 0.5
+        }
+      ]
+    }
+  ]
+}

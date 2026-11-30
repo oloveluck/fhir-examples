@@ -1,0 +1,14 @@
+{
+  "added": [
+    {
+      "patient": "3d69708c-b796-dc18-98b4-c7a8ff1ed716",
+      "code": "2160-0",
+      "status": "final",
+      "effective": "2026-11-11",
+      "value": 0.79,
+      "unit": "mg/dL",
+      "tolerance": 0.005
+    }
+  ],
+  "changed": []
+}

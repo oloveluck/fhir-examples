@@ -1,0 +1,25 @@
+{
+  "added": [
+    {
+      "patient": "a50cff88-d698-a1d4-5716-ac040fea2099",
+      "code": "4548-4",
+      "status": "final",
+      "effective": "2026-10-04",
+      "value": 6.6,
+      "unit": "%",
+      "tolerance": 0.05
+    }
+  ],
+  "changed": [
+    {
+      "id": "99ad5e72-9567-9268-779c-6602f5f4f98c",
+      "patient": "abf7dfc4-ecb5-ee97-e793-eced8729f439",
+      "code": "4548-4",
+      "status": "entered-in-error",
+      "effective": "2026-10-04",
+      "value": 6.6,
+      "unit": "%",
+      "tolerance": 0.05
+    }
+  ]
+}

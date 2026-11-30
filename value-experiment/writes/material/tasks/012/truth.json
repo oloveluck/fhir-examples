@@ -1,0 +1,32 @@
+{
+  "added": [
+    {
+      "patient": "df0f9dba-77f6-1fcf-3d2e-ae994611f2b6",
+      "code": "8302-2",
+      "status": "final",
+      "effective": "2026-11-04",
+      "value": 170,
+      "unit": "cm",
+      "tolerance": 0.5
+    },
+    {
+      "patient": "df0f9dba-77f6-1fcf-3d2e-ae994611f2b6",
+      "code": "29463-7",
+      "status": "final",
+      "effective": "2026-11-04",
+      "value": 100.2,
+      "unit": "kg",
+      "tolerance": 0.05
+    },
+    {
+      "patient": "df0f9dba-77f6-1fcf-3d2e-ae994611f2b6",
+      "code": "8867-4",
+      "status": "final",
+      "effective": "2026-11-04",
+      "value": 108,
+      "unit": "/min",
+      "tolerance": 0.5
+    }
+  ],
+  "changed": []
+}

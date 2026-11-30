@@ -1,0 +1,14 @@
+{
+  "added": [
+    {
+      "patient": "7b7e0d9a-7efb-df4f-1797-eaa42a261e34",
+      "code": "8867-4",
+      "status": "final",
+      "effective": "2026-11-12",
+      "value": 55,
+      "unit": "/min",
+      "tolerance": 0.5
+    }
+  ],
+  "changed": []
+}

@@ -1,0 +1,23 @@
+{
+  "added": [
+    {
+      "patient": "89ccec53-9c2e-1986-2fa2-9db13c72c401",
+      "code": "2345-7",
+      "status": "final",
+      "effective": "2026-10-31",
+      "value": 225,
+      "unit": "mg/dL",
+      "tolerance": 0.5
+    },
+    {
+      "patient": "89ccec53-9c2e-1986-2fa2-9db13c72c401",
+      "code": "2093-3",
+      "status": "final",
+      "effective": "2026-10-31",
+      "value": 168,
+      "unit": "mg/dL",
+      "tolerance": 0.5
+    }
+  ],
+  "changed": []
+}
