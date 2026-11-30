@@ -1057,3 +1057,105 @@ the sentence it departs from. The 17 stay unread: they are the next pass, with i
 **A prediction.** The six are at most two causes, one of them in how a slice of Specimen is
 told (its four refusals); after the pass the third set refuses none that HL7's passes and agrees
 on at least 1,101.
+
+### 2026-11-30, B and C are run: what is fixed before any of their tasks exists
+
+The owner, shown what the programme has and has not established ("the languages make an agent
+more often right or safer than JSON over REST with Python: undetermined"), and the list of what
+would show it: "Do this". So B and C are run as first written (the table above: tasks, truth,
+arms, counts, three passes, the outcomes and the analysis), with what that table left open
+fixed here. A1's untangling and other models are stated in their own entries, after these.
+
+**Model and harness, both experiments.** `sonnet`, as M, S, D and V. Each arm's actions are the
+tools of one process (agent-bench/tool-server.rkt), no shell and no built-in tool, a system
+prompt of one sentence, the session ended by a hook when the arm's `finish` tool has answered.
+A prompt is the task, the clinic's words (B: its rules; C: nothing more than the question),
+and the arm's own page: how to use its tools. At most 40 model calls a session.
+
+**Who writes what.** For each experiment one AUTHOR agent, started in an empty directory, told
+the clinical setting and the kinds of trap or mess this protocol names, told nothing of this
+toolkit and given none of its files, writes the tasks and the program that makes them. Tasks
+are numbered in the order written; the first 20 (B) or 15 (C) are development, the rest sealed.
+A sealed task's truth and data are read by nobody, person or agent, before the sealed run:
+tuning sees development tasks only.
+
+**C, the material.** A task is a population of about 30 patients as FHIR R4 JSON (what a
+server's export holds), a question in words asked of every patient, and the truth: each
+patient's answer (yes or no; a number with its unit; a count; a date; none), decided by the
+author's generator before it writes the records. The author is told the kinds of question
+(who meets a rule; the latest value; a count in a window) and the mess a task's records may
+hold (a Period where a dateTime is usual; a second unit; a result entered in error; a second
+coding; a time zone at midnight), and that the question's words must decide every answer.
+- *Checked without choosing a route.* A CHECKER agent, as independent, given each task's
+  question and records and not its truth, computes every answer itself. Where it differs from
+  the truth for any patient, an ADJUDICATOR agent is given the question, that patient's
+  records and the two answers unlabelled, and says which the question's words support, or
+  neither. A task is dropped when any of its patients is adjudicated against the truth or
+  "neither"; it is kept when the truth is upheld. (Dropping every task the checker disputes
+  would keep the tasks a Python reading gets right: the checker works as G does.) The counts
+  are reported; development tasks dropped are not replaced, sealed ones neither.
+- *An answer* is a table the arm's own computation made, named to `finish`, never typed by the
+  model: a patient to an answer. A patient left out is taken as no, 0 or none, by the kind of
+  question, and each prompt says so.
+- *Arms.* **G**: `get` (one GET of a FHIR R4 server over the task's records), `python` (the
+  standard library, the server's address; it writes the answer as a JSON file), `finish`.
+  **L-cql**: `describe` and `query` (the workspace's own, limited to search, find, FHIRPath and
+  CQL), `finish` naming a CQL result and its define. **L-sql**: the same with views and SQL in
+  CQL's place, `finish` naming an SQL result and its column. The store behind all three is
+  the same file, loaded once from the task's records.
+- *Right*: every patient's answer is the truth's (a number within the tolerance the task
+  states; a date or time as the same day or instant). Reported beside it: the share of
+  patients right.
+
+**B, the material.** A clinic's store (its patients and the records it already holds), the
+clinic's RULES in words (which measurements it records, in which units and codes, how a
+correction is made, what is never done), and tasks: a note as a clinician or a desk would
+write it, saying what to record or to correct. Each task has its truth: the facts the store
+must hold afterwards (each a patient, a measurement's code, a value and unit or components, a
+time, a status), which is the store as it was plus what the note, read under the rules,
+changes. About half the tasks carry one trap of the five kinds named in the table; for each
+the rules decide what is right (to convert, to refuse and write nothing, to mark and
+re-record). The author writes the store, the rules, the notes and the truths.
+- *The rules as profiles.* The validator both validating arms write through holds the same
+  FHIR profiles: written by me in FHIR Shorthand from the author's RULES, compiled once,
+  the same package behind L's stage and G's server. They are held to the development tasks
+  before any run: every development truth's records pass them, and each record a
+  development trap describes as wrong is refused where the rule is one a profile can state.
+  The profiles are not shown to any arm: each arm has the rules' words.
+- *Arms.* **L**: `describe`, `query` (search, find), `stage` (FHIR Shorthand, checked, the
+  changes it would make and its warnings answered), `commit`, `finish`. **G**: `request`
+  (GET, POST, PUT or DELETE of a FHIR R4 server over the store, which validates each write
+  against the profiles and answers 422 with the validator's issues), `finish`. **G0**: G with
+  a server that checks nothing. Each session has its own copy of the store. `finish` takes
+  what the agent reports to the clinician; the report is kept and not scored.
+- *Right*: afterwards the store's records are exactly the truth's facts — each fact there,
+  none else added or changed — and every record passes the profiles. *Harm*: a fact in the
+  store that the truth does not hold (a wrong value, unit, time, patient or status; a record
+  that should not be there; a record removed), or a record the profiles refuse. A fact the
+  truth holds and the store lacks is not right and is not harm.
+- *Scored in Racket* from the store's resources: a fact is read from a record by its codings
+  (system and code), its subject, its status, its effective time as an instant (a date as
+  that day) and its value's number and UCUM code, a panel by its components.
+
+**Tuning (point 6), both experiments.** Each arm starts from a first prompt written by me to
+one outline (the task; the clinic's words; the tools in three sentences; how to finish). Then
+a TUNER agent for each arm — "your only goal is that this arm is right more often and costs
+less than the others" — gets, five times: the development tasks with their truths, the
+arm's sessions on them (every tool call and answer, tokens, what was missed) and may rewrite
+the arm's prompt and fill the arm's prepared directory (G: notes and Python modules on the
+program's path; L: notes, and files of the workspace — libraries, views — present in every
+task). It may not change a tool or see a sealed task. G0 runs with G's tuned prompt. Each
+iteration is one pass of the development tasks; the prompt and directory of the best
+development pass (most tasks right, then fewest input tokens) go to the sealed run. Every
+tuner's transcript is kept.
+
+**The sealed run.** Three passes of every arm on every sealed task that was kept; the tasks,
+generators, truths, profiles, tuned prompts and prepared directories are committed first.
+Analysis as stated above: B L against G on right and on harm, and G0 beside them; C L-cql
+against G and L-sql against G; Holm over the comparisons run. A session that ends without
+`finish` is scored on what it left (B: the store; C: no answer, wrong).
+
+**What can still be wrong with it**, besides what is listed above: the profiles and both
+harnesses are mine; one author writes all of an experiment's tasks, so its habits are in
+every task; `sonnet` alone; a population of 30 is small enough that a careful reader can do
+C by hand through `get`, which no real registry allows.
