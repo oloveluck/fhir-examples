@@ -1903,3 +1903,113 @@ applies (a profile behind the writes; a library of the conventions), and a short
 top. Each route's tuner built that for itself in an afternoon of its own time. That is S's
 finding again, from the other side: the value is in the specification being executable, and
 Python is one of the languages it can be executable in.
+
+## S2. A guide's profiles from its narrative and from FSH (2026-11-30)
+
+S asked whether the specification or the narrative is the source of truth, on four quality
+measures. S2 asks it of another kind of artifact (protocol entries "S2" and "S2 after its
+run"; `spec-first-profiles/`). Six US Core 9.0.0 profiles; the task is V-profile's (write
+`validator.py`: is this resource valid against the profile?); five independent implementers
+for each profile and description (`sonnet`, 60 sessions); truth is HL7's validator's verdict
+on resources no implementer saw. The one factor is how the profile is described:
+
+- **N**: the words the guide publishes for it, its page up to the formal views (the
+  introduction, "Each X must have …", the implementation guidance), cut by a rule;
+- **F**: the profile in FHIR Shorthand, the published definition decompiled by this toolkit
+  and held to the published differential by a test;
+- both with the same base definitions (the resource type, the datatypes, the extensions, the
+  value sets), the same sample and tools;
+- **J**, for reference and part of no test: the thirty implementations V-profile built from
+  the StructureDefinition as JSON eight days earlier.
+
+No session was flagged by the audit; every one left a validator.
+
+### The comparison as stated: no difference
+
+On V-profile's 583 held-out cases (`results/2026-11-30-profiles-described/report.txt`):
+
+| | right | all five implementers the same | right on every case |
+|---|---|---|---|
+| N, the narrative | 97.0% | 96.7% of cases | 7 of 30 |
+| F, FSH | 97.4% | 97.1% | 13 of 30 |
+| J, JSON (reference) | 96.3% | | 10 of 30 |
+
+F − N = **+0.3 points** (95% interval −0.8 to +1.4; permutation p = 0.45). By the bar stated
+before the run this is a null, and it is reported as one. Input tokens for an implementation:
+N 297k, F 283k (J 316k).
+
+### Why that set could say little, and a second set
+
+The protocol's entry put "half the cases" as turning on FHIR itself. It was nearly all of
+them. V-profile's changes know nothing of the profile (six of each kind to an example), and
+almost every one that breaks anything breaks FHIR's own rules for the type. So the first set
+measures how well an agent implements FHIR R4 from its definitions, which both arms were
+given alike, and the description of the profile hardly enters.
+
+A second set was stated before it was made (the protocol's entry gives what had been seen by
+then: nineteen cases, found after the fact, on which N was at 81% and F at 98%). No new
+sessions: the same sixty implementations, held to **every** single change of the catalogue
+to each of the 22 held-out examples — 1,562 cases — each judged by HL7's validator twice,
+against the profile and, with its claim taken out, against the resource type alone. The two
+verdicts sort the cases, before any implementation was run on them: 875 valid, 607 refused
+by FHIR itself, and **80 the profile decides** (refused against the profile, passed against
+the type). On the 583 cases both sets hold, HL7's validator gave the verdict it gave on
+2026-11-22, every one.
+
+`results/2026-11-30-profiles-described/every-report.txt`:
+
+| the cases | N | F | F − N (95% interval; permutation p) | J |
+|---|---|---|---|---|
+| **the profile decides** (80) | 89.0% | 96.8% | **+7.8 points** (+3.5 to +13.0; p < 0.0001) | 92.2% |
+| FHIR itself refuses (607) | 94.5% | 94.8% | +0.3 (−1.0 to +1.6; 0.73) | 94.4% |
+| the resource is valid (875) | 99.4% | 99.2% | −0.3 (−0.8 to +0.3; 0.37) | 98.3% |
+| every case (1,562) | 97.0% | 97.3% | +0.4 (−0.3 to +1.1; 0.31) | 96.5% |
+
+Where the profile decides, the bar is met: five points with the interval above zero.
+Implementations right on every decided case: N 17 of 30, F 23 of 30 (J 22). Everywhere the
+description of the profile cannot matter, the two arms are level, which is what one factor
+changed should look like.
+
+### What the narrative did not say
+
+`every-misses.txt`. Of the 80 decided cases, 71 remove an element, 6 give a list entry twice,
+3 change a code. The narrative's implementers were wrong on 9.9% of the removals (F 3.7%) and
+30% of the doubled entries (F none):
+
+- **`requester` removed from a MedicationRequest**: all five of N passed it, both times; none
+  of F or J did. The narrative lists the requester under "must support". That it is
+  *required when the intent is an order* is an invariant (us-core-21) of the formal
+  definition, which the FSH carries as a rule and the page's words do not.
+- **an Organization identifier without its `value`**: all five of N passed it (four cases);
+  two of F's five did. The narrative says "an identifier"; the definition says an identifier
+  has a system and a value.
+- **an extension given twice** (race, ethnicity): the narrative says a patient may have one;
+  how many is in the definition.
+- One case every arm missed (a contained Medication without its `code`): the profile's
+  reference to US Core Medication, which no description given here says of a contained
+  resource.
+
+These are the two failures S found, on another artifact: the narrative leaves a rule out, and
+five implementers then agree on the reading without it (on the cases above N's five gave the
+same wrong verdict).
+
+### What S2 says, and its limits
+
+The stated comparison is a null and stands. The second set says the null was the measure's:
+where a case turns on the profile, implementers working from the language were right on
+96.8% and from the narrative on 89.0%, and that is the same size and kind of effect S found
+on measures (+5.4 points). Together: two kinds of artifact, one direction.
+
+- The second set was made because of what the first showed. It was stated and its truth
+  committed before any implementation was run on it, and it holds every change rather than a
+  choice of them, but it is a second look at one hypothesis and wants repeating on other
+  profiles.
+- 80 decided cases, 71 of one kind, from 22 examples of six profiles of one guide; one model.
+- The narrative was not written to stand alone, and says so. It is what narrative-first has.
+- F is not ahead of J: the profile as JSON did as well as the profile as FSH where it was
+  read with care (two of J's five Patient implementers missed more than half the decided
+  Patient cases; the other three missed none). S2 is about a specification against prose,
+  not about one syntax against another.
+- Half of what a profile's validator must get right is FHIR itself, and there an agent with
+  the definitions reaches 94 to 95% whatever it is told of the profile: the 607 cases FHIR
+  refuses are where all three arms lose most of their verdicts.
