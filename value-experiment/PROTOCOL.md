@@ -1588,3 +1588,19 @@ wrong both ways.
 - A guide here is profiles, extensions, value sets and code systems. Pages, search parameters,
   capability statements and the application built on the guide are not in it.
 - Four use cases by one author, one model, no tuning.
+
+### 2026-11-30, N: the material as made, and the first two lineages (before the other thirty)
+
+The author wrote far more than the forty records asked: 215 to 280 a version, 2,950 in all.
+The second agent decided 2,935 as the author did (15 dropped); HL7's validator passes all
+but 3 against their bare type (dropped). Kept: 2,932, of which a fifth are shown; a lineage
+is judged on 597 (dialysis), 628 (screening), 563 (wound) or 568 (travel) held-out records
+over its three stages, every one turning on the guide.
+
+The first lineage of each arm on the dialysis use case was run and scored to see that the
+mechanics hold (the guides load in HL7's validator, each session used its `./try`, no audit
+flag). They do. Their scores were seen: G 597 of 597, L 580 of 597. Nothing is changed
+because of them — no prompt, no script, no part of the toolkit — and they count as two of
+the thirty-two lineages. One change to the scorer before them, not to what is scored: this
+toolkit's validator's verdicts on L's guides (the secondary reading) are asked in one process
+a guide.
