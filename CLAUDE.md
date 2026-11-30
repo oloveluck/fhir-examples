@@ -514,6 +514,29 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   was needed (which general prompt goes to B's sealed run), it was taken against the toolkit
   and said before the run. `git mv -k` of untracked files does nothing and exits 0: look at
   `ls` after a move.
+  **S2: a guide's profiles from its narrative and from FSH** (2026-11-30; the protocol's "S2" and
+  "S2 after its run"; RESULTS.md "S2"). S on another kind of artifact. `value-experiment/
+  spec-first-profiles/`: `narrative.rkt` (a profile's published page cut to its words by a rule:
+  title to "Formal Views"; `narrative/*.md`, SOURCE.txt), `described.rkt` (V-profile's build task
+  with the profile as that narrative, N, or as the published definition decompiled to FSH, F —
+  its test holds the FSH to the published differential: what does not come back is what the
+  publisher restates from the base; the same `spec/` less profile.json; `run`, `score`,
+  `report`, `misses`, `strata`, `keep`; J = V-profile's thirty builds read from its kept run),
+  `every.rkt` (the second set: EVERY single change to each held-out example, HL7's validator's
+  verdict against the profile and against the type alone — `truth-every/` —, `score`, `report`,
+  `misses`). Sixty sessions, `sonnet`. As stated, on V-profile's 583 held-out cases: N 97.0%,
+  F 97.4% (+0.3 points, −0.8 to +1.4): a null. The set could not have said more: its changes
+  know nothing of the profile, and of 1,562 cases made the same way 875 are valid, 607 are
+  refused by FHIR itself and 80 turn on the profile. On those 80 (the second set, stated and
+  its truth committed before any implementation ran on it): N 89.0%, F 96.8% (+7.8 points,
+  +3.5 to +13.0; permutation p < 0.0001), J 92.2%; level everywhere else. What the narrative
+  did not say: `requester` is required when the intent is an order (an invariant), an
+  identifier has a value, an extension occurs once. The lessons: MEASURE what share of a case
+  set the factor can move before the run (I wrote "half" in the protocol; it was 5%), and sort
+  cases by the reference's own verdict under the weaker definition (HL7's validator against
+  the type alone), not by this toolkit's. HL7's validator labels 1,562 cases twice in ten
+  minutes (`JAVA_TOOL_OPTIONS=` works: its package cache is under ~/.fhir); a report that
+  bootstraps 1,500 cases over sixty implementations four ways takes ten minutes.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.
