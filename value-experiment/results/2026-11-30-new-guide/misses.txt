@@ -1,0 +1,298 @@
+dialysis v1 r003  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 118/70
+dialysis v1 r005  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 101/100, by RelatedPerson
+dialysis v1 r009  L 4/4, G 0/4 wrong  expected invalid  partOf a MedicationAdministration — partOf must reference a Procedure
+dialysis v1 r018  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 101/100
+dialysis v1 r020  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 138/82, by Patient
+dialysis v1 r027  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 138/82, by RelatedPerson
+dialysis v1 r029  L 4/4, G 0/4 wrong  expected invalid  performer is a Practitioner — performer.actor must reference a Patient or RelatedPerson
+dialysis v1 r030  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 118/70
+dialysis v1 r043  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 101/100, by RelatedPerson
+dialysis v1 r045  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 138/82
+dialysis v1 r048  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 172/96, by RelatedPerson
+dialysis v1 r062  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 138/82
+dialysis v1 r065  L 2/4, G 0/4 wrong  expected invalid  performer is a Practitioner — performer must reference a Patient or RelatedPerson
+dialysis v1 r072  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 172/96
+dialysis v1 r077  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 138/82, by RelatedPerson
+dialysis v1 r078  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 101/100
+dialysis v1 r088  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 138/82, by Patient
+dialysis v1 r089  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, no pulse, weight 20, BP 95/60, by Patient
+dialysis v1 r090  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 138/82, by Patient
+dialysis v1 r097  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, no pulse, weight 101.3, BP 118/70, by RelatedPerson
+dialysis v1 r099  L 2/4, G 0/4 wrong  expected invalid  partOf a MedicationAdministration — partOf must reference a Procedure
+dialysis v1 r100  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 101/100, by Patient
+dialysis v1 r102  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, no pulse, weight 20, BP 101/100, by Patient
+dialysis v1 r110  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 172/96
+dialysis v1 r122  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 95/60
+dialysis v1 r123  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, no pulse, weight 101.3, BP 138/82, by RelatedPerson
+dialysis v1 r124  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 172/96, by Patient
+dialysis v1 r129  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, no pulse, weight 88.1, BP 138/82
+dialysis v1 r140  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, no pulse, weight 101.3, BP 101/100, by RelatedPerson
+dialysis v1 r142  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 118/70, by Patient
+dialysis v1 r144  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 101/100, by Patient
+dialysis v1 r157  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, no pulse, weight 20, BP 172/96, by Patient
+dialysis v1 r169  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 95/60, by RelatedPerson
+dialysis v1 r180  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, no pulse, weight 20, BP 118/70, by Patient
+dialysis v1 r183  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 95/60, by Patient
+dialysis v1 r184  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 95/60
+dialysis v1 r189  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 95/60, by RelatedPerson
+dialysis v1 r198  L 2/4, G 0/4 wrong  expected invalid  subject is a Group — subject must reference a Patient
+dialysis v1 r206  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, no pulse, weight 88.1, BP 95/60
+dialysis v1 r208  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 172/96, by RelatedPerson
+dialysis v1 r215  L 4/4, G 0/4 wrong  expected invalid  subject is a Group — subject must reference a Patient
+dialysis v1 r221  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 95/60, by Patient
+dialysis v2 r002  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, no pulse, weight 20, BP 118/70, by Patient
+dialysis v2 r003  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 138/82, by RelatedPerson
+dialysis v2 r005  L 4/4, G 0/4 wrong  expected invalid  subject is a Group — subject must reference a Patient
+dialysis v2 r009  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 172/96, by Patient
+dialysis v2 r011  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 172/96
+dialysis v2 r029  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, no pulse, weight 20, BP 95/60, by Patient
+dialysis v2 r035  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 95/60, by Patient
+dialysis v2 r038  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 101/100, by RelatedPerson
+dialysis v2 r039  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, no pulse, weight 88.1, BP 138/82
+dialysis v2 r041  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 101/100
+dialysis v2 r044  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 118/70, by RelatedPerson
+dialysis v2 r045  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 172/96, by RelatedPerson
+dialysis v2 r050  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 118/70
+dialysis v2 r069  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 118/70
+dialysis v2 r070  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 95/60, by Patient
+dialysis v2 r073  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 118/70, by Patient
+dialysis v2 r075  L 2/4, G 0/4 wrong  expected invalid  partOf a MedicationAdministration — partOf must reference a Procedure
+dialysis v2 r084  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 101/100, by Patient
+dialysis v2 r088  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 138/82, by RelatedPerson
+dialysis v2 r094  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, no pulse, weight 88.1, BP 118/70
+dialysis v2 r101  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 95/60
+dialysis v2 r103  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 172/96, by Patient
+dialysis v2 r114  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 138/82
+dialysis v2 r116  L 4/4, G 0/4 wrong  expected invalid  subject is a Group — subject must reference a Patient
+dialysis v2 r118  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, no pulse, weight 101.3, BP 118/70, by RelatedPerson
+dialysis v2 r119  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, no pulse, weight 101.3, BP 138/82, by RelatedPerson
+dialysis v2 r120  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, no pulse, weight 20, BP 172/96, by Patient
+dialysis v2 r125  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, no pulse, weight 88.1, BP 95/60
+dialysis v2 r135  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 118/70, by RelatedPerson
+dialysis v2 r149  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 138/82, by RelatedPerson
+dialysis v2 r156  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 172/96, by RelatedPerson
+dialysis v2 r159  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, no pulse, weight 88.1, BP 172/96
+dialysis v2 r161  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, no pulse, weight 20, BP 101/100, by Patient
+dialysis v2 r163  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 95/60, by RelatedPerson
+dialysis v2 r165  L 4/4, G 0/4 wrong  expected invalid  performer is a Practitioner — performer.actor must reference a Patient or RelatedPerson
+dialysis v2 r173  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, no pulse, weight 88.1, BP 101/100
+dialysis v2 r180  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 138/82
+dialysis v2 r191  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 118/70, by Patient
+dialysis v2 r195  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 138/82, by Patient
+dialysis v2 r199  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 138/82, by Patient
+dialysis v2 r214  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 172/96, by RelatedPerson
+dialysis v2 r218  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 172/96
+dialysis v2 r219  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 101/100, by Patient
+dialysis v2 r224  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 101/100, by Patient
+dialysis v2 r233  L 2/4, G 0/4 wrong  expected invalid  performer is a Practitioner — performer must reference a Patient or RelatedPerson
+dialysis v2 r235  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 138/82, by Patient
+dialysis v2 r240  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, no pulse, weight 101.3, BP 101/100, by RelatedPerson
+dialysis v2 r244  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, no pulse, weight 101.3, BP 172/96, by RelatedPerson
+dialysis v2 r251  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 172/96, by Patient
+dialysis v2 r253  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 101/100
+dialysis v2 r264  L 4/4, G 0/4 wrong  expected invalid  partOf a MedicationAdministration — partOf must reference a Procedure
+dialysis v3 r002  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 95/60, by Patient
+dialysis v3 r005  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 138/82, by RelatedPerson
+dialysis v3 r013  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 95/60, by Patient
+dialysis v3 r015  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 172/96, by Patient
+dialysis v3 r019  L 2/4, G 0/4 wrong  expected invalid  subject is a Group — subject must reference a Patient
+dialysis v3 r020  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 138/82, by RelatedPerson
+dialysis v3 r021  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 95/60, by Patient
+dialysis v3 r026  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 138/82, by Patient
+dialysis v3 r033  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 101/100, by Patient
+dialysis v3 r034  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 101/100
+dialysis v3 r035  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 118/70
+dialysis v3 r040  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 118/70
+dialysis v3 r043  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 118/70, by Patient
+dialysis v3 r045  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 172/96, by RelatedPerson
+dialysis v3 r046  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 172/96, by RelatedPerson
+dialysis v3 r059  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 172/96
+dialysis v3 r060  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 101/100
+dialysis v3 r065  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 95/60, by Patient
+dialysis v3 r071  L 2/4, G 0/4 wrong  expected invalid  partOf a MedicationAdministration — partOf must reference a Procedure
+dialysis v3 r074  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 118/70
+dialysis v3 r075  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 172/96, by Patient
+dialysis v3 r080  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, with pulse, weight 64.9, BP 138/82, by Patient
+dialysis v3 r096  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 172/96, by RelatedPerson
+dialysis v3 r100  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 95/60, by RelatedPerson
+dialysis v3 r103  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 101/100
+dialysis v3 r118  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 95/60
+dialysis v3 r125  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 118/70, by RelatedPerson
+dialysis v3 r128  L 4/4, G 0/4 wrong  expected invalid  partOf a MedicationAdministration — partOf must reference a Procedure
+dialysis v3 r139  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 101/100, by Patient
+dialysis v3 r140  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 118/70, by RelatedPerson
+dialysis v3 r145  L 4/4, G 0/4 wrong  expected invalid  subject is a Group — subject must reference a Patient
+dialysis v3 r148  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, with pulse, weight 300, BP 95/60, by RelatedPerson
+dialysis v3 r149  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 101/100, by RelatedPerson
+dialysis v3 r150  L 4/4, G 0/4 wrong  expected invalid  performer is a Practitioner — performer.actor must reference a Patient or RelatedPerson
+dialysis v3 r163  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 172/96
+dialysis v3 r169  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 172/96
+dialysis v3 r173  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 118/70, by RelatedPerson
+dialysis v3 r175  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, amended, no pulse, weight 300, BP 101/100, by RelatedPerson
+dialysis v3 r176  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, with pulse, weight 72.4, BP 138/82
+dialysis v3 r180  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 101/100, by RelatedPerson
+dialysis v3 r186  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 138/82
+dialysis v3 r208  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, final, with pulse, weight 20, BP 101/100, by Patient
+dialysis v3 r225  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, corrected, with pulse, weight 101.3, BP 138/82, by RelatedPerson
+dialysis v3 r229  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 138/82, by Patient
+dialysis v3 r236  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, corrected, no pulse, weight 64.9, BP 172/96, by Patient
+dialysis v3 r240  L 2/4, G 0/4 wrong  expected valid  post-dialysis reading, amended, with pulse, weight 88.1, BP 95/60
+dialysis v3 r258  L 2/4, G 0/4 wrong  expected valid  pre-dialysis reading, final, no pulse, weight 72.4, BP 118/70
+screening v1 r04  L 4/4, G 1/4 wrong  expected valid  vision: refer, chart snellen
+screening v1 r111  L 3/4, G 1/4 wrong  expected invalid  vision: partOf an Immunization — partOf refers to a Procedure
+screening v1 r118  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart snellen
+screening v1 r159  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart not given
+screening v1 r197  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart snellen
+screening v1 r210  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart snellen
+screening v1 r217  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart snellen
+screening v1 r226  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart snellen
+screening v1 r238  L 2/4, G 1/4 wrong  expected invalid  hearing: performer an Organization — performer refers to a Practitioner
+screening v1 r24  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v1 r26  L 4/4, G 1/4 wrong  expected valid  vision: pass, -0.3 (lower bound), no method, no performer
+screening v1 r32  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart single-logmar
+screening v1 r33  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart single-logmar
+screening v1 r34  L 3/4, G 1/4 wrong  expected invalid  vision: subject is a Group — subject refers to a Patient
+screening v1 r36  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart crowded-logmar
+screening v1 r39  L 3/4, G 1/4 wrong  expected invalid  vision: performer an Organization — performer refers to a Practitioner
+screening v1 r44  L 4/4, G 1/4 wrong  expected valid  vision: refer, chart crowded-logmar
+screening v1 r64  L 2/4, G 1/4 wrong  expected invalid  session: subject is a Group — subject refers to a Patient
+screening v1 r90  L 2/4, G 1/4 wrong  expected invalid  hearing: partOf an ImagingStudy — partOf refers to a Procedure
+screening v2 r04  L 2/4, G 1/4 wrong  expected invalid  hearing: partOf an ImagingStudy — partOf refers to a Procedure
+screening v2 r119  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart crowded-logmar
+screening v2 r124  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v2 r168  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart crowded-logmar
+screening v2 r172  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart single-logmar
+screening v2 r184  L 4/4, G 1/4 wrong  expected valid  vision: refer, chart not given
+screening v2 r197  L 2/4, G 1/4 wrong  expected invalid  session: subject is a Group — subject refers to a Patient
+screening v2 r224  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v2 r238  L 3/4, G 1/4 wrong  expected invalid  vision: partOf an Immunization — partOf refers to a Procedure
+screening v2 r242  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v2 r30  L 4/4, G 1/4 wrong  expected valid  vision: pass, -0.3 (lower bound), no method, no performer
+screening v2 r38  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v2 r60  L 2/4, G 1/4 wrong  expected invalid  session: performer is an Organization — performer.actor refers to a Practitioner
+screening v2 r62  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v2 r77  L 3/4, G 1/4 wrong  expected invalid  vision: performer an Organization — performer refers to a Practitioner
+screening v3 r05  L 2/4, G 1/4 wrong  expected invalid  hearing: partOf an ImagingStudy — partOf refers to a Procedure
+screening v3 r106  L 2/4, G 1/4 wrong  expected invalid  hearing: performer an Organization — performer refers to a Practitioner
+screening v3 r109  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart kay-pictures
+screening v3 r113  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart kay-pictures
+screening v3 r125  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v3 r135  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart kay-pictures
+screening v3 r154  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart kay-pictures
+screening v3 r199  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart lea-symbols
+screening v3 r202  L 2/4, G 1/4 wrong  expected invalid  hearing: subject is a Group — subject refers to a Patient
+screening v3 r207  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v3 r235  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v3 r253  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v3 r259  L 3/4, G 1/4 wrong  expected invalid  vision: partOf an Immunization — partOf refers to a Procedure
+screening v3 r270  L 2/4, G 1/4 wrong  expected invalid  session: subject is a Group — subject refers to a Patient
+screening v3 r275  L 3/4, G 1/4 wrong  expected invalid  vision: performer an Organization — performer refers to a Practitioner
+screening v3 r33  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart lea-symbols
+screening v3 r52  L 4/4, G 1/4 wrong  expected valid  vision: pass, chart single-logmar
+screening v3 r59  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart not given
+screening v3 r73  L 4/4, G 1/4 wrong  expected valid  vision: refer, chart single-logmar
+screening v3 r90  L 4/4, G 1/4 wrong  expected valid  vision: rescreen, chart crowded-logmar
+travel v1 r04  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), tourism, return later, no effective, extra category
+travel v1 r109  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), business, return same day, effective
+travel v1 r113  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), vfr, return later, no effective, extra category
+travel v1 r116  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), business, return later, no effective, extra category
+travel v1 r117  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), vfr, return later, no effective
+travel v1 r122  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), aid-work, return later, no effective
+travel v1 r131  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), aid-work, return later, no effective, extra category
+travel v1 r133  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), aid-work, return later, effective
+travel v1 r134  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), tourism, no return, effective
+travel v1 r145  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), vfr, return same day, effective
+travel v1 r15  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), tourism, no return, effective
+travel v1 r156  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), aid-work, no return, effective
+travel v1 r168  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), aid-work, return same day, effective
+travel v1 r179  L 3/4, G 2/4 wrong  expected invalid  vaccine code under SNOMED CT system — vaccine code system is travel-vaccine
+travel v1 r185  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), business, no return, effective
+travel v1 r19  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), tourism, return later, no effective
+travel v1 r199  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), tourism, return later, effective
+travel v1 r203  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), aid-work, no return, no effective, extra category
+travel v1 r208  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), study, return later, effective
+travel v1 r36  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), tourism, return same day, effective
+travel v1 r48  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), study, return later, no effective
+travel v1 r59  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), vfr, no return, no effective, extra category
+travel v1 r77  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), business, return later, no effective, extra category
+travel v1 r79  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), tourism, no return, no effective, extra category
+travel v1 r87  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), tourism, return later, no effective
+travel v1 r98  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), vfr, return later, effective
+travel v1 r99  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), vfr, return same day, effective
+travel v2 r03  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), tourism, return same day, effective
+travel v2 r04  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), study, return same day, effective
+travel v2 r07  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), vfr, return later, effective
+travel v2 r10  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), study, return later, no effective
+travel v2 r103  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), vfr, no return, effective
+travel v2 r107  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), vfr, no return, no effective, extra category
+travel v2 r116  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), tourism, no return, effective
+travel v2 r121  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), study, no return, no effective, extra category
+travel v2 r129  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), business, no return, effective
+travel v2 r142  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), aid-work, return same day, effective
+travel v2 r144  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), study, return later, effective
+travel v2 r149  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), aid-work, no return, effective
+travel v2 r152  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), tourism, return later, no effective
+travel v2 r172  L 3/4, G 2/4 wrong  expected invalid  vaccine code under SNOMED CT system — vaccine code system is travel-vaccine
+travel v2 r176  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), aid-work, return same day, effective
+travel v2 r179  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), study, no return, effective
+travel v2 r181  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), study, return later, effective
+travel v2 r197  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), tourism, return later, effective
+travel v2 r201  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), vfr, return same day, effective
+travel v2 r208  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), vfr, return later, no effective
+travel v2 r215  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), tourism, return later, effective
+travel v2 r224  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), aid-work, return later, effective
+travel v2 r225  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), study, no return, no effective
+travel v2 r238  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), tourism, return later, no effective
+travel v2 r24  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), business, return same day, effective
+travel v2 r240  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), business, return later, no effective, extra category
+travel v2 r32  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), study, return later, no effective, extra category
+travel v2 r33  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), tourism, no return, no effective, extra category
+travel v2 r37  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), tourism, return later, no effective, extra category
+travel v2 r64  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), vfr, return same day, effective
+travel v2 r68  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), business, no return, effective
+travel v2 r72  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), business, return later, no effective, extra category
+travel v2 r87  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), business, return later, no effective
+travel v2 r89  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), vfr, return later, no effective
+travel v2 r97  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), tourism, no return, effective
+travel v3 r08  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), aid-work, no return, effective
+travel v3 r115  L 3/4, G 2/4 wrong  expected invalid  vaccine code under SNOMED CT system — vaccine code system is travel-vaccine
+travel v3 r116  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), vfr, no return, effective
+travel v3 r118  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), aid-work, return later, no effective, extra category
+travel v3 r124  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), study, return later, effective
+travel v3 r13  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), business, no return, effective
+travel v3 r143  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), study, return same day, effective
+travel v3 r153  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), aid-work, return later, no effective, extra category
+travel v3 r157  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), vfr, return later, no effective
+travel v3 r161  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), tourism, no return, effective
+travel v3 r170  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), vfr, return same day, effective
+travel v3 r175  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), aid-work, no return, no effective, extra category
+travel v3 r176  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), vfr, return later, effective
+travel v3 r177  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), vfr, return same day, effective
+travel v3 r189  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), business, return later, no effective
+travel v3 r198  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), business, return later, no effective
+travel v3 r215  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), aid-work, no return, no effective
+travel v3 r221  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), business, return later, no effective, extra category
+travel v3 r222  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), study, return later, no effective
+travel v3 r230  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), business, no return, no effective
+travel v3 r239  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), vfr, return later, no effective, extra category
+travel v3 r240  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), tourism, return same day, effective
+travel v3 r247  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), aid-work, return same day, effective
+travel v3 r248  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), tourism, no return, effective
+travel v3 r249  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), business, no return, effective
+travel v3 r254  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), tourism, return later, no effective, extra category
+travel v3 r26  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), vfr, return later, no effective
+travel v3 r32  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), study, no return, no effective, extra category
+travel v3 r37  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), tourism, return later, no effective
+travel v3 r42  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), vfr, no return, no effective, extra category
+travel v3 r48  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), business, return later, no effective, extra category
+travel v3 r53  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), business, return later, effective
+travel v3 r64  L 2/4, G 0/4 wrong  expected valid  trip: 3 destination(s), business, return same day, effective
+travel v3 r67  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), study, no return, no effective
+travel v3 r68  L 2/4, G 0/4 wrong  expected valid  trip: 2 destination(s), tourism, return later, no effective
+travel v3 r69  L 2/4, G 0/4 wrong  expected valid  trip: 4 destination(s), tourism, no return, no effective, extra category
+travel v3 r84  L 2/4, G 0/4 wrong  expected valid  trip: 1 destination(s), aid-work, return later, effective
+wound v1 r206  L 2/4, G 2/4 wrong  expected invalid  next dressing due month only — dressing change: next-dressing-due is a full date (C4)
+wound v1 r89  L 4/4, G 2/4 wrong  expected invalid  dressing used code under SNOMED — dressing change: each dressing applied must be a code of dressing-type
+wound v2 r192  L 4/4, G 2/4 wrong  expected invalid  dressing used code under SNOMED — dressing change: each dressing applied must be a code of dressing-type
+wound v2 r33  L 2/4, G 2/4 wrong  expected invalid  next dressing due month only — dressing change: next-dressing-due is a full date (C4)
+wound v3 r227  L 4/4, G 2/4 wrong  expected invalid  dressing used code under SNOMED — dressing change: each dressing applied must be a code of dressing-type

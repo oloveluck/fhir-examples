@@ -2088,3 +2088,90 @@ Two things went wrong on the way and are in the protocol: an agent's program tha
 without end filled the disk during R1's first tuning start (the `python` tool now limits what
 a program may write), and T0's first start was thrown away after its tool servers began
 recomputing kept views that the toolkit's later changes had made stale.
+
+## N. A new guide for a new use case (2026-11-30)
+
+The owner, on S2: "US core profiles are one thing. Im thinking for the use case of developing
+applications and data models with FHIR. Creating new IGs for use cases." N is that use case
+(protocol entries "N" and "N: the material as made"; `new-guide/`). An agent that has not
+seen the toolkit invented four use cases (a home dialysis programme's session records, a
+school nurse's screening, a wound-care service's assessments, a travel clinic's consultations
+and vaccines): for each, the requirements in words in three versions as they change over a
+year, and 215 to 280 records a version with whether each meets them. A second agent decided
+every record again (15 of 2,950 dropped); HL7's validator passes all but 3 against their bare
+type, so every record kept turns on the guide. Sixteen lineages for each route write the
+guide and then keep it up through the two changes (96 sessions, `sonnet`, none flagged):
+
+- **L**: FHIR Shorthand with this toolkit: `raco fsh check`, and a `./try` that gives this
+  toolkit's validator's verdict on the sample records;
+- **G**: FHIR JSON written directly, and a `./try` that gives HL7's validator's verdict.
+
+Every guide is then judged by HL7's validator on that version's held-out records (563 to 618
+a lineage). `results/2026-11-30-new-guide/report.txt`:
+
+| | L, FSH with the toolkit | G, JSON with HL7's validator |
+|---|---|---|
+| held-out records right | 86.9% | 99.1% |
+| when built (v1) | 86.7% | 99.1% |
+| after the first change (v2) | 86.8% | 99.3% |
+| after the second (v3) | 87.2% | 99.1% |
+| records that conform | 80.8% | 99.3% |
+| records that do not | 96.0% | 99.0% |
+| a use case's four lineages give the same verdict | 56% to 82% of records | 91% to 99% |
+| guides right on every held-out record | 0 of 48 | 22 of 48 |
+| guides whose own resources HL7's validator passes | 42 of 48 | 48 of 48 |
+| a session | 321k input tokens, 122 s | 305k input tokens, 179 s |
+
+L − G = **−12.2 points** (95% interval −18.8 to −6.4; permutation p < 0.0001), the same at
+every stage. Input tokens are level (1.06 of G's, 0.89 to 1.26); L's sessions take two
+thirds of the time. By the protocol's bar the general route is right more often. The
+prediction (level when built, L cheaper) was wrong.
+
+### Why: the route's own checker told its agents the wrong thing
+
+`causes.txt`. Of L's 1,228 wrong verdicts, 1,061 are records that meet the brief and that
+HL7's validator refuses under L's guide — and on every one of them this toolkit's validator
+says valid. The agent ran `./try`, saw its sample pass, and stopped. On L's guides the two
+validators give the same verdict on 8,119 of 9,384 held-out records (86.5%); this toolkit's
+says valid where HL7's does not on 1,244. On published guides (US Core's examples changed in
+one way) the same two validators agree on 99.9%. A guide nobody has published is where they
+part, and they part in four ways, each in a few lineages:
+
+- **An invariant that gives no answer** (341 records, 6 lineages: `value.value >= -0.3 and
+  value.value <= 1.0` where there is no value; `x.contains('compression') implies …` where
+  there is no x). FHIRPath answers empty; HL7's validator counts empty as not met; this
+  toolkit's counts only a plain false. All four screening lineages of L wrote that range
+  rule the same way; three of G's four wrote `value.exists() implies …`, because their
+  checker refused the first form.
+- **An invariant that cannot be evaluated** (369 records, 3 lineages: a string compared with
+  a number; `matches()` asked of a date, which HL7's engine answers false; `toDate()`, which
+  HL7's engine does not have). HL7's validator reports the constraint as failed; this
+  toolkit's leaves what it cannot decide.
+- **A slice told by a value below its discriminator** (246 records, 2 lineages): the slicing
+  is by `code` and the slice fixes `code.coding.system` and `code.coding.code`. HL7's
+  validator says the slicing cannot be evaluated and refuses every record; this toolkit's
+  matched the entries by what the slice does fix.
+- **A value set made by a filter, bound to a `code` element** (242 records, 1 lineage):
+  without a terminology server HL7's validator cannot say which system the bare code is of.
+
+The other 152 are records that should be refused and are not: a requirement the guide does
+not state. G's guides have 38 of those.
+
+### What N says
+
+For the use case the owner names, on this evidence, the toolkit's route is the worse one:
+the same agent writes a better guide as plain JSON with the reference validator than as FSH
+with this toolkit. Nothing in it is about FSH as a language (the compiled definitions are
+what the agent meant them to be, and HL7's validator loads them); it is that a route is only
+as good as its checker's agreement with the judge everyone else uses, and this checker's
+policy — report only what is certainly wrong — is the wrong policy for someone writing new
+rules. That policy was chosen so that published guides' examples are never refused wrongly,
+and every gate of the toolkit measures that direction. N measures the other one.
+
+The four causes are the toolkit's to close (three in the validator, and what `raco fsh
+check` says when a guide is written); what closing them changes is reported apart, below,
+as after the fact.
+
+Limits: four use cases by one author and one model; the brief fixes which element holds each
+item, so the modelling itself is not measured; no third arm (SUSHI with HL7's validator)
+tells the language from the toolkit, though the causes above do: none is the language's.
