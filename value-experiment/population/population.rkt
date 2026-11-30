@@ -133,7 +133,17 @@
                      #:unless (right-answer? kind (hash-ref t 'tolerance 0) value (hash-ref answers patient (absent-answer kind))))
             patient)
           string<?))
+  ;; a session that handed nothing in may have left the file its program wrote: whether THAT is
+  ;; right is kept beside the score (it does not make the session right)
+  (define left
+    (let ([f (build-path dir "answers.json")])
+      (and (not given) (file-exists? f)
+           (let ([js (with-handlers ([exn:fail? (lambda (_) #f)]) (read-json-file f))])
+             (and (hash? js)
+                  (for/and ([(patient value) (in-hash truth)])
+                    (right-answer? kind (hash-ref t 'tolerance 0) value (hash-ref js (string->symbol patient) (absent-answer kind)))))))))
   (hasheq 'task (hash-ref t 'id) 'right (and given (null? missed)) 'answered (and given #t)
+          'left_unsent (cond [given (json-null)] [(file-exists? (build-path dir "answers.json")) (if left "right" "wrong")] [else (json-null)])
           'patients (hash-count truth) 'patients_right (if given (- (hash-count truth) (length missed)) 0)
           'missed (if given missed '())
           'input_tokens (hash-ref rec 'input_tokens 0) 'output_tokens (hash-ref rec 'output_tokens 0)

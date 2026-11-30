@@ -323,7 +323,16 @@
              (define d (comparison-diff-interval c))
              (define r (comparison-ratio-interval c))
              (define level? (and (>= (interval-low d) (- minimum-difference)) (<= (interval-high d) minimum-difference)))
-             (cond [(clear-null? d r) "no difference shown, and a clear null (the intervals are inside the protocol's bounds)"]
+             (define (cost)
+               (cond [(and r (> (interval-low r) 1)) (format "; ~a costs more" name-l)]
+                     [(and r (< (interval-high r) 1)) (format "; ~a costs less, though not two thirds or less" name-l)]
+                     [else ""]))
+             (cond ;; a difference the interval puts on one side of zero, smaller than the protocol asks for
+                   [(> (interval-low d) 0)
+                    (format "~a is right more often, by less than the protocol's 5 points: not its \"significant value\"~a" name-l (cost))]
+                   [(< (interval-high d) 0)
+                    (format "~a is right less often, by less than the protocol's 5 points~a" name-l (cost))]
+                   [(clear-null? d r) "no difference shown, and a clear null (the intervals are inside the protocol's bounds)"]
                    ;; as often right, and the cost clearly on one side of even
                    [(and level? r (> (interval-low r) 1))
                     (format "as often right (the interval is inside the protocol's 5 points), and ~a costs more" name-l)]
@@ -434,6 +443,10 @@
        (printf "  ~a: ~a of ~a patients' answers right over ~a sessions; ~a sessions without an answer\n" (car arm)
                (for/sum ([s (in-list all)]) (hash-ref s 'patients_right 0)) (for/sum ([s (in-list all)]) (hash-ref s 'patients 0))
                (length all) (count (lambda (s) (not (eq? (hash-ref s 'answered #f) #t))) all))
+       (let ([unsent (filter (lambda (s) (string? (hash-ref s 'left_unsent #f))) all)])
+         (when (pair? unsent)
+           (printf "    ~a of those sessions left a file of answers they never handed in; it was right in ~a\n"
+                   (length unsent) (count (lambda (s) (equal? (hash-ref s 'left_unsent) "right")) unsent))))
        (report-sessions (car arm) (cdr arm)))]
     [("keep")
      ;; keep RUN_DIR OUT.json: a scored and audited run as one file

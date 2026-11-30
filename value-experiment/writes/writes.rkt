@@ -144,10 +144,14 @@
              'input_tokens (hash-ref rec 'input_tokens 0) 'output_tokens (hash-ref rec 'output_tokens 0)
              'calls (let ([n (hash-ref rec 'turns #f)]) (if (real? n) n 0)) 'seconds (hash-ref rec 'seconds 0)))
 
+;; session-store : path string -> path   the store of one session of a run
+(define (session-store out id)
+  (build-path stores-root "sessions" (format "~a-~a.db" (regexp-replace* #rx"[^A-Za-z0-9]" (path->string out) "_") id)))
+
 (define (run-task arm t out model root)
   (define id (hash-ref t 'id))
   (define dir (build-path out id))
-  (define store (build-path stores-root "sessions" (format "~a-~a.db" (regexp-replace* #rx"[^A-Za-z0-9]" (path->string out) "_") id)))
+  (define store (session-store out id))
   (make-directory* (build-path stores-root "sessions"))
   (copy-store! store)
   (define-values (base stop)
@@ -206,7 +210,16 @@
     [("score")
      (ensure-material!)
      (define all (tasks))
-     (for ([out (in-list (cdr args))])
+     (for ([out (in-list (map path->complete-path (cdr args)))])
+       ;; a session that ran and was not scored (its scoring failed in this process) is scored
+       ;; from the store it left, when that store is still there
+       (for ([d (in-list (directory-list out))]
+             #:when (and (file-exists? (build-path out d "record.json")) (not (file-exists? (build-path out d "final.json")))))
+         (define store (session-store out (path->string d)))
+         (when (file-exists? store)
+           (write-json-file (build-path out d "final.json") (left store))
+           (drop-store! store)
+           (printf "~a: scored from the store it left\n" (build-path out d))))
        (for ([d (in-list (directory-list out))] #:when (file-exists? (build-path out d "final.json")))
          (define t (findf (lambda (t) (equal? (hash-ref t 'id) (path->string d))) all))
          (when t (write-json-file (build-path out d "score.json")

@@ -1804,6 +1804,65 @@ session's calls searched afterwards and a flagged session thrown away (`tuning.r
 before the rule, were. The sealed sessions were searched the same way: none of the 1,440
 named a path outside its own directory.
 
+## B and C on a smaller and a larger model (2026-11-30)
+
+The protocol's entry of that name, stated before any session. The same sealed tasks, the arms
+exactly as they went to `sonnet`'s sealed runs (nothing tuned again), on `haiku` (three passes)
+and `opus` (one pass). Every session audited: none named a path outside its directory. The
+runs are kept under `results/2026-11-30-writes/<model>/` and
+`results/2026-11-30-population/<model>/`; the commands are those of B and C over them.
+
+| | writing: language / general / unchecked right | L − G | harm L / G / G0 | writes refused | computing: cql / sql / general right | cql − G, sql − G |
+|---|---|---|---|---|---|---|
+| `haiku`, 3 passes | 240 / 235 / 236 of 240 | +2.1 points (+0.4 to +4.6), p = 0.12 | 0 / 2 / 0 sessions | 0 of 720 | 180 / 180 / 175 of 180 | +2.8 points (+0.6 to +5.0), p = 0.06, each |
+| `sonnet`, 3 passes | 238 / 239 / 239 of 240 | −0.4 points (−2.5 to +1.2), p = 1 | 2 / 0 / 0 | 0 of 720 | 180 / 180 / 180 of 180 | 0 |
+| `opus`, 1 pass | 80 / 80 / 80 of 80 | 0 | 0 / 0 / 0 | 0 of 240 | 60 / 60 / 60 of 60 | 0 |
+
+Input tokens, the language route over the general one: writing 1.53 (`haiku`), 1.49, 1.52;
+CQL 1.27, 1.28, 1.28; SQL 0.74 (`haiku`), 1.19, 1.19. Holm over one model's four tests: no
+difference at 0.05 for any model (`haiku`'s smallest adjusted p is 0.25).
+
+**The large model is at the ceiling everywhere**, as expected.
+
+**The small model parts the routes a little, in the languages' favour, under the bar.** Two to
+three points, with intervals that stay above zero and below the protocol's five. What the
+general route's misses are matters more than their number:
+
+- *Computing: five sessions, all of one kind.* The program ran, its answers were saved, and
+  the agent ended the session with a sentence instead of calling `finish`. The file each left
+  is RIGHT for every patient (`analysis.rkt population` prints it: "5 of those sessions left a
+  file of answers they never handed in; it was right in 5"). So the small model computed
+  correctly in all 180 Python sessions, as in all 360 CQL and SQL ones; what it missed five
+  times was a step of the harness. The CQL and SQL prompts ask for the same two calls in one
+  message and the small model always made both, perhaps because a query's result is plainly
+  not an answer until it is handed in, where a program that has "saved" looks finished.
+- *Writing: five sessions.* Three recorded nothing or part (a long transaction typed as one
+  JSON line that did not parse, sent with `finish` in the same message: the failure `sonnet`
+  showed once), two wrote a record with the wrong day or without its time. The unchecked
+  server's four are all of the first kind.
+- *The language route's sessions*: 240 of 240, no harm. A record is one line of FSH through a
+  prepared RuleSet; none failed to parse.
+
+**The check still never fired.** Not one write was refused for any model: 1,680 sessions on a
+validating route. Even the small model, with the rules in its prompt, wrote records that
+conform. The two harmful sessions under the validating server are records the profile accepts
+(a wrong day, a missing time). So across three models this experiment has no evidence that
+validation behind writes prevents harm on tasks of this kind, because nothing invalid was
+ever attempted.
+
+**Cost moves with the model in one place.** CQL is the language the small model writes worst:
+299 queries for 180 sessions, where `sonnet` and `opus` needed 180. SQL it writes first time,
+and there its sessions are cheaper than its Python ones (0.74), because a Python session of
+the small model usually takes two calls where the prompt asks for one.
+
+What this adds to B and C: the routes do part when the agent is weaker, in the direction the
+toolkit's claim says, by an amount this protocol does not count as significant, and for a
+reason that is about the FORM of the hand-off (a short line in a language against a long JSON
+body; a query against a saved file), not about knowing FHIR or computing rightly. A limit,
+stated in the entry: the prompts were tuned for `sonnet`; a general-route prompt tuned for the
+small model might well close the gap (its tuner would see the missed `finish` in one
+iteration).
+
 ## B and C together: what they say of the claim
 
 These two were the experiments the protocol called "what a claim should rest on": truth by
@@ -1817,25 +1876,26 @@ on their side, a sealed set. They say:
 3. **Not safer, as far as this can tell.** The one arm with a session that did harm was the
    language arm, by a misreading no check addresses; no check fired in any arm.
 
-So by this protocol's own definition the languages, as a route for an agent of this model on
-tasks of this difficulty, do NOT add significant value over FHIR JSON with REST and Python
-under the same harness. With M (the reading tools: level) and D (the declared operation:
+So by this protocol's own definition the languages, as a route for an agent on tasks of this
+difficulty, do NOT add significant value over FHIR JSON with REST and Python under the same
+harness: not for the model they were tuned for, not for a larger one, and for a smaller one by
+two to three points where the definition asks five (the section before this). With M (the reading tools: level) and D (the declared operation:
 worse until two defects were fixed, then level), that is four comparisons of the route and no
 win. What has a win is S: an executable specification as the source of truth against prose,
 which is a claim about what a team writes down, not about which tools an agent holds.
 
 What these two do not say, because they cannot:
 
-- **They are at the ceiling.** When every arm is right 99% of the time nothing can separate
-  them but cost. The notes and questions were written by a capable model for a capable model;
-  a tuned prompt and a prepared library made them easy. A weaker model, or tasks where the
-  rules are not all in the prompt (a guide of forty profiles, a year of records), may fall
-  off the ceiling at different places by route. That is the next experiment (other models,
-  a small one first), with its own entry before it is run.
+- **They are at the ceiling.** When every arm is right 97% of the time or more, little can
+  separate them but cost. The notes and questions were written by a capable model for a
+  capable model; a tuned prompt and a prepared library made them easy, for the small model
+  too. Tasks where the rules are not all in the prompt (a guide of forty profiles, a year of
+  records, rules that conflict) may fall off the ceiling at different places by route. Those
+  tasks do not exist yet.
 - **Validation was not tested.** A check that never fires has no measured value. B needs
   notes on which an unaided agent writes a rule-breaking record at a measurable rate; these
   were not such notes.
-- **One model, one author, three passes.**
+- **Three models of one family, one author, three passes** (one for the large model).
 
 And one thing they say that was not asked: in both experiments what made an arm right and
 cheap was the same thing whatever the route — the rules stated once, in a form a machine

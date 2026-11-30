@@ -487,8 +487,17 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   trapped nobody and the check was never exercised. Computing: every arm right on all 5,406
   patients' answers in every pass; tokens a task general 3.6k, SQL 4.3k, CQL 4.6k. So no
   significant value by the protocol's definition, either way it defines it; both at the
-  ceiling, which is their limit (a weaker model, or rules not all in the prompt, is the next
-  entry). Every tuner built the same thing in its route's terms: the conventions applied once
+  ceiling, which is their limit. On other models, the arms unchanged (RESULTS.md "B and C on a
+  smaller and a larger model"; `results/…/haiku/`, `…/opus/`): `opus` right everywhere;
+  `haiku` writing 240, 235 and 236 of 240 (language, general, unchecked: +2.1 points, +0.4 to
+  +4.6) and computing 180, 180 and 175 of 180 (CQL, SQL, Python: +2.8, +0.6 to +5.0) — under
+  the protocol's five points, and the general route's misses are the form of the hand-off (a
+  long JSON body that did not parse; a program that saved its answers and a session that
+  never called `finish`: all five files it left were right, `left_unsent` in a score), not
+  wrong data or wrong computing. No write was refused for any model: 1,680 sessions.
+  Running `haiku` found a defect of the toolkit, fixed in fhir (a package index forced by
+  two threads at once raised "reentrant promise"; sessions are scored on threads):
+  `writes.rkt score` scores a session whose scoring failed from the store it left. Every tuner built the same thing in its route's terms: the conventions applied once
   in a prepared library (a Python module, a CQL library, SQL tables over views).
   Three things went wrong on the way and are the method's lessons. (1) The general arm's
   validating server let a transaction Bundle past the profile; that arm's tuner found it in
