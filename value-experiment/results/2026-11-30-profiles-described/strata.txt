@@ -1,0 +1,5 @@
+AFTER THE FACT: wrong held-out verdicts by what decides the case
+  valid        308 cases   N 10 of 1540 (0.6%)   F 12 of 1540 (0.8%)   J 33 of 1540 (2.1%)
+  FHIR         256 cases   N 58 of 1280 (4.5%)   F 62 of 1280 (4.8%)   J 75 of 1280 (5.9%)
+  the profile  19 cases   N 18 of 95 (18.9%)   F 2 of 95 (2.1%)   J 1 of 95 (1.1%)
+on the cases the profile decides: N 81.1% right, F 97.9%: F − N = +16.8 points (95% interval +7.4 to +29.5; permutation p = 0.0)

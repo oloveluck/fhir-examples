@@ -1,0 +1,37 @@
+implementations: 30 from the narrative (N), 30 from FSH (F), 30 from the StructureDefinition as JSON (J, built 2026-11-22)
+held-out cases: 583
+
+right, each implementer; agreement        
+  patient
+    N 100.0% 100.0% 100.0% 100.0% 97.7%     99.5%     all five the same on 97.7%
+    F 100.0% 100.0% 100.0% 100.0% 100.0%    100.0%    all five the same on 100.0%
+    J 100.0% 100.0% 100.0% 100.0% 100.0%    100.0%    all five the same on 100.0%
+  medicationrequest
+    N 92.0%  93.2%  92.0%  93.2%  95.5%     93.2%     all five the same on 94.3%
+    F 92.0%  92.0%  93.2%  92.0%  93.2%     92.5%     all five the same on 96.6%
+    J 92.0%  93.2%  92.0%  95.5%  94.3%     93.4%     all five the same on 95.5%
+  organization
+    N 94.1%  94.1%  94.1%  94.1%  94.1%     94.1%     all five the same on 100.0%
+    F 94.1%  95.1%  95.1%  95.1%  91.2%     94.1%     all five the same on 96.1%
+    J 92.2%  95.1%  95.1%  91.2%  92.2%     93.1%     all five the same on 96.1%
+  practitioner
+    N 98.6%  98.6%  98.6%  100.0% 98.6%     98.8%     all five the same on 97.1%
+    F 100.0% 98.6%  100.0% 98.6%  100.0%    99.4%     all five the same on 98.6%
+    J 66.7%  100.0% 100.0% 100.0% 100.0%    93.3%     all five the same on 66.7%
+  condition-problems-health-concerns
+    N 100.0% 89.4%  97.6%  100.0% 95.3%     96.5%     all five the same on 88.2%
+    F 96.5%  100.0% 100.0% 100.0% 94.1%     98.1%     all five the same on 90.6%
+    J 96.5%  100.0% 94.1%  92.9%  96.5%     96.0%     all five the same on 89.4%
+  servicerequest
+    N 99.3%  99.3%  99.3%  99.3%  99.3%     99.3%     all five the same on 100.0%
+    F 99.3%  100.0% 100.0% 99.3%  99.3%     99.6%     all five the same on 99.3%
+    J 99.3%  99.3%  99.3%  99.3%  99.3%     99.3%     all five the same on 100.0%
+
+right        N 97.0%, F 97.4%: F − N = +0.3 points (95% interval -0.8 to +1.4; permutation p = 0.4496)
+agreement    N 96.7%, F 97.1%: F − N = +0.3 points (95% interval -1.2 to +1.9)
+every case   implementations right on every held-out case: N 7 of 30, F 13 of 30, J 10 of 30
+cost         an implementation from N: 297.4k input and 14.9k output tokens, 15.5 turns, 98 s
+             an implementation from F: 282.8k input and 17.1k output tokens, 14.5 turns, 112 s
+             an implementation from J: 316.3k input and 16.6k output tokens, 17.2 turns, 114 s
+reference    J 96.3% right (not run again, part of no test); F − J = +1.1 points, N − J = +0.8 points
+verdict      no difference shown in being right

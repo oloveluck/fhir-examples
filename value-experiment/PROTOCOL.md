@@ -1474,3 +1474,22 @@ both are in the write-up.
 the same catalogue of changes (that favours neither arm). The second set was made because of
 what the first showed, so it is a second look at one hypothesis: a result on it wants
 repeating on other profiles before it is leaned on. One guide, one model.
+
+### 2026-11-30, A1: R1's tuning as it went, and the pass that goes to the 150 (before that pass)
+
+Development sample of 50, the benchmark's own grader. Iteration 0 (the arm as M ran it,
+nothing prepared): 33 right at 30.6k input tokens. After each tuner session: 46 (11.8k), 47
+(10.7k), 47 (11.5k), 49 (11.0k), 49 (10.4k). By the rule stated (most right, then fewest
+input tokens, a tie to the earlier) iteration 5 goes to the 150: `agent-bench/fab/arms/rest`
+is that arm, `tuning/rest/` every iteration's arm, the tuner's notes and its own account.
+What the tuner built is the tables: a Python library that loads one patient's records from
+the FHIR server into SQLite tables under the benchmark's table and column names, held by the
+tuner to the training split's queries (its count: 2,129 of 2,148 give the recorded answer),
+and a prompt of the benchmark's SQL conventions.
+
+Audit of the five tuner sessions: no tool call names a path under /home or /root; none was
+thrown away. The library keeps each patient's loaded tables as a file under /tmp, and the
+tuner's sessions wrote such files there (754, of five versions of the library). They are
+its own extracts of the FHIR data, which the entry above allows; they are deleted before the
+pass on the 150, so that every table the sealed sessions read is built by the arm as
+committed.

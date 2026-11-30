@@ -1,0 +1,13 @@
+wrong verdicts on the cases the profile decides, by kind of change
+  code        N 0 of 15 (0%)  F 0 of 15 (0%)  J 0 of 15 (0%)
+  remove      N 35 of 355 (9.9%)  F 13 of 355 (3.7%)  J 31 of 355 (8.7%)
+  twice       N 9 of 30 (30.0%)  F 0 of 30 (0%)  J 0 of 30 (0%)
+
+decided cases at least three of an arm's five got wrong (what was changed)
+  N 5, F 5, J 5 wrong  medicationrequest  remove contained.0.code
+  N 5, F 0, J 0 wrong  medicationrequest  remove requester
+  N 5, F 0, J 0 wrong  medicationrequest  remove requester
+  N 5, F 2, J 1 wrong  organization  remove identifier.0.value
+  N 5, F 2, J 1 wrong  organization  remove identifier.0.value
+  N 5, F 2, J 1 wrong  organization  remove identifier.0.value
+  N 5, F 2, J 1 wrong  organization  remove identifier.0.value
