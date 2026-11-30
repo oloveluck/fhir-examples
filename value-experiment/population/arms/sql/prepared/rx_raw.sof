@@ -1,0 +1,11 @@
+CREATE VIEW rx_raw WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  status AS status,
+  intent AS intent,
+  ',' + medication.ofType(CodeableConcept).coding.code.join(',') + ',' AS codes,
+  medication.ofType(CodeableConcept).text AS med_text,
+  medication.ofType(Reference).getReferenceKey(Medication) AS med_id,
+  authoredOn.toString() AS authored
+FROM MedicationRequest
