@@ -1266,3 +1266,32 @@ replayed.** The unchecked arm uses the same prompt, as before.
 One thing follows that a reader should know: if the discarded tuning's prompt is chosen, it
 tells the agent that the server does not validate inside a transaction, which is no longer
 true. Nothing is edited in a tuner's prompt; the sentence can only make an agent more careful.
+
+### 2026-11-30, C: the general arm is tuned again under the tuner the other two arms had
+
+Stated after C's sealed run (three passes of every arm, every session audited, none flagged)
+and before the general arm's tuning is run again.
+
+The sealed run came out: every arm right on all 60 tasks in all three passes (5,406 of 5,406
+patients' answers each); input tokens a task: CQL 4.6k, SQL 4.3k, general 7.4k, so the two
+language arms cost 0.63 and 0.58 of the general arm's, inside the protocol's "two thirds".
+Read as it stands, that is the protocol's "significant value" for both.
+
+It should not be read as it stands. The whole difference is one call of the model: a CQL or
+SQL session sends its query and `finish` in one message; a general session sends its Python
+program, waits, and sends `finish` in a second call (a general call is 3.7k tokens, a CQL call
+4.6k). That an agent's message may hold several tool calls is one of the two facts I wrote
+into the tuner's prompt when C's CQL and SQL tunings were run again. The general arm's tuner
+ran before that and was not told. So the tuning effort was not equal, and the inequality is in
+the toolkit's favour.
+
+What is done: the general arm of C is tuned again from my first prompt, five iterations, under
+the same tuner prompt and the same check as the CQL and SQL arms had. Its pass for a second
+sealed run is chosen by the rule already stated, among every clean development pass of both
+its tunings. The sealed tasks are then run again for the general arm alone, three passes, and
+THAT run is the one the comparisons are made with. The first sealed run of the general arm is
+reported beside it. No sealed task has been read by anyone; the tuner sees the development
+tasks only, as before.
+
+Experiment B is not touched by this: both of its tuners ran under the first tuner prompt, and
+both found the one-message form by themselves.
