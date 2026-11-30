@@ -1,21 +1,22 @@
-# Iteration 1 notes
+# general arm — notes
 
-Baseline (iter-0, empty prepared/): 15/15 right, avg 5.07 calls, 14.0k input tokens. Waste was in
-reading the missing README (1 call each), writing to /tmp and finish failing (c11), data exploration.
-Also iter-0 broke same-moment ties with meta.lastUpdated, which is identical for every resource on
-this server: the right field is `issued`. No dev task has a same-moment duplicate, but the convention exists.
+## Iteration 1
+Baseline (iter-0): 15/15 right, ~13.6k input tokens, ~4.9 calls avg. Waste: agents tried to read a
+nonexistent PREPARED/README.md (+1 call), wrote answers to /tmp/a.json (finish needs a file in the
+working dir: +2-3 calls), and re-implemented conventions each time.
 
 Changes:
-- `prepared/clinic.py`: applies every convention (all LOINC codes on any coding, void statuses,
-  effectivePeriod.start, Arizona days, unit conversions from the table incl. lb/g/L/mg/mmol, tie → later
-  `issued`, half-up rounding, save() fills every patient). Fetches whole resource types once
-  (`Observation?_count=1000`, paged; 404 for types not loaded → []). Also prescriptions(), diagnoses()
-  (confirmed, recordedDate), visits() (took place, period.start) for task kinds not in dev but in conventions.
-  Prints a WARNING if a unit it can't convert shows up.
-- `prompt.md`: API summary + one example; tells the agent: one python call, then finish answers.json.
-- `scratch/sol.py` (outside arm/, not seen by agents) solves all 15 dev tasks via ./try with the module: all right.
+- `prepared/clinic.py`: fetches whole resource types (`_count=1000`, follows next, 404 -> empty),
+  implements all conventions (Arizona UTC-7 days, void = entered-in-error/cancelled, any-coding match,
+  unit conversions for every table row incl. lb/[lb_av], umol/L, mmol/mol, g/L, mg/mmol, effectivePeriod
+  start, latest = (effective, issued)), BP via components 8480-6/8462-4 of 85354-9/55284-4 panels only.
+  Also prescriptions(codes) (authoredOn, medicationReference resolved), encounters() (status
+  finished/in-progress/arrived/triaged/onleave, period.start), conditions(codes) (verificationStatus
+  confirmed, recordedDate) — encounter/condition untested: no dev task uses them (server 404s).
+  `rnd()` half-up rounding; `save()` writes answers.json in cwd and prints a summary.
+- `prompt.md`: compact API + one worked example; tells agent to answer in ONE python call then finish.
+  Target 2 model calls per task.
+- Verified: hand-written one-liners using clinic.py give 15/15 exact vs truth via ./try.
 
-Untested guesses: Encounter statuses counted as taken place (finished, in-progress, arrived, triaged,
-onleave); MedicationRequest 'draft' excluded; Observation 'preliminary' kept; standalone 8480-6
-observations ignored (convention says read systolic from the BP reading).
-Next: check the iter-1 run pages for calls beyond python+finish and shorten the prompt if agents follow it.
+Ideas if needed: if agents still explore, shorten further; if a sealed kind (visits/diagnoses) fails,
+revisit ENC_OK statuses and Condition time field.

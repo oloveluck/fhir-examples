@@ -19,7 +19,9 @@
 ;;; (writes/writes.rkt, population/population.rkt). `writes`: the same comparison on right, the
 ;;; same on harm (a session that left something false or broken), then every arm named by the
 ;;; trap its tasks hold. `population`: the comparison, and the patients' answers right. `holm`:
-;;; the tests that were run, adjusted together.
+;;; the tests that were run, adjusted together. `keep RUN_DIR OUT.json` writes a scored and
+;;; audited run as one file, which every command takes where it takes a run's directory (the
+;;; runs behind RESULTS.md are kept so, under results/).
 ;;;
 ;;; Data definitions.
 ;;; A Pass is (pass right? cost): one run of one task by one arm; cost is a real (input tokens) or #f.
@@ -29,7 +31,8 @@
 ;;;   ratio-interval verdict); verdict is 'more-right | 'cheaper | 'worse | 'no-difference-shown.
 
 (require racket/list racket/math racket/string racket/file racket/format json
-         (only-in "audit.rkt" flagged-sessions))
+         (only-in "audit.rkt" flagged-sessions)
+         (only-in "arms.rkt" transcript))
 
 (provide (struct-out pass) (struct-out paired) (struct-out interval) (struct-out comparison)
          overlap neither call-kind tool-use tokens-a-task quantile records session-costs
@@ -161,13 +164,46 @@
 ;; A session the run's audit flagged (audit.rkt: it named a path outside its own directory) is
 ;; not right, whatever it answered, and says so under `flagged`.
 (define (scores dir)
-  (define flagged (flagged-sessions dir))
-  (for/list ([d (in-list (sort (directory-list dir #:build? #t) path<?))]
-             #:when (file-exists? (build-path d "score.json")))
-    (define s (call-with-input-file (build-path d "score.json") read-json))
-    (if (member (let-values ([(_b name _d) (split-path d)]) (path->string name)) flagged)
-        (hash-set (hash-set s 'right #f) 'flagged #t)
-        s)))
+  (cond
+    [(file-exists? dir) (map (lambda (s) (hash-ref s 'score)) (hash-ref (call-with-input-file dir read-json) 'sessions))]
+    [else
+     (define flagged (flagged-sessions dir))
+     (for/list ([d (in-list (sort (directory-list dir #:build? #t) path<?))]
+                #:when (file-exists? (build-path d "score.json")))
+       (define s (call-with-input-file (build-path d "score.json") read-json))
+       (if (member (let-values ([(_b name _d) (split-path d)]) (path->string name)) flagged)
+           (hash-set (hash-set s 'right #f) 'flagged #t)
+           s))]))
+
+;; kept : path -> jsexpr   a run of experiment B or C as ONE value, which `scores` and `records`
+;; read in the run directory's place: each session's score (the audit applied) and what its record
+;; says of cost — tokens, seconds, calls of the model, and each tool call by its kind
+(define (kept dir)
+  (hasheq 'sessions
+          (for/list ([s (in-list (scores dir))])
+            (define r (call-with-input-file (build-path dir (hash-ref s 'task) "record.json") read-json))
+            (define calls (transcript (let ([id (hash-ref r 'session_id #f)]) (and (string? id) id))))
+            (hasheq 'score s
+                    'record (hasheq 'input_tokens (hash-ref r 'input_tokens (json-null)) 'output_tokens (hash-ref r 'output_tokens (json-null))
+                                    'seconds (hash-ref r 'seconds (json-null)) 'turns (hash-ref r 'turns (json-null))
+                                    'commands (map call-kind (hash-ref r 'commands '()))
+                                    'refused (count refusal? (map cdr calls))
+                                    'unparsed (count (lambda (c) (regexp-match? #rx"__unparsedToolInput" c)) (hash-ref r 'commands '())))))))
+
+;; refusal? : string -> boolean   a tool's answer that refuses a write: the server's 4xx or 5xx, or a
+;; stage or commit that reports errors
+(define (refusal? answer)
+  (or (regexp-match? #rx"^HTTP [45][0-9][0-9]" answer)
+      (regexp-match? #rx"\"errors\": ?(?:[1-9]|\\[\")" answer)))
+
+;; refusals : (listof path) -> (list sessions with-a-refusal with-an-unparsed-call) | #f   over kept
+;; runs (a run's directory does not say; #f then)
+(define (refusals dirs)
+  (and (andmap file-exists? dirs)
+       (let ([rs (records dirs)])
+         (list (length rs)
+               (count (lambda (r) (positive? (hash-ref r 'refused 0))) rs)
+               (count (lambda (r) (positive? (hash-ref r 'unparsed 0))) rs)))))
 
 ;; scored-passes : (jsexpr -> boolean) -> (path -> (hash id Pass))   a run's passes, a pass right by `right?`
 (define ((scored-passes right?) dir)
@@ -207,7 +243,10 @@
   (define tool (last (string-split (cadr m) "__")))
   (define arguments (with-handlers ([exn:fail? (lambda (_) #f)]) (string->jsexpr (caddr m))))
   (define language (and (hash? arguments) (hash-ref arguments 'language #f)))
-  (if (string? language) (format "~a ~a" tool language) tool))
+  (cond [(string? language) (format "~a ~a" tool language)]
+        ;; a call already said by its kind (a kept run's) is that kind
+        [(regexp-match? #rx"^[a-z-]+$" (caddr m)) (format "~a ~a" tool (caddr m))]
+        [else tool]))
 
 ;; tool-use : (listof path) -> (listof (cons kind count))   the calls a run's sessions made
 ;; (each question's record.json), by kind, most first
@@ -217,11 +256,15 @@
       (hash-update h (call-kind c) add1 0)))
   (sort (hash->list counts) (lambda (a b) (or (> (cdr a) (cdr b)) (and (= (cdr a) (cdr b)) (string<? (car a) (car b)))))))
 
-;; records : (listof path) -> (listof jsexpr)   each session's record.json of some runs
+;; records : (listof path) -> (listof jsexpr)   each session's record.json of some runs; a run may
+;; be a kept file (below), which holds each session's record without its texts
 (define (records dirs)
-  (for*/list ([d (in-list dirs)] [q (in-list (directory-list d #:build? #t))]
-              #:when (file-exists? (build-path q "record.json")))
-    (call-with-input-file (build-path q "record.json") read-json)))
+  (append*
+   (for/list ([d (in-list dirs)])
+     (if (file-exists? d)
+         (map (lambda (s) (hash-ref s 'record)) (hash-ref (call-with-input-file d read-json) 'sessions))
+         (for/list ([q (in-list (directory-list d #:build? #t))] #:when (file-exists? (build-path q "record.json")))
+           (call-with-input-file (build-path q "record.json") read-json))))))
 
 ;; quantile : (listof real) real -> real   the value at share q of the sorted list, between the two
 ;; nearest when q falls between them (q = 1/2 is the median)
@@ -276,9 +319,17 @@
             [(more-right) (format "~a is right more often (the protocol's \"significant value\")" name-l)]
             [(cheaper) (format "~a is not worse and costs two thirds or less (the protocol's \"significant value\")" name-l)]
             [(worse) (format "~a is right less often" name-l)]
-            [else (if (clear-null? (comparison-diff-interval c) (comparison-ratio-interval c))
-                      "no difference shown, and a clear null (the intervals are inside the protocol's bounds)"
-                      "no difference shown, and not a clear null: the protocol's one extension applies")])))
+            [else
+             (define d (comparison-diff-interval c))
+             (define r (comparison-ratio-interval c))
+             (define level? (and (>= (interval-low d) (- minimum-difference)) (<= (interval-high d) minimum-difference)))
+             (cond [(clear-null? d r) "no difference shown, and a clear null (the intervals are inside the protocol's bounds)"]
+                   ;; as often right, and the cost clearly on one side of even
+                   [(and level? r (> (interval-low r) 1))
+                    (format "as often right (the interval is inside the protocol's 5 points), and ~a costs more" name-l)]
+                   [(and level? r (< (interval-high r) 1))
+                    (format "as often right (the interval is inside the protocol's 5 points), and ~a costs less, though not two thirds or less" name-l)]
+                   [else "no difference shown, and not a clear null: the protocol's one extension applies"])])))
 
 ;; report-overlap : string string (listof Paired) -> void
 (define (report-overlap name-l name-g ps)
@@ -322,6 +373,7 @@
                       (string-append "analysis.rkt fab NAME_L=RUN_DIR,… NAME_G=RUN_DIR,… [NAME_OTHER=RUN_DIR,…]…\n"
                                      "  analysis.rkt writes NAME_L=RUN_DIR,… NAME_G=RUN_DIR,… [NAME_OTHER=RUN_DIR,…]…   experiment B\n"
                                      "  analysis.rkt population NAME_L=RUN_DIR,… NAME_G=RUN_DIR,…                      experiment C\n"
+                                     "  analysis.rkt keep RUN_DIR OUT.json                                            a scored run as one file\n"
                                      "  analysis.rkt holm NAME=P …                                                    the tests run, together")))
   (unless (pair? args) (usage))
   (case (car args)
@@ -363,7 +415,11 @@
        (printf "~a by trap\n" (car arm))
        (for ([row (in-list (by-trap (cdr arm)))])
          (printf "  ~a ~a sessions, right ~a, with harm ~a\n" (~a (first row) #:min-width 14) (second row) (third row) (fourth row)))
-       (report-sessions (car arm) (cdr arm)))]
+       (report-sessions (car arm) (cdr arm))
+       (define refused (refusals (cdr arm)))
+       (when refused
+         (printf "    of its ~a sessions, ~a had a write refused (by the validator, or as a stage with errors); ~a made a call whose JSON did not parse\n"
+                 (first refused) (second refused) (third refused))))]
     [("population")
      (unless (= (length args) 3) (usage))
      (define l (arm-of (cadr args)))
@@ -379,6 +435,11 @@
                (for/sum ([s (in-list all)]) (hash-ref s 'patients_right 0)) (for/sum ([s (in-list all)]) (hash-ref s 'patients 0))
                (length all) (count (lambda (s) (not (eq? (hash-ref s 'answered #f) #t))) all))
        (report-sessions (car arm) (cdr arm)))]
+    [("keep")
+     ;; keep RUN_DIR OUT.json: a scored and audited run as one file
+     (unless (= (length args) 3) (usage))
+     (call-with-output-file (caddr args) #:exists 'truncate (lambda (o) (write-json (kept (cadr args)) o) (newline o)))
+     (printf "~a: ~a sessions kept\n" (caddr args) (length (scores (cadr args))))]
     [("holm")
      (define ps (for/list ([spec (in-list (cdr args))])
                   (define m (regexp-match #rx"^([^=]+)=(.+)$" spec))
@@ -409,6 +470,8 @@
   (check-equal? (call-kind "mcp__fhir__describe {\"ref\":\"data\"}") "describe")
   (check-equal? (call-kind "mcp__rest__python {\"code\":\"print(1)\"}") "python")
   (check-equal? (call-kind "mcp__rest__get {cut off") "get")
+  (check-equal? (call-kind (call-kind "mcp__fhir__query {\"language\":\"search\",\"text\":\"Patient?name=a b\"}")) "query search")
+  (check-equal? (call-kind (call-kind "mcp__rest__python {\"code\":\"print(1)\"}")) "python")
   (check-equal? (call-kind "Bash") "Bash")
   (let ([dir (make-temporary-file "analysis-~a" 'directory)])
     (for ([q (in-list '("q1" "q2"))] [cs (in-list '(("mcp__rest__get {}" "mcp__rest__python {}") ("mcp__rest__get {}")))])
@@ -437,6 +500,11 @@
     (delete-file (build-path dir "audit.json"))
     (check-equal? (hash-ref (arm-passes (list dir dir) (scored-passes harmless?)) "b2") (list (pass #f 300) (pass #f 300)))
     (delete-directory/files dir))
+  (check-true (refusal? "HTTP 422\n{\"resourceType\":\"OperationOutcome\"}"))
+  (check-true (refusal? "{\"changes\":[],\"errors\":2,\"next\":\"…\"}"))
+  (check-true (refusal? "{\"errors\":[\"fsh:3:1 error: …\"]}"))
+  (check-false (refusal? "HTTP 201\n{}"))
+  (check-false (refusal? "{\"changes\":[{\"action\":\"create\"}],\"errors\":0}"))
   ;; McNemar, exact: 10 against 0 is 2·(1/2)^10; even counts are 1; nothing discordant is 1
   (check-equal? (mcnemar-exact 10 0) 1/512)
   (check-equal? (mcnemar-exact 0 10) 1/512)

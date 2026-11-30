@@ -1,0 +1,3 @@
+CREATE VIEW med_raw WITH (status = 'active') AS
+SELECT getResourceKey() AS id, ',' + code.coding.code.join(',') + ',' AS codes, code.text AS med_text
+FROM Medication

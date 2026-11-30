@@ -1,4 +1,4 @@
-A clinic asks one question of every patient in its records.
+A clinic asks one question of every patient in its records (a FHIR R4 store).
 
 The clinic's conventions:
 
@@ -10,23 +10,36 @@ The question:
 
 {answer}
 
-The tables below are built from the records and already apply every convention (Arizona time, void records dropped, any LOINC coding matched, values in the clinic's unit). Make exactly two tool calls: one `query` (language `sql`, `name` "a") whose rows are `patient, answer`, then `finish` with name "a", column "answer". No `describe`, no checks.
+## Prepared SQL tables (they already apply every convention above)
 
-Tables (`day` = Arizona day 'YYYY-MM-DD'; `at` = Arizona time, text-sortable; `issued` breaks ties of `at`):
-- `patients(patient)` — every patient.
-- `results(id, patient, measurement, day, at, issued, value)` — measurement ∈ hba1c, fasting_glucose, creatinine, egfr, uacr, ldl, total_chol, hdl, triglycerides, potassium, haemoglobin, weight, bmi, heart_rate.
-- `bp(id, patient, day, at, issued, systolic, diastolic)` — blood pressure readings.
-- `rx(id, patient, code, day)` — prescriptions written, one row per (prescription, RxNorm code): count `DISTINCT id`.
-- `visits(id, patient, day, at, status, class)` — encounters; taken place = `status = 'finished'`.
-- `dx(id, patient, code, display, day, verification)` — problem-list diagnoses, one row per code; counts only if `verification = 'confirmed'`; count `DISTINCT id`.
+Times are Arizona clock time (`t` = 'YYYY-MM-DD HH:MM:SS', `day` = 'YYYY-MM-DD'); void records are removed; all LOINC codes on a record are matched; values are in our unit.
 
-Templates ("between A and B" → `day BETWEEN 'A' AND 'B'`; "on or before D" → `day <= 'D'`):
+- `all_patients(patient, birth_date, gender)` — every patient; answer one row for each.
+- `meas(patient, measure, t, day, issued_t, value, sys, dia, unit_received, status, id)` — `measure` ∈ hba1c, fasting_glucose, creatinine, egfr, uacr, ldl, total_chol, hdl, triglycerides, potassium, haemoglobin, weight, bmi, heart_rate, bp. For `bp`, `value` is null; use `sys`/`dia`.
+- `presc(patient, t, day, codes, med_text, status, intent, id)` — prescriptions, `t` = written. `codes` looks like ',861007,6809,': test with `instr(codes, ',861007,') > 0`.
+- `visits(patient, t, day, class, types, status, id)` — encounters that took place, `t` = start.
+- `diagnoses(patient, t, day, codes, cond_text, clinical, verification, id)` — confirmed, `t` = recorded.
+
+Most recent on or before a date (none → NULL):
 ```sql
--- most recent value, or none (a patient missing from the result = none, so drop NULLs):
-SELECT * FROM (SELECT p.patient, (SELECT round(r.value, 1) FROM results r WHERE r.patient = p.patient AND r.measurement = 'weight' AND r.day <= '2025-05-31' ORDER BY r.at DESC, r.issued DESC LIMIT 1) AS answer FROM patients p) WHERE answer IS NOT NULL
--- whole number: CAST(round(x) AS INTEGER); two decimals: round(x, 2)
--- yes/no on the most recent: coalesce((SELECT r.value >= 8.0 FROM results r WHERE ... ORDER BY r.at DESC, r.issued DESC LIMIT 1), 0)
--- yes/no any: EXISTS(SELECT 1 FROM bp r WHERE r.patient = p.patient AND r.systolic >= 160 AND r.day BETWEEN '2025-01-01' AND '2025-06-30')
--- count: (SELECT count(*) FROM results r WHERE r.patient = p.patient AND ... AND r.value >= 126 AND r.day BETWEEN ...); distinct days: count(DISTINCT r.day); prescriptions: count(DISTINCT r.id) FROM rx r WHERE r.code IN ('861007', '860975', '6809') AND ...
+SELECT p.patient, ROUND(x.value, 1) AS answer FROM all_patients p LEFT JOIN
+ (SELECT patient, value, ROW_NUMBER() OVER (PARTITION BY patient ORDER BY t DESC, issued_t DESC) rn
+  FROM meas WHERE measure='weight' AND value IS NOT NULL AND day <= '2025-05-31') x
+ ON x.patient=p.patient AND x.rn=1
 ```
-Yes/no = 1/0, one row per patient. Mind the threshold's side (`>=` "or higher"/"at least", `>` "above", `<` "below", `<=` "or lower").
+Whole number: `CAST(ROUND(x.value) AS INTEGER)`. Yes/no on it: `COALESCE(x.value >= 8.0, 0)`. BP: `sys`/`dia` in place of `value`, `sys IS NOT NULL`. Period: `day BETWEEN '2025-04-01' AND '2025-06-30'`.
+
+Count / any / different days in a period (0 when none):
+```sql
+SELECT p.patient, (SELECT COUNT(*) FROM meas m WHERE m.patient=p.patient AND m.measure='ldl'
+  AND m.day BETWEEN '2024-01-01' AND '2024-12-31' AND m.value >= 100) AS answer FROM all_patients p
+```
+Any: `COUNT(*) > 0`. Different days: `COUNT(DISTINCT m.day)`. Prescriptions: `FROM presc r WHERE r.patient=p.patient AND r.day BETWEEN … AND (instr(r.codes, ',861007,')>0 OR …)`.
+
+## Answer in ONE message
+
+Your first message must contain TWO tool calls together, without waiting for the first's result:
+1. `query` with `"language":"sql"`, `"name":"ans"` and your SQL;
+2. `finish` with `"name":"ans"`, `"column":"answer"`.
+
+Yes/no is 1/0; none is NULL. Only if the query errors, fix it and send query + finish again.

@@ -1,0 +1,11 @@
+CREATE VIEW fhir_bp WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  (effective.ofType(dateTime) | effective.ofType(Period).start | effective.ofType(instant)).first().toString() AS t,
+  issued.toString() AS iss,
+  status AS st,
+  component.where(code.coding.where(system = 'http://loinc.org' and code = '8480-6').exists()).value.ofType(Quantity).value.first() AS systolic,
+  component.where(code.coding.where(system = 'http://loinc.org' and code = '8462-4').exists()).value.ofType(Quantity).value.first() AS diastolic
+FROM Observation
+WHERE code.coding.where(system = 'http://loinc.org' and (code = '85354-9' or code = '55284-4')).exists()

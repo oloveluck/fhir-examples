@@ -1,0 +1,9 @@
+CREATE VIEW fhir_cond WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  recordedDate.toString() AS t,
+  verificationStatus.coding.code.first() AS vs,
+  clinicalStatus.coding.code.first() AS cs,
+  (SELECT system AS sys, code, display FROM code.coding)
+FROM Condition

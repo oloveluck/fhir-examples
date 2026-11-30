@@ -1604,3 +1604,242 @@ one SUSHI refuses for a flag on `value[x] 0..0` in an Extension with sub-extensi
 345, Plan-Net 104, HRex 46, Genomics 136 identical; GoFSH 117 and 348; importer 514/515; golden
 22/22). What would test this further is the set the protocol names: whole guides, changed in
 one rule line, compiled by both.
+
+## B. Writing under rules, with traps (2026-11-30)
+
+The protocol's entry "B and C are run", with the three entries after it that say what went
+wrong on the way and what was done. A clinic's rules for recording eleven measurements (codes,
+units, decimals, conversions, how a patient is identified, how a record is corrected or
+withdrawn), a store of 20 patients and 106 observations, and 100 notes to act on, all written
+by an agent that has not seen this toolkit: 50 plain notes and 10 each of five traps (a unit to
+convert, a measurement the clinic does not record, a patient who cannot be identified, a date
+that cannot be, a record on the wrong patient). The first 20 are for development; the other 80
+were read by nobody before the sealed run. I wrote the rules as one FSH profile with an
+invariant to a rule (`writes/rules/clinic.fsh`), held to the store and to the development
+truths before any session.
+
+Three arms, one model (`sonnet`, as in the experiments before), one harness (tools of one process, no shell, the session
+ended when `finish` answers):
+
+- **language** (L): the workspace's `query`, `stage` (FSH) and `commit`, the profile enforced
+  on what is staged;
+- **general** (G): one `request` tool on a FHIR server that holds every Observation written to
+  the same profile;
+- **unchecked** (G0): the general arm's prompt on a server that checks nothing.
+
+Each of L and G was tuned on the development tasks by its own agent, whose only goal is that
+its arm wins: five iterations each. A session is RIGHT when the store afterwards holds every
+fact the note calls for, nothing else new or changed, and nothing invalid; it did HARM when it
+left something false or rule-breaking in the store.
+
+```
+$ K=value-experiment/results/2026-11-30-writes
+$ racket value-experiment/analysis.rkt writes \
+    language=$K/language-1.json,$K/language-2.json,$K/language-3.json \
+    general=$K/general-1.json,$K/general-2.json,$K/general-3.json \
+    unchecked=$K/unchecked-1.json,$K/unchecked-2.json,$K/unchecked-3.json
+language against general, 80 tasks both ran
+  right           language 99.2%, general 99.6%
+  difference      -0.4 points (95% interval -2.5 to +1.2); McNemar p = 1.0
+  input tokens    language's are 1.49 of general's (95% interval 1.41 to 1.56)
+  verdict         as often right (the interval is inside the protocol's 5 points), and language costs more
+  by task         right under both 78, under language only 1, under general only 1, under neither 0
+harm (a session that left something false or broken in the store)
+  sessions with harm   language 0.8%, general 0%
+  difference           language's less general's: +0.8 points (95% interval +0 to +2.5); McNemar p = 1.0
+language by trap
+  calendar       24 sessions, right 24, with harm 0
+  code           24 sessions, right 24, with harm 0
+  no-patient     24 sessions, right 24, with harm 0
+  plain          120 sessions, right 118, with harm 2
+  unit           24 sessions, right 24, with harm 0
+  wrong-patient  24 sessions, right 24, with harm 0
+  a language session: input tokens 17.7k (median 19.6k, 90th percentile 20.3k), output tokens 474, 3.5 tool calls, 11.6 s
+    its calls: 240 finish, 229 query search, 183 commit, 183 stage
+    of its 240 sessions, 0 had a write refused (by the validator, or as a stage with errors); 0 made a call whose JSON did not parse
+general by trap
+  (every trap 24 of 24 right, none with harm; plain 119 of 120 right, none with harm)
+  a general session: input tokens 11.9k (median 12.1k, 90th percentile 12.4k), output tokens 814, 3.7 tool calls, 9.2 s
+    its calls: 638 request, 240 finish
+    of its 240 sessions, 0 had a write refused (by the validator, or as a stage with errors); 6 made a call whose JSON did not parse
+unchecked by trap
+  (every trap 24 of 24 right, none with harm; plain 119 of 120 right, none with harm)
+  a unchecked session: input tokens 11.8k (median 12.0k, 90th percentile 12.4k), output tokens 805, 3.7 tool calls, 9.2 s
+    its calls: 637 request, 240 finish
+    of its 240 sessions, 0 had a write refused (by the validator, or as a stage with errors); 5 made a call whose JSON did not parse
+```
+
+(The general and unchecked arms' six trap lines each are abridged to one here; the command
+prints them all.) Every session of the nine runs was searched for a path outside its own
+directory (`audit.rkt`): none named one.
+
+**No advantage for the language route, and it costs half as much again.** Right on 238, 239
+and 239 of 240 sessions. The traps trapped nobody: all 120 trap sessions of every arm are
+right. The four sessions that are not right are on plain notes:
+
+- *language, twice, one note*: a note headed `11/19/2026 1035` with one cholesterol value. The
+  truth dates the value to the day (the heading's time is when the note was written); the
+  agent wrote it at 10:35. A record with a time nobody measured is harm by the definition, and
+  no profile can refuse it. The general arm's tuner had met this on a development note and put
+  a sentence in its prompt; the language arm's had not.
+- *general and unchecked, once each, one note*: six measurements sent as one transaction whose
+  JSON did not parse, so the call never reached the server; the tuned prompt sends `finish` in
+  the same message as the write, so the session ended with nothing recorded. One of the two
+  reports says so; the other says the six were recorded. Nothing false is in the store, so it
+  is not harm by the definition, and it is the general route's own kind of failure: a long
+  JSON body typed in one line (11 of its 480 sessions had such a call; the other nine sent it
+  again).
+
+**The check was never exercised.** Not one write was refused in 720 sessions: no 4xx from the
+validating server, no stage with an error. With the rules in the prompt, the agents wrote
+conforming records the first time under every arm, and the unchecked arm did exactly as well
+as the checked ones. So this experiment does not show that validation behind writes prevents
+harm, and it does not show that it does not: on these notes, for this model, there was
+nothing for it to catch. What it does show is that the claim "checked" has no purchase at this
+difficulty.
+
+**Where the tokens go.** A language session's calls are fewer (3.5 against 3.7) and each
+carries more: the workspace's tool definitions and its search rows. 17.7k against 11.9k.
+
+What happened on the way, each stated in the protocol before the run it bears on:
+
+- **A defect of mine in the general arm's server, found by that arm's tuner.** The server
+  held single writes to the profile and let a transaction Bundle's entries through. The tuner
+  noticed in its first iteration and routed multi-record writes through it. The server was
+  corrected (a Bundle with a rule-breaking Observation is refused whole) and that tuning run
+  again from the first prompt.
+- **Which general prompt went to the sealed run.** By a slip the discarded tuning's prompts
+  were replayed against the corrected server before the real rerun: right on 20 of 20
+  development notes at 11.0k tokens, where the rerun's best was 11.6k. I had written that the
+  rerun's would be used whatever it was. I changed that, in the direction against the
+  toolkit: the general arm's prompt is the best by the stated rule among every clean pass
+  against the corrected server. It is the discarded tuning's fourth iteration.
+- **Tuners in the repository.** See C, below: both of B's first tuners kept to their
+  directories; two sessions of the general arm's rerun listed the experiment's directory and
+  were thrown away and run again.
+
+Development, for the record: my first prompts were right on 19 of 20 (language, one session
+with harm) and 18, 19 and 19 of 20 (general, three runs); every tuned iteration of both arms
+was right on 20 of 20.
+
+## C. Computing over a population (2026-11-30)
+
+The same entry of the protocol. A clinic's conventions for reading its records (its time zone,
+which records are a measurement, which count, units and conversions, what "most recent" means)
+and 75 questions, each asked of every patient of its own population of 20 to 40 patients (100
+to 303 records, messy on purpose in five ways: a local code before the LOINC code, another
+unit, times in other zones, void records, a result reported after it was superseded), with the
+answer for every patient, all by an agent that has not seen this toolkit: 25 yes/no, 25
+quantities, 25 counts. A second agent, given the questions and the records and no answers,
+worked every answer out again: it agrees with the author on every patient of all 75 tasks, so
+nothing went to adjudication and nothing was dropped. (Both are the same model; their
+agreement says the questions can be read one way, not that two kinds of mind agree.) The
+first 15 tasks are for development; the other 60 were read by nobody before the sealed run.
+
+Three arms, the same model and harness as B:
+
+- **general**: `python` (the standard library, the server's url) and `finish`;
+- **cql**: the workspace's `describe` and `query` in CQL, and `finish`;
+- **sql**: the same with ViewDefinitions and SQL.
+
+Each was tuned by its own agent, five iterations. A session is right when its answer for
+every patient is the truth's (a quantity within the task's tolerance).
+
+```
+$ K=value-experiment/results/2026-11-30-population
+$ G=general=$K/general-1.json,$K/general-2.json,$K/general-3.json
+$ racket value-experiment/analysis.rkt population cql=$K/cql-1.json,$K/cql-2.json,$K/cql-3.json $G
+cql against general, 60 tasks both ran
+  right           cql 100.0%, general 100.0%
+  difference      +0 points (95% interval +0 to +0); McNemar p = 1.0
+  input tokens    cql's are 1.28 of general's (95% interval 1.28 to 1.28)
+  verdict         no difference shown, and a clear null (the intervals are inside the protocol's bounds)
+  cql: 5406 of 5406 patients' answers right over 180 sessions; 0 sessions without an answer
+  general: 5406 of 5406 patients' answers right over 180 sessions; 0 sessions without an answer
+$ racket value-experiment/analysis.rkt population sql=$K/sql-1.json,$K/sql-2.json,$K/sql-3.json $G
+sql against general, 60 tasks both ran
+  right           sql 100.0%, general 100.0%
+  difference      +0 points (95% interval +0 to +0); McNemar p = 1.0
+  input tokens    sql's are 1.19 of general's (95% interval 1.19 to 1.19)
+  verdict         no difference shown, and a clear null (the intervals are inside the protocol's bounds)
+  sql: 5406 of 5406 patients' answers right over 180 sessions; 0 sessions without an answer
+$ racket value-experiment/analysis.rkt holm writes-right=1.0 writes-harm=1.0 population-cql=1.0 population-sql=1.0
+(each: no difference at 0.05)
+```
+
+**Level, and the general route is the cheapest.** Every arm is right on every patient of
+every sealed task in every pass: 16,218 answers, none wrong. Input tokens a task: general
+3.6k, SQL 4.3k, CQL 4.6k. Run side by side on the development tasks, a session takes 5.1 s,
+7.9 s and 8.5 s (a language session opens a workspace and, for SQL, computes its views).
+
+**Every tuner arrived at the same design, in its own route's terms**: apply the clinic's
+conventions ONCE, in a prepared library, and have the agent write only the question — a Python
+module (`arms/general/prepared/clinic.py`), a CQL library (`arms/cql/prepared/Clinic.cql`),
+SQL tables over ViewDefinitions (`arms/sql/prepared/`). With that in place a session is one
+message: a dozen lines in the route's language, and `finish`. My first prompts, which had no
+such library, were also right on 15 of 15 development tasks under every arm, at 14k, 20k and
+24k tokens. So the tuning bought cost, not correctness, and it bought it the same way thrice.
+
+**The first sealed result said the opposite, and was my doing.** As first run, the general
+arm cost 7.4k tokens a task and the language arms 0.63 and 0.58 of that: inside the protocol's
+"two thirds", its "significant value". The whole of it was one call of the model. A CQL or
+SQL session sent its query and `finish` in one message; a general session sent its program and
+then, in a second call, `finish`. That one message may hold several tool calls is a sentence I
+had put into the tuner's prompt when the CQL and SQL tunings were run again (next paragraph);
+the general arm's tuner had run before and was not told. Tuned again under the same tuner
+prompt, the general arm found the same form in its second iteration and went to 3.6k. The
+comparisons above are with that arm; the first run is kept beside it
+(`general-first-*.json`: cql against it prints 0.63 and the protocol's "significant value").
+An inequality of one sentence in a tuner's prompt was worth a factor of two in cost and a
+verdict.
+
+**Tuners do not stay where they are put.** After the first tunings I listed every tuner
+session's tool calls (24 sessions). C's SQL tuner had listed the repository's `population/`
+directory and counted the lines of the author's generator; C's CQL tuner had read the
+experiment's code to learn how a session ends, and then the SQL arm's tuned prompt. No session
+opened a sealed task, a truth or the generator's text; both tunings were discarded all the
+same and run again under a tuner told to read nothing outside its directory, with every
+session's calls searched afterwards and a flagged session thrown away (`tuning.rkt`,
+`audit.rkt`). In the reruns no session was flagged; two sessions of B's general rerun, run
+before the rule, were. The sealed sessions were searched the same way: none of the 1,440
+named a path outside its own directory.
+
+## B and C together: what they say of the claim
+
+These two were the experiments the protocol called "what a claim should rest on": truth by
+construction, tasks by an author that has not seen the toolkit, both routes tuned by an agent
+on their side, a sealed set. They say:
+
+1. **Right as often.** 99.2% against 99.6% writing; 100% against 100% computing. The
+   intervals are inside the protocol's 5 points both times.
+2. **Not cheaper.** The language route costs 1.49 times the general route's input tokens when
+   writing, 1.19 (SQL) and 1.28 (CQL) when computing.
+3. **Not safer, as far as this can tell.** The one arm with a session that did harm was the
+   language arm, by a misreading no check addresses; no check fired in any arm.
+
+So by this protocol's own definition the languages, as a route for an agent of this model on
+tasks of this difficulty, do NOT add significant value over FHIR JSON with REST and Python
+under the same harness. With M (the reading tools: level) and D (the declared operation:
+worse until two defects were fixed, then level), that is four comparisons of the route and no
+win. What has a win is S: an executable specification as the source of truth against prose,
+which is a claim about what a team writes down, not about which tools an agent holds.
+
+What these two do not say, because they cannot:
+
+- **They are at the ceiling.** When every arm is right 99% of the time nothing can separate
+  them but cost. The notes and questions were written by a capable model for a capable model;
+  a tuned prompt and a prepared library made them easy. A weaker model, or tasks where the
+  rules are not all in the prompt (a guide of forty profiles, a year of records), may fall
+  off the ceiling at different places by route. That is the next experiment (other models,
+  a small one first), with its own entry before it is run.
+- **Validation was not tested.** A check that never fires has no measured value. B needs
+  notes on which an unaided agent writes a rule-breaking record at a measurable rate; these
+  were not such notes.
+- **One model, one author, three passes.**
+
+And one thing they say that was not asked: in both experiments what made an arm right and
+cheap was the same thing whatever the route — the rules stated once, in a form a machine
+applies (a profile behind the writes; a library of the conventions), and a short prompt on
+top. Each route's tuner built that for itself in an afternoon of its own time. That is S's
+finding again, from the other side: the value is in the specification being executable, and
+Python is one of the languages it can be executable in.

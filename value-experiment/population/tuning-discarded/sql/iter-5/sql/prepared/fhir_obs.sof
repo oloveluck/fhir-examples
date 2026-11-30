@@ -1,0 +1,12 @@
+CREATE VIEW fhir_obs WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  (effective.ofType(dateTime) | effective.ofType(Period).start | effective.ofType(instant)).first().toString() AS t,
+  issued.toString() AS iss,
+  status AS st,
+  value.ofType(Quantity).value AS v,
+  value.ofType(Quantity).code AS ucode,
+  value.ofType(Quantity).unit AS unit,
+  (SELECT system AS sys, code FROM code.coding)
+FROM Observation

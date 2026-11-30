@@ -1,0 +1,11 @@
+CREATE VIEW cond_raw WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  ',' + code.coding.code.join(',') + ',' AS codes,
+  code.text AS cond_text,
+  verificationStatus.coding.code.first() AS verification,
+  clinicalStatus.coding.code.first() AS clinical,
+  recordedDate.toString() AS recorded,
+  onset.ofType(dateTime).toString() AS onset
+FROM Condition

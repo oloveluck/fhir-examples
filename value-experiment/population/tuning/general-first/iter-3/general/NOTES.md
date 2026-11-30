@@ -1,0 +1,28 @@
+# Notes
+
+## Iteration 1
+Baseline iter-0: 15/15, 5.07 calls, 14.0k input tokens. Added `prepared/clinic.py` (applies every convention:
+all LOINC codes on any coding, void statuses, effectivePeriod.start, Arizona days, unit conversions,
+tie → later `issued`, half-up rounding, save() fills every patient; also prescriptions/diagnoses/visits)
+and a prompt with API + one example: "one python call, then finish answers.json".
+Untested guesses: Encounter statuses that count as taken place (finished, in-progress, arrived, triaged,
+onleave); MedicationRequest 'draft' excluded; standalone 8480-6 ignored.
+
+## Iteration 2
+iter-1 result: 15/15, 3.0 calls (python, finish — the minimum), 8.05k input tokens. No errors in any page.
+Dev data has only Patient, Observation, MedicationRequest; units seen: mmol/mol, umol/L, mmol/L (lipids,
+glucose); module converts all table units. Nothing to fix in correctness.
+Change: shortened the module part of prompt.md (~40% shorter: Rec fields trimmed, prescriptions/
+diagnoses/visits in one line, example tighter). Expected saving ~150-200 tokens per call. Module unchanged.
+Next: if iter-2 stays 15/15 with fewer tokens, the remaining cost is the conventions + tool text (fixed).
+If an agent misused something after the trim (e.g. `value` for bp), restore that line.
+
+## Iteration 3
+iter-2 result: 15/15, 3.0 calls, 7.57k input tokens (the trim saved ~480 tokens/task; no misuse). Prompt unchanged.
+Change (robustness for sealed tasks only): results() now normalises the name (case, spaces, '_', a trailing
+'result(s)/reading(s)/measurement(s)') and has many more aliases ('ldl cholesterol', 'body weight',
+'urine albumin/creatinine ratio', 'diastolic blood pressure' → value = dia, 'glucose' → fasting glucose, ...),
+so an agent that uses the question's wording doesn't lose a call to a KeyError. Tested with ./try on c14 (right).
+Dev-data survey: MedicationRequest intent is always 'order'; Observation statuses are only final/cancelled/
+entered-in-error; no lb, g/L or mg/mmol units in dev (those conversions exist but are untested); no Condition/Encounter.
+Next: if it's still 15/15 at 3 calls, there's little left to do; the remaining tokens are the conventions and tool text (fixed).

@@ -1,0 +1,3 @@
+CREATE VIEW patients WITH (status = 'active') AS
+SELECT getResourceKey() AS patient
+FROM Patient

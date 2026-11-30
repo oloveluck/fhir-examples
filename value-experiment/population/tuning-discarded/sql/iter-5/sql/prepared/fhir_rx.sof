@@ -1,0 +1,9 @@
+CREATE VIEW fhir_rx WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  authoredOn.toString() AS t,
+  status AS st,
+  intent,
+  (SELECT system AS sys, code, display FROM medication.ofType(CodeableConcept).coding)
+FROM MedicationRequest

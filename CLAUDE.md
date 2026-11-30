@@ -461,6 +461,50 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   fsh-sushi@3.21.1` into a scratch directory (83 MB; it reads ~/.fhir/packages) and takes 3.5
   min for the texts. Next, each with its own entry first: the unread FSH texts opened, SQL on
   FHIR.
+  **B and C: the route as a whole, on truth by construction** (2026-11-30; the protocol's entry
+  "B and C are run" and the four after it; RESULTS.md "B", "C", "B and C together"). The two
+  experiments the protocol called what a claim should rest on. `value-experiment/`: `arms.rkt`
+  (stores, a server started on a free port, a session of tools-only, a session's tool calls
+  from its transcript), `tuning.rkt` (`tune!`, `tune-arm!`: an arm is a directory — prompt.md
+  with placeholders, prepared/ — and a tuner agent whose only goal is that its arm wins gets
+  five iterations on the development tasks; a tuner session that names a path under /home or
+  /root is thrown away and run again), `audit.rkt` (`outside-paths`, `audit-run`: every
+  session of a run searched the same way; a flagged session counts as not right),
+  `stop-when-done.sh`, and `analysis.rkt`'s `writes`, `population`, `holm`, `keep` (a scored
+  run kept as one JSON file under `results/`, read where a run's directory is).
+  B, `writes/` (`author.rkt`: the agent that wrote the clinic's rules, store and 100 notes with
+  truths, 50 plain and 10 each of five traps; `rules/clinic.fsh`: the rules as one profile, an
+  invariant a rule; `serve.rkt`: a FHIR server that holds Observation writes, a Bundle's too,
+  to the profile, or checks nothing; `tools.rkt`; `facts.rkt`: right / harm / missing from the
+  store a session left; `writes.rkt`: `run`, `score`, `try`, `tune`). C, `population/`
+  (`author.rkt`: conventions, 75 questions each over its own messy population, the answer for
+  every patient; `check.rkt`: a checker agent that works every answer out again and an
+  adjudicator for where it differs — it differed nowhere; `tools.rkt`; `population.rkt`).
+  Sealed, three passes, `sonnet`: writing, language 99.2% right, general (REST on a validating
+  server) 99.6%, unchecked server 99.6% (−0.4 points, −2.5 to +1.2), the language route at
+  1.49 times the input tokens, harm in 2 language sessions and no other (a time nobody
+  measured, which no profile refuses), and NOT ONE write refused in 720 sessions: the traps
+  trapped nobody and the check was never exercised. Computing: every arm right on all 5,406
+  patients' answers in every pass; tokens a task general 3.6k, SQL 4.3k, CQL 4.6k. So no
+  significant value by the protocol's definition, either way it defines it; both at the
+  ceiling, which is their limit (a weaker model, or rules not all in the prompt, is the next
+  entry). Every tuner built the same thing in its route's terms: the conventions applied once
+  in a prepared library (a Python module, a CQL library, SQL tables over views).
+  Three things went wrong on the way and are the method's lessons. (1) The general arm's
+  validating server let a transaction Bundle past the profile; that arm's tuner found it in
+  one iteration. (2) Tuners left their directories: one listed the repository and counted the
+  generator's lines, one read the experiment's code and another arm's tuned prompt. No sealed
+  task was opened; both tunings were discarded and run again under the rule above. Move the
+  author's files and other arms' tunings out of the tree while a tuner runs (`--roots DIR`
+  keeps a tuning's directories elsewhere), and audit every session. (3) The first sealed
+  result of C gave the language arms "significant value" (0.63 and 0.58 of the general arm's
+  tokens): the whole of it was one call of the model, the one-message form that I had told
+  the rerun tuners of and the general arm's tuner had not been told. Tuned again under the
+  same tuner prompt the general arm cost 3.6k, not 7.4k. EVERY arm's tuner gets the same
+  prompt; when it changes, every arm is tuned again. Where a departure from a stated rule
+  was needed (which general prompt goes to B's sealed run), it was taken against the toolkit
+  and said before the run. `git mv -k` of untracked files does nothing and exits 0: look at
+  `ls` after a move.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.

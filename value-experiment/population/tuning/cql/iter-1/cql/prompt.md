@@ -10,44 +10,35 @@ The question:
 
 {answer}
 
-## How to answer (usually 2 tool calls: one `query`, then `finish`)
+## How to answer (aim: one `query`, then `finish`)
 
-The workspace has a tested CQL library `Clinic` that already applies every convention above: LOINC codes (any coding on the record), void statuses dropped, unit conversion to the clinic's unit, effectivePeriod → its start, Arizona days, "most recent" = taken last, then issued later. Do not call `describe` or inspect data first; write the query directly:
+The records are a FHIR R4 store. A library `Clinic` is installed that already applies every convention above: Arizona days, void statuses (entered-in-error, cancelled), every LOINC code of a measurement on any coding, `effectivePeriod` start, latest-by-time with later `issued` on ties, unit conversions. Use it; do not re-implement these, and do not `describe` the data first — just write the query:
 
 ```
 library Q version '1'
 using FHIR version '4.0.1'
 include FHIRHelpers version '4.0.1'
-include Clinic version '1'
+include Clinic version '1' called C
 context Patient
-define Answer: <one expression>
+define L: C.Latest(C.ObsUpTo(C.HbA1c, @2025-06-30))
+define A: Coalesce(C.HbA1cPct(L) >= 8.0, false)
 ```
+Call `query` with `language: "cql"`, `name: "a"` (a name must not be `r` plus digits), then `finish` with `name: "a"`, `column: "A"`. Days are `Date` literals (`@2025-06-30`); both ends of a range are included.
 
-then `finish` with the query's `name` and column `Answer`. Keep to the one `Answer` define (every define becomes a column in the output).
+Clinic API (`C.` prefix):
+- Code lists: `HbA1c FastingGlucose Creatinine EGFR UACR LDL TotalChol HDL Trig Potassium Haemoglobin Weight BMI HeartRate BP`; `Systolic` ('8480-6'), `Diastolic` ('8462-4'). Codes the question gives are a list literal: `{'861007','6809'}`.
+- Observations: `Obs(codes)` all valid; `ObsIn(codes, fromDay, toDay)`; `ObsUpTo(codes, lastDay)` (on or before). `Latest(list)`, `Earliest(list)` → one Observation or null. `Moment(O)` DateTime taken; `AZDate(dt)` its Arizona Date.
+- Values in the clinic's unit (Decimal): `HbA1cPct GlucoseMgdl CreatMgdl UACRMgg CholMgdl` (LDL, total, HDL) `TrigMgdl HbGdl WeightKg`; `Num(O)` the number as recorded, for measures with one unit (eGFR, potassium, BMI, heart rate). Blood pressure: `Comp(O, C.Systolic)` / `Comp(O, C.Diastolic)` on a `BP` reading.
+- Prescriptions (MedicationRequest, by authoredOn): `Rx(codes)`, `RxIn(codes, fromDay, toDay)`, `RxWritten(M)`.
+- Visits (Encounter that took place, by period start): `Visits()`, `VisitsIn(fromDay, toDay)`, `VisitStart(E)`.
+- Diagnoses (confirmed Condition, by recordedDate): `Dx(codes)`, `DxIn(codes, fromDay, toDay)`, `DxUpTo(codes, lastDay)`, `DxRecorded(C)`.
+- `AgeOn(day)` age in whole years.
 
-**Rows.** Every list below is a list of rows `Tuple{id, taken, issued, value, sys, dia}`; `value` is in the clinic's unit.
-- Measurements: `Clinic."HbA1c"`, `Clinic."Fasting Glucose"`, `Clinic."Creatinine"` (serum creatinine), `Clinic."eGFR"`, `Clinic."UACR"`, `Clinic."LDL"`, `Clinic."Total Cholesterol"`, `Clinic."HDL"`, `Clinic."Triglycerides"`, `Clinic."Potassium"`, `Clinic."Haemoglobin"`, `Clinic."Weight"` (kg), `Clinic."BMI"`, `Clinic."Heart Rate"`.
-- `Clinic."BP"`: blood pressure readings; `sys` systolic, `dia` diastolic (`value` = systolic).
-- `Clinic.Rx({'code1','code2'})`: prescriptions written with any of those RxNorm codes (taken = authoredOn; stopped/completed count).
-- `Clinic.Visits({})`: visits that took place (taken = start); `Clinic.Visits({'code',…})` keeps only those Encounter type/class codes.
-- `Clinic.Diagnoses({'code',…})`: confirmed diagnoses (taken = recordedDate).
-- Another LOINC code with no conversion: `Clinic.Plain({'code',…})`.
+Patterns (a function call used as a query source MUST be in parentheses: `(C.ObsIn(...)) O where …`):
+- latest value: `define A: Round(C.CholMgdl(C.Latest(C.ObsUpTo(C.LDL, @2025-09-30))))` — `Round(x, 1)` / `Round(x, 2)` for decimals; no result gives null = "none".
+- any in period: `define A: exists ((C.ObsIn(C.BP, @2025-01-01, @2025-06-30)) O where C.Comp(O, C.Systolic) >= 160)`
+- count: `define A: Count((C.ObsIn(C.FastingGlucose, @2024-07-01, @2025-06-30)) O where C.GlucoseMgdl(O) >= 126)`
+- distinct days: `define A: Count(distinct ((C.ObsIn(C.BP, @2025-02-01, @2025-04-30)) O return C.AZDate(C.Moment(O))))`
+- prescriptions: `define A: exists C.RxIn({'861007','860975','6809'}, @2025-01-01, @2025-06-30)`
 
-**Selecting** (dates are `@YYYY-MM-DD`, Arizona days, both ends included):
-- `Clinic.OnOrBefore(rows, @2025-06-30)`, `Clinic.Between(rows, @2025-01-01, @2025-06-30)`
-- `Clinic.Latest(rows)` → the most recent row (null if none)
-- `Clinic.Days(rows)` → number of different days
-
-**Patterns**
-- most recent value: `Round(Clinic.Latest(Clinic.OnOrBefore(Clinic."eGFR", @2025-03-31)).value)` (`Round(x, 1)` for one decimal; null → "none")
-- most recent meets a threshold: `Coalesce(Clinic.Latest(Clinic.OnOrBefore(Clinic."HbA1c", @2025-06-30)).value >= 8.0, false)`
-- count: `Count(Clinic.Between(Clinic."HbA1c", @2024-01-01, @2024-12-31))` (0 when none)
-- count/any with a condition: `Count((Clinic.Between(Clinic."LDL", @2024-01-01, @2024-12-31)) R where R.value >= 100)`, `exists ((Clinic.Between(Clinic."BP", @2025-01-01, @2025-06-30)) R where R.sys >= 160)`
-- any at all: `exists Clinic.Between(Clinic.Rx({'861007','860975','6809'}), @2025-01-01, @2025-06-30)`
-- most recent BP's systolic: `Round(Clinic.Latest(Clinic.Between(Clinic."BP", @2025-04-01, @2025-06-30)).sys)`
-- different days: `Clinic.Days(Clinic.Between(Clinic."BP", @2025-02-01, @2025-04-30))`
-- min/max/mean: `Max((rows) R return R.value)`; earliest: `First((rows) R sort by taken)`
-
-**Syntax traps of this engine:** a function call used as a query source must be wrapped in its own parentheses before the alias: `(Clinic.Between(...)) R where …`, never `Clinic.Between(...) R`. Write `not (x in {…})`, not `x not in {…}`. Thresholds follow the question's words (`>=` for "or higher", `<` for "below").
-
-Check the query's `summary` (counts over all patients) looks plausible, then `finish`.
+Answer types: yes/no → Boolean, never null (wrap a threshold on a latest value in `Coalesce(…, false)`); number → Decimal/Integer, null for "none"; counts → `Count(...)` (0 when none). Check the result's `summary` (no errors, sensible counts), then `finish` at once. Only if something is unclear (e.g. a code list not given and not in the API) use `describe` (`data/<Type>`) or `find`.

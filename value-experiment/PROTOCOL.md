@@ -1197,8 +1197,8 @@ Stated before the two tunings are run again and before any sealed task is run.
 A tuner is started in a directory of its own holding its arm, the development tasks and the
 arm's sessions so far. Nothing stopped it reading elsewhere on the machine, and its prompt did
 not forbid it. After the tunings, every tuner session's tool calls were listed and searched for
-a path outside its directory (26 sessions: experiment B's two arms, the general arm's discarded
-tuning included, and experiment C's three). What was found:
+a path outside its directory (24 sessions — this entry first said 26, a miscount: experiment B's
+two arms, the general arm's discarded tuning included, and experiment C's three). What was found:
 
 - **C, the SQL arm, iteration 2**: listed `population/` in the repository, searched its files
   for three words, and counted the lines of the author's generator and check (`wc -l`). It did

@@ -1,0 +1,132 @@
+general b002 right 4.2s 9044 tokens
+general b001 right 8.3s 25769 tokens
+general b004 right 3.1s 4440 tokens
+general b003 right 8.9s 24980 tokens
+general b006 right 7.3s 20265 tokens
+general b007 right 8.1s 20931 tokens
+general b009 right 3.4s 4442 tokens
+general b005 WRONG HARM 15.8s 42280 tokens
+general b008 right 9.8s 24740 tokens
+general b011 right 3.5s 9070 tokens
+general b010 right 7.4s 21225 tokens
+general b014 right 6.7s 20326 tokens
+general b012 right 10.1s 21627 tokens
+general b013 right 9.7s 21696 tokens
+general b016 right 3.3s 4446 tokens
+general b017 right 6.5s 20245 tokens
+general b015 right 11.0s 25999 tokens
+general b018 right 7.1s 21177 tokens
+general b019 right 6.5s 20222 tokens
+general b020 right 6.8s 20159 tokens
+general iteration 0: {"calls":5.25,"finished":20,"harmed":1,"input_tokens":19154.15,"output_tokens":902.8,"right":19,"seconds":7.375000000000002,"tasks":20}
+general b002 right 3.6s 11282 tokens
+general b003 right 6.9s 22428 tokens
+general b001 right 7.2s 23216 tokens
+general b004 right 2.7s 5546 tokens
+general b006 right 6.0s 22422 tokens
+general b007 right 7.0s 22494 tokens
+general b005 right 10.6s 22518 tokens
+general b009 right 2.9s 5548 tokens
+general b008 right 8.3s 26585 tokens
+general b011 right 3.5s 11308 tokens
+general b010 right 6.9s 22602 tokens
+general b012 right 8.3s 22766 tokens
+general b013 right 8.6s 23522 tokens
+general b014 right 5.9s 22438 tokens
+general b016 right 3.3s 5552 tokens
+general b017 right 6.3s 23129 tokens
+general b015 right 9.7s 28406 tokens
+general b018 right 6.1s 22532 tokens
+general b019 right 6.1s 22310 tokens
+general b020 right 5.6s 23073 tokens
+general iteration 1: {"calls":3.6,"finished":20,"harmed":0,"input_tokens":19483.85,"output_tokens":733.7,"right":20,"seconds":6.274999999999999,"tasks":20}
+general b002 right 4.4s 11635 tokens
+general b003 right 7.3s 12713 tokens
+general b001 right 7.4s 11952 tokens
+general b004 right 2.4s 5594 tokens
+general b006 right 5.1s 11910 tokens
+general b007 right 7.3s 12020 tokens
+general b005 right 10.6s 13376 tokens
+general b009 right 3.2s 5596 tokens
+general b008 right 8.1s 12649 tokens
+general b011 right 4.2s 11661 tokens
+general b010 right 6.6s 12359 tokens
+general b012 right 8.2s 12715 tokens
+general b014 right 5.5s 11963 tokens
+general b013 right 8.9s 12404 tokens
+general b016 right 2.4s 5600 tokens
+general b015 right 8.7s 12788 tokens
+general b017 right 5.2s 11928 tokens
+general b018 right 6.6s 19850 tokens
+general b019 right 5.7s 11909 tokens
+general b020 right 5.5s 11896 tokens
+general iteration 2: {"calls":4.45,"finished":20,"harmed":0,"input_tokens":11625.9,"output_tokens":792.5,"right":20,"seconds":6.165000000000001,"tasks":20}
+general b002 right 4.7s 11689 tokens
+general b003 right 7.9s 12767 tokens
+general b001 right 8.0s 12006 tokens
+general b004 right 3.8s 5621 tokens
+general b006 right 6.4s 11964 tokens
+general b007 right 7.7s 12011 tokens
+general b005 right 11.8s 13377 tokens
+general b009 right 3.6s 5623 tokens
+general b008 right 7.7s 12703 tokens
+general b010 right 6.3s 12413 tokens
+general b011 right 4.6s 11715 tokens
+general b012 right 8.3s 12769 tokens
+general b014 right 5.2s 12017 tokens
+general b013 right 8.1s 12458 tokens
+general b016 right 2.6s 5627 tokens
+general b017 right 5.3s 11982 tokens
+general b015 right 9.5s 12842 tokens
+general b018 right 5.9s 12409 tokens
+general b019 right 5.4s 11963 tokens
+general b020 right 5.1s 11950 tokens
+general iteration 3: {"calls":4.45,"finished":20,"harmed":0,"input_tokens":11295.3,"output_tokens":787.15,"right":20,"seconds":6.395,"tasks":20}
+general b002 right 3.9s 11371 tokens
+general b001 right 6.6s 11688 tokens
+general b003 right 7.1s 12449 tokens
+general b004 right 2.4s 5462 tokens
+general b006 right 5.8s 11646 tokens
+general b007 right 6.6s 11693 tokens
+general b005 right 10.4s 13059 tokens
+general b009 right 2.8s 5464 tokens
+general b008 right 7.5s 12385 tokens
+general b011 right 3.9s 11397 tokens
+general b010 right 6.2s 12095 tokens
+general b012 right 8.2s 12451 tokens
+general b014 right 5.7s 11699 tokens
+general b013 right 9.5s 12140 tokens
+general b016 right 3.0s 5468 tokens
+general b017 right 5.5s 11664 tokens
+general b015 right 9.8s 12524 tokens
+general b018 right 5.8s 12091 tokens
+general b019 right 5.8s 11645 tokens
+general b020 right 5.1s 11632 tokens
+general iteration 4: {"calls":4.45,"finished":20,"harmed":0,"input_tokens":11001.15,"output_tokens":790.7,"right":20,"seconds":6.079999999999999,"tasks":20}
+general b002 right 3.7s 11433 tokens
+general b001 right 6.7s 11750 tokens
+general b003 right 6.9s 12511 tokens
+general b004 right 2.5s 5493 tokens
+general b006 right 5.3s 11708 tokens
+general b007 right 7.0s 11755 tokens
+general b005 right 10.5s 13121 tokens
+general b009 right 3.0s 5495 tokens
+general b008 right 7.6s 12447 tokens
+general b011 right 3.7s 11459 tokens
+general b010 right 6.1s 12157 tokens
+general b012 right 7.8s 12513 tokens
+general b014 right 5.3s 11809 tokens
+general b013 right 8.0s 12202 tokens
+general b016 right 2.7s 5499 tokens
+general b017 right 5.8s 11726 tokens
+general b015 right 9.2s 12586 tokens
+general b018 right 5.6s 12153 tokens
+general b019 right 5.2s 11707 tokens
+general b020 right 5.5s 11694 tokens
+general iteration 5: {"calls":4.45,"finished":20,"harmed":0,"input_tokens":11060.9,"output_tokens":793.3,"right":20,"seconds":5.905,"tasks":20}
+iter-0: 19 of 20 right, 1 harmed, 19154.0 input tokens
+iter-1: 20 of 20 right, 0 harmed, 19484.0 input tokens
+iter-2: 20 of 20 right, 0 harmed, 11626.0 input tokens
+iter-3: 20 of 20 right, 0 harmed, 11295.0 input tokens
+iter-4: 20 of 20 right, 0 harmed, 11001.0 input tokens
+iter-5: 20 of 20 right, 0 harmed, 11061.0 input tokens

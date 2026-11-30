@@ -1,4 +1,4 @@
-A clinic asks one question of every patient in its records (a FHIR R4 server).
+A clinic asks one question of every patient in its records.
 
 The clinic's conventions:
 
@@ -10,21 +10,18 @@ The question:
 
 {answer}
 
-`from clinic import *` (already on the path) applies all of these conventions, tested:
-- `patients()` → every patient id; each needs an answer.
-- `results(name)` → {patient id: [Rec]} oldest first. name: 'hba1c', 'fasting glucose', 'creatinine', 'egfr', 'uacr', 'ldl', 'total cholesterol', 'hdl', 'triglycerides', 'potassium', 'haemoglobin', 'weight', 'bmi', 'heart rate', 'bp'. All codes matched, void dropped, value in our unit. Rec: `t` (Arizona datetime), `day` (Arizona date), `value`; for 'bp' use `sys`, `dia`.
-- `prescriptions(codes)`, `diagnoses(codes)`, `visits(types=None)` → {patient id: [Rec]} of the ones that count, at the moment that counts.
-- `within(recs, start=None, end=None)` → those with day in [start, end], inclusive, 'YYYY-MM-DD'. `latest(recs, start=None, end=None)` / `earliest(...)` → one Rec (ties handled) or None.
-- `rnd(x, nd=0)` rounds half up (None stays None). `save(A)` writes answers.json for every patient: True/False, numbers, or None.
+Module `clinic` (importable in `python`) already implements every convention above (Arizona days, void dropped, any-coding match, unit conversion, period start, latest with issued tie-break). Do not explore. Reply with ONE message holding TWO tool calls: first `python` with a program like the example, then `finish` with `{"file":"answers.json"}`. Only if finish reports no file, fix the program and retry.
 
-Example (most recent HbA1c on or before 30 June 2025 was 8.0% or higher):
-```
+```python
 from clinic import *
-A = {}
-for p, rs in results('hba1c').items():
-    r = latest(rs, end='2025-06-30')
-    A[p] = r is not None and r.value >= 8.0
-save(A)
+P = patients()                      # all patient ids; each needs an answer
+O = observations('hba1c')           # {pid: [Rec]}; names: hba1c, fasting glucose, creatinine, egfr, uacr, ldl,
+                                    # total cholesterol, hdl, triglycerides, potassium, haemoglobin, weight, bmi,
+                                    # heart rate, bp (Rec.sys/.dia). Other LOINC: observations('x', codes={...})
+# prescriptions({'861007','860975'}) / encounters() / conditions({codes}) -> {pid: [Rec]}
+# Rec: .t (Arizona datetime) .day (date) .value (our unit) .sys .dia .r (raw resource)
+# between(recs,'2025-01-01','2025-06-30')  by(recs,'2025-06-30')  latest(recs) -> Rec|None  rnd(v, nd) half-up
+x = {p: latest(by(O.get(p), '2025-06-30')) for p in P}
+save({p: (x[p] is not None and x[p].value >= 8.0) for p in P})   # writes answers.json
 ```
-
-Do it in one `python` call like this, without exploring the data, then call `finish` with `answers.json`.
+yes/no -> true/false; whole number -> rnd(v); n decimals -> rnd(v, n); none -> None; counts -> int, 0 if none; distinct days -> len({r.day for r in recs}).

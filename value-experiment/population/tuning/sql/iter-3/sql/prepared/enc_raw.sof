@@ -1,0 +1,9 @@
+CREATE VIEW enc_raw WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  status AS status,
+  class.code AS class,
+  ',' + type.coding.code.join(',') + ',' AS types,
+  period.start.toString() AS start
+FROM Encounter

@@ -1,4 +1,4 @@
-A clinic asks one question of every patient in its records (a FHIR R4 server).
+A clinic asks one question of every patient in its records.
 
 The clinic's conventions:
 
@@ -10,26 +10,18 @@ The question:
 
 {answer}
 
-The module `clinic` (already on the path; no need to read PREPARED or its README) applies all of these conventions for you, tested:
-- `patients()` → every patient id. Each needs an answer.
-- `results(name)` → {patient id: [Rec]} of one measurement, oldest first. name: 'hba1c', 'fasting glucose', 'creatinine', 'egfr', 'uacr', 'ldl', 'total cholesterol', 'hdl', 'triglycerides', 'potassium', 'haemoglobin', 'weight', 'bmi', 'heart rate', 'bp'. It matches every LOINC code of the table on any coding, drops entered-in-error/cancelled, takes the time at sample/start of span and puts it in Arizona time, and converts `value` to our unit. Rec fields: `t` (Arizona datetime), `day` (Arizona date), `value`, `issued`, `status`, `raw` (the resource); for 'bp' also `sys`, `dia` (use these, not value).
-- `prescriptions(codes)` → {patient id: [Rec]} of MedicationRequests carrying any of the codes, at authoredOn; void dropped, completed/stopped kept.
-- `diagnoses(codes)` → confirmed Conditions at recordedDate. `visits(types=None)` → Encounters that took place, at their start.
-- `within(recs, start=None, end=None)` → those whose Arizona day is in [start, end], both inclusive ('YYYY-MM-DD').
-- `latest(recs, start=None, end=None)` → the most recent in the period (tie at the same moment → reported later), or None. `earliest` likewise.
-- `rnd(x, nd=0)` → rounds half up (int when nd=0; None stays None).
-- `save(answers)` → writes answers.json with every patient (missing → None) and prints a summary. Answers: true/false for yes/no, numbers, None for none.
-- `fetch(path)` / `all_of('Observation')` → raw resources (all pages), only if the question needs something else.
+The records are on a FHIR R4 server. Module `clinic` (already importable in `python`) implements all the conventions above: Arizona days, void statuses dropped, any-coding match, unit conversion to our unit, period start, most recent with issued tie-break. Answer in ONE `python` call, then call `finish` with the file name it printed. Do not explore first.
 
-Example (most recent HbA1c on or before 30 June 2025 was 8.0% or higher):
-```
+```python
 from clinic import *
-R = results('hba1c')
-A = {}
-for p, rs in R.items():
-    r = latest(rs, end='2025-06-30')
-    A[p] = r is not None and r.value >= 8.0
-save(A)
+P = patients()                      # every patient id; each one needs an answer
+O = observations('hba1c')           # {pid: [Rec]}; names: hba1c, fasting glucose, creatinine, egfr, uacr, ldl,
+                                    # total cholesterol, hdl, triglycerides, potassium, haemoglobin, weight, bmi,
+                                    # heart rate, bp (Rec.sys / Rec.dia). Other LOINC: observations('x', codes={...})
+# prescriptions({'861007','860975'}) / encounters() / conditions({codes}) -> {pid: [Rec]}
+# Rec: .t (Arizona datetime) .day (Arizona date) .value (our unit, float) .sys .dia .r (raw resource)
+# between(recs,'2025-01-01','2025-06-30')  by(recs,'2025-06-30')  latest(recs) -> Rec|None  rnd(v, nd) half-up
+x = {p: latest(by(O.get(p), '2025-06-30')) for p in P}
+save({p: (x[p] is not None and x[p].value >= 8.0) for p in P})   # writes answers.json
 ```
-
-Do it in one `python` call like this, then call `finish` with `answers.json`. Do not explore the data first.
+Answers: yes/no -> true/false; whole number -> int via rnd(v); decimals -> rnd(v, n); "none" -> null; counts -> int (0 if none). Distinct days: len({r.day for r in recs}).

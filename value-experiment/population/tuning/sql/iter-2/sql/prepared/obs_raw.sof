@@ -1,0 +1,16 @@
+CREATE VIEW obs_raw WITH (status = 'active') AS
+SELECT
+  getResourceKey() AS id,
+  subject.getReferenceKey(Patient) AS patient,
+  status AS status,
+  ',' + code.coding.code.join(',') + ',' AS codes,
+  effective.ofType(dateTime).toString() AS eff_dt,
+  effective.ofType(Period).start.toString() AS eff_ps,
+  effective.ofType(instant).toString() AS eff_in,
+  issued.toString() AS issued,
+  value.ofType(Quantity).value AS v,
+  value.ofType(Quantity).code AS ucode,
+  value.ofType(Quantity).unit AS unit,
+  component.where(code.coding.where(code = '8480-6').exists()).value.ofType(Quantity).value.first() AS sys,
+  component.where(code.coding.where(code = '8462-4').exists()).value.ofType(Quantity).value.first() AS dia
+FROM Observation
