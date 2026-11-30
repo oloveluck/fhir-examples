@@ -1,0 +1,32 @@
+L: 1228 wrong verdicts
+  246    refused though it conforms: Slicing cannot be evaluated: Could not match discriminator (…) for slice Observation.component:weight in profi  [this toolkit's validator: right on 246, wrong on 0]
+      in dialysis-3, dialysis-4
+  242    refused though it conforms: The System URI could not be determined for the code '…' in the ValueSet '…'  [this toolkit's validator: right on 242, wrong on 0]
+      in screening-1
+  192    refused though it conforms: Constraint failed: w-rN: '…' (…)Error evaluating FHIRPath expression: Unable to compare values of type string   [this toolkit's validator: right on 192, wrong on 0]
+      in wound-1
+  152    passed though it does not conform  [this toolkit's validator: right on 21, wrong on 131]
+      in dialysis-1, dialysis-2, dialysis-3, dialysis-4, screening-1, screening-2, screening-4, wound-1, wound-2, wound-3, wound-4, travel-1, travel-3, travel-4
+  96     refused though it conforms: Constraint failed: tr-date: '…' (…)  [this toolkit's validator: right on 96, wrong on 0]
+      in travel-2
+  81     refused though it conforms: Problem processing expression '…'return'…'return'…'departure'…' in profile '…' at path '…': Error @N, N: The n  [this toolkit's validator: right on 81, wrong on 0]
+      in travel-4
+  56     refused though it conforms: Constraint failed: w-rN: '…' (…)  [this toolkit's validator: right on 56, wrong on 0]
+      in wound-3
+  37     refused though it conforms: Constraint failed: vq-N: '…' (…)  [this toolkit's validator: right on 37, wrong on 0]
+      in screening-1
+  37     refused though it conforms: Constraint failed: scr-acuity-range: '…' (…)  [this toolkit's validator: right on 37, wrong on 0]
+      in screening-2
+  37     refused though it conforms: Constraint failed: vis-N: '…' (…)  [this toolkit's validator: right on 37, wrong on 0]
+      in screening-3
+  37     refused though it conforms: Constraint failed: acuity-range: '…' (…)  [this toolkit's validator: right on 37, wrong on 0]
+      in screening-4
+  15     refused though it conforms: Observation.component: max allowed = N, but found N (…)  [this toolkit's validator: right on 0, wrong on 15]
+      in travel-4
+G: 80 wrong verdicts
+  38     passed though it does not conform
+      in screening-2, wound-1, wound-2, wound-4, travel-1, travel-2, travel-3, travel-4
+  37     refused though it conforms: Constraint failed: vis-N: '…'
+      in screening-1
+  5      refused though it conforms: Constraint failed: dlz-N: '…'
+      in dialysis-4

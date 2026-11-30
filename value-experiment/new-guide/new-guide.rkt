@@ -17,6 +17,7 @@
 ;;;                                   with its version's held-out records
 ;;;   racket new-guide.rkt report OUT|FILE   the comparison the protocol states
 ;;;   racket new-guide.rkt misses OUT|FILE   the records half an arm's lineages or more get wrong
+;;;   racket new-guide.rkt causes OUT|FILE   the wrong verdicts by what HL7's validator says of them
 ;;;   racket new-guide.rkt keep OUT FILE     the scored run as one file
 ;;;
 ;;; NG_VALIDATOR names HL7's validator_cli.jar.
@@ -494,6 +495,38 @@
                 (if (hash-ref c 'conforms #f) "valid" "invalid") (hash-ref c 'about "")
                 (let ([w (hash-ref c 'why "")]) (if (equal? w "") "" (format " — ~a" w))))))))
 
+;; cause-of : string -> string   an error of the validator without what it quotes: the kind of thing it says
+(define (cause-of message)
+  (define plain
+    (regexp-replace* #px"[0-9]+" (regexp-replace* #px"\\([^)]*\\)" (regexp-replace* #px"'[^']*'" message "'…'") "(…)") "N"))
+  (substring plain 0 (min 110 (string-length plain))))
+
+;; causes : (listof Stage) -> void   for each arm, the wrong verdicts by what HL7's validator says
+;; first (a record that conforms and is refused) or by its silence (one that does not and passes),
+;; with the lineages each is in; and, for L, how this toolkit's validator judged the same records
+(define (causes stages)
+  (for ([arm (in-list '("L" "G"))])
+    (define wrong
+      (for*/list ([s (in-list stages)] #:when (equal? (hash-ref s 'arm) arm)
+                  [(id c) (in-hash (hash-ref s 'cases))] #:unless (hash-ref c 'right))
+        (list s id c)))
+    (define (kind w)
+      (define c (caddr w))
+      (cond [(not (boolean? (hash-ref c 'verdict))) "no verdict: the claimed profile was not found"]
+            [(hash-ref c 'expected) (string-append "refused though it conforms: " (cause-of (let ([e (hash-ref c 'errors '())]) (if (pair? e) (car e) "?"))))]
+            [else "passed though it does not conform"]))
+    (printf "~a: ~a wrong verdicts\n" arm (length wrong))
+    (for ([g (in-list (sort (group-by kind wrong) > #:key length))])
+      (define lineages (remove-duplicates (map (lambda (w) (format "~a-~a" (hash-ref (car w) 'slot) (hash-ref (car w) 'lineage))) g)))
+      (define toolkit (filter (lambda (w) (boolean? (hash-ref (caddr w) 'toolkit))) g))
+      (printf "  ~a  ~a~a\n      in ~a\n" (padded (number->string (length g)) 5) (kind (car g))
+              (if (and (equal? arm "L") (pair? toolkit))
+                  (format "  [this toolkit's validator: right on ~a, wrong on ~a]"
+                          (count (lambda (w) (eq? (hash-ref (caddr w) 'toolkit) (hash-ref (caddr w) 'expected))) toolkit)
+                          (count (lambda (w) (not (eq? (hash-ref (caddr w) 'toolkit) (hash-ref (caddr w) 'expected)))) toolkit))
+                  "")
+              (string-join lineages ", ")))))
+
 ;; ---- command line ---------------------------------------------------------------------------------------
 (module+ main
   (define args (vector->list (current-command-line-arguments)))
@@ -526,6 +559,7 @@
                         (lambda (s) (score-stage! out (car s) (cadr s) (caddr s) (cadddr s)))))]
     [("report") (report (stages out))]
     [("misses") (misses (stages out))]
+    [("causes") (causes (stages out))]
     [("keep") (write-json-file (caddr args) (stages out)) (printf "~a stages kept\n" (length (stages out)))]
     [else (usage)]))
 

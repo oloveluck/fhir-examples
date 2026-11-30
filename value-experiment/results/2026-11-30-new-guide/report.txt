@@ -1,0 +1,32 @@
+lineages: 16 L, 16 G; sessions 96; flagged by the audit 0
+held-out records a lineage is judged on: dialysis 597, screening 618, wound 563, travel 568
+
+right over the three stages, each lineage
+  dialysis
+    L 97.2%  94.8%  77.7%  75.5%     86.3%     all the same on 73.7%
+    G 100.0% 100.0% 100.0% 99.2%     99.8%     all the same on 99.2%
+  screening
+    L 53.7%  91.3%  94.0%  90.9%     82.5%     all the same on 57.8%
+    G 94.0%  97.2%  100.0% 100.0%    97.8%     all the same on 91.3%
+  wound
+    L 65.0%  99.5%  89.2%  99.5%     88.3%     all the same on 55.6%
+    G 99.1%  99.6%  100.0% 99.5%     99.6%     all the same on 99.1%
+  travel
+    L 99.5%  83.1%  98.9%  82.6%     91.0%     all the same on 82.0%
+    G 99.5%  99.6%  99.5%  99.5%     99.5%     all the same on 98.6%
+
+every held-out record              L 86.9%, G 99.1%: L − G = -12.2 points (95% interval -18.8 to -6.4; permutation p < 0.0001)
+  v1, the build                    L 86.7%, G 99.1%: L − G = -12.4 points (95% interval -19.3 to -6.2; permutation p = 0.0)
+  v2, after a change               L 86.8%, G 99.3%: L − G = -12.5 points (95% interval -19.5 to -6.4; permutation p = 0.0)
+  v3, after a change               L 87.2%, G 99.1%: L − G = -11.8 points (95% interval -18.7 to -6.0; permutation p < 0.0001)
+  records the change decides       L 85.6%, G 98.3%: L − G = -12.7 points (95% interval -25.2 to -2.5; permutation p = 0.015)
+  records that conform             L 80.8%, G 99.3%: L − G = -18.4 points (95% interval -29.8 to -8.5; permutation p = 0.001)
+  records that do not              L 96.0%, G 99.0%: L − G = -3.0 points (95% interval -4.8 to -1.4; permutation p = 0.0056)
+
+L guides right on every held-out record 0 of 48; whose own resources HL7's validator passes 42 of 48; no guide 0
+G guides right on every held-out record 22 of 48; whose own resources HL7's validator passes 48 of 48; no guide 0
+L a session: 321.4k input and 6.6k output tokens, 15.96 turns, 122 s
+G a session: 304.6k input and 7.8k output tokens, 13.92 turns, 179 s
+input tokens: L's are 1.06 of G's (95% interval 0.89 to 1.26); seconds 0.68 of G's
+L's guides, this toolkit's validator beside HL7's: the same verdict on 8119 of 9384 records (valid here and not there 1244; the reverse 21)
+verdict      G is right more often
