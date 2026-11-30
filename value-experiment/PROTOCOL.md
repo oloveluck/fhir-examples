@@ -1321,3 +1321,44 @@ places, and whether a check behind the writes begins to matter when the agent is
 
 Still to come, each with its entry: A1's untangling (route against training examples on
 FHIR-AgentBench), and S2.
+
+### 2026-11-30, A1's untangling: the route against the training material (stated before any of its runs)
+
+On the 150 questions of `test-heldout-150`, the tables arm (`tables-tools`: SQL over tables an
+agent defined on the store, with the training split's examples and checks) is right on 148, and
+REST with Python under the same harness and nothing prepared (`rest-tools`, experiment M) on
+126. Those arms differ in two things at once: the ROUTE, and the MATERIAL from the benchmark's
+training split with the preparation and tuning built on it. B and C found that, once each route
+is prepared by an agent on its side, the routes are level. So the same is done here.
+
+Four cells, the same 150 questions, one pass each, `sonnet`, the tools-of-one-process harness:
+
+| | nothing from the training split at question time | the training material, prepared and tuned |
+|---|---|---|
+| REST and Python | **R0**: `rest-tools` as run for M (126) | **R1**: new |
+| SQL over the tables | **T0**: new | **T1**: `tables-tools` as last run on these questions (148) |
+
+- **R1.** The general route is given what the tables arm rests on: the training split's 2,098
+  questions with their queries and recorded answers, the examples directory made from them
+  (`make-examples.rkt`), and the benchmark's schema in its own words. A preparing and tuning
+  agent (`opus`), whose only goal is that this arm wins, gets five iterations on a development
+  sample (every third question of `valid-150`: 50) with their truths, and may write the words
+  added to the agents' prompt and anything in a prepared directory on their Python path (a
+  library, notes, cached extracts). It is the tuner of B and C (`tuning.rkt`): told to read
+  nothing outside its directory, each session searched, a flagged session thrown away. Its
+  best development pass (most right by the benchmark's judge, then fewest input tokens, a tie
+  to the earlier) goes to the 150.
+- **T0.** The tables and their schema, the `sql` tool and an `answer` tool that runs the query
+  and writes its rows as the answer: no kinds, no examples, no time phrases, no checks, and a
+  prompt of mine that says only the question, the schema and how to answer. Not tuned. (The
+  tables themselves were built against the training split's queries; that cannot be undone,
+  and is said.)
+- **What is read**: R1 − R0 (what the material and preparation buy the general route), T1 − R1
+  (the route, both prepared), T0 − R0 (the route, neither prepared at question time), T1 − T0
+  (what the material buys the tables). Each a paired difference over the 150 questions with
+  its bootstrap interval, right by the benchmark's own grader; input tokens beside. One pass:
+  this describes, with intervals; it is not one of the protocol's confirmatory comparisons.
+- **Known limits, before the run.** The tables arm has been run on these questions before
+  and had weeks of work; R1 has five iterations and has seen only the development sample.
+  That favours T1. The questions come from SQL templates over this schema, which favours any
+  route that ends in SQL. The judge is a model.
