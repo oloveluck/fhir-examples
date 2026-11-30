@@ -87,6 +87,10 @@
    "before it, so a long prompt costs tokens in every call.\n\n"
    "You may: rewrite `arm/prompt.md` (keep each placeholder, exactly as written, exactly once) and write, change or delete files in "
    "`arm/prepared/`. You may NOT change the tools, and nothing outside `arm/` counts.\n\n"
+   "Read NOTHING outside this directory: not the experiment's code, not other arms, not other tasks, not what `./try` runs. Every "
+   "tool call you make is checked afterwards, and a session that names a path outside this directory (under /home or /root) is "
+   "thrown away with everything it did. Two things about how an agent's session runs, so that you need not look for them: it ends "
+   "by itself as soon as `finish` has answered `done: …`, and one message of the agent may hold several tool calls.\n\n"
    "This directory holds:\n"
    "- `arm/` — the arm as it is now.\n"
    "- `TOOLS.md` — the arm's tools, as the agent sees them.\n"
@@ -104,12 +108,20 @@
    "for the next iteration: what you changed and why, what you tried that did not help. (NOTES.md is not shown to the agents.)\n\n"
    "When you are done, end with one short line."))
 
+;; outside-paths : (listof string) -> (listof string)   of a session's tool calls (name and
+;; arguments as text), the paths under /home or /root they name — its own transcript directory aside
+(define (outside-paths calls)
+  (remove-duplicates
+   (for*/list ([call (in-list calls)]
+               [p (in-list (regexp-match* #rx"/(?:home|root)/[^\"\\\\ ';)|]*" call))]
+               #:unless (regexp-match? #rx"^/root/[.]claude/projects/" p))
+     p)))
+
 (define (tune! #:work work #:arm arm #:from from #:to to #:placeholders placeholders #:prepared-is prepared-is #:setting setting
                #:tools tools #:development development #:runs runs #:try try-words #:iteration iteration #:model model
                #:agent-model agent-model #:guides? guides?)
   (define id (format "tune-~a-~a" arm iteration))
-  (define (prepare)
-    (define dir (resolve-path work))
+  (define (prepare dir)
     (copy-directory/files from (build-path dir "arm"))
     (make-directory* (build-path dir "arm" "prepared"))
     (display-to-file (tools-page tools) (build-path dir "TOOLS.md"))
@@ -128,22 +140,51 @@
     ;; the tools read the arm at <root>/<arm>: a link, so a trial uses the arm as it is now
     (make-directory* (build-path dir "arms-root"))
     (make-file-or-directory-link (build-path 'up "arm") (build-path dir "arms-root" arm)))
-  (define rec
-    (run-item id (goal arm placeholders prepared-is setting iteration agent-model guides?) work model
-              (append '("Bash(./try:*)" "Bash(python3:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(grep:*)" "Bash(wc:*)"
-                        "Read" "Write" "Edit" "Glob" "Grep")
-                      (if guides? '("Bash(raco fhir guide:*)") '()))
-              #:prepare prepare #:builtin '("Bash" "Read" "Write" "Edit" "Glob" "Grep") #:timeout 5400 #:max-turns 250))
-  ;; what the tuner left, taken only when its prompt still has every placeholder once
-  (define left (build-path work "arm"))
+  ;; one-session : natural -> (values Record (listof string) path)   a tuner's session, the paths it
+  ;; named outside its directory, and where it worked
+  (define (one-session attempt)
+    (define at (if (zero? attempt) work (build-path (let-values ([(base _n _d) (split-path work)]) base) (format "~a-again-~a" id attempt))))
+    (define rec
+      (run-item (if (zero? attempt) id (format "~a-again-~a" id attempt))
+                (goal arm placeholders prepared-is setting iteration agent-model guides?) at model
+                (append '("Bash(./try:*)" "Bash(python3:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(grep:*)" "Bash(wc:*)"
+                          "Read" "Write" "Edit" "Glob" "Grep")
+                        (if guides? '("Bash(raco fhir guide:*)") '()))
+                #:prepare (lambda () (prepare (resolve-path at)))
+                #:builtin '("Bash" "Read" "Write" "Edit" "Glob" "Grep") #:timeout 5400 #:max-turns 250))
+    (values rec (outside-paths (map car (transcript (hash-ref rec 'session_id #f)))) at))
+  ;; the first session that kept to its directory, of three at most
+  (define-values (rec outside work-used thrown)
+    (let loop ([attempt 0] [thrown '()])
+      (define-values (rec outside at) (one-session attempt))
+      (cond [(null? outside) (values rec outside at (reverse thrown))]
+            [else
+             (printf "tuner ~a iteration ~a: a session named ~a outside its directory and is thrown away\n" arm iteration (car outside))
+             (flush-output)
+             (if (< attempt 2) (loop (add1 attempt) (cons outside thrown)) (values rec outside at (reverse (cons outside thrown))))])))
+  ;; what the tuner left, taken only when it kept to its directory and its prompt still has every placeholder once
+  (define left (build-path work-used "arm"))
   (define prompt (and (file-exists? (build-path left "prompt.md")) (file->string (build-path left "prompt.md"))))
-  (define sound? (and prompt (for/and ([p (in-list placeholders)]) (= 1 (length (regexp-match* (regexp-quote p) prompt))))))
+  (define sound? (and prompt (null? outside) (for/and ([p (in-list placeholders)]) (= 1 (length (regexp-match* (regexp-quote p) prompt))))))
   (when (directory-exists? to) (delete-directory/files to))
   (copy-directory/files (if sound? left from) to)
   (write-json-file (build-path to "tuner.json")
-                   (hasheq 'iteration iteration 'kept sound? 'seconds (hash-ref rec 'seconds) 'input_tokens (hash-ref rec 'input_tokens)
+                   (hasheq 'iteration iteration 'kept sound? 'session_id (hash-ref rec 'session_id (json-null)) 'thrown_away thrown
+                           'seconds (hash-ref rec 'seconds) 'input_tokens (hash-ref rec 'input_tokens)
                            'output_tokens (hash-ref rec 'output_tokens) 'turns (hash-ref rec 'turns) 'final_message (hash-ref rec 'final_message)))
   (printf "tuner ~a iteration ~a: ~as, ~a turns; ~a\n" arm iteration (hash-ref rec 'seconds) (hash-ref rec 'turns)
-          (if sound? "its arm taken" "its prompt lost a placeholder: the arm before it kept"))
+          (cond [sound? "its arm taken"]
+                [(pair? outside) "three sessions read outside their directory: the arm before it kept"]
+                [else "its prompt lost a placeholder: the arm before it kept"]))
   (flush-output)
   rec)
+
+(module+ test
+  (require rackunit)
+  (check-equal? (outside-paths (list "Bash {\"command\":\"./try c01 python '{}'; ls /tmp/x\"}"
+                                     "Read {\"file_path\":\"/tmp/agent-bench/1/tune-cql-1/arm/prompt.md\"}"
+                                     "Write {\"file_path\":\"/root/.claude/projects/-tmp-x/memory/a.md\"}"))
+                '())
+  (check-equal? (outside-paths (list "Bash {\"command\":\"ls /home/user/fhir-examples/value-experiment/; wc -l /home/user/x.py\"}"
+                                     "Read {\"file_path\":\"/root/notes.md\"}"))
+                '("/home/user/fhir-examples/value-experiment/" "/home/user/x.py" "/root/notes.md")))

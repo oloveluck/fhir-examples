@@ -259,7 +259,7 @@
        (copy-file (build-path material-root "store.ndjson") (build-path dir "store.ndjson"))
        (for ([t (in-list dev)]) (copy-directory/files (hash-ref t 'dir) (build-path dir (hash-ref t 'id)))))
      (define results
-       (tune-arm! #:arm arm #:route arm #:initial (build-path arms-root arm) #:roots (build-path tuning-root arm) #:runs runs
+       (tune-arm! #:arm arm #:route arm #:initial (build-path arms-root arm) #:roots (let ([r (option "--roots" #f)]) (if r (path->complete-path r) (build-path tuning-root arm))) #:runs runs
                   #:run-development run-development
                   #:tune (lambda (k from to earlier)
                            (tune! #:work (build-path runs (format "tuner-~a" k)) #:arm arm #:from from #:to to

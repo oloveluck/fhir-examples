@@ -1189,3 +1189,80 @@ What is done, in this order:
 
 Nothing of the sealed tasks has been run or read. Experiment C has no writes and is not
 affected.
+
+### 2026-11-30, C: two tunings discarded because their tuners read outside their directories
+
+Stated before the two tunings are run again and before any sealed task is run.
+
+A tuner is started in a directory of its own holding its arm, the development tasks and the
+arm's sessions so far. Nothing stopped it reading elsewhere on the machine, and its prompt did
+not forbid it. After the tunings, every tuner session's tool calls were listed and searched for
+a path outside its directory (26 sessions: experiment B's two arms, the general arm's discarded
+tuning included, and experiment C's three). What was found:
+
+- **C, the SQL arm, iteration 2**: listed `population/` in the repository, searched its files
+  for three words, and counted the lines of the author's generator and check (`wc -l`). It did
+  not open either file; a search of that directory can still have printed lines of them.
+- **C, the CQL arm, iterations 1 to 3**: read the experiment's own code (`population.rkt`,
+  `tools.rkt`, `agent-bench/run-agent.rkt`, fhir-mcp's sources) to learn how a session ends,
+  and in iteration 3 read the SQL arm's tuned prompt and notes.
+- **B's tuners (both arms) and C's general arm's**: nothing outside their directories but
+  scratch files under /tmp.
+
+No session opened a sealed task, a truth or the generator's text. All the same, a tuner that
+has been in the repository may have seen more than its arm is owed, and both flagged arms are
+the arms whose value is being tested. So:
+
+1. C's SQL and CQL tunings are DISCARDED whole (the CQL arm's was stopped in its fifth
+   iteration) and run again from my first prompts. The general arm's tuning stands (its best
+   pass, iteration 5: 15 of 15, 7.5k input tokens).
+2. For the tunings run from here on (C's two, and B's general arm's rerun if it is flagged):
+   the tuner's prompt says to read nothing outside its directory and that a session which does
+   is discarded; it also says the two facts the CQL tuner went looking for (a session ends by
+   itself when `finish` answers `done:`; several tool calls may go in one message). After each
+   tuner session its tool calls are searched for a path under /home or /root (its own
+   transcript directory aside): a flagged session is thrown away with what it did and a new
+   session run in its place, twice at most, after which the arm stays as it was before that
+   iteration. The author's files and the other arms' tuning directories are moved out of the
+   repository's tree while a tuner runs.
+3. In the sealed runs, every session's tool calls are searched the same way (the general arm of
+   C runs Python, which can open any file). A session that names a path outside its own
+   directory counts as not right for its arm and is reported.
+4. A tie in the rule for choosing a pass (most right, then fewest input tokens) goes to the
+   earlier iteration.
+
+The discarded tunings are kept as `population/tuning-discarded/` for the record.
+
+### 2026-11-30, B: which pass of the general arm goes to the sealed run (a departure, against the toolkit)
+
+Stated before the general arm's last two iterations are run again and before any sealed task
+is run.
+
+Two things happened that the entry on the server's defect did not foresee.
+
+1. By a slip of mine (the discarded tuning's directory had not in fact been moved), the first
+   "rerun" was no tuning: it ran the DISCARDED tuning's five prompts on the development tasks
+   against the corrected server. They were right on 20 of 20 in every iteration, without harm,
+   at 19.5k, 11.6k, 11.3k, 11.0k and 11.1k input tokens a task
+   (`b-tune-general-replay-of-discarded.log`). Those tuners' sessions kept to their directories.
+2. The real rerun, from my first prompt against the corrected server, was right on 20 of 20
+   from its first iteration, at 17.1k, 19.7k and 20.0k input tokens a task in iterations 1 to 3.
+   Its fourth and fifth tuner sessions listed the experiment's directory in the repository,
+   so those two iterations are thrown away and run again by the rule of the entry before this.
+
+That entry said the rerun's best pass would go to the sealed run "whatever it is" and would not
+be compared with the discarded tuning. Kept to the letter, that now handicaps the arm the
+toolkit is measured against: a prompt for the general route exists, written by its own tuner,
+checked against the corrected server, that costs two thirds of what the rerun's best costs.
+The tuning exists to give the general route its best case. So the rule is changed, in the
+direction that makes the comparison harder for the language route:
+
+**The general arm's pass for the sealed run is chosen by the rule already stated (most
+development tasks right, then fewest input tokens, a tie to the earlier) among every
+development pass run against the corrected server by a tuner that kept to its directory: the
+rerun's iterations (the fourth and fifth as run again) and the five of the discarded tuning as
+replayed.** The unchecked arm uses the same prompt, as before.
+
+One thing follows that a reader should know: if the discarded tuning's prompt is chosen, it
+tells the agent that the server does not validate inside a transaction, which is no longer
+true. Nothing is edited in a tuner's prompt; the sentence can only make an agent more careful.

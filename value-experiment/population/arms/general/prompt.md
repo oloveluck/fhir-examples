@@ -1,4 +1,4 @@
-A clinic asks one question of every patient in its records.
+A clinic asks one question of every patient in its records (a FHIR R4 server).
 
 The clinic's conventions:
 
@@ -10,4 +10,21 @@ The question:
 
 {answer}
 
-The records are on a FHIR R4 server, and you have three tools. `get` makes one GET of it (what follows the base url: `Patient?_count=100`, `Observation?patient=<id>&code=<system>|<code>`); a search answers a page, a Bundle with `total` and a `next` link. `python` runs a Python 3 program (standard library; the environment variable FHIR_BASE is the server's base url): fetch what the question needs, work out each patient's answer, and write the answers to a file as one JSON object from patient id to answer. Then call `finish` with that file's name.
+`from clinic import *` (on the path) applies all these conventions, tested:
+- `patients()` → every patient id; each needs an answer.
+- `results(name)` → {patient id: [Rec]} oldest first. name: hba1c, fasting glucose, creatinine, egfr, uacr, ldl, total cholesterol, hdl, triglycerides, potassium, haemoglobin, weight, bmi, heart rate, bp. All codes matched, void dropped, value in our unit. Rec: `t`, `day` (Arizona), `value`; bp: `sys`, `dia`.
+- `prescriptions(codes)`, `diagnoses(codes)`, `visits(types=None)` → {patient id: [Rec]} of those that count, at the moment that counts.
+- `within(recs, start=None, end=None)` → day in [start, end] inclusive, 'YYYY-MM-DD'. `latest(...)` / `earliest(...)`, same args → one Rec (ties handled) or None.
+- `rnd(x, nd=0)` rounds half up (None stays None). `save(A)` writes answers.json for every patient: True/False, numbers, or None.
+
+Example (most recent HbA1c on or before 30 June 2025 was 8.0% or higher):
+```
+from clinic import *
+A = {}
+for p, rs in results('hba1c').items():
+    r = latest(rs, end='2025-06-30')
+    A[p] = r is not None and r.value >= 8.0
+save(A)
+```
+
+Do it in one `python` call like this, without exploring the data, then `finish` with `answers.json`.
