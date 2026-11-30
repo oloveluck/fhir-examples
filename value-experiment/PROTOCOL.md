@@ -1362,3 +1362,15 @@ Four cells, the same 150 questions, one pass each, `sonnet`, the tools-of-one-pr
   and had weeks of work; R1 has five iterations and has seen only the development sample.
   That favours T1. The questions come from SQL templates over this schema, which favours any
   route that ends in SQL. The judge is a model.
+
+### 2026-11-30, A1: a harness correction before R1's first complete pass
+
+R1's tuning was started and stopped six minutes in, with one development session answered
+and nothing read: an agent's Python program printed without end, its output (kept in a file
+of the session's directory) reached 1 GB in a minute and filled the disk, and the records
+written after that were empty. Everything of that start is thrown away. `rest-server.rkt`'s
+`python` tool now runs a program under a limit on the size of any file it writes (20 to
+40 MB; the model is still shown the first 20,000 characters and how many there were, and the
+exit status). This is the harness of every `rest-tools` session from here on; R0 was run
+without the limit and no program of it came near it (its largest kept output is far under
+1 MB), so R0 stands.

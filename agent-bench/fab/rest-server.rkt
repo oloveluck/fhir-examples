@@ -30,6 +30,9 @@
 ;; thousands of characters, and every call of the model re-reads what the calls before returned
 (define get-limit 20000)
 (define python-limit 20000)
+;; output-blocks : what a program may write to one file, in the shell's blocks (512 bytes or 1024:
+;; 20 or 40 MB), past which it is stopped
+(define output-blocks 40960)
 (define python-seconds 120)
 
 ;; cut : string natural string -> string   the text, or its first `limit` characters and a line
@@ -82,7 +85,10 @@
   (define out (open-output-file out-file #:exists 'truncate))
   (define-values (proc _o _i _e)
     (parameterize ([current-environment-variables env] [current-directory work])
-      (subprocess out #f 'stdout python (path->string file))))
+      ;; under a limit on the size of any file it writes: a program that printed without end
+      ;; filled the disk (1 GB in a minute) and the run with it
+      (subprocess out #f 'stdout "/bin/sh" "-c" (format "ulimit -f ~a; exec \"$0\" \"$1\"" output-blocks)
+                  (path->string python) (path->string file))))
   (define finished (sync/timeout python-seconds proc))
   (unless finished (subprocess-kill proc #t))
   (close-output-port out)
@@ -171,6 +177,11 @@
     (check-equal? (call "python" 'code "import os\nprint(os.environ['FHIR_BASE'])") "http://localhost:1\n")
     (check-regexp-match #rx"ZeroDivisionError.*\n[(]exit status 1[)]$" (call "python" 'code "print(1/0)"))
     (check-equal? (call "python" 'code "x = 1") "(the program printed nothing)")
+    ;; a program that prints without end is stopped at the limit, and what it left is bounded
+    (let ([said (call "python" 'code "while True: print('x' * 1000)")])
+      (check-regexp-match #rx"cut here: 20000 characters of [0-9]+ shown" said)
+      (check-regexp-match #rx"[(]exit status [0-9]+[)]$" said)
+      (check-true (<= (file-size (build-path work "program.out")) (* 1024 output-blocks))))
     (check-exn #rx"its own directory only" (lambda () (call "python" 'code "open('/x/final_dataset/a.csv')"))))
   (check-exn #rx"give `code`" (lambda () (call "python")))
   (check-exn #rx"written Type/id" (lambda () (call "answer" 'answer "7" 'resources '("Observation/a" "the first one"))))
