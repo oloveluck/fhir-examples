@@ -1493,3 +1493,16 @@ tuner's sessions wrote such files there (754, of five versions of the library). 
 its own extracts of the FHIR data, which the entry above allows; they are deleted before the
 pass on the 150, so that every table the sealed sessions read is built by the arm as
 committed.
+
+### 2026-11-30, A1: R1's pass is in; T0's first start thrown away (before T0's pass)
+
+R1 on the 150: 144 right (R0 126, T1 148), graded whole (150 judged, no errors). Its report
+comes with T0's.
+
+T0 was started while R1 was being graded and stopped after ten sessions, five of them
+answered, none read and all deleted. The cause was mine and has nothing to do with the arm:
+the rows kept of the tables' views are keyed by the toolkit's sources, which have changed
+since T1 was last run, so each session's tool server began computing the views over the whole
+store again, in memory, four at once; three were killed for lack of memory. The views were
+computed again once (one process at a time, five minutes) and T0 starts from nothing. The
+tables' definitions are untouched; T1's run is as it was.
