@@ -1,0 +1,1 @@
+Which patients were prescribed atorvastatin at least once between 1 January 2024 and 31 December 2024? The clinic counts a prescription as atorvastatin when it carries one of the RxNorm codes 617310, 259255 or 83367. Answer yes or no for each patient.

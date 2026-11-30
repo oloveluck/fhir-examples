@@ -1,0 +1,1 @@
+Which patients' most recent triglycerides result taken on or before 30 June 2025 was 150 mg/dL or higher? A patient with no triglycerides result by then does not meet the rule. Answer yes or no for each patient.

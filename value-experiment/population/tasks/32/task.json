@@ -1,0 +1,9 @@
+{
+  "id": "c32",
+  "kind": "quantity",
+  "unit": "%",
+  "tolerance": 0.05,
+  "mess": [
+    1
+  ]
+}

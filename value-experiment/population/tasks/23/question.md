@@ -1,0 +1,1 @@
+What was each patient's most recent potassium result taken between 1 January 2025 and 30 June 2025? Give it in mmol/L to one decimal place, or none if the patient had no potassium result in that period.

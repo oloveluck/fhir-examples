@@ -1,0 +1,1 @@
+Which patients' most recent urine albumin/creatinine ratio result taken on or before 30 June 2025 was 30 mg/g or higher? A patient with no urine albumin/creatinine ratio result by then does not meet the rule. Answer yes or no for each patient.

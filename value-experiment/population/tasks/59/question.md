@@ -1,0 +1,1 @@
+What was the systolic pressure of each patient's most recent blood pressure reading taken on or before 31 December 2024? Give it in mm Hg as a whole number, or none if the patient had no blood pressure reading by then.

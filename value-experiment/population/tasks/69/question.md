@@ -1,0 +1,1 @@
+How many prescriptions for lisinopril were written for each patient between 1 July 2024 and 30 June 2025? The clinic counts a prescription as lisinopril when it carries one of the RxNorm codes 314076, 314077 or 29046. Give a whole number for each patient, 0 if there were none.

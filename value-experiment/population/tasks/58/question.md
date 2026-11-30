@@ -1,0 +1,1 @@
+Which patients' most recent fasting glucose result taken on or before 30 June 2025 was 130 mg/dL or higher? A patient with no fasting glucose result by then does not meet the rule. Answer yes or no for each patient.

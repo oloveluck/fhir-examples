@@ -1,0 +1,11 @@
+{
+  "id": "c65",
+  "kind": "quantity",
+  "unit": "mg/dL",
+  "tolerance": 0.005,
+  "mess": [
+    2,
+    3,
+    4
+  ]
+}

@@ -1,0 +1,1 @@
+What was each patient's most recent LDL cholesterol result taken between 1 January 2025 and 30 June 2025? Give it in mg/dL as a whole number, or none if the patient had no LDL cholesterol result in that period.

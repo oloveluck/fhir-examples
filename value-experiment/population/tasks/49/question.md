@@ -1,0 +1,1 @@
+Which patients were prescribed hydrochlorothiazide at least once between 1 July 2024 and 30 June 2025? The clinic counts a prescription as hydrochlorothiazide when it carries one of the RxNorm codes 310798 or 5487. Answer yes or no for each patient.

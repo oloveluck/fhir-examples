@@ -1,0 +1,1 @@
+Which patients have a confirmed diagnosis of type 2 diabetes on the clinic's problem list that was recorded on or before 31 December 2024? The clinic counts the SNOMED CT code 44054006, or the ICD-10-CM codes E11.9 or E11.65. Answer yes or no for each patient.

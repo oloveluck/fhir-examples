@@ -1,0 +1,1 @@
+What was the systolic pressure of each patient's most recent blood pressure reading taken between 1 April 2025 and 30 June 2025? Give it in mm Hg as a whole number, or none if the patient had no blood pressure reading in that period.

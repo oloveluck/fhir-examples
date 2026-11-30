@@ -1,0 +1,1 @@
+Which patients have a confirmed diagnosis of hypertension on the clinic's problem list that was recorded on or before 1 January 2025? The clinic counts the SNOMED CT codes 38341003 or 59621000, or the ICD-10-CM code I10. Answer yes or no for each patient.

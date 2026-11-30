@@ -1,0 +1,1 @@
+How many prescriptions for amlodipine were written for each patient between 1 January 2024 and 31 December 2024? The clinic counts a prescription as amlodipine when it carries one of the RxNorm codes 197361, 308135 or 17767. Give a whole number for each patient, 0 if there were none.

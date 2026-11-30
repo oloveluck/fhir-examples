@@ -1,0 +1,1 @@
+Which patients had at least one visit with the clinic between 1 January 2025 and 31 March 2025? Every kind of visit counts: in person, by telephone or by video, as long as it took place. Answer yes or no for each patient.

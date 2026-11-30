@@ -1,0 +1,1 @@
+Which patients' most recent haemoglobin result taken on or before 31 March 2025 was below 12.0 g/dL? A patient with no haemoglobin result by then does not meet the rule. Answer yes or no for each patient.

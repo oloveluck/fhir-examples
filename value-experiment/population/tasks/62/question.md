@@ -1,0 +1,1 @@
+What was each patient's most recent weight measurement taken between 1 January 2025 and 31 March 2025? Give it in kg to one decimal place, or none if the patient had no weight measurement in that period.

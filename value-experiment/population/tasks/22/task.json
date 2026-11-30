@@ -1,0 +1,10 @@
+{
+  "id": "c22",
+  "kind": "boolean",
+  "unit": null,
+  "tolerance": 0,
+  "mess": [
+    3,
+    4
+  ]
+}

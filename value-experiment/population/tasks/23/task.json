@@ -1,0 +1,9 @@
+{
+  "id": "c23",
+  "kind": "quantity",
+  "unit": "mmol/L",
+  "tolerance": 0.05,
+  "mess": [
+    5
+  ]
+}

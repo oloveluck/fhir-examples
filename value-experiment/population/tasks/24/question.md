@@ -1,0 +1,1 @@
+How many visits did each patient have with the clinic between 1 January 2025 and 30 June 2025? Every kind of visit counts: in person, by telephone or by video, as long as it took place. Give a whole number for each patient, 0 if there were none.

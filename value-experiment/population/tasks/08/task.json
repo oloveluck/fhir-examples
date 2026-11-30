@@ -1,0 +1,9 @@
+{
+  "id": "c08",
+  "kind": "quantity",
+  "unit": "kg",
+  "tolerance": 0.05,
+  "mess": [
+    5
+  ]
+}

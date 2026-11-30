@@ -1,0 +1,1 @@
+Which patients have a confirmed diagnosis of chronic kidney disease (any stage) on the clinic's problem list that was recorded on or before 30 June 2025? The clinic counts the SNOMED CT codes 709044004, 433144002 or 431857002, or the ICD-10-CM codes N18.30, N18.4 or N18.9. Answer yes or no for each patient.

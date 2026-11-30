@@ -1,0 +1,9 @@
+{
+  "id": "c68",
+  "kind": "quantity",
+  "unit": "/min",
+  "tolerance": 0.5,
+  "mess": [
+    5
+  ]
+}

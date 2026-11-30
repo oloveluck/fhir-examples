@@ -1,0 +1,1 @@
+Which patients' most recent total cholesterol result taken on or before 31 December 2024 was 240 mg/dL or higher? A patient with no total cholesterol result by then does not meet the rule. Answer yes or no for each patient.

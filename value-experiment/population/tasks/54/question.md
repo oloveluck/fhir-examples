@@ -1,0 +1,1 @@
+How many prescriptions for metformin were written for each patient between 1 January 2024 and 30 June 2025? The clinic counts a prescription as metformin when it carries one of the RxNorm codes 861007, 860975 or 6809. Give a whole number for each patient, 0 if there were none.

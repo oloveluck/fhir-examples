@@ -1,0 +1,1 @@
+Which patients' most recent serum creatinine result taken on or before 30 June 2025 was 1.50 mg/dL or higher? A patient with no serum creatinine result by then does not meet the rule. Answer yes or no for each patient.

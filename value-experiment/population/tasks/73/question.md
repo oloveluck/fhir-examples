@@ -1,0 +1,1 @@
+Which patients' most recent weight measurement taken on or before 30 June 2025 was 100.0 kg or higher? A patient with no weight measurement by then does not meet the rule. Answer yes or no for each patient.

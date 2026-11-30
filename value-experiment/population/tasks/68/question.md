@@ -1,0 +1,1 @@
+What was each patient's most recent heart rate measurement taken on or before 30 June 2025? Give it in beats per minute as a whole number, or none if the patient had no heart rate measurement by then.

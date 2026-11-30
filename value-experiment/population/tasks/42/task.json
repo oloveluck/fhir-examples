@@ -1,0 +1,10 @@
+{
+  "id": "c42",
+  "kind": "count",
+  "unit": null,
+  "tolerance": 0,
+  "mess": [
+    1,
+    5
+  ]
+}

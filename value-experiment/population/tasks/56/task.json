@@ -1,0 +1,10 @@
+{
+  "id": "c56",
+  "kind": "quantity",
+  "unit": "kg",
+  "tolerance": 0.05,
+  "mess": [
+    2,
+    5
+  ]
+}

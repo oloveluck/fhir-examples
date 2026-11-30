@@ -1,0 +1,1 @@
+Which patients' most recent LDL cholesterol result taken on or before 31 March 2025 was below 70 mg/dL? A patient with no LDL cholesterol result by then does not meet the rule. Answer yes or no for each patient.

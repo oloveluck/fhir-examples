@@ -1,0 +1,9 @@
+{
+  "id": "c47",
+  "kind": "quantity",
+  "unit": "mg/g",
+  "tolerance": 0.5,
+  "mess": [
+    1
+  ]
+}

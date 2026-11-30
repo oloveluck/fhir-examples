@@ -1,0 +1,1 @@
+What was each patient's most recent urine albumin/creatinine ratio result taken between 1 January 2024 and 31 December 2024? Give it in mg/g as a whole number, or none if the patient had no urine albumin/creatinine ratio result in that period.

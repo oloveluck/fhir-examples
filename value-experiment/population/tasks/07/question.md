@@ -1,0 +1,1 @@
+Which patients were prescribed metformin at least once between 1 January 2025 and 30 June 2025? The clinic counts a prescription as metformin when it carries one of the RxNorm codes 861007, 860975 or 6809. Answer yes or no for each patient.
