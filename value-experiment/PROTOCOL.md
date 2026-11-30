@@ -1295,3 +1295,29 @@ tasks only, as before.
 
 Experiment B is not touched by this: both of its tuners ran under the first tuner prompt, and
 both found the one-message form by themselves.
+
+### 2026-11-30, B and C on other models (stated before any session of them)
+
+B and C came out level and at the ceiling for `sonnet`: every arm right 99% of the time or
+more. A ceiling says nothing of where the routes part. So the same sealed tasks are run with a
+smaller model and a larger one, to see whether the routes fall off the ceiling at different
+places, and whether a check behind the writes begins to matter when the agent is weaker.
+
+- **Models.** `haiku` (the small one) and `opus` (the large one), beside `sonnet` as run.
+- **Arms.** Exactly as they went to `sonnet`'s sealed runs: the same prompts, prepared
+  directories, tools and servers (B: language, general, unchecked; C: cql, sql, and the
+  general arm as tuned the second time). Nothing is tuned for the other models. That is a
+  limit, the same for every arm: a prompt tuned for one model is run by another.
+- **Tasks and passes.** The sealed tasks of B (80) and C (60). `haiku`: three passes of every
+  arm. `opus`: one pass of every arm (it is expected at the ceiling; one pass says whether it
+  is).
+- **What is read.** For each model the same comparisons as for `sonnet` (B: language against
+  general on right and on harm, unchecked beside; C: cql and sql against general), each with
+  its interval; refused writes counted; every session audited. Holm is over the comparisons of
+  one model. The question asked is the protocol's, model by model; no model's result replaces
+  another's.
+- **Two sealed notes of B have been read by me** (b058 and b072, to say what `sonnet`'s four
+  misses were). Nothing is changed in any arm after that, so no arm can have gained by it.
+
+Still to come, each with its entry: A1's untangling (route against training examples on
+FHIR-AgentBench), and S2.
