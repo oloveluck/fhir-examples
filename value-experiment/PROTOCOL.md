@@ -1374,3 +1374,68 @@ written after that were empty. Everything of that start is thrown away. `rest-se
 exit status). This is the harness of every `rest-tools` session from here on; R0 was run
 without the limit and no program of it came near it (its largest kept output is far under
 1 MB), so R0 stands.
+
+### 2026-11-30, S2: a guide's profiles from its narrative and from FSH (stated before any of its runs)
+
+S was four quality measures. The programme asked for the same question on another kind of
+artifact: "a guide's profiles described in its narrative and in FSH". The hypothesis is S's
+(the owner's): English lacks the specificity a language provides; the specification, not the
+narrative, is the source of truth.
+
+**Units.** The six US Core 9.0.0 profiles of V-profile, taken then by a rule, with their 741
+cases (the 28 published examples and 713 copies with one change each) and HL7's validator's
+verdict for every one, committed on 2026-11-22. Nothing is chosen for S2.
+
+**The task** is V-profile's build: write `validator.py`, one Python function that says whether
+a FHIR resource is valid against the profile; the same contract, the same sample (each
+profile's first example and its changed copies, without verdicts), the same `try.py`, the same
+tools, turns and audit.
+
+**The one factor: how the profile is described.**
+- **N, the narrative.** `NARRATIVE.md`: the words the guide publishes for the profile, taken
+  from its page (`hl7.org/fhir/us/core/STU9/StructureDefinition-<id>.html`, fetched today) by a
+  rule and not by judgement: the page's text from its title to where "Formal Views of Profile
+  Content" begins (the introduction, "Mandatory and Must Support Data Elements", "Profile
+  Specific Implementation Guidance"), tags removed, lists and headings kept
+  (`spec-first-profiles/narrative.rkt`; the six texts are committed).
+- **F, the language.** `profile.fsh`: the profile in FHIR Shorthand, which is the published
+  StructureDefinition decompiled by this toolkit (`fhir->fsh`). US Core is not written in FSH,
+  so this is not its authors' text. It is held to the definition before use: compiled back
+  with the guide's packages, every element of the published differential is there with the
+  same cardinality, types, bindings, fixed and pattern values, slicing and constraints, apart
+  from properties the published differential restates unchanged from the base (a type list, a
+  `max`, a slice's default bounds), which a compiler leaves out. The module's test holds that.
+- **Both** get the same `spec/`: V-profile's files less the profile's own definition (the
+  resource type's and FHIR's datatypes' definitions, the extensions', the value sets and code
+  systems, by V-profile's rule), and the same `PROFILE.md` paragraph on what valid means.
+- **J, for reference, not run again**: the thirty implementations V-profile built on
+  2026-11-22 from the profile's StructureDefinition as JSON (96.3% of the held-out verdicts).
+  The same task, cases and model alias, eight days earlier; reported beside the two arms and
+  part of no test.
+
+**Run.** Five implementers for each profile and arm: 60 sessions, `sonnet`, 60 turns each.
+
+**Truth and scoring.** HL7's validator's verdicts on the 583 held-out cases, scored in Racket
+as V-profile scores (an error or no answer is a wrong verdict).
+
+**What is read.** F − N in the share of held-out verdicts right, with S's analysis
+(`implementers.rkt`: cases and implementers resampled within a profile, labels shuffled within
+a profile). The bar is the protocol's: five points with the interval above zero. Beside it:
+how often a profile's five implementers give the same verdict, implementations right on every
+held-out case, input tokens, and the misses by the kind of change.
+
+**Prediction** (stated, not a threshold): F ahead; N's misses in what the narrative does not
+say — which nested elements are required, which bindings are required, what a slice holds.
+
+**Known limits, before the run.**
+- The narrative says of itself that the formal views are the definition; it was not written
+  to stand alone (as the measures' narrative was not). It is still the English the guide
+  publishes for the profile.
+- Half the cases turn on FHIR itself (an element the type lacks, a value that is no value),
+  which both arms read from the same base definitions: on those the description of the
+  profile cannot matter, and they dilute any difference.
+- The files of `spec/terminology/` are chosen from the profile's bindings, so their names tell
+  both arms which value sets matter. That helps N.
+- US Core is public and the model may recall it. That helps N.
+- The FSH is a decompiler's: it carries metadata and display rules an author would not write.
+- Six profiles of one guide, one model.
