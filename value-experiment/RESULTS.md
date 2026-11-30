@@ -2065,14 +2065,15 @@ implementations: tables defined as ViewDefinitions and SQL files and kept by the
 against tables built per patient by a 28 KB library the agents import. They are level within
 four questions and 0.8k tokens. The idea that carries both is the benchmark's own schema; the
 toolkit's part is that its tables are definitions a person can read and check row for row
-(the tables answer 408 of the 409 test queries as written), which this experiment does not
+(asked the benchmark's own 409 test queries, they give its rows for every one), which this experiment does not
 measure.
 
-**The misses.** R1's six: three "hours since admission" questions and one average on a day
+**The misses.** R1's six: two "hours since admission" questions and one average on a day
 with no data, where the benchmark records nothing and the agent computed a number (the tuner
 had taught "this visit" and not this wording; the tables arm's checks hold them); one name
-matched too widely; and two the note to the benchmark's authors sets aside, which both
-prepared arms miss alike. T0's seventeen are the benchmark's conventions, one after another:
+matched too widely; and two of the eighteen questions the note to the benchmark's authors
+sets aside, which both prepared arms miss alike. So in scope R1 is at 144 of 148 and T1 at
+148 of 148. T0's seventeen are the benchmark's conventions, one after another:
 a current stay when none is open, "last year" as the calendar year before, every row of a
 tie, a name as stored — what the training split teaches and a schema does not.
 

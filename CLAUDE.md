@@ -537,6 +537,36 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   the type alone), not by this toolkit's. HL7's validator labels 1,562 cases twice in ten
   minutes (`JAVA_TOOL_OPTIONS=` works: its package cache is under ~/.fhir); a report that
   bootstraps 1,500 cases over sixty implementations four ways takes ten minutes.
+  **A1's untangling: the route against the training material** (2026-11-30; the protocol's
+  "A1's untangling" and the three entries after it; RESULTS.md "A1's untangling"). M left the
+  tables arm's 148 of 150 confounded with the training split it uses. Four cells, one pass
+  each on `test-heldout-150`: R0 (M's `rest-tools`) 126 at 29.9k tokens; R1 (the general route
+  prepared and tuned) 144 at 10.8k; T0 (the tables with their schema alone) 133 at 7.5k; T1
+  (`tables-tools` as last run) 148 at 10.0k. The training material is +12.0 points on the
+  general route (+7.3 to +17.3) and +10.0 on the tables (+5.3 to +15.3); the route is +4.7
+  unprepared (−0.7 to +10.0) and +2.7 prepared (+0.7 to +5.3, McNemar p 0.12): under the
+  protocol's five, though the tables alone answer at a quarter of REST's tokens. And the
+  general route's tuner, given the same material, BUILT THE TABLES (a Python library that
+  loads a patient from the FHIR server into SQLite under the benchmark's names): prepared,
+  the two routes are one design in two implementations. Code, `agent-bench/fab/`:
+  `prepare.rkt` (`dev`, `tune RUNS --roots DIR`, `try`, `prepared ARM`: `tuning.rkt`'s loop
+  over `dev-50.json` with the benchmark's grader; the tuner is given train/ and the examples),
+  `arms/rest/` (the chosen arm: prompt.md, prepared/fhirdb.py, items.json, sitecustomize.py),
+  `tuning/rest/iter-0…5`, `plain-server.rkt` and the arm `tables-plain` (T0: `sql` and a
+  plain `answer`; `plain-workspace!`; the other arms' prompts unchanged to the byte). Three
+  things that cost time, each now guarded or noted: (1) an agent's Python program printed
+  without end and filled the disk in a minute (1 GB of `program.out`): `rest-server.rkt` runs
+  a program under `ulimit -f` (20 to 40 MB); a full disk also loses every command's output —
+  write to /dev/shm to see anything. (2) The tuner's library kept 754 per-patient SQLite
+  files under /tmp (300 MB): look in /tmp after a tuner, and delete such extracts before a
+  sealed pass so that it reads what the committed arm builds. (3) Kept views are keyed by the
+  toolkit's sources: after ANY change to fhir-mcp, sql-on-fhir, fhirpath or the foundation's
+  serializers, the first statement over a tables workspace computes its views again — do it
+  once, one process at a time (`raco fhir-mcp call query language=sql text="SELECT count(*)
+  FROM <table>"` for each table, FHIR_MCP_DAEMON=0: five minutes for tables4), BEFORE starting
+  sessions; four tool servers doing it at once took 4 GB each and were killed for memory.
+  The session's own transcript and old `-tmp-agent-bench*` transcript directories are what
+  fill the disk between runs.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.
