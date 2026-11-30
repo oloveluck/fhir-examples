@@ -1983,15 +1983,16 @@ changed should look like.
 - **an Organization identifier without its `value`**: all five of N passed it (four cases);
   two of F's five did. The narrative says "an identifier"; the definition says an identifier
   has a system and a value.
-- **an extension given twice** (race, ethnicity): the narrative says a patient may have one;
-  how many is in the definition.
+- **an extension given twice** (a Condition's asserted date, a Patient's race): two of N's
+  five passed the first and one the second, each time; none of F's or J's did. That there is
+  at most one is the definition's `0..1`, and no words of the page.
 - One case every arm missed (a contained Medication without its `code`): the profile's
   reference to US Core Medication, which no description given here says of a contained
   resource.
 
 These are the two failures S found, on another artifact: the narrative leaves a rule out, and
 five implementers then agree on the reading without it (on the cases above N's five gave the
-same wrong verdict).
+same wrong verdict on the first two).
 
 ### What S2 says, and its limits
 
@@ -2010,6 +2011,6 @@ on measures (+5.4 points). Together: two kinds of artifact, one direction.
   read with care (two of J's five Patient implementers missed more than half the decided
   Patient cases; the other three missed none). S2 is about a specification against prose,
   not about one syntax against another.
-- Half of what a profile's validator must get right is FHIR itself, and there an agent with
-  the definitions reaches 94 to 95% whatever it is told of the profile: the 607 cases FHIR
-  refuses are where all three arms lose most of their verdicts.
+- Most of what a profile's validator must get right is FHIR itself (607 of the 687 invalid
+  cases), and there an agent with the definitions reaches 94 to 95% whatever it is told of
+  the profile: those cases are where all three arms lose most of their verdicts.
