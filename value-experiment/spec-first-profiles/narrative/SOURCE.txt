@@ -1,0 +1,9 @@
+The six texts here are taken from the pages the US Core Implementation Guide 9.0.0 publishes for
+its profiles:
+
+  https://hl7.org/fhir/us/core/STU9/StructureDefinition-<profile id>.html
+
+retrieved on 2026-11-30, each cut by the rule narrative.rkt states (the page's text from its title
+to where "Formal Views of Profile Content" begins; tags removed, nothing else changed) with
+`racket narrative.rkt extract <directory of the six pages>`. The pages themselves are not kept here.
+The guide is HL7's, published under CC0-1.0 (its package's own statement).

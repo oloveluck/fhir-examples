@@ -20,7 +20,8 @@
          (only-in fhir/package read-package)
          "profile-cases.rkt")
 
-(provide write-spec! write-sample! sample-names profile-text contract-text spec-files short-name)
+(provide write-spec! write-sample! sample-names profile-text contract-text spec-files short-name
+         profile-heading spec-rest-text valid-means)
 
 ;; ---- the two packages, by canonical ---------------------------------------------------------------
 ;; A Definition is a jsexpr: a StructureDefinition, ValueSet or CodeSystem of the packages.
@@ -169,22 +170,26 @@
 ;; short-name : Profile -> string
 (define (short-name p) (regexp-replace #rx"^us-core-" p ""))
 
-;; profile-text : Profile -> string   PROFILE.md: the profile, what is in spec/, what valid means
-(define (profile-text p)
+;; profile-heading : Profile -> string   the profile's title, type, canonical and published description
+(define (profile-heading p)
   (define sd (profile-definition p))
   (string-append
    (format "# ~a\n\n" (hash-ref sd 'title (hash-ref sd 'name)))
    (format "A profile of the FHIR R4 resource type ~a, published in the US Core Implementation Guide 9.0.0.\n" (hash-ref sd 'type))
    (format "Canonical: ~a\n\n" (hash-ref sd 'url))
-   (let ([d (hash-ref sd 'description #f)]) (if (string? d) (string-append d "\n\n") ""))
-   "## What is in spec/\n\n"
-   "Everything as published (FHIR JSON), without the narrative:\n\n"
-   "- spec/profile.json: the profile's StructureDefinition (its `snapshot` holds every element with its cardinality, types, "
-   "bindings, fixed and pattern values, slicing and constraints; its `differential` what the profile changes)\n"
-   (format "- spec/types/: the StructureDefinitions of ~a and of every FHIR R4 datatype\n" (hash-ref sd 'type))
+   (let ([d (hash-ref sd 'description #f)]) (if (string? d) (string-append d "\n\n") ""))))
+
+;; spec-rest-text : Profile -> string   what spec/ holds besides the profile's own definition
+(define (spec-rest-text p)
+  (string-append
+   (format "- spec/types/: the StructureDefinitions of ~a and of every FHIR R4 datatype\n" (hash-ref (profile-definition p) 'type))
    "- spec/extensions/: the StructureDefinitions of the extensions the profile names or its published examples carry\n"
    "- spec/terminology/: the ValueSets those definitions bind and the CodeSystems they select from, and the CodeSystems of "
-   "the codes in the profile's published examples, where FHIR R4 or the guide publishes them\n\n"
+   "the codes in the profile's published examples, where FHIR R4 or the guide publishes them\n\n"))
+
+;; valid-means : string   what "valid" is, for every arm of every experiment over these cases
+(define valid-means
+  (string-append
    "## What valid means\n\n"
    "A resource is VALID when HL7's FHIR validator (the reference validator, validator_cli) reports no ERROR for it against "
    "this profile. Warnings and information messages do not count. It was run on FHIR R4 with this guide, WITHOUT a terminology "
@@ -192,6 +197,17 @@
    "spec/terminology/); a code of any other system (SNOMED CT, LOINC, RxNorm, a system of your own) is not checked, in any "
    "binding. `http://example.org/…` urls are allowed. So valid means: the JSON is FHIR R4's for the resource type and its "
    "datatypes, the profile's constraints hold, and so do the definitions the resource's extensions name.\n"))
+
+;; profile-text : Profile -> string   PROFILE.md: the profile, what is in spec/, what valid means
+(define (profile-text p)
+  (string-append
+   (profile-heading p)
+   "## What is in spec/\n\n"
+   "Everything as published (FHIR JSON), without the narrative:\n\n"
+   "- spec/profile.json: the profile's StructureDefinition (its `snapshot` holds every element with its cardinality, types, "
+   "bindings, fixed and pattern values, slicing and constraints; its `differential` what the profile changes)\n"
+   (spec-rest-text p)
+   valid-means))
 
 ;; contract-text : string   CONTRACT.md
 (define contract-text
