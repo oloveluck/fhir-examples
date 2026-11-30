@@ -33,6 +33,14 @@
 (define-runtime-path arms-root "arms")
 (define-runtime-path tools-file "tools.rkt")
 (define-runtime-path serve-store "../../agent-bench/serve-store.rkt")
+
+;; rest-server-command : Task -> (listof string)   the words that start the general arm's server
+;; over a task's store; `start-server` appends the port, which serve-store.rkt takes second, so
+;; a shell puts it there (its $0)
+(define (rest-server-command t)
+  (list "sh" "-c"
+        (format "exec racket ~a ~a \"$0\" ~a" (path->string serve-store) (path->string (store-of t))
+                (string-join (resource-types t) " "))))
 (define-runtime-path tuning-root "tuning")
 (define-runtime-path population-file "population.rkt")
 (define development-count 15)
@@ -158,7 +166,7 @@
   (define prepared (path->string (path->complete-path (build-path root arm "prepared"))))
   (define-values (base stop-server)
     (if (equal? arm "general")
-        (start-server (list* "racket" (path->string serve-store) (path->string (store-of t)) (resource-types t)))
+        (start-server (rest-server-command t))
         (values #f void)))
   (define rec
     (dynamic-wind
@@ -236,7 +244,7 @@
      (ensure-store! t)
      (define-values (base stop)
        (if (equal? arm "general")
-           (start-server (list* "racket" (path->string serve-store) (path->string (store-of t)) (resource-types t)))
+           (start-server (rest-server-command t))
            (begin (prepare-workspace! arm dir t (root)) (values #f void))))
      (define tools (arm-tools arm dir base (path->string (build-path (root) arm "prepared"))))
      (define tool (or (findf (lambda (x) (equal? (tool-name x) (cadddr args))) tools) (raise-user-error 'try "no tool ~a" (cadddr args))))
