@@ -1,0 +1,59 @@
+## R1 against R0: what the training material and preparation buy the general route
+R1 against R0, 150 tasks both ran
+  right           R1 96.0%, R0 84.0%
+  difference      +12.0 points (95% interval +7.3 to +17.3); McNemar p = 0.0
+  input tokens    R1's are 0.36 of R0's (95% interval 0.31 to 0.43)
+  verdict         R1 is right more often (the protocol's "significant value")
+  by task         right under both 126, under R1 only 18, under R0 only 0, under neither 6
+  a R1 session: input tokens 10.8k (median 10.5k, 90th percentile 11.0k), output tokens 356, 2.0 tool calls, 6.2 s
+    its calls: 150 answer, 149 python, 4 get
+  a R0 session: input tokens 29.9k (median 17.7k, 90th percentile 62.1k), output tokens 736, 3.6 tool calls, 8.1 s
+    its calls: 212 get, 174 python, 150 answer
+
+## T1 against R1: the route, both prepared
+T1 against R1, 150 tasks both ran
+  right           T1 98.7%, R1 96.0%
+  difference      +2.7 points (95% interval +0.7 to +5.3); McNemar p = 0.12
+  input tokens    T1's are 0.93 of R1's (95% interval 0.88 to 0.98)
+  verdict         T1 is right more often, by less than the protocol's 5 points: not its "significant value"; T1 costs less, though not two thirds or less
+  by task         right under both 144, under T1 only 4, under R1 only 0, under neither 2
+  a T1 session: input tokens 10.0k (median 9.6k, 90th percentile 10.7k), output tokens 439, 2.0 tool calls, 4.7 s
+    its calls: 155 answer, 150 kind, 1 sql
+  a R1 session: input tokens 10.8k (median 10.5k, 90th percentile 11.0k), output tokens 356, 2.0 tool calls, 6.2 s
+    its calls: 150 answer, 149 python, 4 get
+
+## T0 against R0: the route, neither prepared at question time
+T0 against R0, 150 tasks both ran
+  right           T0 88.7%, R0 84.0%
+  difference      +4.7 points (95% interval -0.7 to +10.0); McNemar p = 0.17
+  input tokens    T0's are 0.25 of R0's (95% interval 0.22 to 0.3)
+  verdict         T0 is not worse and costs two thirds or less (the protocol's "significant value")
+  by task         right under both 120, under T0 only 13, under R0 only 6, under neither 11
+  a T0 session: input tokens 7.5k (median 6.9k, 90th percentile 11.4k), output tokens 379, 2.1 tool calls, 6.6 s
+    its calls: 168 sql, 152 answer
+  a R0 session: input tokens 29.9k (median 17.7k, 90th percentile 62.1k), output tokens 736, 3.6 tool calls, 8.1 s
+    its calls: 212 get, 174 python, 150 answer
+
+## T1 against T0: what the training material buys the tables
+T1 against T0, 150 tasks both ran
+  right           T1 98.7%, T0 88.7%
+  difference      +10.0 points (95% interval +5.3 to +15.3); McNemar p = 0.0
+  input tokens    T1's are 1.33 of T0's (95% interval 1.24 to 1.43)
+  verdict         T1 is right more often (the protocol's "significant value")
+  by task         right under both 132, under T1 only 16, under T0 only 1, under neither 1
+  a T1 session: input tokens 10.0k (median 9.6k, 90th percentile 10.7k), output tokens 439, 2.0 tool calls, 4.7 s
+    its calls: 155 answer, 150 kind, 1 sql
+  a T0 session: input tokens 7.5k (median 6.9k, 90th percentile 11.4k), output tokens 379, 2.1 tool calls, 6.6 s
+    its calls: 168 sql, 152 answer
+
+## R1 against T0: the general route prepared, the tables unprepared
+R1 against T0, 150 tasks both ran
+  right           R1 96.0%, T0 88.7%
+  difference      +7.3 points (95% interval +3.3 to +12.0); McNemar p = 0.0
+  input tokens    R1's are 1.43 of T0's (95% interval 1.33 to 1.54)
+  verdict         R1 is right more often (the protocol's "significant value")
+  by task         right under both 132, under R1 only 12, under T0 only 1, under neither 5
+  a R1 session: input tokens 10.8k (median 10.5k, 90th percentile 11.0k), output tokens 356, 2.0 tool calls, 6.2 s
+    its calls: 150 answer, 149 python, 4 get
+  a T0 session: input tokens 7.5k (median 6.9k, 90th percentile 11.4k), output tokens 379, 2.1 tool calls, 6.6 s
+    its calls: 168 sql, 152 answer

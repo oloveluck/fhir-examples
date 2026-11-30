@@ -2014,3 +2014,76 @@ on measures (+5.4 points). Together: two kinds of artifact, one direction.
 - Most of what a profile's validator must get right is FHIR itself (607 of the 687 invalid
   cases), and there an agent with the definitions reaches 94 to 95% whatever it is told of
   the profile: those cases are where all three arms lose most of their verdicts.
+
+## A1's untangling. The route against the training material (2026-11-30)
+
+M found the toolkit's reading tools level with REST and Python on 150 FHIR-AgentBench
+questions (125 and 126), and noted that the tables arm was right on 148 of the same 150 —
+but that arm had two things the others lacked: SQL over a relational schema, and the
+benchmark's training split (worked examples, the names and time phrases, checks read from
+2,098 queries, weeks of tuning). The protocol's entries "A1's untangling" and the three after
+it cross the two. One pass each on `test-heldout-150`, `sonnet`, the tools-only harness, the
+benchmark's own grader; `results/2026-11-30-a1/report.txt` is `analysis.rkt fab` over each
+pair, `cells.json` each question under each cell.
+
+| right of 150 (input tokens a question) | nothing from the training split at question time | the training material, prepared and tuned |
+|---|---|---|
+| REST and Python | **R0** 126, 84.0% (29.9k) | **R1** 144, 96.0% (10.8k) |
+| SQL over the tables | **T0** 133, 88.7% (7.5k) | **T1** 148, 98.7% (10.0k) |
+
+- **R0** is M's `rest-tools` run. **T1** is the tables arm as last run on these questions.
+- **R1** is new: the general route given the training split, the examples made from it and
+  the schema in the benchmark's words, with a preparing and tuning agent (`opus`, the tuner of
+  B and C, five iterations on 50 development questions: 33 right before, then 46, 47, 47, 49,
+  49). What it built is the tables: a Python library that loads a patient's records from the
+  FHIR server into SQLite under the benchmark's table and column names (held by the tuner to
+  the training queries), and a prompt of the benchmark's SQL conventions.
+- **T0** is new: the same tables, their schema, a `sql` tool and an `answer` tool that runs
+  the query and writes its rows; no kinds, examples, time phrases or checks; not tuned.
+
+What each difference is (paired over the 150; 95% interval; McNemar):
+
+| | points | interval | p | tokens |
+|---|---|---|---|---|
+| the training material, on the general route: R1 − R0 | **+12.0** | +7.3 to +17.3 | < 0.005 | 0.36 of R0's |
+| the training material, on the tables: T1 − T0 | **+10.0** | +5.3 to +15.3 | < 0.005 | 1.33 of T0's |
+| the route, neither prepared: T0 − R0 | +4.7 | −0.7 to +10.0 | 0.17 | 0.25 of R0's |
+| the route, both prepared: T1 − R1 | +2.7 | +0.7 to +5.3 | 0.12 | 0.93 of R1's |
+
+**What it says.** Most of the distance from 126 to 148 is the training material and the
+preparation that used it: ten to twelve points on either route. The route is three to five
+points, with an interval that reaches zero unprepared and a McNemar p of 0.12 prepared (four
+questions against none): under the protocol's five. Where the route shows plainly is cost
+before any preparation: the tables with nothing but their schema answer at a quarter of the
+tokens of REST and Python (7.5k against 29.9k) and are not worse, which is the protocol's
+second sense of significant value — with the limit below.
+
+**And what "route" means once both are prepared.** Given the same material and five
+iterations, the general route's tuner did not write better REST calls. It built the
+relational tables, in Python, over the FHIR server. So T1 against R1 is one design in two
+implementations: tables defined as ViewDefinitions and SQL files and kept by the toolkit,
+against tables built per patient by a 28 KB library the agents import. They are level within
+four questions and 0.8k tokens. The idea that carries both is the benchmark's own schema; the
+toolkit's part is that its tables are definitions a person can read and check row for row
+(the tables answer 408 of the 409 test queries as written), which this experiment does not
+measure.
+
+**The misses.** R1's six: three "hours since admission" questions and one average on a day
+with no data, where the benchmark records nothing and the agent computed a number (the tuner
+had taught "this visit" and not this wording; the tables arm's checks hold them); one name
+matched too widely; and two the note to the benchmark's authors sets aside, which both
+prepared arms miss alike. T0's seventeen are the benchmark's conventions, one after another:
+a current stay when none is open, "last year" as the calendar year before, every row of a
+tie, a name as stored — what the training split teaches and a schema does not.
+
+**Limits.** One pass a cell, 150 questions: intervals, not confirmations. T1 has been run on
+these questions before and had weeks of work; R1 had five iterations and never saw them. That
+favours T1, and R1 still came within four. The questions were written as SQL over this
+schema, which favours any route that ends in SQL — including R1's, once its tuner chose
+tables. T0's tables were themselves built against the training queries; no cell is free of
+the training split, only of its use at question time. The judge is a model.
+
+Two things went wrong on the way and are in the protocol: an agent's program that printed
+without end filled the disk during R1's first tuning start (the `python` tool now limits what
+a program may write), and T0's first start was thrown away after its tool servers began
+recomputing kept views that the toolkit's later changes had made stale.
