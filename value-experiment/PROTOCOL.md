@@ -1439,3 +1439,38 @@ say — which nested elements are required, which bindings are required, what a 
 - US Core is public and the model may recall it. That helps N.
 - The FSH is a decompiler's: it carries metadata and display rules an author would not write.
 - Six profiles of one guide, one model.
+
+### 2026-11-30, S2 after its run: a second set of cases, where the profile decides (stated before any of it is made or labelled)
+
+**What the run said.** F − N = +0.3 points (−0.8 to +1.4): no difference shown, by the bar
+stated. And why it could hardly have said anything else, which I had put at "half the cases"
+and did not measure before the run: V-profile's cases are changes that know nothing of the
+profile, six of each kind to an example. Sorted afterwards (with this toolkit's validator
+against the resource's type alone, which scores nothing), 308 of the 583 held-out cases are
+valid, 256 are refused by FHIR itself whatever the profile says, and 19 are refused because
+of something the profile adds. On those 19, read after the fact: N 81.1% right, F 97.9%
+(+16.8 points, +7.4 to +29.5), J 98.9%. Nineteen cases found by looking are a reason to ask
+the question properly, not an answer.
+
+**The second set.** No new sessions: the sixty implementations of S2 as they are (and J's
+thirty, for reference), held to cases none of them saw and nobody has read:
+- every held-out example of the six profiles (the 22 that were not the sample's), and EVERY
+  single change of V-profile's catalogue to it — not six of a kind: about 1,640 changed
+  resources (`profile-cases.rkt` `changes`, unchanged);
+- each judged by HL7's validator twice, as V-profile's were judged (FHIR R4, the guide, no
+  terminology server, example urls allowed): against the profile, and — with its
+  `meta.profile` taken out — against its resource type alone.
+- **A case the profile decides** is one HL7's validator refuses against the profile and passes
+  against the type alone. That sorting is HL7's, made before any implementation is run on the
+  set.
+
+**What is read.** F − N in the share of verdicts right on the cases the profile decides,
+with the same analysis and the same bar (five points, the interval above zero). Beside it:
+the same over the whole set, the agreement among a profile's five implementers, J, and the
+misses by kind of change. The first set's result stands as reported: this adds to it, and
+both are in the write-up.
+
+**Limits.** The implementations were built with the first set's sample in hand, which is of
+the same catalogue of changes (that favours neither arm). The second set was made because of
+what the first showed, so it is a second look at one hypothesis: a result on it wants
+repeating on other profiles before it is leaned on. One guide, one model.
