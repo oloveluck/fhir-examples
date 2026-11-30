@@ -84,7 +84,7 @@ EOF
 (define (tables-arm? arm) (and (member arm '("tables" "tables-tools")) #t))
 
 ;; tools-arm? : arm -> boolean   an arm whose agent has the tools of one process and nothing else
-(define (tools-arm? arm) (and (member arm '("tables-tools" "rest-tools" "mcp-tools")) #t))
+(define (tools-arm? arm) (and (member arm '("tables-tools" "tables-plain" "rest-tools" "mcp-tools")) #t))
 
 ;; ---- the tables arms' instructions ------------------------------------------------------------------
 ;; The same three steps in two wordings (`tools?`): the commands of a shell, or the tools of
@@ -180,6 +180,13 @@ EOF
       "Work like this:\n"
       (step-1 #t)
       "2 and 3. Write your query from the example and give it to `answer`: `kind` says how, and gives the schema, with the first example it shows. Do as it says there.")]
+    [("tables-plain")
+     ;; the tables and their schema, and nothing made from the benchmark's training split
+     ;; (value-experiment/PROTOCOL.md, A1's cell T0)
+     (string-append
+      "Access: the dataset as the tables of a relational schema (the tables are defined over the FHIR data), through your two tools: `sql` and `answer`.\n\n"
+      (tables-schema) "\n\n"
+      "Write one SQLite query that answers the question and give it to `answer`.")]
     [("rest-tools")
      (string-append
       "Access: a FHIR R4 REST server, through your three tools: `get`, `python` and `answer`.\n"
@@ -324,7 +331,7 @@ EOF
   (append (case arm
             [("workspace") '("Bash(raco fhir-mcp:*)" "Bash(raco fhir guide:*)")]
             [("tables") '("Bash(raco fhir-mcp:*)" "Bash(./answer:*)" "Bash(./kind:*)" "Bash(cat:*)" "Bash(grep:*)")]
-            [("tables-tools") '("mcp__tables")]
+            [("tables-tools" "tables-plain") '("mcp__tables")]
             [("rest-tools") '("mcp__rest")]
             [("mcp-tools") '("mcp__fhir" "mcp__rest")]
             [("mcp") '("mcp__fhir" "Bash(raco fhir guide:*)")]
@@ -338,7 +345,7 @@ EOF
 (define-runtime-path stop-hook "stop-when-answered.sh")
 (define (stop-settings arm)
   (jsexpr->string
-   (hasheq 'hooks (hasheq 'PostToolUse (list (hasheq 'matcher (case arm [("tables-tools") "mcp__tables__answer"] [("rest-tools" "mcp-tools") "mcp__rest__answer"] [else "Bash"])
+   (hasheq 'hooks (hasheq 'PostToolUse (list (hasheq 'matcher (case arm [("tables-tools" "tables-plain") "mcp__tables__answer"] [("rest-tools" "mcp-tools") "mcp__rest__answer"] [else "Bash"])
                                                       'hooks (list (hasheq 'type "command" 'command (path->string stop-hook)))))))))
 
 ;; builtin : arm -> (listof string)   the built-in tools an arm's agent has at all. Each tool's
@@ -347,7 +354,7 @@ EOF
 (define (builtin arm)
   (case arm
     [("tables") '("Bash")]
-    [("tables-tools" "rest-tools" "mcp-tools") '()]
+    [("tables-tools" "tables-plain" "rest-tools" "mcp-tools") '()]
     [else builtin-tools]))
 
 ;; tables-mcp : dir -> string   an MCP configuration: tables-server.rkt (the file beside this
@@ -358,6 +365,25 @@ EOF
    (hasheq 'mcpServers
            (hasheq 'tables (hasheq 'command "racket"
                                    'args (list (path->string tables-server) (path->string (path->complete-path work))))))))
+
+;; plain-workspace! : dir -> void   the tables alone (T0): the views and the statements that define
+;; them, and the rows kept of them; no examples, no checks, no question file
+(define (plain-workspace! work)
+  (define from (or (getenv "FAB_TABLES") (error 'run "set FAB_TABLES to the workspace setup-tables wrote")))
+  (for ([f (in-list (directory-list from))]
+        #:when (regexp-match? #rx"[.](view[.]json|sql|yaml)$" (path->string f)))
+    (copy-file (build-path from f) (build-path work f) #t))
+  (make-directory* (build-path work ".fhir-mcp"))
+  (make-file-or-directory-link (path->complete-path (build-path from ".fhir-mcp" "views.db")) (build-path work ".fhir-mcp" "views.db")))
+
+;; plain-mcp : dir -> string   plain-server.rkt over the question's workspace, under the name the
+;; tables arm's server has
+(define-runtime-path plain-server "plain-server.rkt")
+(define (plain-mcp work)
+  (jsexpr->string
+   (hasheq 'mcpServers
+           (hasheq 'tables (hasheq 'command "racket"
+                                   'args (list (path->string plain-server) (path->string (path->complete-path work))))))))
 
 ;; tools-system : string   the system prompt of an agent that has the three tools and nothing else,
 ;; in place of the runtime's own (about 1.5k tokens in every call, about working in a code base)
@@ -414,8 +440,8 @@ EOF
      [("--collect") "run nothing: rebuild agent_results.json from the run's directories" (set! collect? #t)]
      [("--resume") "skip the items that already have a record (a killed run, resumed)" (current-resume? #t)]
      #:args (arm sample out) (values arm sample out)))
-  (unless (member arm '("rest" "rest-tools" "workspace" "mcp" "mcp-tools" "tables" "tables-tools"))
-    (raise-user-error 'run "the arm is rest, rest-tools, workspace, mcp, mcp-tools, tables or tables-tools"))
+  (unless (member arm '("rest" "rest-tools" "workspace" "mcp" "mcp-tools" "tables" "tables-tools" "tables-plain"))
+    (raise-user-error 'run "the arm is rest, rest-tools, workspace, mcp, mcp-tools, tables, tables-tools or tables-plain"))
   (define rest (or (getenv "FAB_REST") "http://localhost:8765"))
   (define qs (let ([all (read-json-file sample-file)]) (if limit (take all (min limit (length all))) all)))
   (define dir (path->complete-path out))
@@ -427,11 +453,12 @@ EOF
       (when (member arm '("workspace" "mcp" "mcp-tools"))
         (display-to-file (format "fhirVersion: 4.0.1\ndata: ~a\n" (or (getenv "FAB_STORE") (error 'run "set FAB_STORE")))
                          (build-path work "workspace.yaml")))
-      (when (tables-arm? arm) (tables-workspace! work q arm)))
+      (when (tables-arm? arm) (tables-workspace! work q arm))
+      (when (equal? arm "tables-plain") (plain-workspace! work)))
     (define rec (run-item id (lambda (real) (prompt arm rest q (path->string (build-path real "answer.json")))) work model (tools arm)
                           #:prepare prepare #:builtin (builtin arm)
                           #:settings (and (or (tables-arm? arm) (tools-arm? arm)) (stop-settings arm))
-                          #:mcp (case arm [("mcp") (workspace-mcp work)] [("tables-tools") (tables-mcp work)]
+                          #:mcp (case arm [("mcp") (workspace-mcp work)] [("tables-tools") (tables-mcp work)] [("tables-plain") (plain-mcp work)]
                                   [("rest-tools") (rest-mcp work rest)] [("mcp-tools") (toolkit-mcp work)] [else #f])
                           #:system (and (tools-arm? arm) tools-system)))
     (void (system* (find-executable-path "pkill") "-f" (format "mcp-daemon.*~a" work)))
