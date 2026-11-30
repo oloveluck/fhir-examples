@@ -32,7 +32,7 @@
          (only-in "../../agent-bench/run-agent.rkt" run-item in-parallel audit current-resume? read-json-file write-json-file))
 
 (provide starts start-profile build-prompt check-prompt truthy? case-seconds
-         score-one! session-cost allowed forbidden builtin session-turns implementers)
+         score-one! call-valid session-cost allowed forbidden builtin session-turns implementers)
 
 (define arms '(R T O))
 (define-runtime-path bridge "call-valid.py")

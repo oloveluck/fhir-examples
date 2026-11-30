@@ -25,7 +25,8 @@
          (only-in fhir/r4/schemas))
 
 (provide guide-package profiles current-profile-set profile-definition profile-url profile-examples changes cases
-         sample-case? truth toolkit-valid? case-example agreement agree? held-out? change-kind)
+         sample-case? truth toolkit-valid? base-valid? case-example agreement agree? held-out? change-kind
+         outcome-file outcome-errors?)
 
 (define guide-package (spec-package-path "hl7.fhir.us.core.tgz"))
 (define-runtime-path truth-dir "truth")
@@ -240,6 +241,17 @@
   (define claimed
     (hash-set resource 'meta (hash-set (let ([m (hash-ref resource 'meta #f)]) (if (hash? m) m (hasheq))) 'profile (list (profile-url p)))))
   (null? (write-errors/rows (list (with-output-to-string (lambda () (write-json claimed))) (packages)))))
+
+;; base-valid? : jsexpr -> boolean   no error from fhir-validation with no profile claimed: the
+;; resource held to its type alone (FHIR R4's own rules), in the same package context
+(define (base-valid? resource)
+  (define bare
+    (let* ([m (hash-ref resource 'meta #f)]
+           [rest (and (hash? m) (hash-remove m 'profile))])
+      (cond [(not rest) resource]
+            [(zero? (hash-count rest)) (hash-remove resource 'meta)]
+            [else (hash-set resource 'meta rest)])))
+  (null? (write-errors/rows (list (with-output-to-string (lambda () (write-json bare))) (packages)))))
 
 ;; An Agreement row is (list profile case hl7-valid? toolkit-valid?).
 ;; agreement : -> (listof Agreement)   every case, as HL7's validator and as the toolkit's judge it

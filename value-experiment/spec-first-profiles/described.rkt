@@ -10,6 +10,7 @@
 ;;;   racket described.rkt score OUT
 ;;;   racket described.rkt report OUT|FILE [JSON-BUILT.json]   the comparison the protocol states
 ;;;   racket described.rkt misses OUT|FILE                     the held-out verdicts missed, by kind of change
+;;;   racket described.rkt strata OUT|FILE                     after the fact: the misses by what decides a case
 ;;;   racket described.rkt keep OUT FILE                       the scored run as one file
 ;;;
 ;;; Data definitions.
@@ -276,6 +277,50 @@
       (printf "  ~a  ~a  expected ~a  (~a)\n" (string-join (map symbol->string which) ",") c
               (if (hash-ref (truth u) c) "valid" "invalid") (short-name u)))))
 
+;; decided-by : Profile case jsexpr -> string   AFTER THE FACT (not in the protocol's entry): what
+;; decides a held-out case's verdict. "valid": HL7's validator passes it. "the profile": HL7's
+;; refuses it and this toolkit's validator finds no error in it against its type alone, so the
+;; refusal rests on something the profile adds. "FHIR": refused against the type alone as well.
+;; The toolkit's validator only sorts the cases here; it scores nothing.
+(define (decided-by p name resource)
+  (cond [(hash-ref (truth p) name) "valid"]
+        [(base-valid? resource) "the profile"]
+        [else "FHIR"]))
+
+;; strata : (listof Impl) (listof Impl) -> void   wrong held-out verdicts by what decides the case
+(define (strata impls [reference '()])
+  (define every (append impls reference))
+  (define shown (filter (lambda (a) (pair? (of-arm every a))) '(N F J)))
+  (define by
+    (for*/hash ([u (in-list (units impls))] [c (in-list (cases u))])
+      (values (cons u (car c)) (decided-by u (car c) (cdr c)))))
+  (printf "AFTER THE FACT: wrong held-out verdicts by what decides the case\n")
+  (for ([k (in-list '("valid" "FHIR" "the profile"))])
+    (define n (for*/sum ([u (in-list (units impls))] [c (in-list (held-cases (car (of-arm impls 'N u))))])
+                (if (equal? (hash-ref by (cons u c)) k) 1 0)))
+    (printf "  ~a ~a cases" (padded k 12) n)
+    (for ([a (in-list shown)])
+      (define verdicts
+        (for*/list ([i (in-list (of-arm every a))] [c (in-list (held-cases i))] #:when (equal? (hash-ref by (cons (impl-unit i) c)) k))
+          (outcome-right? (hash-ref (impl-outcomes i) c))))
+      (printf "   ~a ~a of ~a (~a)" a (count not verdicts) (length verdicts)
+              (if (null? verdicts) "-" (percent (/ (count not verdicts) (length verdicts))))))
+    (newline))
+  ;; the two arms on the cases the profile decides, with the analysis of the whole
+  (define (only-decided i)
+    (impl (impl-unit i) (impl-arm i)
+          (for/hash ([(c o) (in-hash (impl-outcomes i))]
+                     #:when (and (not (outcome-sample? o)) (equal? (hash-ref by (cons (impl-unit i) c) #f) "the profile")))
+            (values c o))
+          (impl-cost i)))
+  (define narrowed (filter (lambda (i) (positive? (hash-count (impl-outcomes i)))) (map only-decided impls)))
+  (define d (difference narrowed 'F 'N))
+  (define ci (bootstrap-difference narrowed 'F 'N))
+  (printf "on the cases the profile decides: N ~a right, F ~a: F − N = ~a points (95% interval ~a to ~a; permutation p = ~a)\n"
+          (percent (share-right (of-arm narrowed 'N))) (percent (share-right (of-arm narrowed 'F)))
+          (points d) (points (car ci)) (points (cdr ci))
+          (exact->inexact (/ (round (* 10000 (permutation-p narrowed 'F 'N))) 10000))))
+
 ;; ---- main -----------------------------------------------------------------------------------------------
 (module+ main
   (define args (vector->list (current-command-line-arguments)))
@@ -297,9 +342,9 @@
     [("score")
      (void (in-parallel 6 (filter (lambda (s) (directory-exists? (build-path out (car s)))) (sessions))
                         (lambda (s) (score-one! out (car s) (cadr s)))))]
-    [("report" "misses")
+    [("report" "misses" "strata")
      (define reference (if (and (pair? (cddr args)) (not (regexp-match? #rx"^--" (caddr args)))) (json-built (caddr args)) '()))
-     ((if (equal? (car args) "report") report misses) (read-impls out) reference)]
+     ((case (car args) [("report") report] [("misses") misses] [else strata]) (read-impls out) reference)]
     [("keep") (keep! out (caddr args))]
     [else (usage)]))
 
