@@ -1506,3 +1506,85 @@ since T1 was last run, so each session's tool server began computing the views o
 store again, in memory, four at once; three were killed for lack of memory. The views were
 computed again once (one process at a time, five minutes) and T0 starts from nothing. The
 tables' definitions are untouched; T1's run is as it was.
+
+### 2026-11-30, N: a new guide for a new use case (stated before any of its runs)
+
+The owner, on reading S2: "US core profiles are one thing. Im thinking for the use case of
+developing applications and data models with FHIR. Creating new IGs for use cases." S2 and
+V-profile measure reading a published guide, which a model may partly recall. N measures the
+other direction: a use case in words becomes a guide that did not exist, and is then kept up
+as the use case changes. It is D's design on a guide in place of an operation.
+
+**The use cases** are written by an agent that has not seen the toolkit (`opus`), one for each
+of four areas I name and it fills: a home haemodialysis programme's session records; a school
+nurse's vision and hearing screening; a community wound-care service's assessments; a travel
+clinic's consultations and the vaccines it gives. For each, three versions as it might change
+over a year (v1 as first agreed; v2 adds a required data item; v3 changes a coded list or how
+many of an item may be given, and adds a rule between items), and for every version:
+- `BRIEF.md`: the requirements in words, complete and self-contained: each kind of record, the
+  FHIR R4 resource type it is and the id of its profile, each data item with the element it is
+  recorded in (the analyst's mapping: which element holds what is FIXED by the brief, so that a
+  record can be written before any guide exists), whether it is required, how many, what
+  values, each coded list with its codes in a code system of the guide's own, and the rules
+  between items;
+- `CHANGE.md` (v2, v3): what changed, as a changelog says it;
+- at least 40 records, each a FHIR resource claiming its profile in `meta.profile`, with
+  whether it conforms to the brief and why: about three fifths conform; the others break ONE
+  requirement each, and between them every requirement; every record is valid FHIR R4 for its
+  type on its own, so that a verdict turns on the guide.
+A second agent (`sonnet`) is given the briefs and the records without verdicts and decides
+each again; a record it decides otherwise, or cannot decide, is dropped. Then HL7's validator
+judges every record against its resource type alone (its claim taken out), and a record it
+refuses is dropped: S2's lesson, applied before the run — every case left is one the guide
+decides. A fifth of the records of each version are the sample implementers are shown, without
+verdicts; the rest are held out.
+
+**The contract**, given to the author and the implementers word for word: the guide's
+canonical base, the profile ids, FHIR R4; a guide is judged by HL7's FHIR validator (no
+terminology server, example urls allowed) loading its StructureDefinitions, ValueSets and
+CodeSystems and validating each record against the profile it claims: conforms = no error. A
+code of a code system the guide defines is checked; a code of an outside system is not, so no
+requirement rests on one being a member of an outside value set.
+
+**The arms.** One factor, the route by which the guide is written and checked:
+- **L**: FHIR Shorthand with this toolkit. The session has `guide/` (a `sushi-config.yaml`
+  with the canonical is there), the FSH guide the toolkit ships, `raco fsh`, and `./try`, which
+  compiles the guide and gives this toolkit's validator's verdict on each sample record.
+- **G**: FHIR JSON with HL7's validator. The session writes the conformance resources as JSON
+  in `guide/`, and `./try` gives HL7's validator's verdict on each sample record with what it
+  says of the guide's own resources.
+Both have Python, the brief, the contract and the sample; neither is tuned; `sonnet`. A
+lineage is three sessions: the build, then each change in a new session over what the one
+before left. Four lineages for each use case and arm: 96 sessions.
+
+**Scoring** (Racket; HL7's validator as a process, as V-profile's truth was made). Each stage's
+guide as FHIR JSON (L's compiled by this toolkit's compiler; G's as written) is given to HL7's
+validator with that version's held-out records: a record's verdict is valid when it has no
+error; when the validator says the claimed profile was not found there is no verdict; no
+verdict is a wrong one. Right = the verdict is the brief's.
+
+**What is read.** L − G in the share of held-out verdicts right, over all stages, with
+`implementers.rkt` (use cases and lineages resampled, labels shuffled within a use case); the
+protocol's bar: five points with the interval above zero, or not worse by three at two thirds
+of the input tokens or less. Beside it: each stage apart; the records whose verdict changed
+with the version; guides right on every held-out record; guides whose own resources HL7's
+validator passes; input tokens, turns and seconds a session; and, for L's guides, how often
+this toolkit's validator and HL7's give the same verdict.
+
+**Prediction** (stated, not a threshold): level on being right when built; L at fewer tokens
+and less time (a JSON StructureDefinition is twice the tokens of its FSH, and HL7's validator
+takes a minute to start); if they part, after the changes. D's prediction of this shape was
+wrong both ways.
+
+**Known limits, before the run.**
+- The brief fixes which element holds each item. Choosing the resource and the element — the
+  modelling — is part of making a data model and is NOT measured here; what is measured is
+  stating the constraints as a guide and keeping them right.
+- L's sessions check with this toolkit's validator and are judged by HL7's: where the two
+  differ L is misled. That is the route's, and is reported.
+- L is given the toolkit's FSH guide; G is given no text on StructureDefinition, which a model
+  knows from the specification. SUSHI with HL7's validator (FSH by the standard tools) is a
+  third arm that would tell the language from the toolkit; it is not run.
+- A guide here is profiles, extensions, value sets and code systems. Pages, search parameters,
+  capability statements and the application built on the guide are not in it.
+- Four use cases by one author, one model, no tuning.
