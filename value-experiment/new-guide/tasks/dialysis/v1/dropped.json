@@ -1,0 +1,1 @@
+[{"about":"end before start","author":false,"checker":{"conforms":"undecided","id":"r168","reason":"Period end before start: invalid FHIR (per-1)"},"id":"r168","why":"rule 1: performedPeriod.end must be after start"}]

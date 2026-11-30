@@ -27,7 +27,7 @@
 ;;; A Lineage is one implementer's guide through the three versions: OUT/<slot>-<arm>-<i>/v1 … v3,
 ;;;   each the directory its session left, with record.json (the session) and score.json.
 
-(require racket/file racket/list racket/string racket/math racket/port racket/path racket/system json
+(require racket/file racket/list racket/string racket/math racket/port racket/path racket/system racket/runtime-path json
          "tasks.rkt" "../implementers.rkt"
          (only-in "../../agent-bench/run-agent.rkt" run-item in-parallel audit current-resume? read-json-file write-json-file))
 
@@ -316,25 +316,25 @@
   (and (pair? (directory-list dest)) dest))
 
 ;; toolkit-verdicts : dir path (listof Case) -> (hash id Verdict)   this toolkit's validator on the
-;; held-out records, the guide packed as `./try` packs it ('none when it does not pack or answer)
+;; held-out records, the guide packed as `./try` packs it ('none when it does not pack or answer):
+;; one process a guide (toolkit-verdicts.rkt)
+(define-runtime-path verdicts-script "toolkit-verdicts.rkt")
 (define (toolkit-verdicts work records held)
   (define package (build-path work ".score" "guide.tgz"))
   (when (file-exists? package) (delete-file package))
   (quietly (lambda () (system* (find-executable-path "raco") "fsh" (path->string (guide-dir work)) "--pack" (path->string package))))
+  (define said
+    (cond [(not (file-exists? package)) (hasheq)]
+          [else
+           (define text
+             (with-output-to-string
+               (lambda ()
+                 (parameterize ([current-error-port (open-output-nowhere)])
+                   (system* (find-executable-path "racket") (path->string verdicts-script) (path->string package) (path->string records))))))
+           (with-handlers ([exn:fail? (lambda (_) (hasheq))]) (let ([j (string->jsexpr text)]) (if (hash? j) j (hasheq))))]))
   (for/hash ([c (in-list held)])
     (define id (hash-ref c 'id))
-    (values id
-            (cond [(not (file-exists? package)) 'none]
-                  [else
-                   (define said
-                     (with-output-to-string
-                       (lambda ()
-                         (parameterize ([current-error-port (open-output-nowhere)])
-                           (system* (find-executable-path "raco") "fhir-validate"
-                                    (path->string (build-path records (string-append id ".json"))) "--package" (path->string package))))))
-                   (define oo (with-handlers ([exn:fail? (lambda (_) #f)]) (string->jsexpr said)))
-                   (cond [(not (hash? oo)) 'none]
-                         [else (not (ormap error-issue? (hash-ref oo 'issue '())))])]))))
+    (values id (json->verdict (hash-ref said (string->symbol id) (json-null))))))
 
 (define (verdict->json v) (if (eq? v 'none) (json-null) v))
 (define (json->verdict v) (if (boolean? v) v 'none))
