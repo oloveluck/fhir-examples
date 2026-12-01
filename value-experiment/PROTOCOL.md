@@ -1708,3 +1708,21 @@ did not carry to new guides, and that is the result.
 
 **Limits.** Four use cases by one author and one model, as N; the brief fixes which element
 holds each item; no SUSHI arm.
+
+### 2026-12-01, N2: the material as made (before any implementer ran)
+
+The author (`opus`) wrote the four use cases in nine to eleven minutes each: physio 197, 223
+and 217 records for its three versions, donation 210, 235, 230, pharmacy 230, 257, 270, dental
+213, 240, 255. The second agent (`sonnet`), given the briefs and the records without their
+verdicts, decided every one of the 2,777 records as the author had: none is dropped (N: 11).
+
+HL7's validator against the bare type refuses none of physio's, donation's or pharmacy's
+records, none of dental's first version, and 83 and 99 of dental's second and third: every
+record that carries the fee the change added, a `Money` whose currency (`EUR`) the validator
+cannot look up without a terminology server ("a definition for the CodeSystem
+'urn:iso:std:iso:4217' … could not be found"). By the rule stated for N they are left out,
+for both arms: dental's later versions are judged on 125 and 124 held-out records, none of
+the third version's turning on its change, and no implementer is shown a record with a fee
+though the brief asks for one. That is a loss of material, said here before the runs; the
+rule is not changed for it. Held out in all: 2,072 records a lineage's three stages
+(physio 508, donation 540, pharmacy 605, dental 419).
