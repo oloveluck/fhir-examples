@@ -1,0 +1,43 @@
+L: 183 wrong verdicts
+  163    passed though it does not conform  [this toolkit's validator: right on 18, wrong on 145]
+      in dialysis-1, dialysis-2, dialysis-3, dialysis-4, screening-1, screening-2, screening-3, screening-4, wound-1, wound-2, wound-3, wound-4, travel-1, travel-2, travel-3, travel-4
+           20    screening: partOf refers to a Procedure
+           18    dialysis: partOf must reference a Procedure
+           18    dialysis: subject must reference a Patient
+           17    screening: performer refers to a Practitioner
+           17    screening: subject refers to a Patient
+           12    travel: vaccine code system is travel-vaccine
+           9     dialysis: performer.actor must reference a Patient or RelatedPerson
+           6     dialysis: performer must reference a Patient or RelatedPerson
+           6     wound: dressing change: each dressing applied must be a code of dressing-type
+           6     wound: dressing change: subject references a Patient
+           6     wound: dressing change: performer.actor references a Practitioner
+           4     wound: home visit: subject is required and references a Patient
+           4     wound: wound assessment: subject is required and references a Patient
+           4     wound: home visit: each participant's individual references a Practitioner
+           3     dialysis: nausea-vomiting was withdrawn from the complication-type list
+           3     screening: performer.actor refers to a Practitioner
+           3     screening: status is completed or not-done
+           3     travel: effective is effectiveDateTime
+           2     dialysis: rule N: a post-dialysis reading must have the heart rate component
+           2     screening: status is final or amended
+  19     refused though it conforms: Unknown code '…' in the CodeSystem '…'  [this toolkit's validator: right on 0, wrong on 19]
+      in dialysis-2
+  1      refused though it conforms: Constraint failed: hd-disp: '…' (…)  [this toolkit's validator: right on 0, wrong on 1]
+      in dialysis-1
+G: 80 wrong verdicts
+  38     passed though it does not conform
+      in screening-2, wound-1, wound-2, wound-4, travel-1, travel-2, travel-3, travel-4
+           6     screening: partOf refers to a Procedure
+           6     wound: dressing change: each dressing applied must be a code of dressing-type
+           6     travel: vaccine code system is travel-vaccine
+           5     screening: performer refers to a Practitioner
+           5     screening: subject refers to a Patient
+           4     wound: dressing change: next-dressing-due is a full date (CN)
+           3     travel: effective is effectiveDateTime
+           2     travel: visit number value is required
+           1     screening: performer.actor refers to a Practitioner
+  37     refused though it conforms: Constraint failed: vis-N: '…'
+      in screening-1
+  5      refused though it conforms: Constraint failed: dlz-N: '…'
+      in dialysis-4

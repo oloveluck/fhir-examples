@@ -567,6 +567,42 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   sessions; four tool servers doing it at once took 4 GB each and were killed for memory.
   The session's own transcript and old `-tmp-agent-bench*` transcript directories are what
   fill the disk between runs.
+  **N: a new guide for a new use case** (2026-11-30/12-01; the protocol's "N", "N: the material
+  as made" and "N after its run"; RESULTS.md "N"). The owner, on S2: "US core profiles are one
+  thing. Im thinking for the use case of developing applications and data models with FHIR.
+  Creating new IGs for use cases." `value-experiment/new-guide/`: `tasks.rkt` (four use cases an
+  agent that had not seen the toolkit invented — tasks/<slot>/v1…v3: BRIEF.md, CHANGE.md,
+  cases.json with whether each record meets the brief; `dropped.json` what a second agent decided
+  otherwise, `base.json` what HL7's validator refuses against the bare type; every fifth case a
+  sample; the contract; each arm's prompt and directory), `try-l.py` / `try-g.py` (an arm's own
+  check: this toolkit's validator / HL7's), `toolkit-verdicts.rkt` (this validator's verdicts on a
+  guide's records, one process a guide), `new-guide.rkt` (`author`, `check`, `base`, `run` — a
+  lineage is three sessions, the build and each change over what the one before left —, `score`:
+  HL7's validator as a process over each stage's guide and its held-out records, `report`,
+  `misses`, `causes` (wrong verdicts by HL7's message, and for records wrongly passed by the
+  brief's reason), `keep`). 16 lineages an arm, 96 sessions, `sonnet`: **L (FSH with this
+  toolkit) 86.9% of held-out records right, G (FHIR JSON with HL7's validator) 99.1%: −12.2
+  points (−18.8 to −6.4)**, the same tokens. On every one of the 1,061 conforming records refused
+  under an L guide this toolkit's validator had said valid: 590 it forgave or never looked at (a
+  slice's value beside its discriminator; anything inside a slice below its direct children; a
+  constraint that answers nothing), 471 are HL7's validator departing from the specification or
+  unable to decide offline (a negative number before `and`; `toDate()`; a filter-made value set
+  bound to a `code`) — asked of HL7's own FHIRPath engine through H's `FhirPathReference.java`,
+  which is how the first reading of the causes (mine: "empty invariants") was found wrong. The
+  toolkit was changed (the main repo's CLAUDE.md, "A guide written new"; fhirpath's and fsh's),
+  and, AFTER THE FACT: the two validators on N's sixteen L guides agree on 94.6% (86.5%), and
+  the L lineages run again (`results/2026-12-01-new-guide-rerun/`) are at 98.0% against G's
+  99.1% (−1.1, −1.9 to −0.2), 20 conforming records refused where it was 1,061. What is left:
+  132 records that should be refused for where a reference points (`only Reference(Patient)`,
+  which HL7's validator given a record alone does not hold; G's agents wrote an invariant on the
+  reference's text). Not run: N2, the same with use cases nobody has seen, which is what a claim
+  about the changed toolkit needs. Lessons: (1) every gate of the validator was a PUBLISHED guide
+  with its examples, which measures refusing wrongly and says nothing of passing wrongly on
+  rules nobody has debugged; (2) read a cause with the reference's own engine before naming it;
+  (3) a wait loop on `pgrep -f "raco test -p X"` never matches (the process is `raco/main.rkt
+  test`): wait on the log's last line or a marker file, or two suites run at once; (4) HL7's
+  validator over 48 stages of ~200 records takes 25 minutes at three in parallel, the report's
+  bootstrap ten.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.

@@ -7,6 +7,29 @@ L: 1228 wrong verdicts
       in wound-1
   152    passed though it does not conform  [this toolkit's validator: right on 21, wrong on 131]
       in dialysis-1, dialysis-2, dialysis-3, dialysis-4, screening-1, screening-2, screening-4, wound-1, wound-2, wound-3, wound-4, travel-1, travel-3, travel-4
+           20    dialysis: subject must reference a Patient
+           18    dialysis: partOf must reference a Procedure
+           15    screening: partOf refers to a Procedure
+           13    screening: performer refers to a Practitioner
+           12    dialysis: performer.actor must reference a Patient or RelatedPerson
+           12    wound: dressing change: each dressing applied must be a code of dressing-type
+           11    screening: subject refers to a Patient
+           9     travel: vaccine code system is travel-vaccine
+           8     dialysis: the ultrafiltration-volume extension is required (new in vN)
+           5     dialysis: subject is required
+           4     dialysis: performer must reference a Patient or RelatedPerson
+           4     wound: dressing change: next-dressing-due is a full date (CN)
+           3     dialysis: component quantities must carry the UCUM unit code
+           3     travel: effective is effectiveDateTime
+           2     dialysis: code is required (SNOMED CT N)
+           2     dialysis: the weight must be in UCUM kg
+           2     dialysis: heart rate must be in UCUM /min
+           2     dialysis: ultrafiltration volume must be N to N mL
+           2     screening: performer.actor refers to a Practitioner
+           2     screening: subject is required
+           1     dialysis: ultrafiltration-volume must be in UCUM mL
+           1     dialysis: ultrafiltration-volume must carry a valueQuantity
+           1     dialysis: only one ultrafiltration-volume extension is allowed
   96     refused though it conforms: Constraint failed: tr-date: '…' (…)  [this toolkit's validator: right on 96, wrong on 0]
       in travel-2
   81     refused though it conforms: Problem processing expression '…'return'…'return'…'departure'…' in profile '…' at path '…': Error @N, N: The n  [this toolkit's validator: right on 81, wrong on 0]
@@ -26,6 +49,15 @@ L: 1228 wrong verdicts
 G: 80 wrong verdicts
   38     passed though it does not conform
       in screening-2, wound-1, wound-2, wound-4, travel-1, travel-2, travel-3, travel-4
+           6     screening: partOf refers to a Procedure
+           6     wound: dressing change: each dressing applied must be a code of dressing-type
+           6     travel: vaccine code system is travel-vaccine
+           5     screening: performer refers to a Practitioner
+           5     screening: subject refers to a Patient
+           4     wound: dressing change: next-dressing-due is a full date (CN)
+           3     travel: effective is effectiveDateTime
+           2     travel: visit number value is required
+           1     screening: performer.actor refers to a Practitioner
   37     refused though it conforms: Constraint failed: vis-N: '…'
       in screening-1
   5      refused though it conforms: Constraint failed: dlz-N: '…'

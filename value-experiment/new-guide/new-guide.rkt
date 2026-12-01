@@ -516,6 +516,11 @@
             [(hash-ref c 'expected) (string-append "refused though it conforms: " (cause-of (let ([e (hash-ref c 'errors '())]) (if (pair? e) (car e) "?"))))]
             [else "passed though it does not conform"]))
     (printf "~a: ~a wrong verdicts\n" arm (length wrong))
+    ;; what the brief says of the records that pass and should not, by its own words
+    (define passed (filter (lambda (w) (equal? (kind w) "passed though it does not conform")) wrong))
+    (define (reasons)
+      (for ([g (in-list (sort (group-by (lambda (w) (reason-of (car w) (cadr w))) passed) > #:key length))])
+        (printf "           ~a  ~a\n" (padded (number->string (length g)) 4) (reason-of (car (car g)) (cadr (car g))))))
     (for ([g (in-list (sort (group-by kind wrong) > #:key length))])
       (define lineages (remove-duplicates (map (lambda (w) (format "~a-~a" (hash-ref (car w) 'slot) (hash-ref (car w) 'lineage))) g)))
       (define toolkit (filter (lambda (w) (boolean? (hash-ref (caddr w) 'toolkit))) g))
@@ -525,7 +530,19 @@
                           (count (lambda (w) (eq? (hash-ref (caddr w) 'toolkit) (hash-ref (caddr w) 'expected))) toolkit)
                           (count (lambda (w) (not (eq? (hash-ref (caddr w) 'toolkit) (hash-ref (caddr w) 'expected)))) toolkit))
                   "")
-              (string-join lineages ", ")))))
+              (string-join lineages ", "))
+      (when (equal? (kind (car g)) "passed though it does not conform") (reasons)))))
+
+;; reason-of : Stage id -> string   why the brief refuses the record (the author's words, numbers
+;; left out, so that records refused for one reason are counted together)
+(define reasons-kept (make-hash))
+(define (reason-of stage id)
+  (define key (cons (hash-ref stage 'slot) (hash-ref stage 'version)))
+  (define by-id
+    (hash-ref! reasons-kept key
+               (lambda () (for/hash ([c (in-list (all-cases (car key) (cdr key)))]) (values (hash-ref c 'id) (hash-ref c 'why ""))))))
+  (define why (regexp-replace* #px"[0-9]+([.][0-9]+)?" (hash-ref by-id (if (symbol? id) (symbol->string id) id) "?") "N"))
+  (format "~a: ~a" (car key) (substring why 0 (min 90 (string-length why)))))
 
 ;; ---- command line ---------------------------------------------------------------------------------------
 (module+ main

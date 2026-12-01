@@ -1660,3 +1660,12 @@ brought nearer the judge writes guides as good as the general route's. What it c
 the toolkit now predicts HL7's validator on a guide of another use case. That needs use
 cases nobody has seen (new areas by the author agent, both arms run): N2, not run here
 unless (b) gives reason to.
+
+### 2026-12-01, N after its run: (b) as run
+
+The sixteen L lineages were run again as stated (48 sessions, none flagged; scored by HL7's
+validator; N's G arm as kept): L 98.0%, G 99.1%, −1.1 points (−1.9 to −0.2). The prediction
+(within three points) held. One thing was added to the analysis after the scores were seen,
+and changes no number: `causes` lists the records that pass and should not by the brief's own
+reason for refusing them, which is how the remaining gap was read (where a reference points).
+Nothing in the toolkit was changed after the rerun's scores were seen. N2 is not run.

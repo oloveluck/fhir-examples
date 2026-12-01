@@ -2187,6 +2187,89 @@ publishes it, wrong.
 What was changed in the toolkit for it, and what that changes, is reported apart below
 ("N, after the fact").
 
+### N, after the fact: the toolkit changed, and the two validators on the same guides
+
+(Protocol entry "N after its run". Everything under this heading was done with N's sixteen L
+guides and their held-out records open. It shows what the changes do on that material; it
+confirms nothing about a guide of another use case.)
+
+What was changed (fhir 550d661, fhirpath eec72dc, fsh 286b1fd; each with a test, every gate
+of the family where it was — the published guides' examples clean, the validator
+differential, the R5 core's invariants, the 5,004 HL7 verdicts, the generated servers):
+
+- *The validator.* A guide's own constraint is held as HL7's validator holds it: one that
+  answers nothing is not met; one that fails while it is evaluated is not met; one that
+  cannot be evaluated at all is a warning that it was not checked; it is read leniently (a
+  choice element by its JSON name). A constraint of the core specification is held as it
+  was (tried for all: R4's own ref-1 then refuses 39 published examples). What a slice says
+  is held at every depth, and a constraint on an element of a slice is evaluated on the
+  slice's entries. A slice that gives its value beside its discriminator is an error of every
+  record with an entry; a closed slicing holds no entry outside its slices.
+- *The check an author runs.* `raco fsh check` warns of an Invariant that is no FHIRPath, of
+  one that HL7's engine is measured to misread (`toDate()`, a negative number before
+  `and`), and of a slice whose value is given beside its discriminator.
+
+**The two validators on N's sixteen L guides** (9,384 held-out verdicts; HL7's as kept):
+
+| | as N was run | after the changes |
+|---|---|---|
+| the same verdict | 8,119 (86.5%) | 8,878 (94.6%) |
+| valid here, refused by HL7's | 1,244 | 447 |
+| refused here, valid by HL7's | 21 | 59 |
+
+Of the 447 still passed here and refused there, 438 are the three things HL7's validator
+does that a guide's author cannot learn from the specification: the negative number before
+`and` (four lineages), `toDate()` (one), the filter-made value set offline (one). The check
+now WARNS of the first two when the guide is compiled; the record is still valid here,
+because by the specification it is. Of the 59 refused here and passed there, 41 are one
+lineage's `x.coding.code.contains('compression')` asked of several codes — an error by the
+specification, nothing in HL7's engine, so that `nothing implies true` passes there — and 18
+are a code of the wrong system under a required binding, which the brief says to refuse and
+HL7's validator, offline, passes.
+
+**The sixteen L lineages run again** (`results/2026-12-01-new-guide-rerun/`: the same use
+cases, briefs, samples, held-out records, prompt and model; new sessions from an empty
+guide; the toolkit as changed, and `./try` printing every warning of the validator; N's G
+arm as kept, not run again):
+
+| | L as N ran it | L run again | G |
+|---|---|---|---|
+| held-out records right | 86.9% | 98.0% | 99.1% |
+| records that conform | 80.8% | 99.6% | 99.3% |
+| records that do not | 96.0% | 95.7% | 99.0% |
+| conforming records refused under the guide | 1,061 | 20 | 42 |
+| guides right on every held-out record | 0 of 48 | 4 of 48 | 22 of 48 |
+| the two validators give the same verdict | 86.5% | 99.2% | |
+| a session | 321k tokens, 122 s | 315k tokens, 129 s | 305k tokens, 179 s |
+
+L − G = **−1.1 points** (−1.9 to −0.2; permutation p = 0.026), within the three points
+predicted, and still on G's side. The whole of N's cause is gone: a conforming record refused
+under an L guide happens 20 times in 9,384 (19 of them one lineage that did not add a new
+code to its code system after a change, which its checker told it). What is left is the
+other direction, records that should be refused and are not: 163 for L, 38 for G. Of L's,
+132 are one requirement — "the subject refers to a Patient", "partOf refers to a Procedure",
+"the performer refers to a Practitioner" — written in FSH as `* subject only
+Reference(Patient)`. That is the right way to say it, and HL7's validator given a record on
+its own does not hold a reference to its target type (it does when it can follow the
+reference, or is told to assume REST references are valid); neither does this toolkit's.
+G's agents, writing JSON, constrained the reference's text with an invariant
+(`reference.matches('^Patient/…')`) in all but one lineage; L's agents wrote the idiom and
+it read as done. 18 more are a code of the wrong system under a required binding, which
+HL7's validator offline passes (G has 12 of those).
+
+So, on the same four use cases: with its checker brought to the judge's reading, the
+toolkit's route went from one record in eight wrong to one in fifty, level with the general
+route on records that conform and three points behind on records that do not, at the same
+tokens and seven tenths of the time. It is not ahead on anything measured here but time.
+
+What this does not show: that the toolkit's validator now predicts HL7's on a guide of
+another use case. The changes were read from these guides. That needs use cases nobody has
+seen, both arms run (N2). Named, and not changed: this toolkit's validator does not
+evaluate the constraints of an extension's own definition (23 records it passes and HL7's
+refuses), does not report a code its code system lacks when the element's binding names a
+value set nothing defines (19), and does not hold a literal reference to its element's
+target types.
+
 Limits: four use cases by one author and one model; the brief fixes which element holds each
 item, so the modelling itself is not measured; no third arm (SUSHI with HL7's validator)
 tells the language from the toolkit, though the causes above do: none is the language's.
