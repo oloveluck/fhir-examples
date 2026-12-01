@@ -345,3 +345,11 @@
     (let ([s (profile-scenario (car (profiles)))])
       (check-true (pair? (hash-ref s 'steps)))
       (check-true (for/and ([step (in-list (hash-ref s 'steps))]) (and (member (hash-ref (hash-ref step 'expect) 'status) '("ok" "refused")) #t))))))
+
+;; dry : a session's directory as it is given, made in the directory DRY names (to look at, and to
+;; try the scripts in); nothing of a run
+(module+ dry
+  (define out (getenv "DRY"))
+  (when out
+    (prepare! 'G1 (build-path out "aucore-G1-99"))
+    (printf "prepared ~a\n" out)))
