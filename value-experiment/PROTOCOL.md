@@ -1756,3 +1756,41 @@ file for a guide with only warnings (the lineage the new warnings flag was "not 
 that is fixed (fsh 231b84c), and it changes what an L agent meets: `./try` now gives verdicts
 while warnings remain, where in N and N2 it gave none until they were gone. (c) is run with
 fhir c2e59a2, fhirpath eec72dc, fsh 231b84c.
+
+### 2026-12-01, N-small: the guides written by a smaller model (stated before any of its runs)
+
+Where the programme stands, read from the kept runs before this entry
+(`analysis`: the records of N2's and its rerun's sessions): on N2's use cases the two routes
+are level on being right once the check is no longer silent (fifteen of sixteen L lineages as
+right as G's), and they cost the same — a lineage about $0.60 either way, 13 to 14 calls of
+the model a session, about 20k tokens re-read a call, five to six `./try` a session. So with
+`sonnet`, at this size of task, neither being right nor cost tells the routes apart, and a
+third confirmation with the same model would at best say so again. The one place a route has
+come out ahead in this programme is the smaller model (B and C on `haiku`: +2.1 and +2.8
+points for the languages, the general route's misses the form of the hand-off). Whether
+that holds for WRITING a guide has not been measured. This entry measures it.
+
+**What is run.** N2's four use cases (`physio`, `donation`, `pharmacy`, `dental`), both
+arms, the prompts and directories to the byte of N2's, four lineages for each use case and
+arm, three sessions a lineage: 96 sessions, `haiku`. The toolkit as it is at fhir 134405b
+(the validator as at c2e59a2), fhirpath 12b10c1, fsh 4687a3e. Scored as N2: HL7's validator
+on every stage's guide over that version's held-out records; L − G with `implementers.rkt`;
+the protocol's bar.
+
+**What this is, and is not.** A pilot. The toolkit was changed from this very material
+(after N2's run), so every silence N2 found is closed here and the L arm meets none of them
+again: that favours L on these use cases, and a difference found here is NOT a result about
+the toolkit. It says whether there is anything to confirm. If L is ahead, the confirmation
+is the same comparison on use cases nobody has seen, with both models, stated in its own
+entry before its author starts. If L is not ahead, the smaller model is not where the
+languages help in writing a guide, and that is said.
+
+**Prediction.** `haiku` is further below `sonnet` when it writes StructureDefinitions as
+JSON by hand than when it writes Shorthand: G between 85% and 96% of records right, L ahead
+of it by two to six points; G's guides more often hold a resource HL7's validator itself
+faults; tokens level. What would count against the languages: L behind G, or `haiku`
+tripping on warnings of the check that `sonnet` heeded (the notes about HL7's validator are
+warnings, and a smaller model may leave them).
+
+**Limits.** One smaller model; N2's four use cases by one author; material the toolkit has
+been fitted to, as said.
