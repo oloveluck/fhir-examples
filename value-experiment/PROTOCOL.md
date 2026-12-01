@@ -1898,7 +1898,7 @@ steps rightly — most queries, the writes that must be accepted, and no write t
 refused. So about two fifths of the steps turn on what the developer states or writes; the
 report sets them apart (`tasks/<slot>/v<k>/plain.json`).
 
-The toolkit for the pilot: fhir f1fb012, fsh 231b84c, fhirpath eec72dc. fhir f1fb012 holds one
+The toolkit for the pilot: fhir f1fb012, fsh 4687a3e, fhirpath 12b10c1. fhir f1fb012 holds one
 change made after the author had started (a hand-written differential's typed choice path,
 found in N2's kept guides): it does not touch what the FSH compiler writes and so not arm L.
 I have NOT read which held-out steps the baseline server misses: a search this toolkit's
