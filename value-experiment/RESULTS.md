@@ -2528,7 +2528,7 @@ A change is a 17-second edit.
 **What the toolkit's developers built.** All six wrote a guide AND a program in front of the
 generated server (4k to 13k characters of Python beside 1.5k to 8k of FSH): the requirements
 hold rules a guide cannot state (one open offer per referral, a closed referral is not
-changed, an appointment for a referral of the same patient), and three of the six put most of
+changed, an appointment for a referral of the same patient), and two of the six put most of
 the single-record rules in the program as well. So the toolkit's route was the hand-built
 route's work plus a guide, plus reading two guides to the language at every call. Its one
 miss is that split: a lineage whose developer, at the change that made a referral number
