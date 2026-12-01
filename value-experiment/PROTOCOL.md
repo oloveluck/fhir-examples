@@ -1669,3 +1669,42 @@ validator; N's G arm as kept): L 98.0%, G 99.1%, −1.1 points (−1.9 to −0.2
 and changes no number: `causes` lists the records that pass and should not by the brief's own
 reason for refusing them, which is how the remaining gap was read (where a reference points).
 Nothing in the toolkit was changed after the rerun's scores were seen. N2 is not run.
+
+### 2026-12-01, N2: the same, on use cases nobody has seen (stated before any of its runs)
+
+N's rerun was on the material the toolkit's changes were read from. N2 is the same experiment
+on new material, both arms run, nothing of the toolkit changed between this entry and the
+scores.
+
+**Material.** Four new areas, named here before the author is started, in fields N did not
+touch: a physiotherapy clinic's treatment sessions and the exercises it prescribes (`physio`);
+a blood donation service's donor screening and donations (`donation`); a community pharmacy's
+medication reviews with patients (`pharmacy`); a dental practice's examinations and treatment
+plans (`dental`). The same author prompt and model (`opus`), the same second agent deciding
+every record again (`sonnet`), HL7's validator against the bare type, every fifth record a
+sample: `new-guide.rkt author|check|base` as for N, with `--slots`.
+
+**Arms.** As N's, to the byte of the prompt. L: FHIR Shorthand with this toolkit as it is at
+fhir 804ee14 (the validator's changes after N, and the constraints of an extension's own
+definition evaluated), fhirpath eec72dc, fsh 286b1fd;
+`./try` prints the validator's errors and every warning. G: FHIR JSON with HL7's validator,
+unchanged. Four lineages for each use case and arm, three sessions a lineage: 96 sessions,
+`sonnet`, no tuning.
+
+**Scoring and reading.** As N: every stage's guide judged by HL7's validator on that
+version's held-out records; L − G over all stages with `implementers.rkt`; the protocol's bar
+(five points with the interval above zero, or not worse by three at two thirds of the input
+tokens or less). Beside it, as N: each stage, records that conform and that do not, guides
+right on every record, tokens and seconds, the causes of wrong verdicts, and this toolkit's
+validator beside HL7's on L's guides — which here is a fresh number, on guides nobody has
+read.
+
+**Prediction.** L within three points of G on being right, and not ahead; L behind on
+records that should be refused for where a reference points, if the author writes such
+records again (the toolkit says nothing of it, on purpose: HL7's own test suite holds a
+reference to another type valid); L in less time; tokens level. The two validators the same
+on 97% or more of L's records. If L is behind by more than three points, the changes after N
+did not carry to new guides, and that is the result.
+
+**Limits.** Four use cases by one author and one model, as N; the brief fixes which element
+holds each item; no SUSHI arm.

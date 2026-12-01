@@ -26,12 +26,18 @@
 (define versions '(1 2 3))
 (define arms '(L G))
 
-;; areas : (listof (cons Slot string))   the four areas named in the protocol; the author fills each
+;; areas : (listof (cons Slot string))   the areas named in the protocol (N's four, then N2's
+;; four); the author fills each
 (define areas
   '(("dialysis" . "a home haemodialysis programme's records of each dialysis session a patient runs at home")
     ("screening" . "a school nurse's vision and hearing screening of pupils")
     ("wound" . "a community wound-care service's assessments of chronic wounds at each visit")
-    ("travel" . "a travel clinic's pre-travel consultations and the vaccines it gives")))
+    ("travel" . "a travel clinic's pre-travel consultations and the vaccines it gives")
+    ;; N2 (PROTOCOL.md, "N2: the same, on use cases nobody has seen"): named before their author ran
+    ("physio" . "a physiotherapy clinic's treatment sessions and the exercises it prescribes")
+    ("donation" . "a blood donation service's donor screening and donations")
+    ("pharmacy" . "a community pharmacy's medication reviews with patients")
+    ("dental" . "a dental practice's examinations and treatment plans")))
 
 ;; slots : -> (listof Slot)   the use cases written so far, in the protocol's order
 (define (slots)
@@ -176,7 +182,7 @@
 
 (module+ test
   (require rackunit)
-  (check-equal? (map car areas) '("dialysis" "screening" "wound" "travel"))
+  (check-equal? (map car areas) '("dialysis" "screening" "wound" "travel" "physio" "donation" "pharmacy" "dental"))
   (check-equal? (canonical-of "wound") "http://example.org/fhir/wound")
   (check-equal? (filter sample-case? (range 11)) '(0 5 10))
   ;; the two arms' prompts differ in the route's lines and the one clause

@@ -2264,11 +2264,16 @@ tokens and seven tenths of the time. It is not ahead on anything measured here b
 
 What this does not show: that the toolkit's validator now predicts HL7's on a guide of
 another use case. The changes were read from these guides. That needs use cases nobody has
-seen, both arms run (N2). Named, and not changed: this toolkit's validator does not
+seen, both arms run (N2). Named when this was written: this toolkit's validator did not
 evaluate the constraints of an extension's own definition (23 records it passes and HL7's
 refuses), does not report a code its code system lacks when the element's binding names a
 value set nothing defines (19), and does not hold a literal reference to its element's
-target types.
+target types. Since, and before N2: the first is done (an extension of a url the guide
+defines is held to that definition's constraints); the third was written and taken out
+again, because HL7's own validator test suite holds a record valid whose reference names
+another type than its element takes (`fhirpath-good.json`: `Practitioner/2` where an
+Organization is required), and this validator refuses nothing the reference accepts; the
+second is as it was.
 
 Limits: four use cases by one author and one model; the brief fixes which element holds each
 item, so the modelling itself is not measured; no third arm (SUSHI with HL7's validator)
