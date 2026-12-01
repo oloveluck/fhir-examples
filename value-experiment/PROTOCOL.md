@@ -1794,3 +1794,89 @@ warnings, and a smaller model may leave them).
 
 **Limits.** One smaller model; N2's four use cases by one author; material the toolkit has
 been fitted to, as said.
+
+### 2026-12-01, I: an application developed from its guide (stated before its author starts)
+
+The owner: "I want to find a way to measure the effectiveness of developing software
+directly with this tooling. The idea of FHIR IG Driven development." N measured WRITING a
+guide, judged by a validator. This measures what the guide is for: a working application.
+The idea under test is that the guide is the program — a developer states what the
+application holds and promises (profiles, value sets, invariants, search parameters, a
+CapabilityStatement) and the toolkit makes the running system from it — against writing the
+application's code.
+
+**The task.** A small backend service for one use case, which other software talks to over
+FHIR R4 REST: it accepts the records that meet the requirements and refuses the others,
+answers the queries the requirements name, keeps history, and is kept up through two
+changes of the requirements. A use case is three versions (v1, then two changes), each with
+REQUIREMENTS.md and scenarios: a scenario is a sequence of HTTP requests sent in order to a
+newly started service (an empty store), each with what the requirements say the answer must
+be — accepted or refused, exactly these resources found (in this order), this total, these
+values. An agent that has not seen the toolkit invents the use case and writes the
+requirements and the scenarios (`opus`); a second agent, given the requirements and the
+requests alone, decides every expectation again (`sonnet`), and a step it decides otherwise
+is dropped. Every fourth scenario is a sample the developers are given WITHOUT its
+expectations (the requests alone); the rest are held out and decide the result.
+
+**The arms.** Both are given the requirements, the contract (what the service is and how it
+is judged), the sample scenarios' requests, and `./try`, one script for both, which starts
+their `./serve`, sends the sample's requests and prints the answers — no verdict. Both must
+leave `./serve PORT`. A lineage is three sessions: the build, then each change in a new
+session over what the one before left.
+- **L, with the toolkit**: FSH.md and SERVER.md (fhir-server's `store/app-guide.md`: a
+  server from a guide), `raco fsh` and `raco fhir-server`; a starting `./serve` that serves
+  `guide/` with `raco fhir-server serve-ig`. What a guide cannot state the developer may add
+  as a program of their own in front of the generated server: L is "this tooling at hand",
+  not "nothing but a guide", and what share of each system is guide is reported.
+- **G, without it**: Python 3's standard library (http.server, sqlite3, json). The
+  application's code, written by hand.
+
+**Measured.** For each stage of each lineage, every held-out step right or wrong (scored in
+Racket: `ig-driven/ig-driven.rkt score` starts the stage's `./serve` once a scenario and
+sends its requests). L − G over the steps, lineages as implementers (`implementers.rkt`: the
+two-level bootstrap, the permutation), the protocol's bar (5 points with the interval above
+zero; or not worse by 3 at two thirds of the input tokens). Reported beside it: by stage (the
+build, after each change, the steps a change decides), by what a step tests as its author
+tagged it (a rule of one record, a rule across records, a query, the life of a record),
+input and output tokens, calls and seconds a session, what was written (characters of guide
+and of code), systems right on every step, systems that did not start.
+
+**The toolkit before the author starts.** Walking the route by hand on an example of my own
+(an INR clinic, which is no use case of this experiment) showed two things an application
+needs and a generated server did not do; both are changed first, in fhir-server:
+a write is held to its type's system profile (`rest.resource.profile`: FHIR's "profile every
+resource of the type on this server meets") whatever it claims — it was held only to what
+it claimed in `meta.profile`, and an application's client claims nothing —; and
+`referencePolicy: enforced` refuses a reference to a resource the server does not hold.
+`serve-ig` takes a guide's directory. Known and NOT changed, so that the measurement says
+what they cost: a guide cannot state a rule about other stored resources, and the generated
+server serves no operation computed from the guide (no computed answers are asked for in
+this part; that is part 2, with its own entry).
+
+**Use cases.** Named here, before any is written. The pilot: `waitlist` (an outpatient
+clinic's referral waiting list: referrals received, triaged, offered appointments) and
+`homebp` (a home blood-pressure monitoring programme: enrolled patients, devices lent,
+readings sent from home). Kept for the run after the pilot, unseen until then:
+`immunisation` (a school immunisation programme's register), `labresults` (a small
+laboratory's result reporting), `carehome` (a care home's medication administration
+record), `wardobs` (a ward's bedside observations).
+
+**The pilot.** The two pilot use cases, three lineages an arm, `sonnet`: 36 sessions. Its
+purpose is the method and the route: what breaks in the harness, in the material and in
+the toolkit is fixed after it, and the four unseen use cases are the measurement. A pilot's
+numbers are reported as a pilot's.
+
+**Prediction.** G builds a working FHIR subset by hand and is right on 85 to 95% of
+held-out steps, its misses in search (dates, tokens, references, sorting, paging) and in
+rules it wrote by hand; L is right on as many or more of the steps a guide can state and
+loses the rules across records unless its developer writes code in front; L's sessions cost
+less than two thirds of G's input tokens for the build and about the same for a change.
+What would count against the idea: L behind G on steps a guide CAN state; L's developers
+spending their sessions fighting the CapabilityStatement; changes costing more in a guide
+than in code.
+
+**Limits, said now.** The comparison is with code written by hand, not with another
+IG-driven stack: a HAPI FHIR server loaded with the same guide is the comparison a
+sceptic would ask for, and it is not run here (no such server in this environment). The
+interface is FHIR REST, which the requirements themselves demand; a use case that needs no
+FHIR API is outside this. One author, one model, small services. No computed answers yet.
