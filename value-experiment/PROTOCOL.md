@@ -1982,3 +1982,23 @@ that exists), or L refusing records HL7 passes.
 sceptic would add — a HAPI FHIR server loaded with the guide — is not here. L's number is this
 toolkit's validator's agreement with HL7's on a fresh guide and nothing else; whatever it
 misses is opened after the run (protocol first), as V-profile's were.
+
+### 2026-12-01, J: a fifth arm, stated while the sessions run and before anything is scored
+
+A search made while J's sessions ran (the owner asked what else in Python is worth using)
+found a validator written in Python that the entry above did not know: `pyfhircheck` 0.2.0
+(PyPI, MIT, "Beta": R4 JSON; profiles from local packages, cardinality, fixed and pattern
+values, bindings, invariants, slicing; its own account: the same pass/fail as HL7's validator
+on 152 of 165 selected cases of HL7's test suite). It is the nearest thing in Python to what
+arm L is, so it is an arm:
+- **P, a Python validator off the shelf**: no session. `./serve` is thirty lines around
+  `pyfhircheck.Validator(config).validate_resource(resource)` — its native backend, the guide's
+  package, its dependencies and FHIR R4's core given as `localPackagePaths`, terminology
+  `local`; a resource is accepted when the report holds no error. Written by me from the
+  package's own README before any case is sent, committed with this entry's run, and not
+  adjusted to the answers. If the library cannot be made to load the guide at all, that is
+  the arm's result and is said.
+Scored as the others, on the same held-out cases. Prediction: between G0 and L on records HL7
+refuses; I do not know how it treats a national guide's slicing and extensions, and say so.
+(`fhircraft`, which makes pydantic models from a guide's profiles, was found by the same
+search; it is 161 MB installed and this machine has 290 MB free: not run, named.)
