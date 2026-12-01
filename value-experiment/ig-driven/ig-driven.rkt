@@ -30,7 +30,10 @@
          "tasks.rkt" "../implementers.rkt"
          (only-in "../../agent-bench/run-agent.rkt" run-item in-parallel audit current-resume? read-json-file write-json-file))
 
-(provide target meets? same-expectation? asks-of author-prompt checker-prompt after-dropped)
+(provide target meets? same-expectation? asks-of author-prompt checker-prompt after-dropped
+         ;; what experiment J (given.rkt) shares: a service started and sent a scenario, the
+         ;; processes it leaves stopped, and the report's formats
+         run-scenario kill-under! outside-requests percent points thousands two padded)
 
 ;; ---- a request -----------------------------------------------------------------------------------
 ;; encoded : string -> string   every byte but letters, digits and - . _ ~ as %XX (what try.py's
