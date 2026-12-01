@@ -1714,7 +1714,7 @@ holds each item; no SUSHI arm.
 The author (`opus`) wrote the four use cases in nine to eleven minutes each: physio 197, 223
 and 217 records for its three versions, donation 210, 235, 230, pharmacy 230, 257, 270, dental
 213, 240, 255. The second agent (`sonnet`), given the briefs and the records without their
-verdicts, decided every one of the 2,777 records as the author had: none is dropped (N: 11).
+verdicts, decided every one of the 2,777 records as the author had: none is dropped (N: 15).
 
 HL7's validator against the bare type refuses none of physio's, donation's or pharmacy's
 records, none of dental's first version, and 83 and 99 of dental's second and third: every
