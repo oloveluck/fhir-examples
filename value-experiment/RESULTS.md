@@ -2443,3 +2443,47 @@ was the checker's silence about HL7's validator, each time somewhere new; the li
 places is longer after each run, and nothing here shows it is complete. Measured on the
 material the changes were read from: a claim about the toolkit as it now is needs use cases
 nobody has seen, again.
+
+## N-small. The guides written by a smaller model (2026-12-01)
+
+The protocol's entry of that name, stated before the run: N2's four use cases, both arms, the
+prompts to the byte, four lineages an arm, `haiku`. A pilot on material the toolkit had been
+fitted to. `results/2026-12-01-new-guide-small/` (`report.txt`, `causes.txt`, `run.json`).
+
+| | L: FSH with this toolkit | G: FHIR JSON with HL7's validator |
+|---|---|---|
+| held-out records right (8,288 an arm) | 99.8% | 100.0% |
+| L − G | −0.2 points (−0.5 to −0.0; permutation p 0.056) | |
+| guides right on every record | 38 of 48 | 47 of 48 |
+| a session | 1,549k input tokens, 38 turns, 341 s | 1,430k, 42 turns, 304 s |
+| input tokens, L's of G's | 1.08 (0.93 to 1.25) | |
+
+**The prediction was wrong, both halves.** I wrote that the smaller model would be right on 85 to
+96% of records when it writes StructureDefinitions as JSON by hand and that Shorthand would be
+ahead by two to six points. It is right on 8,287 of 8,288 as JSON. It gets there by trying: a
+`haiku` session makes about forty calls of the model and re-reads 1.4 to 1.5 million tokens,
+where a `sonnet` session of N2 made thirteen and read a quarter of a million. With a checker in
+the loop that gives a verdict on every record, the smaller model pays in calls, not in
+errors, and it pays the same on either route.
+
+**The toolkit route's nineteen wrong verdicts are one thing**, the same as in N2's rerun: codes
+of the wrong code system in dental's guides, which HL7's validator run offline passes
+(`causes.txt`: this toolkit's validator refuses seventeen of the nineteen). All nineteen are
+records that should be refused; no conforming record is refused under either route.
+
+**What it says.** There is nothing here to confirm: for writing a guide that a validator will
+judge, with that validator (or one that agrees with it) at hand, neither the route nor the
+model separates the arms on being right, and the cost is level within each model. That makes
+five comparisons of the route as a way to WRITE a guide or data (M, D, B and C, N2, this) and
+no win. The programme's wins are elsewhere: the executable specification against prose (S,
+S2). The next experiment asks a different question — not how a guide is written but what it
+is for (the protocol's entry I: an application developed from its guide).
+
+**Found beside it**, reading N2's kept guides with both validators (exploratory; the fix and
+its test are in the fhir repository): a JSON lineage's profile named a choice element by its
+type (`Observation.component.valueCodeableConcept`, with `.coding` and `.coding.system` below
+it). HL7's validator reads that as a type slice under a closed slicing; this toolkit's
+snapshot generation read it as a new element holding only the children named, and its
+validator then refused conforming records for a `display` in that coding. Fixed
+(`fhir/sd/snapshot.rkt` `typed-choices`); under the fix that lineage's three stages are judged
+as the brief says by this validator.

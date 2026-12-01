@@ -1,0 +1,12 @@
+L: 19 wrong verdicts
+  19     passed though it does not conform  [this toolkit's validator: right on 17, wrong on 2]
+      in dental-1, dental-2, dental-3, dental-4
+           9     dental: BNb: a score must be coded in the bpe-score code system
+           6     dental: EN: the examination type must be coded in the exam-type code system
+           2     dental: PN: the treatment must be coded in the treatment-type code system
+           1     dental: BNa: a component's code holds exactly one coding
+           1     dental: EN: a reason for attendance must carry text
+G: 1 wrong verdicts
+  1      passed though it does not conform
+      in dental-4
+           1     dental: BNc: at most one furcation flag per sextant
