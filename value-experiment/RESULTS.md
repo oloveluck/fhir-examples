@@ -2382,3 +2382,64 @@ the FSH guide, that `only Reference(X)` is not held by the judge and what is.
 Limits, as N: four use cases by one author and one model; the brief fixes which element holds
 each item; dental's later versions lost 182 records to a currency the judge cannot look up;
 no SUSHI arm.
+
+### N2, after the fact: the toolkit changed again, and the same use cases run again
+
+What N2 found was acted on (protocol entry "N2 after its run"): the validator reads
+`minValue[x]`/`maxValue[x]`, a choice's slice by type in its ordinary walk, and an
+extension's `context`; the FSH compiler writes what SUSHI writes for a rule below a typed
+choice; `raco fsh check` warns of a maximum above the base's and of a `code` bound to a value
+set over a code system nothing defines; the FSH guide says those, and that `only
+Reference(X)` is not held against a record, and that a required element needs its
+cardinality. Three measurements on N2's own material, so none of them a confirmation:
+
+**(a) The two validators on the same compiled guides.** The same verdict on 8,192 of 8,288
+records of L's forty-eight stages (N2: 8,179). The 13 records this validator wrongly passed
+are refused; nothing new is refused. What is left is 75 (the value set over an undefined
+code system, which this validator rightly passes and HL7's cannot decide) and 21 (codes of
+the wrong system, which HL7's validator offline passes).
+
+**(b) The same FSH, compiled again.** Judged again by HL7's validator, N2's L guides are
+right on 8,062 records where they were on 8,059, and the validator faults the guide's own
+resources in 9 stages where it was 12: the typed choice's children are now placed. Scoring
+this found that `raco fsh <dir>` wrote no file at all for a guide with only warnings, which
+is fixed.
+
+**(c) The sixteen L lineages run again** (48 sessions, none flagged; `results/2026-12-01-new-guide-n2-rerun/`),
+beside N2's G arm as it was run:
+
+| | L as run in N2 | L run again | G |
+|---|---|---|---|
+| held-out records right | 97.2% | 95.2% | 99.6% |
+| records that conform | 98.5% | 92.7% | 99.9% |
+| records that do not | 95.3% | 99.2% | 99.1% |
+| physio, donation, pharmacy, dental | 98.9%, 97.6%, 94.8%, 98.3% | 100%, 100%, 84.9%, 98.3% | 100%, 100%, 99.8%, 98.1% |
+| guides right on every held-out record | 8 of 48 | 33 of 48 | 35 of 48 |
+| guides whose own resources HL7's validator passes | 36 of 48 | 45 of 48 | 47 of 48 |
+| a session | 306k input tokens, 108 s | 299k, 107 s | 266k, 104 s |
+
+L − G = −4.3 points (95% interval −13.2 to +0.3; permutation p = 0.84): no difference shown,
+and a worse point estimate than N2's. Both are one lineage. Fifteen of the sixteen L lineages
+are right on every record their use case can decide (physio and donation in all four,
+pharmacy in three) or miss only the 7 wrong-system codes a dental lineage's guide cannot
+make HL7's validator refuse offline — 28 records in all, each of which this toolkit's
+validator refuses. The sixteenth, a pharmacy lineage, lost 366 of its 605 records: it wrote
+a time's form as `matches('…(\.[0-9]+)?…')`. By the FHIRPath specification a backslash that
+begins no escape is dropped, and so it is here; HL7's engine refuses the expression
+("Unknown FHIRPath character escape \."), and its validator then fails that constraint for
+every record. This toolkit said nothing — the cause N named, once more, in a place nobody
+had looked. It is now a note at the rule (fhirpath 12b10c1, fsh 4687a3e), made after this
+run and not in it.
+
+Every cause of N2 is gone from the rerun: no reference to the wrong kind of resource passed
+(every L lineage wrote the invariant the guide now gives), no missing patient, no range
+written as a cardinality, no value set over an undefined code system. On records that should
+be refused L is level with G (99.2% and 99.1%).
+
+What this says, and does not. On this material the toolkit's route can now be as right as
+the general one — in fifteen lineages of sixteen it is — and one unsaid departure of the
+reference still costs a whole guide. That is three runs (N, N2, this) in which the damage
+was the checker's silence about HL7's validator, each time somewhere new; the list of such
+places is longer after each run, and nothing here shows it is complete. Measured on the
+material the changes were read from: a claim about the toolkit as it now is needs use cases
+nobody has seen, again.

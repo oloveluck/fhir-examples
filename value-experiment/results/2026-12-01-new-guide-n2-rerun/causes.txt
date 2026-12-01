@@ -1,0 +1,17 @@
+L: 394 wrong verdicts
+  366    refused though it conforms: Problem processing expression '…'^[N-N]{N}-[N-N]{N}-[N-N]{N}T[N-N]{N}:[N-N]{N}:[N-N]{N}(…)?(…)$'…' in profile   [this toolkit's validator: right on 366, wrong on 0]
+      in pharmacy-1
+  28     passed though it does not conform  [this toolkit's validator: right on 28, wrong on 0]
+      in dental-1, dental-2, dental-3, dental-4
+           12    dental: EN: the examination type must be coded in the exam-type code system
+           12    dental: BNb: a score must be coded in the bpe-score code system
+           4     dental: PN: the treatment must be coded in the treatment-type code system
+G: 36 wrong verdicts
+  29     passed though it does not conform
+      in pharmacy-4, dental-1, dental-2, dental-3, dental-4
+           12    dental: EN: the examination type must be coded in the exam-type code system
+           9     dental: BNb: a score must be coded in the bpe-score code system
+           4     pharmacy: the assessment method (method) is missing
+           4     dental: PN: the treatment must be coded in the treatment-type code system
+  7      refused though it conforms: Constraint failed: bx-N: '…'
+      in dental-2

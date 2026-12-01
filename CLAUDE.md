@@ -609,7 +609,16 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   `minValue[x]`/`maxValue[x]` nor an extension's `context`. HL7's validator refuses a `Money`
   offline (it cannot look a currency up): 182 dental records left out. A `report` over 8,288
   records an arm takes over ten minutes: start it detached (`setsid nohup`), a tool call's
-  limit kills it. Lessons: (1) every gate of the validator was a PUBLISHED guide
+  limit kills it. **After the fact** (protocol "N2 after its run"; RESULTS.md "N2, after the
+  fact"; `results/2026-12-01-new-guide-n2-rerun/`): the validator and the compiler changed
+  (ranges, slices by type, extension context; a typed choice's children as SUSHI writes them;
+  two warnings; `raco fsh <dir>` writes its files when there are only warnings), the validators
+  the same on 8,192 of 8,288, and the L lineages run again: 95.2% against G's 99.6% (−4.3,
+  −13.2 to +0.3) — fifteen lineages of sixteen right on every record but 28 wrong-system codes
+  HL7's validator offline passes, and one that lost 366 records to `\.` in a regular
+  expression, which the FHIRPath specification reads as `.` and HL7's engine refuses (now a
+  note of fhirpath/reference-notes). Each run so far found the checker silent about HL7's
+  validator somewhere new. Lessons: (1) every gate of the validator was a PUBLISHED guide
   with its examples, which measures refusing wrongly and says nothing of passing wrongly on
   rules nobody has debugged; (2) read a cause with the reference's own engine before naming it;
   (3) a wait loop on `pgrep -f "raco test -p X"` never matches (the process is `raco/main.rkt
