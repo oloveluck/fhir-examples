@@ -1726,3 +1726,24 @@ the third version's turning on its change, and no implementer is shown a record 
 though the brief asks for one. That is a loss of material, said here before the runs; the
 rule is not changed for it. Held out in all: 2,072 records a lineage's three stages
 (physio 508, donation 540, pharmacy 605, dental 419).
+
+### 2026-12-01, N2 after its run: what was changed, and what is measured after the fact
+
+N2 is reported as run (RESULTS.md "N2"). Its causes were then acted on, in the toolkit and
+not in the experiment: the validator reads `minValue[x]`/`maxValue[x]`, a choice's slice by
+type outside a named slice, and an extension's `context` (fhir c2e59a2); the FSH compiler
+writes the choice's slicing and the typed slice for a rule below a typed choice, as SUSHI
+does, and `raco fsh check` warns of a maximum above the base's and of a `code` bound to a
+value set over a code system nothing defines; the FSH guide says those and three things it
+did not (fsh 670a7d6). Three measurements follow, each on N2's material and so AFTER THE
+FACT — none confirms anything about another use case:
+
+(a) the two validators on N2's sixteen L lineages' guides as HL7's validator judged them
+    (the same compiled guides, the same records): how many verdicts are now the same, where
+    it was 8,179 of 8,288;
+(b) the same FSH, compiled again by the changed compiler and judged again by HL7's validator
+    (`score`): what the compiler's change alone does to L's result, no agent run;
+(c) the sixteen L lineages run again with the toolkit as changed (48 sessions, `sonnet`, the
+    prompt unchanged; `FSH.md` is the changed guide), scored as N2, beside N2's G arm as it
+    was run. Reported as N's rerun was: the difference, the causes, and that it is measured on
+    the material the changes were read from.
