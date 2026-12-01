@@ -31,7 +31,7 @@ for record in records:
         said = i.get("diagnostics") or i.get("details", {}).get("text", "")
         return f"{where}: {said}" if where else said
     errors = [i for i in issues if i.get("severity") in ("error", "fatal")]
-    notes = [i for i in issues if i.get("severity") == "warning" and "profile" in text(i).lower()]
+    notes = [i for i in issues if i.get("severity") == "warning"]
     print(f"{record}: {'INVALID' if errors else 'valid'}")
     for i in errors:
         print(f"   error: {text(i)[:400]}")

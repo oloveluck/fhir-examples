@@ -1604,3 +1604,59 @@ because of them — no prompt, no script, no part of the toolkit — and they co
 the thirty-two lineages. One change to the scorer before them, not to what is scored: this
 toolkit's validator's verdicts on L's guides (the secondary reading) are asked in one process
 a guide.
+
+### 2026-11-30, N after its run: what was changed in the toolkit, and what is measured next (before any of it is run)
+
+N came out against the toolkit's route: L 86.9%, G 99.1% of held-out records right (−12.2
+points, −18.8 to −6.4). RESULTS.md has it as measured, with the causes read record by record.
+This entry states what was done about them and what is run next. All of it is AFTER THE FACT:
+the changes were made with N's sixteen L guides and their held-out records open, so nothing
+measured on those guides or those use cases confirms anything. It is reported apart, as D's
+two fixes were.
+
+**What was changed** (fhir, fhirpath, fsh; each with a test; every gate of the family where
+it was — the published guides' examples clean, the validator differential, the R5 core's
+invariants, the HL7-verdict sets):
+
+1. *The validator* (`fhir-validation/conformance/validate.rkt`). A constraint whose
+   expression answers nothing is not met (it was met); a guide's own constraint that fails
+   while it is evaluated is not met, one this engine cannot evaluate at all is a warning that
+   says it was not checked; a constraint is read leniently, as HL7's validator reads it (a
+   choice element by its JSON name). A constraint of the core specification is held as it
+   was. What a slice says below its direct children is held (cardinality, fixed and pattern
+   values, bindings), and a constraint on an element of a slice is evaluated on the slice's
+   entries (neither was). A slicing whose slice gives its value beside the discriminator
+   (below it, or above it) is an error of every record with an entry, as HL7's validator has
+   it; a closed slicing holds no entry outside its slices (it was not checked).
+2. *What an author is told when the guide is checked* (`raco fsh check`): an Invariant whose
+   expression is no FHIRPath; one that HL7's engine is measured to read otherwise than the
+   specification (`fhirpath/reference-notes.rkt`: `toDate()`, a negative number before
+   `and`/`or`); a slice whose value is given beside its discriminator.
+
+Not changed, and named: a value set made by a filter bound to a `code` (HL7's validator
+cannot decide it offline; this toolkit expands it and passes the record). One L lineage in
+sixteen wrote one.
+
+**What is measured next, and how it will be read.**
+
+(a) *The two validators on the same guides.* This toolkit's validator's verdicts on N's
+sixteen L guides and their 9,384 held-out records, against HL7's kept verdicts (before: the
+same on 8,119, valid here and not there on 1,244). The guides are the ones the fixes were
+read from, and the number was watched while they were made: a development number. As of the
+toolkit's commits (fhir 550d661, fhirpath eec72dc, fsh 286b1fd): the same on 8,878. What is
+left is listed by cause in RESULTS.md.
+
+(b) *The L lineages run again.* The same four use cases, the same briefs, changes, samples
+and held-out records, the same prompt to the byte, the same model, sixteen lineages of three
+sessions, each new from an empty guide. Two things differ from N's L arm, both the route's:
+the toolkit as changed, and `./try` printing every warning of the validator (it printed
+errors and the warnings that name a profile). Scored as N was, by HL7's validator. Compared
+with N's G arm as kept (it is not run again: nothing of it changed) by the same analysis.
+Prediction: L within three points of G; what remains is the filter-made value set if a
+lineage writes one, and requirements a guide does not state.
+
+What (b) can say: whether, on these four use cases, the toolkit's route with its checker
+brought nearer the judge writes guides as good as the general route's. What it cannot: that
+the toolkit now predicts HL7's validator on a guide of another use case. That needs use
+cases nobody has seen (new areas by the author agent, both arms run): N2, not run here
+unless (b) gives reason to.

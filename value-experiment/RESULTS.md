@@ -2131,46 +2131,61 @@ prediction (level when built, L cheaper) was wrong.
 
 `causes.txt`. Of L's 1,228 wrong verdicts, 1,061 are records that meet the brief and that
 HL7's validator refuses under L's guide — and on every one of them this toolkit's validator
-says valid. The agent ran `./try`, saw its sample pass, and stopped. On L's guides the two
-validators give the same verdict on 8,119 of 9,384 held-out records (86.5%); this toolkit's
-says valid where HL7's does not on 1,244. On published guides (US Core's examples changed in
+said valid. The agent ran `./try`, saw its sample pass, and stopped. On L's guides the two
+validators gave the same verdict on 8,119 of 9,384 held-out records (86.5%); this toolkit's
+said valid where HL7's does not on 1,244. On published guides (US Core's examples changed in
 one way) the same two validators agree on 99.9%. A guide nobody has published is where they
-part, and they part in four ways, each in a few lineages:
+part. Each cause was then read, with HL7's own FHIRPath engine asked the expression where
+one was in doubt (`reference/FhirPathReference.java`); they are of two kinds.
 
-- **An invariant that gives no answer** (341 records, 6 lineages: `value.value >= -0.3 and
-  value.value <= 1.0` where there is no value; `x.contains('compression') implies …` where
-  there is no x). FHIRPath answers empty; HL7's validator counts empty as not met; this
-  toolkit's counts only a plain false. All four screening lineages of L wrote that range
-  rule the same way; three of G's four wrote `value.exists() implies …`, because their
-  checker refused the first form.
-- **An invariant that cannot be evaluated** (369 records, 3 lineages: a string compared with
-  a number; `matches()` asked of a date, which HL7's engine answers false; `toDate()`, which
-  HL7's engine does not have). HL7's validator reports the constraint as failed; this
-  toolkit's leaves what it cannot decide.
-- **A slice told by a value below its discriminator** (246 records, 2 lineages): the slicing
-  is by `code` and the slice fixes `code.coding.system` and `code.coding.code`. HL7's
-  validator says the slicing cannot be evaluated and refuses every record; this toolkit's
-  matched the entries by what the slice does fix.
-- **A value set made by a filter, bound to a `code` element** (242 records, 1 lineage):
-  without a terminology server HL7's validator cannot say which system the bare code is of.
+**This toolkit's validator forgave, or never looked** (590 records, 5 lineages):
 
-The other 152 are records that should be refused and are not: a requirement the guide does
-not state. G's guides have 38 of those.
+- *A slice whose value is given beside its discriminator* (246 records, 2 lineages):
+  `component` sliced by `code`, the slice fixing `code.coding.code` — or, in another
+  lineage, sliced by `code.coding.code` with the value on `code`. HL7's validator says the
+  slicing cannot be evaluated and refuses every record. This toolkit's matched the entries by
+  what the slice does fix, or decided nothing.
+- *A constraint on an element of a slice* (288 records, 2 lineages:
+  `component[length].valueQuantity.value obeys …`). This toolkit's validator did not evaluate
+  constraints inside slices at all (nor hold anything below a slice's direct children). HL7's
+  did, and they failed: one wrote `value > 0` where the focus is the number itself (HL7's
+  engine reads a primitive's `value` as text and cannot compare it), one asked `matches()` of
+  a date (HL7's answers nothing).
+- *A constraint that gives no answer* (56 records, 1 lineage: `x.contains('compression')
+  implies …` where x holds several codes). FHIRPath answers nothing, or an error; HL7's
+  validator counts either as not met; this toolkit's counted only a plain false.
+
+**HL7's validator departs from the specification, or cannot decide offline** (471 records,
+5 lineages) — the guide is right as written, this toolkit's validator was right to pass the
+record, and the judge still refuses it:
+
+- *A negative number before `and`* (148 records: all four screening lineages wrote
+  `value.value >= -0.3 and value.value <= 1.0`). HL7's engine answers false for −0.1, and
+  raises for `-1 < 1 and true`; `(x >= -0.3) and y` is read rightly. One of G's four
+  screening lineages wrote the same rule and lost the same 37 records; the other three had
+  their checker refuse it and wrote brackets or `$this`.
+- *`toDate()`* (81 records, 1 lineage): HL7's engine does not have the function.
+- *A value set made by a filter, bound to a `code`* (242 records, 1 lineage): without a
+  terminology server HL7's validator cannot say which system the bare code is of.
+
+The other 167 are records that should be refused and are not (a requirement the guide does
+not state: 152; G's guides have 38 of those) or a cardinality counted otherwise (15).
 
 ### What N says
 
 For the use case the owner names, on this evidence, the toolkit's route is the worse one:
 the same agent writes a better guide as plain JSON with the reference validator than as FSH
 with this toolkit. Nothing in it is about FSH as a language (the compiled definitions are
-what the agent meant them to be, and HL7's validator loads them); it is that a route is only
-as good as its checker's agreement with the judge everyone else uses, and this checker's
-policy — report only what is certainly wrong — is the wrong policy for someone writing new
-rules. That policy was chosen so that published guides' examples are never refused wrongly,
-and every gate of the toolkit measures that direction. N measures the other one.
+what the agent meant them to be, and HL7's validator loads them). It is that a route is only
+as good as its checker's agreement with the judge everyone else uses. Half of the gap is this
+validator's policy — report only what is certainly wrong — which was chosen so that published
+guides' examples are never refused wrongly, and which every gate of the toolkit measured.
+The other half is the judge's own behaviour, which a checker for authors has to know too: a
+guide that is right by the specification and refused by HL7's validator is, for whoever
+publishes it, wrong.
 
-The four causes are the toolkit's to close (three in the validator, and what `raco fsh
-check` says when a guide is written); what closing them changes is reported apart, below,
-as after the fact.
+What was changed in the toolkit for it, and what that changes, is reported apart below
+("N, after the fact").
 
 Limits: four use cases by one author and one model; the brief fixes which element holds each
 item, so the modelling itself is not measured; no third arm (SUSHI with HL7's validator)
