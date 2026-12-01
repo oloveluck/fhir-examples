@@ -1,0 +1,41 @@
+L: 229 wrong verdicts
+  154    passed though it does not conform  [this toolkit's validator: right on 21, wrong on 133]
+      in physio-1, physio-2, physio-3, physio-4, donation-1, donation-2, donation-3, donation-4, pharmacy-3, pharmacy-4, dental-1, dental-2, dental-3, dental-4
+           24    donation: subject must reference a Patient.
+           12    donation: performer.actor must reference a Practitioner.
+           12    donation: reasonReference must reference an Observation.
+           12    dental: BNb: a score must be coded in the bpe-score code system
+           8     physio: Patient (subject) is required
+           8     pharmacy: subject refers to a Group, not a Patient
+           6     pharmacy: implicated refers to an Observation, not a medicine
+           6     pharmacy: performer.actor refers to an Organization, not a Practitioner
+           6     pharmacy: partOf refers to a MedicationStatement, not a Procedure
+           6     dental: BN: the patient (subject) is required
+           6     dental: EN: the examination type must be coded in the exam-type code system
+           4     physio: requester must reference a Practitioner
+           4     physio: subject must reference a Patient
+           4     pharmacy: performer refers to an Organization, not a Practitioner
+           4     pharmacy: found-in-review refers to an Encounter, not a Procedure
+           4     pharmacy: author refers to a Device, not a Practitioner
+           3     physio: performer must reference a Practitioner
+           3     donation: Hemoglobin is given in g/dL (UCUM g/dL).
+           3     pharmacy: rule N: missed-doses is N, above N
+           3     pharmacy: rule N: confidence is N, below N
+           3     pharmacy: the missed-doses component has no value
+           3     dental: PN: the treatment must be coded in the treatment-type code system
+           2     physio: partOf must reference a Procedure
+           2     physio: performer.actor must reference a Practitioner
+           2     pharmacy: rule N: confidence is N, above N
+           2     pharmacy: rule N: missed-doses is -N, below N
+           2     dental: BNc: the furcation flag is carried on a component, not on the Observation
+  75     refused though it conforms: The System URI could not be determined for the code '…' in the ValueSet '…': a definition for the CodeSystem '  [this toolkit's validator: right on 75, wrong on 0]
+      in pharmacy-3
+G: 36 wrong verdicts
+  29     passed though it does not conform
+      in pharmacy-4, dental-1, dental-2, dental-3, dental-4
+           12    dental: EN: the examination type must be coded in the exam-type code system
+           9     dental: BNb: a score must be coded in the bpe-score code system
+           4     pharmacy: the assessment method (method) is missing
+           4     dental: PN: the treatment must be coded in the treatment-type code system
+  7      refused though it conforms: Constraint failed: bx-N: '…'
+      in dental-2

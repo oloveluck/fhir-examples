@@ -2278,3 +2278,107 @@ second is as it was.
 Limits: four use cases by one author and one model; the brief fixes which element holds each
 item, so the modelling itself is not measured; no third arm (SUSHI with HL7's validator)
 tells the language from the toolkit, though the causes above do: none is the language's.
+
+## N2. The same, on use cases nobody has seen (2026-12-01)
+
+N's rerun was measured on the use cases the toolkit's changes were read from. N2 is the
+confirmation it lacked (protocol entries "N2" and "N2: the material as made", both committed
+before any implementer ran): four new use cases by the same author prompt — a physiotherapy
+clinic's sessions and exercise prescriptions, a blood donation service's screening and
+donations, a community pharmacy's medication reviews, a dental practice's examinations and
+treatment plans — and both arms run, with the toolkit fixed at fhir 804ee14, fhirpath eec72dc
+and fsh 286b1fd before the author started. The second agent decided all 2,777 records as the
+author had. HL7's validator against the bare type refuses 182 dental records, each for a fee
+whose currency it cannot look up offline; they are left out for both arms. 2,072 held-out
+records a lineage, 8,288 an arm; 96 sessions, `sonnet`, none flagged.
+`results/2026-12-01-new-guide-n2/report.txt`:
+
+| | L, FSH with the toolkit | G, JSON with HL7's validator |
+|---|---|---|
+| held-out records right | 97.2% (8,059) | 99.6% (8,252) |
+| when built (v1) | 97.1% | 99.6% |
+| after the first change (v2) | 97.3% | 99.6% |
+| after the second (v3) | 97.3% | 99.6% |
+| records that conform | 98.5% | 99.9% |
+| records that do not | 95.3% | 99.1% |
+| physio, donation, pharmacy, dental | 98.9%, 97.6%, 94.8%, 98.3% | 100%, 100%, 99.8%, 98.1% |
+| a use case's four lineages give the same verdict | 82% to 99% of records | 98% to 100% |
+| guides right on every held-out record | 8 of 48 | 35 of 48 |
+| guides whose own resources HL7's validator passes | 36 of 48 | 47 of 48 |
+| a session | 306k input tokens, 108 s | 266k input tokens, 104 s |
+
+L − G = **−2.3 points** (95% interval −4.8 to −0.6; permutation p = 0.0005), the same at every
+stage; −1.4 (−4.5 to +0.4) on records that conform and −3.8 (−6.0 to −1.8) on records that do
+not; −0.3 (−4.2 to +3.4) on the records a change decides. Input tokens 1.15 of G's (0.94 to
+1.4), seconds 1.03. By the protocol's bar the general route is right more often, by less than
+five points.
+
+Against the prediction, stated before the run: L within three points of G and not ahead —
+yes at the point estimate, and the interval reaches −4.8; L behind on records that should be
+refused for where a reference points — yes, it is the largest cause; the two validators the
+same on 97% or more of L's records — 98.7% (8,179 of 8,288; N as first run: 86.5%); tokens
+level — yes, within the interval; L in less time — no, the same time.
+
+### The causes (`causes.txt`)
+
+L's 229 wrong verdicts:
+
+- **101, a reference to the wrong kind of resource** passed (`Group/…` where the brief wants a
+  Patient). The FSH lineages wrote `only Reference(Patient)`, which HL7's validator given a
+  record alone does not hold and this toolkit's does not either, by decision (HL7's own test
+  suite holds such a record valid). Some L lineages added an invariant on the reference's
+  text, as G's all did; the toolkit's guide does not tell an author to.
+- **75, in one pharmacy lineage: every record with a severity refused.** Its value set lists
+  three codes of `http://hl7.org/fhir/DetectedIssue-severity`, a code system url nothing
+  defines, and is bound to an element of type `code`. HL7's validator cannot work out the
+  system of a bare code from a code system it does not have, and refuses each. This toolkit's
+  validator passes them and its check said nothing: the one cause in N2 of N's kind — the
+  route's checker telling its author a guide is fine that the judge will not accept.
+- **21, a code of the wrong code system under a required binding** passed (dental). HL7's
+  validator offline passes these (G has 25 of them); this toolkit's validator refuses them,
+  so here L's agents were told and the judge disagreed.
+- **14, a record with no patient** passed: seven of eight physio and dental lineages wrote
+  `* subject only Reference(Patient)` on a profile of Observation and no `1..1`. `subject` is
+  required in Procedure and ServiceRequest and optional in Observation; FSH states what
+  changes, so its author has to know the base. No G lineage missed it: writing an element in
+  JSON means writing its `min`.
+- **13, one pharmacy lineage's ranges**: `* component[missedDoses].valueInteger 0..28`, a
+  cardinality where a range was meant. HL7's validator faults the guide ("derived max (28)
+  cannot be greater than the base max (1)"); `raco fsh check` compiled it without a word.
+- 5 others (a unit, an extension on the wrong element).
+
+G's 36: 25 wrong-system codes passed, 4 a missing element in one lineage, 7 conforming records
+refused by one lineage's invariant.
+
+On L's guides the two validators differ on 109 records. 75 are the value set above and 21
+the wrong-system codes. The other 13 are records this toolkit's validator passes and HL7's
+rightly refuses, for two things it does not check at all: an element's `minValue[x]` and
+`maxValue[x]` (9: `* value[x] ^maxValueInteger = 24`), and where an extension may be used,
+its `context` (4). Neither cost L a record here — the judge is HL7's — and both are defects.
+And of the twelve L stages whose own resources HL7's validator faults, `raco fsh check`
+passed every one: the cardinality above, an Invariant given the id of one of FHIR's own
+constraints (`ref-1`, `obs-3`, `dis-1`: "the constraint key already exists … with a
+different expression"), the value set's undefined system, and a type slice's children inside
+a slice that the validator cannot match in its snapshot.
+
+### What N2 says
+
+The changes made after N carry to use cases they were not read from: the FSH route went from
+one record in eight wrong (N) to one in thirty-six, and its checker now predicts the judge on
+98.7% of records. That is the claim N's rerun could not make.
+
+It is still not level. For writing a new guide the general route is right more often by 2.3
+points, at the same cost, and twice in N2 the cause was again this toolkit's check passing
+what HL7's validator does not (the value set; the cardinality), with two more gaps found in
+its validator. Two of L's causes are not the checker's: the reference idiom, and FSH's
+saying only what changes. Nothing measured here is an advantage of the language route.
+
+What follows for the toolkit, each to be done and gated after this write-up, as after the
+fact: `minValue[x]`/`maxValue[x]` and an extension's `context` in the validator; in `raco fsh
+check`, a value set bound to a `code` that takes codes from a system nothing defines, an
+Invariant named like one of FHIR's own, a cardinality above the base's inside a slice; in
+the FSH guide, that `only Reference(X)` is not held by the judge and what is.
+
+Limits, as N: four use cases by one author and one model; the brief fixes which element holds
+each item; dental's later versions lost 182 records to a currency the judge cannot look up;
+no SUSHI arm.

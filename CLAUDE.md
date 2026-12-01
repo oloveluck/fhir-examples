@@ -595,8 +595,21 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   99.1% (−1.1, −1.9 to −0.2), 20 conforming records refused where it was 1,061. What is left:
   132 records that should be refused for where a reference points (`only Reference(Patient)`,
   which HL7's validator given a record alone does not hold; G's agents wrote an invariant on the
-  reference's text). Not run: N2, the same with use cases nobody has seen, which is what a claim
-  about the changed toolkit needs. Lessons: (1) every gate of the validator was a PUBLISHED guide
+  reference's text). **N2** (2026-12-01; the protocol's "N2" and "N2: the material as made";
+  RESULTS.md "N2"; `results/2026-12-01-new-guide-n2/`): the same on four use cases nobody had
+  seen (`physio`, `donation`, `pharmacy`, `dental` in `tasks.rkt`'s `areas`), both arms, the
+  toolkit fixed before the author started: L 97.2%, G 99.6% (−2.3 points, −4.8 to −0.6), the
+  two validators the same on 98.7% of L's records, tokens and time level. The changes after N
+  carry; the route is still behind. L's 229 wrong: 101 a reference to the wrong kind of
+  resource, 75 one lineage's value set of codes from a code system nothing defines bound to a
+  `code` (HL7's validator refuses every such code; this toolkit's check said nothing), 21
+  wrong-system codes HL7's validator offline passes, 14 `subject only Reference(Patient)`
+  without `1..1` on an Observation (FSH says what changes: its author must know the base), 13 a
+  range written as a cardinality. Found beside: this validator checks neither
+  `minValue[x]`/`maxValue[x]` nor an extension's `context`. HL7's validator refuses a `Money`
+  offline (it cannot look a currency up): 182 dental records left out. A `report` over 8,288
+  records an arm takes over ten minutes: start it detached (`setsid nohup`), a tool call's
+  limit kills it. Lessons: (1) every gate of the validator was a PUBLISHED guide
   with its examples, which measures refusing wrongly and says nothing of passing wrongly on
   rules nobody has debugged; (2) read a cause with the reference's own engine before naming it;
   (3) a wait loop on `pgrep -f "raco test -p X"` never matches (the process is `raco/main.rkt
