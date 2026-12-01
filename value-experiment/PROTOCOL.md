@@ -1747,3 +1747,12 @@ FACT — none confirms anything about another use case:
     prompt unchanged; `FSH.md` is the changed guide), scored as N2, beside N2's G arm as it
     was run. Reported as N's rerun was: the difference, the causes, and that it is measured on
     the material the changes were read from.
+
+(a) and (b) as measured, and one more change before (c). (a): the same verdict on 8,192 of
+8,288 (the 13 records this validator wrongly passed are refused; nothing new is refused).
+(b): 8,062 of 8,288 right where N2's L had 8,059, and 9 of the 48 stages' own resources
+faulted by HL7's validator where it was 12. Scoring (b) found that `raco fsh <dir>` wrote no
+file for a guide with only warnings (the lineage the new warnings flag was "not compiled");
+that is fixed (fsh 231b84c), and it changes what an L agent meets: `./try` now gives verdicts
+while warnings remain, where in N and N2 it gave none until they were gone. (c) is run with
+fhir c2e59a2, fhirpath eec72dc, fsh 231b84c.
