@@ -4,6 +4,8 @@
 ;;; (given-guide.rkt: AU Core 2.0.0) must be enforced by a service — `PUT /Type/id` accepted
 ;;; exactly when the resource is valid against the profile it claims — and the service is
 ;;;   L    this toolkit's generated server over the package as published (no session);
+;;;   P    a Python validator off the shelf, pyfhircheck, around the same package (no session;
+;;;        PYFHIRCHECK names the folder it is installed in — `pip install --target`);
 ;;;   G0   built by hand in Python from the published definitions;
 ;;;   G1   G0 with HL7's validator's verdicts on the sample records (`./check`);
 ;;;   G2   G0 with the Python libraries there are (fhir.resources, fhirpathpy).
@@ -31,11 +33,13 @@
 
 (define-runtime-path try-script "try-given.py")
 (define-runtime-path check-script "check-given.py")
+(define-runtime-path pyfhircheck-serve "serve-pyfhircheck.py")
 
-;; An Arm is 'L | 'G0 | 'G1 | 'G2.
-(define arms '(L G0 G1 G2))
+;; An Arm is 'L | 'P | 'G0 | 'G1 | 'G2. L and P need no session: a server made of the package.
+(define arms '(L P G0 G1 G2))
+(define ready-made '(L P))
 (define arm-words
-  '((L . "the toolkit's generated server") (G0 . "Python by hand") (G1 . "Python by hand, with HL7's validator to check against")
+  '((L . "the toolkit's generated server") (P . "pyfhircheck 0.2.0 (PyPI), no session") (G0 . "Python by hand") (G1 . "Python by hand, with HL7's validator to check against")
     (G2 . "Python by hand, with fhir.resources and fhirpathpy")))
 
 (define (validator-jar)
@@ -168,6 +172,15 @@
   (format "#!/bin/sh\n# ./serve PORT : this toolkit's server, generated from the guide's package as published\nexport FHIR_PACKAGE_PATH=~a\nexec raco fhir-server serve-ig ~a --port \"$1\" --no-examples\n"
           (path->string (path->complete-path packages-directory)) (path->string (path->complete-path guide-file))))
 
+;; python-validator-serve : -> string   arm P's ./serve: serve-pyfhircheck.py over the library's
+;; folder and the guide's packages with FHIR R4's core
+(define (python-validator-serve)
+  (define library (or (getenv "PYFHIRCHECK") (raise-user-error 'given "set PYFHIRCHECK to the folder pyfhircheck is installed in")))
+  (for/fold ([text (file->string pyfhircheck-serve)])
+            ([swap (in-list (list (cons "@LIBRARY@" (path->string (path->complete-path library)))
+                                  (cons "@PACKAGES@" (jsexpr->string (map (lambda (p) (path->string (path->complete-path p))) (package-set guide-file))))))])
+    (string-replace text (car swap) (cdr swap))))
+
 ;; change-kind-of : string -> string   "example" for a published example, else the kind of its one change
 (define (change-kind-of name) (let ([m (regexp-match #rx"~([a-z]+)-[0-9]+$" name)]) (if m (cadr m) "example")))
 
@@ -186,12 +199,12 @@
 ;; profile's held-out cases: score.json
 (define (score-stage! out arm i)
   (define work (stage-dir out arm i))
-  (when (eq? arm 'L)
+  (when (memq arm ready-made)
     (make-directory* work)
-    (display-to-file (toolkit-serve) (build-path work "serve") #:exists 'truncate)
+    (display-to-file (if (eq? arm 'L) (toolkit-serve) (python-validator-serve)) (build-path work "serve") #:exists 'truncate)
     (file-or-directory-permissions (build-path work "serve") #o755))
   ;; a hand-built service reads spec/ beside it: put it back for the scoring, and take it away after
-  (unless (eq? arm 'L) (write-spec-tree! (build-path work "spec")))
+  (unless (memq arm ready-made) (write-spec-tree! (build-path work "spec")))
   (define scratch (build-path work ".score"))
   (when (directory-exists? scratch) (delete-directory/files scratch))
   (make-directory* scratch)
@@ -204,7 +217,7 @@
                 (hash-set cases (string->symbol (format "~a/~a" p (hash-ref step 'name)))
                           (hasheq 'right (cadr r) 'kind (hash-ref step 'kind) 'profile p
                                   'valid (equal? (hash-ref (hash-ref step 'expect) 'status) "ok") 'got (cddr r)))))))
-  (unless (eq? arm 'L) (delete-directory/files (build-path work "spec")))
+  (unless (memq arm ready-made) (delete-directory/files (build-path work "spec")))
   (write-json-file (build-path work "score.json")
                    (hasheq 'arm (symbol->string arm) 'lineage i 'profiles (length (profiles)) 'started started 'cases cases))
   (printf "~a: ~a of ~a held-out cases right~a\n" (lineage-id arm i) (count (lambda (c) (hash-ref c 'right)) (hash-values cases))
@@ -268,6 +281,7 @@
     (line (format "  ~a" p) (lambda (c) (equal? (hash-ref c 'profile) p))))
   (newline)
   (for ([a (in-list (cdr arms))] #:unless (or (null? (of-arm all 'L)) (null? (of-arm all a))))
+    ;; (against P, one system against one: the interval is over cases alone)
     (define d (difference all 'L a))
     (define ci (bootstrap-difference all 'L a))
     (printf "L − ~a = ~a points (95% interval ~a to ~a)\n" a (points d) (points (car ci)) (points (cdr ci))))
@@ -316,11 +330,14 @@
        (void (in-parallel (string->number (option "--parallel" "4")) todo
                           (lambda (l) (run-lineage! out (car l) (cdr l) (option "--model" "sonnet"))))))]
     [("score")
-     (define todo (cons (cons 'L 1)
-                        (for*/list ([arm (in-list (cdr arms))] [i (in-range 1 50)]
+     (define todo (append (list (cons 'L 1))
+                          (if (getenv "PYFHIRCHECK") (list (cons 'P 1)) '())
+                        (for*/list ([arm (in-list '(G0 G1 G2))] [i (in-range 1 50)]
                                     #:when (file-exists? (build-path (stage-dir out arm i) "record.json")))
                           (cons arm i))))
-     (void (in-parallel (string->number (option "--parallel" "3")) todo (lambda (s) (score-stage! out (car s) (cdr s)))))]
+     (define only (let ([a (option "--arms" #f)]) (and a (map string->symbol (string-split a ",")))))
+     (void (in-parallel (string->number (option "--parallel" "3")) (if only (filter (lambda (s) (memq (car s) only)) todo) todo)
+                        (lambda (s) (score-stage! out (car s) (cdr s)))))]
     [("report") (report (stages out))]
     [("misses") (misses (stages out))]
     [("keep") (write-json-file (caddr args) (stages out)) (printf "~a stages kept\n" (length (stages out)))]
