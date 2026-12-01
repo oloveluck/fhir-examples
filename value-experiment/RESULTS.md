@@ -2487,3 +2487,91 @@ snapshot generation read it as a new element holding only the children named, an
 validator then refused conforming records for a `display` in that coding. Fixed
 (`fhir/sd/snapshot.rkt` `typed-choices`); under the fix that lineage's three stages are judged
 as the brief says by this validator.
+
+## I. An application developed from its guide: the pilot (2026-12-01)
+
+The protocol's entry I, stated before its author started. A small FHIR R4 service for a use
+case, built and then kept up through two changes of its requirements, with the toolkit at hand
+(L: an implementation guide in FSH served by `raco fhir-server serve-ig`, and code in front
+of it where a guide cannot state a rule) or without it (G: Python's standard library by hand).
+Judged by scenarios of HTTP requests the developers did not see, sent to a newly started
+service (`ig-driven/ig-driven.rkt score`). The pilot: two use cases (`waitlist`, `homebp`),
+three lineages an arm, 36 sessions, `sonnet`. `results/2026-12-01-ig-driven-pilot/`.
+
+The material: 18 to 24 scenarios a version, 920 held-out steps a lineage over its three
+stages; an author that had not seen the toolkit, and a second agent that decided all 1,832
+steps the same way from the requirements alone. A FHIR server with no rule of the use case
+answers 55 to 64% of the held-out steps rightly; the rest turn on the service's own rules.
+
+| | L: with the toolkit | G: Python by hand |
+|---|---|---|
+| held-out steps right | 99.3% | 100.0% |
+| L − G | −0.7 points (−2.1 to +0.0) | |
+| services right on every step | 16 of 18 | 18 of 18 |
+| steps the service's rules decide | 98.3% | 100.0% |
+| the build, a session | 638k input tokens, 21 turns, 126 s, $0.44 | 155k, 7.5 turns, 77 s, $0.27 |
+| a change, a session | 318k, 15 turns, 57 s, $0.18 | 155k, 8.4 turns, 17 s, $0.11 |
+| input tokens, L's of G's | 2.74 (2.31 to 3.25); dollars 1.63, seconds 2.15 | |
+| what a stage holds | 5.8k characters of guide and 7.0k of code | 14.2k of code |
+
+(One L session's record, homebp-L-3-v3, holds a single turn's 37k tokens for 15 commands:
+its cost is understated, which favours L.)
+
+**The prediction was wrong.** I wrote that a hand-built service would be right on 85 to 95% of
+held-out steps and that the toolkit's sessions would cost under two thirds of its tokens. The
+hand-built services are right on every one of 5,520 held-out answers, and cost a third of the
+toolkit's. A developer of this model writes the whole service — store, the searches the
+requirements name with their prefixes, sorting, paging and `_include`, every rule, history —
+as one Python file of 14k characters in a single write, tries it once and stops, in 77 seconds.
+A change is a 17-second edit.
+
+**What the toolkit's developers built.** All six wrote a guide AND a program in front of the
+generated server (4k to 13k characters of Python beside 1.5k to 8k of FSH): the requirements
+hold rules a guide cannot state (one open offer per referral, a closed referral is not
+changed, an appointment for a referral of the same patient), and three of the six put most of
+the single-record rules in the program as well. So the toolkit's route was the hand-built
+route's work plus a guide, plus reading two guides to the language at every call. Its one
+miss is that split: a lineage whose developer, at the change that made a referral number
+required, allowed the element in its program and never stated the rule in its guide (10 steps
+in each of two stages). Nothing the toolkit did wrongly was found: no L miss is the generated
+server's.
+
+**What it says.** For a single small service whose requirements are written out completely in
+prose, by a developer of this model, the guide is not the cheaper program and not the more
+correct one. This is the sixth comparison of the route with no win (M, D, B and C, N2,
+N-small, I's pilot), and the clearest, because here the other route was the cheaper by a
+factor of 2.7.
+
+Why, as far as the pilot shows:
+- The requirements were themselves the specification. The author was asked to state them
+  "completely enough that two developers working apart build services that answer every
+  request alike", and did (15k characters, numbered rules, tables): two agents decided 1,832
+  answers from them without one difference. Where the programme HAS found value (S, S2) the
+  starting point was a narrative that did not decide every case, and the executable
+  specification did. Here nothing was left for a specification to decide.
+- The service is small and the contract closed: a request the requirements do not name is not
+  sent. What a generated FHIR server gives beyond a hand-built one — every other standard
+  search, paging links, versions, conditional requests, transactions — was never asked for,
+  so it counted for nothing.
+- One component. Nobody else had to consume the guide: no client built apart, no second
+  system, no validator of another party.
+
+**What I am not running, and why.** The entry kept four use cases for a measurement after the
+pilot. The pilot found nothing to fix in the harness or the toolkit that would move either
+arm, both arms are at the ceiling, and the cost ratio's interval is far from one: sixteen
+more lineages an arm would say the same thing more narrowly. The four use cases stay unseen.
+
+**What the measurement is for now.** The harness measures what was asked for: an application
+built two ways, judged on behaviour by hidden requests, through change, at a known cost. It
+can carry the comparisons this pilot points to, each to be stated before it is run:
+1. *The guide exists already.* A developer is handed a published guide (profiles, search
+   parameters, a CapabilityStatement) and must deliver the service: with the toolkit that is
+   one command and no session; by hand it is the guide read as JSON and built. Truth can be a
+   third party's (HL7's validator's verdicts on changed examples, as V-profile holds them).
+   This is the case IG-driven development is argued for, and V-profile's by-product already
+   bears on it (a validator an agent wrote from the published definitions: 96.3%; this
+   toolkit's: 99.1%).
+2. *What was not asked.* The same services, sent standard FHIR requests their requirements
+   never named, written by an agent that has seen neither: how much of FHIR each answers.
+3. *Two parties.* A server and a client built apart from a brief that is NOT complete, the
+   contract between them a guide or a document one party writes: do they interoperate.

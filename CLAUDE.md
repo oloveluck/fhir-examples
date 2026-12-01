@@ -625,6 +625,40 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   test`): wait on the log's last line or a marker file, or two suites run at once; (4) HL7's
   validator over 48 stages of ~200 records takes 25 minutes at three in parallel, the report's
   bootstrap ten.
+  **N-small and I: a smaller model writes the guides; an application from its guide** (2026-12-01;
+  the protocol's entries "N-small", "I", "I: the material as made", "I after its pilot";
+  RESULTS.md "N-small", "I"). *N-small*: N2's use cases with `haiku`, 96 sessions: L 99.8%, G
+  100.0% (−0.2, −0.5 to −0.0), tokens level (1.08) — the smaller model gets there by trying
+  (forty calls and 1.5M tokens a session where `sonnet` took thirteen and 250k). My prediction
+  (G at 85 to 96%, L ahead) was wrong. *I*: the owner asked for "a way to measure the
+  effectiveness of developing software directly with this tooling. The idea of FHIR IG Driven
+  development." `value-experiment/ig-driven/`: `tasks.rkt` (the six use cases the protocol names;
+  the contract; each arm's directory and prompt — L: FSH.md, fhir-server's `store/app-guide.md`
+  as SERVER.md, a `./serve` that is `raco fhir-server serve-ig guide`; G: Python's standard
+  library), `try.py` (the one check both arms get: starts `./serve` on a free port for each sample
+  scenario, sends its requests, prints the answers, no verdict; the service's temporary files under
+  `.try/tmp`), `ig-driven.rkt` (`author` — requirements with rules of one record R, across records
+  X, queries Q, lives L, and scenarios of steps `{do, path, body, expect, kind, tests}` —; `check`:
+  a second agent decides every step from the requests and what each asks, `after-dropped`;
+  `baseline`: a generated server over a guide that names only the types, `plain.json`; `run`;
+  `score`: each stage's `./serve` started once a held-out scenario with its own TMPDIR, `send`,
+  `meets?`; `report`, `misses`, `keep`). The pilot (`waitlist`, `homebp`; three lineages an arm;
+  36 sessions, `sonnet`; 920 held-out steps a lineage): L 99.3%, G 100.0% (−0.7, −2.1 to +0.0);
+  G right on every step in all 18 stages; L's input tokens 2.74 times G's (2.31 to 3.25). A
+  hand-built service is one Python file of 14k characters written in one go in 77 seconds. Every L
+  developer wrote a guide AND a program in front of the generated server (the requirements hold
+  rules across records, which a guide cannot state), and the one L miss is that split (a rule
+  added to the program's element list and never to the guide). Nothing was the generated server's.
+  The four other use cases are NOT run (the protocol says why) and stay unseen. What the pilot
+  points to: a guide that already exists (one command against a hand build, truth HL7's
+  verdicts); requests that were not asked for; two parties and an incomplete brief. Method notes:
+  an agent started from a linked directory leaves servers whose cwd is the RUN's path, not the
+  agent's (`kill-under!` takes both); a generated server leaves `fhir-ig-*.db` and
+  `guide-*.tgz` in the temporary directory (give it a TMPDIR of its own: 45 files after one
+  run); a session's record can hold only its last turn's tokens (homebp-L-3-v3: look at
+  `turns` beside the commands); a requirements author told to be complete writes a
+  specification, and then there is nothing left for an executable one to decide — that is the
+  design's limit, not the harness's.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.

@@ -1905,3 +1905,20 @@ I have NOT read which held-out steps the baseline server misses: a search this t
 server answers wrongly is the pilot's to find, and is fixed after it, not before.
 
 Sessions: 150 turns and an hour at most; four at a time.
+
+### 2026-12-01, I after its pilot
+
+The pilot is in RESULTS.md ("I. An application developed from its guide: the pilot"): both
+arms at the ceiling (L 99.3%, G 100.0% of 920 held-out steps a lineage), the hand-built
+service at about a third of the toolkit route's input tokens, the prediction wrong on both
+counts. Decided, and said here before anything else is run:
+- The measurement on the four unseen use cases (`immunisation`, `labresults`, `carehome`,
+  `wardobs`) is NOT run in this design: the pilot found nothing to change in the harness or the
+  toolkit that would move an arm, and a ceiling with a cost ratio of 2.74 (2.31 to 3.25) is
+  not a thing sixteen more lineages would overturn. The use cases stay unseen for a design
+  that can tell the routes apart.
+- No part 2 (computed answers) under this design either, for the same reason: a developer
+  who writes the whole service in one file writes the computation in it too.
+- What the pilot points to instead is in RESULTS.md's last paragraph (a guide that already
+  exists; requests that were not asked for; two parties and an incomplete brief). Each needs
+  its own entry before its material is made.

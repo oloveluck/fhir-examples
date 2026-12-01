@@ -1,0 +1,37 @@
+lineages: 6 L, 6 G; sessions 36; flagged by the audit 0
+held-out steps a lineage is judged on: waitlist 454, homebp 466
+
+right over the three stages, each lineage
+  waitlist
+    L 100.0% 100.0% 95.6%     98.5%  
+    G 100.0% 100.0% 100.0%    100.0% 
+  homebp
+    L 100.0% 100.0% 100.0%    100.0% 
+    G 100.0% 100.0% 100.0%    100.0% 
+
+every held-out step                  L 99.3%, G 100.0%: L − G = -0.7 points (95% interval -2.1 to +0.0; permutation p = 1.0)
+  v1, the build                      L 100.0%, G 100.0%: L − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  v2, after a change                 L 98.9%, G 100.0%: L − G = -1.1 points (95% interval -3.4 to +0.0; permutation p = 1.0)
+  v3, after a change                 L 99.1%, G 100.0%: L − G = -0.9 points (95% interval -2.7 to +0.0; permutation p = 1.0)
+  steps a change decides             L 98.7%, G 100.0%: L − G = -1.3 points (95% interval -4.3 to +0.0; permutation p = 1.0)
+  a rule of one record               L 98.4%, G 100.0%: L − G = -1.6 points (95% interval -4.7 to +0.0; permutation p = 1.0)
+  a rule across records              L 100.0%, G 100.0%: L − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  a query                            L 99.6%, G 100.0%: L − G = -0.4 points (95% interval -1.4 to +0.0; permutation p = 1.0)
+  the life of a record               L 99.5%, G 100.0%: L − G = -0.5 points (95% interval -2.1 to +0.0; permutation p = 1.0)
+  steps a plain FHIR store gets right  L 100.0%, G 100.0%: L − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  steps the service's rules decide   L 98.3%, G 100.0%: L − G = -1.7 points (95% interval -4.9 to +0.0; permutation p = 1.0)
+  writes that must be accepted       L 100.0%, G 100.0%: L − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  writes that must be refused        L 98.2%, G 100.0%: L − G = -1.8 points (95% interval -5.3 to +0.0; permutation p = 1.0)
+
+L services right on every held-out step 16 of 18; that did not start for some scenario 0
+L a session: 425.0k input and 8.4k output tokens, 17.06 turns, 80 s, $0.27
+L   the build: 638.4k input and 17.7k output tokens, 21.0 turns, 126 s, $0.44
+L   a change: 318.4k input and 3.8k output tokens, 15.08 turns, 57 s, $0.18
+L what a stage holds: 5821 characters of guide, 6953 of code; served by the generated server 18 of 18
+G services right on every held-out step 18 of 18; that did not start for some scenario 0
+G a session: 155.0k input and 5.5k output tokens, 8.11 turns, 37 s, $0.17
+G   the build: 155.4k input and 13.7k output tokens, 7.5 turns, 77 s, $0.27
+G   a change: 154.8k input and 1.5k output tokens, 8.42 turns, 17 s, $0.11
+G what a stage holds: 0 characters of guide, 14170 of code; served by the generated server 0 of 18
+input tokens: L's are 2.74 of G's (95% interval 2.31 to 3.25); output tokens 1.52; seconds 2.15; dollars 1.63
+verdict      no difference shown in being right

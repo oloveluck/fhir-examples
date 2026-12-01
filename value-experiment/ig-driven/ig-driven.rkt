@@ -384,6 +384,7 @@
               #:prepare (lambda () (prepare-stage! slot arm v work before))
               #:builtin builtin #:timeout 3600 #:max-turns 150))
   (kill-under! (string-append "/" id))
+  (kill-under! (path->string (path->complete-path (simplify-path work))))   ; the agent's directory is a link to it
   (define bad (append (audit rec (forbidden arm)) (outside-requests rec)))
   (unless (null? bad) (display-lines-to-file bad (build-path work "AUDIT") #:exists 'truncate))
   (printf "~a ~as in ~a out ~a turns ~a~a~a\n" id (hash-ref rec 'seconds) (hash-ref rec 'input_tokens)
@@ -634,6 +635,11 @@
     (printf "~a a session: ~a input and ~a output tokens, ~a turns, ~a s, $~a\n" a
             (thousands (cost a 'input_tokens)) (thousands (cost a 'output_tokens)) (two (cost a 'turns)) (exact-round (cost a 'seconds))
             (two (cost a 'cost_usd)))
+    (for ([label (in-list '("the build" "a change"))] [build? (in-list '(#t #f))])
+      (define mine (filter (lambda (s) (eq? build? (= (hash-ref s 'version) 1))) (of a)))
+      (define (m k) (mean (map (lambda (s) (hash-ref (hash-ref s 'cost (hasheq)) k 0)) mine)))
+      (printf "~a   ~a: ~a input and ~a output tokens, ~a turns, ~a s, $~a\n" a label (thousands (m 'input_tokens))
+              (thousands (m 'output_tokens)) (two (m 'turns)) (exact-round (m 'seconds)) (two (m 'cost_usd))))
     (printf "~a what a stage holds: ~a characters of guide, ~a of code; served by the generated server ~a of ~a\n" a
             (exact-round (wrote a 'guide)) (exact-round (wrote a 'code))
             (count (lambda (s) (hash-ref (hash-ref s 'written (hasheq)) 'generated #f)) (of a)) (length (of a))))
