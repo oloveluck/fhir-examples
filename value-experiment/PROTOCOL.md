@@ -1880,3 +1880,28 @@ IG-driven stack: a HAPI FHIR server loaded with the same guide is the comparison
 sceptic would ask for, and it is not run here (no such server in this environment). The
 interface is FHIR REST, which the requirements themselves demand; a use case that needs no
 FHIR API is outside this. One author, one model, small services. No computed answers yet.
+
+### 2026-12-01, I: the material as made, before the pilot's first session
+
+The author (`opus`) wrote the two pilot use cases in 13 and 17 minutes: `waitlist` (Patient,
+ServiceRequest, Appointment) and `homebp` (18 to 24 scenarios a version, 261 to 364 steps;
+`tasks/<slot>/v<k>/`). Each has rules of one record, three to four rules across records (a
+referral of a patient the service holds; one open offer per referral; a closed referral is not
+changed), six to eight queries (one or two search parameters of the service's own, `_include`,
+`_sort`, `_count`, `_summary=count`) and lives (a patient is never deleted; versions kept).
+The second agent (`sonnet`), given the requirements and the requests with what each step asks
+and no answer, decided all 1,832 steps as the author did: nothing is left out.
+
+A FHIR server that knows no rule of the use case (`baseline`: this toolkit's generated server
+over a guide that only names the resource types) answers 55 to 64% of each version's held-out
+steps rightly — most queries, the writes that must be accepted, and no write that must be
+refused. So about two fifths of the steps turn on what the developer states or writes; the
+report sets them apart (`tasks/<slot>/v<k>/plain.json`).
+
+The toolkit for the pilot: fhir f1fb012, fsh 231b84c, fhirpath eec72dc. fhir f1fb012 holds one
+change made after the author had started (a hand-written differential's typed choice path,
+found in N2's kept guides): it does not touch what the FSH compiler writes and so not arm L.
+I have NOT read which held-out steps the baseline server misses: a search this toolkit's
+server answers wrongly is the pilot's to find, and is fixed after it, not before.
+
+Sessions: 150 turns and an hour at most; four at a time.
