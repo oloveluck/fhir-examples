@@ -28,8 +28,15 @@
          sample-case? truth toolkit-valid? base-valid? case-example agreement agree? held-out? change-kind
          outcome-file outcome-errors?)
 
-(define guide-package (spec-package-path "hl7.fhir.us.core.tgz"))
-(define-runtime-path truth-dir "truth")
+;; The guide is US Core 9.0.0, and its verdicts are under truth/ — unless the environment names
+;; another (PROFILE_GUIDE: a package file; PROFILE_TRUTH: where its verdicts are kept), which is
+;; how experiment J (../ig-driven/given.rkt) makes the same cases, by the same rules, of a guide
+;; this toolkit's validator was never set beside HL7's on. One process, one guide.
+(define guide-package
+  (let ([g (getenv "PROFILE_GUIDE")])
+    (if (and g (file-exists? g)) (path->complete-path (string->path g)) (spec-package-path "hl7.fhir.us.core.tgz"))))
+(define-runtime-path default-truth-dir "truth")
+(define truth-dir (let ([t (getenv "PROFILE_TRUTH")]) (if t (path->complete-path (string->path t)) default-truth-dir)))
 
 ;; guide-resources : -> (hash file-name jsexpr)   the guide package's JSON files, read once
 (define guide-resources

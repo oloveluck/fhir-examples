@@ -1922,3 +1922,63 @@ counts. Decided, and said here before anything else is run:
 - What the pilot points to instead is in RESULTS.md's last paragraph (a guide that already
   exists; requests that were not asked for; two parties and an incomplete brief). Each needs
   its own entry before its material is made.
+
+### 2026-12-01, J: the guide exists already (stated before any service is scored)
+
+The owner, on I's pilot: "Yes run 1 … Even if writing python from a spec works without any way
+to validate or verify I'm thinking this could be problematic", and asked what else in Python is
+worth using. I's pilot started from requirements in prose and judged by them. This starts where
+implementation guides are used: the guide is published, and a service must enforce it. What
+does that take with this toolkit, by hand, by hand with the reference validator to check
+against, and by hand with the Python libraries there are — and how right is each, by a third
+party's verdict?
+
+**The guide.** AU Core 2.0.0 (Australia's core guide; `ig-servers/packages`, fetched and
+pinned by `ig-servers/fetch.rkt`). This toolkit's validator has never been set beside HL7's on
+it: its published examples were a gate (each is accepted), nothing more. The profiles by
+V-profile's rule (at least four published examples; the six with the largest differentials):
+they are the six the guide has with four examples — Patient, pathology result, Condition,
+MedicationStatement, PractitionerRole, Practitioner. The cases by V-profile's rules, unchanged
+(`verify/profile-cases.rkt`, the guide given by the environment): the 26 published examples
+and 602 copies with one change (an element removed, a code or its system changed, a list entry
+doubled, a value that is no value, an element the type lacks): 628. Truth: HL7's validator
+(validator_cli, FHIR R4, the guide loaded, no terminology server), its verdicts committed
+under `ig-driven/given-truth/aucore/` before any service is scored. Each profile's first
+example and its changes are the sample; the rest are held out.
+
+**The service.** `./serve PORT`; `PUT /Type/id` with a resource that claims its profile is
+accepted exactly when the resource is valid against it, and refused (4xx) otherwise. Nothing
+else is judged: no search (there is no third party's truth for one here), no reads.
+
+**The arms.**
+- **L, the toolkit**: no session. `./serve` is `raco fhir-server serve-ig` on the package as
+  published. One system, no tokens.
+- **G0, by hand**: one session builds the service in Python's standard library from the
+  published definitions (`spec/`, by V-profile's rule: the profiles, the types, the extensions
+  and the terminology they rest on, without narrative), with the sample records unlabelled and
+  `./try`, which sends them to its service and prints the answers. Nothing says whether an
+  answer is right.
+- **G1, by hand with the reference**: G0, and `./check`: HL7's validator's verdict and errors
+  for each sample record. This is the verification a team has without this toolkit.
+- **G2, by hand with the Python libraries**: G0, with `fhir.resources` 8.3.0 and `fhirpathpy`
+  2.2.4 installed and allowed. These are the Python libraries a developer would reach for
+  (models that check a resource's shape; a FHIRPath engine for invariants).
+Five lineages each, `sonnet`, one session a lineage (150 turns, an hour): 15 sessions.
+
+**Measured** (`ig-driven/given.rkt`, in Racket): each held-out case's verdict from the service
+(accepted, refused, or none) against HL7's; right overall, on valid and on invalid records, by
+kind of change; L against each G arm with `implementers.rkt` (L is one implementation, the G
+arms five each); tokens, turns and seconds.
+
+**Prediction.** L agrees with HL7's validator on 96 to 99.5% of held-out cases (a guide it has
+not been held to: I expect some silence, and no valid record refused). G0 93 to 97% (V-profile's
+builds from US Core's definitions: 96.3%). G1 above G0 by one to three points, at two to four
+times G0's tokens (a JVM a check). G2 within a point of G0: the libraries check FHIR's shape,
+which a hand-written validator from the definitions already does. What would count against
+the toolkit: L below G1 (then Python with HL7's validator is the better way to enforce a guide
+that exists), or L refusing records HL7 passes.
+
+**Limits, said now.** One guide, six profiles, single changes, writes only. The comparison a
+sceptic would add — a HAPI FHIR server loaded with the guide — is not here. L's number is this
+toolkit's validator's agreement with HL7's on a fresh guide and nothing else; whatever it
+misses is opened after the run (protocol first), as V-profile's were.
