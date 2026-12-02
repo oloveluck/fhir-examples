@@ -2025,3 +2025,42 @@ a guide of one's own that depends on the published one and says what this servic
   so far was the 405.
 Arm P's score was also seen before this entry (325 of 493); it does not bear on L2. The
 prediction for L2 is the one the first entry made for L: 96 to 99.5%, no valid record refused.
+
+### 2026-12-02, J after its run
+
+Stated before the misses were opened: the report's numbers (`results/2026-12-02-given-guide/
+report.txt`) and each prediction beside its result.
+- L (the package as published): 49.1%, every write refused with 405. Said above.
+- L2 (the service guide): predicted 96 to 99.5% with no valid record refused; **96.1%, none
+  refused**. Held, at its lower end.
+- G0: predicted 93 to 97%; 94.7%. Held.
+- G1: predicted above G0 by one to three points at two to four times the tokens; +2.1 points
+  (+0.1 to +4.1) at 1.5 times. The points held, the cost was less than I said.
+- G2: predicted within a point of G0; −0.6 (−2.8 to +1.3). Held.
+- P: predicted between G0 and L on the records HL7 refuses; 63.6% there and 68.1% on the
+  records HL7 passes. Wrong: far below both.
+- "What would count against the toolkit: L below G1, or L refusing records HL7 passes." L2 is
+  0.6 points below G1 with an interval across zero (−2.5 to +1.3): no difference shown, and
+  not the clear lead I would have liked. It refuses no record HL7 passes.
+
+The audit flagged six sessions. Each flag is a url inside program text or a test string — the
+guide's own identifier systems (`http://ns.electronichealth.net.au/…`), `http://x` — matched
+by a rule written for requests; no session sent a request off the machine or named a path
+outside its directory. They are counted as they scored. One record (aucore-G0-3) holds only
+its last turn's tokens (120k, one turn, 981 s): G0's mean input tokens are understated.
+
+Then the misses were opened (`misses.txt`; `reasons.txt`: HL7's own message for each record a
+service wrongly accepted, by `given.rkt reasons`, a command added after the run that changes
+no score). What they showed that bears on the design, said here and in RESULTS.md:
+- 17 of L2's 19 misses are one cause, and it is this toolkit's validator: AU Core slices
+  `identifier` into entries typed with AU Base's Identifier profiles (`au-hpii`,
+  `au-medicareprovidernumber`, `au-dvanumber`, `au-ihi`), and this validator does not hold a
+  value to the PROFILE its element's type names. The other two: a code its (terminology.hl7.org)
+  code system lacks, under a binding left undecided; an extension slice's maximum inside a
+  typed choice's coding.
+- The same 17 are in every hand-built arm's list, for another reason: the definitions tree
+  the sessions were given (V-profile's rule: a profile, its types, extensions and terminology)
+  does not hold a dependency's datatype profiles. The sessions could not have known those
+  rules; the toolkit had the package and did not look. On those 17 cases the experiment
+  compares nothing.
+Any change to the validator for this is after the fact and will be reported apart.

@@ -1,0 +1,381 @@
+L2: 19 records HL7's validator refuses that half its services or more accepted
+  au-core-condition/condition-masked~code-10
+      Unknown code 'not-a-code' in the CodeSystem 'http://terminology.hl7.org/CodeSystem/data-absent-reason' version '2.0.0'
+  au-core-medicationstatement/previous-use-diflucan~twice-16
+      MedicationStatement.medication[x]:medicationCodeableConcept.coding.extension:medicationClass: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-medicationstatement|2.0.0)
+  au-core-patient/howe-deangelo~twice-13
+      Identifier.extension:ihiStatus: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/StructureDefinition/au-ihi|6.0.0)
+  au-core-patient/ronny-irvine~code-11
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/dva' in the profile http://hl7.org.au/fhir/StructureDefinition/au-dvanumber|6.0.0#Identifier.system
+  au-core-patient/ronny-irvine~twice-18
+      Patient.identifier:dva: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-patient|2.0.0)
+  au-core-practitioner/chau-fryer~code-8
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/chau-fryer~twice-15
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitioner/darleen-mackay~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/darleen-mackay~remove-1
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0)
+      Constraint failed: inv-hpii-0: 'HPI-I shall be 16 digits' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-1: 'HPI-I prefix shall be 800361' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-2: 'HPI-I shall pass the Luhn algorithm check' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+  au-core-practitioner/darleen-mackay~twice-10
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitioner/sallie-sutherland~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/sallie-sutherland~twice-15
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-10
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/medicare-provider-number' in the profile http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0#Id
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3
+      Identifier.system: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-16
+      PractitionerRole.identifier:medicareProvider: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole|2.0.0)
+  au-core-practitionerrole/surgeon-chau-fryer~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/medicare-provider-number' in the profile http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0#Id
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/surgeon-chau-fryer~twice-17
+      PractitionerRole.identifier:medicareProvider: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole|2.0.0)
+by HL7's first message (values left out):
+  3    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…#Identifier.system
+  3    Practitioner.identifier:hpii: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-practitioner|….….…)
+  2    PractitionerRole.identifier:medicareProvider: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-practitionerrole|….….…)
+  2    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  2    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…#Identifier.system
+  1    Identifier.system: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  1    MedicationStatement.medication[x]:medicationCodeableConcept.coding.extension:medicationClass: max allowed = …, but found … (from http://hl….org.au/fhir/core/Str
+  1    Patient.identifier:dva: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-patient|….….…)
+  1    Unknown code … in the CodeSystem … version …
+  1    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…)
+  1    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-dvanumber|….….…#Identifier.system
+  1    Identifier.extension:ihiStatus: max allowed = …, but found … (from http://hl….org.au/fhir/StructureDefinition/au-ihi|….….…)
+
+G0: 17 records HL7's validator refuses that half its services or more accepted
+  au-core-patient/howe-deangelo~twice-13
+      Identifier.extension:ihiStatus: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/StructureDefinition/au-ihi|6.0.0)
+  au-core-patient/ronny-irvine~code-11
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/dva' in the profile http://hl7.org.au/fhir/StructureDefinition/au-dvanumber|6.0.0#Identifier.system
+  au-core-patient/ronny-irvine~twice-18
+      Patient.identifier:dva: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-patient|2.0.0)
+  au-core-practitioner/chau-fryer~code-8
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/chau-fryer~twice-15
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitioner/darleen-mackay~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/darleen-mackay~remove-1
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0)
+      Constraint failed: inv-hpii-0: 'HPI-I shall be 16 digits' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-1: 'HPI-I prefix shall be 800361' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-2: 'HPI-I shall pass the Luhn algorithm check' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+  au-core-practitioner/darleen-mackay~twice-10
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitioner/sallie-sutherland~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/sallie-sutherland~twice-15
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-10
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/medicare-provider-number' in the profile http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0#Id
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3
+      Identifier.system: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-16
+      PractitionerRole.identifier:medicareProvider: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole|2.0.0)
+  au-core-practitionerrole/surgeon-chau-fryer~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/medicare-provider-number' in the profile http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0#Id
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/surgeon-chau-fryer~twice-17
+      PractitionerRole.identifier:medicareProvider: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole|2.0.0)
+by HL7's first message (values left out):
+  3    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…#Identifier.system
+  3    Practitioner.identifier:hpii: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-practitioner|….….…)
+  2    PractitionerRole.identifier:medicareProvider: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-practitionerrole|….….…)
+  2    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…#Identifier.system
+  2    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  1    Patient.identifier:dva: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-patient|….….…)
+  1    Identifier.system: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  1    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…)
+  1    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-dvanumber|….….…#Identifier.system
+  1    Identifier.extension:ihiStatus: max allowed = …, but found … (from http://hl….org.au/fhir/StructureDefinition/au-ihi|….….…)
+
+G1: 11 records HL7's validator refuses that half its services or more accepted
+  au-core-patient/howe-deangelo~twice-13
+      Identifier.extension:ihiStatus: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/StructureDefinition/au-ihi|6.0.0)
+  au-core-practitioner/chau-fryer~code-8
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/chau-fryer~twice-15
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitioner/darleen-mackay~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/darleen-mackay~remove-1
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0)
+      Constraint failed: inv-hpii-0: 'HPI-I shall be 16 digits' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-1: 'HPI-I prefix shall be 800361' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-2: 'HPI-I shall pass the Luhn algorithm check' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+  au-core-practitioner/darleen-mackay~twice-10
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitioner/sallie-sutherland~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/sallie-sutherland~twice-15
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3
+      Identifier.system: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+by HL7's first message (values left out):
+  3    Practitioner.identifier:hpii: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-practitioner|….….…)
+  3    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…#Identifier.system
+  2    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  1    Identifier.system: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  1    Identifier.extension:ihiStatus: max allowed = …, but found … (from http://hl….org.au/fhir/StructureDefinition/au-ihi|….….…)
+  1    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…)
+
+G2: 17 records HL7's validator refuses that half its services or more accepted
+  au-core-patient/howe-deangelo~twice-13
+      Identifier.extension:ihiStatus: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/StructureDefinition/au-ihi|6.0.0)
+  au-core-patient/ronny-irvine~code-11
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/dva' in the profile http://hl7.org.au/fhir/StructureDefinition/au-dvanumber|6.0.0#Identifier.system
+  au-core-patient/ronny-irvine~twice-18
+      Patient.identifier:dva: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-patient|2.0.0)
+  au-core-practitioner/chau-fryer~code-8
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/chau-fryer~twice-15
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitioner/darleen-mackay~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/darleen-mackay~remove-1
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0)
+      Constraint failed: inv-hpii-0: 'HPI-I shall be 16 digits' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-1: 'HPI-I prefix shall be 800361' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-2: 'HPI-I shall pass the Luhn algorithm check' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+  au-core-practitioner/darleen-mackay~twice-10
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitioner/sallie-sutherland~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/sallie-sutherland~twice-15
+      Practitioner.identifier:hpii: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitioner|2.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-10
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/medicare-provider-number' in the profile http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0#Id
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3
+      Identifier.system: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-16
+      PractitionerRole.identifier:medicareProvider: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole|2.0.0)
+  au-core-practitionerrole/surgeon-chau-fryer~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/medicare-provider-number' in the profile http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0#Id
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/surgeon-chau-fryer~twice-17
+      PractitionerRole.identifier:medicareProvider: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/core/StructureDefinition/au-core-practitionerrole|2.0.0)
+by HL7's first message (values left out):
+  3    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…#Identifier.system
+  3    Practitioner.identifier:hpii: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-practitioner|….….…)
+  2    PractitionerRole.identifier:medicareProvider: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-practitionerrole|….….…)
+  2    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…#Identifier.system
+  2    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  1    Patient.identifier:dva: max allowed = …, but found … (from http://hl….org.au/fhir/core/StructureDefinition/au-core-patient|….….…)
+  1    Identifier.system: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  1    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…)
+  1    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-dvanumber|….….…#Identifier.system
+  1    Identifier.extension:ihiStatus: max allowed = …, but found … (from http://hl….org.au/fhir/StructureDefinition/au-ihi|….….…)
+
+P: 88 records HL7's validator refuses that half its services or more accepted
+  au-core-condition/condition-masked~code-7
+      None of the codings provided are in the value set 'Condition Clinical Status Codes' (http://hl7.org/fhir/ValueSet/condition-clinical|4.0.1), and a coding from this value set is required) (codes = http://example.org/not-a
+  au-core-condition/condition-masked~unknown-17
+      Unrecognized property 'notAnElement'
+  au-core-condition/condition-masked~unknown-18
+      Unrecognized property 'notAnElement'
+  au-core-condition/condition-masked~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-condition/condition-masked~unknown-20
+      Unrecognized property 'notAnElement'
+  au-core-condition/condition-masked~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-condition/condition-masked~unknown-22
+      Unrecognized property 'notAnElement'
+  au-core-condition/noknown~code-9
+      None of the codings provided are in the value set 'Condition Clinical Status Codes' (http://hl7.org/fhir/ValueSet/condition-clinical|4.0.1), and a coding from this value set is required) (codes = http://example.org/not-a
+  au-core-condition/noknown~unknown-18
+      Unrecognized property 'notAnElement'
+  au-core-condition/noknown~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-condition/noknown~unknown-20
+      Unrecognized property 'notAnElement'
+  au-core-condition/noknown~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-condition/noknown~unknown-22
+      Unrecognized property 'notAnElement'
+  au-core-condition/noknown~unknown-23
+      Unrecognized property 'notAnElement'
+  au-core-condition/uti~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-condition/uti~unknown-22
+      Unrecognized property 'notAnElement'
+  au-core-condition/uti~unknown-23
+      Unrecognized property 'notAnElement'
+  au-core-condition/uti~unknown-24
+      Unrecognized property 'notAnElement'
+  au-core-condition/uti~unknown-25
+      Unrecognized property 'notAnElement'
+  au-core-condition/uti~unknown-26
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-bactrim~unknown-15
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-bactrim~unknown-16
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-bactrim~unknown-17
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-bactrim~unknown-18
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-bactrim~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-chloramphenicol~unknown-16
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-chloramphenicol~unknown-17
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-chloramphenicol~unknown-18
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-chloramphenicol~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-medicationstatement/completed-chloramphenicol~unknown-20
+      Unrecognized property 'notAnElement'
+  au-core-patient/bennelong-anne~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-patient/bennelong-anne~unknown-22
+      Unrecognized property 'notAnElement'
+  au-core-patient/bennelong-anne~unknown-23
+      Unrecognized property 'notAnElement'
+  au-core-patient/bennelong-anne~unknown-24
+      Unrecognized property 'notAnElement'
+  au-core-patient/bennelong-anne~unknown-25
+      Unrecognized property 'notAnElement'
+  au-core-patient/howe-deangelo~twice-13
+      Identifier.extension:ihiStatus: max allowed = 1, but found 2 (from http://hl7.org.au/fhir/StructureDefinition/au-ihi|6.0.0)
+  au-core-patient/howe-deangelo~unknown-20
+      Unrecognized property 'notAnElement'
+  au-core-patient/howe-deangelo~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-patient/howe-deangelo~unknown-22
+      Unrecognized property 'notAnElement'
+  au-core-patient/howe-deangelo~unknown-23
+      Unrecognized property 'notAnElement'
+  au-core-patient/howe-deangelo~unknown-24
+      Unrecognized property 'notAnElement'
+  au-core-patient/howe-deangelo~unknown-25
+      Unrecognized property 'notAnElement'
+  au-core-patient/wang-li~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-patient/wang-li~unknown-23
+      Unrecognized property 'notAnElement'
+  au-core-patient/wang-li~unknown-24
+      Unrecognized property 'notAnElement'
+  au-core-patient/wang-li~unknown-25
+      Unrecognized property 'notAnElement'
+  au-core-patient/wang-li~unknown-26
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/chau-fryer~code-8
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/chau-fryer~unknown-16
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/chau-fryer~unknown-17
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/chau-fryer~unknown-18
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/chau-fryer~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/darleen-mackay~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/darleen-mackay~remove-1
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0)
+      Constraint failed: inv-hpii-0: 'HPI-I shall be 16 digits' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-1: 'HPI-I prefix shall be 800361' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+      Constraint failed: inv-hpii-2: 'HPI-I shall pass the Luhn algorithm check' (defined in http://hl7.org.au/fhir/StructureDefinition/au-hpii)
+  au-core-practitioner/darleen-mackay~unknown-14
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/darleen-mackay~unknown-15
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/darleen-mackay~unknown-16
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/darleen-mackay~unknown-17
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/sallie-sutherland~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/hi/hpii/1.0' in the profile http://hl7.org.au/fhir/StructureDefinition/au-hpii|6.0.0#Identifier.system
+  au-core-practitioner/sallie-sutherland~unknown-16
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/sallie-sutherland~unknown-17
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/sallie-sutherland~unknown-18
+      Unrecognized property 'notAnElement'
+  au-core-practitioner/sallie-sutherland~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-10
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/medicare-provider-number' in the profile http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0#Id
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-1
+      Constraint failed: cpt-2: 'A system is required if a value is provided.'
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3
+      Identifier.system: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-20
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-22
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-23
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-24
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-18
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-20
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-22
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-23
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/surgeon-chau-fryer~code-7
+      Value is 'http://example.org/not-a-code-system' but is fixed to 'http://ns.electronichealth.net.au/id/medicare-provider-number' in the profile http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0#Id
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2
+      Identifier.value: minimum required = 1, but only found 0 (from http://hl7.org.au/fhir/StructureDefinition/au-medicareprovidernumber|6.0.0)
+  au-core-practitionerrole/surgeon-chau-fryer~remove-5
+      Constraint failed: cpt-2: 'A system is required if a value is provided.'
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-19
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-20
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-21
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-22
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-23
+      Unrecognized property 'notAnElement'
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-24
+      Unrecognized property 'notAnElement'
+by HL7's first message (values left out):
+  74   Unrecognized property …
+  3    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…#Identifier.system
+  2    None of the codings provided are in the value set … (http://hl….org/fhir/ValueSet/condition-clinical|….….…), and a coding from this value set is required) (code
+  2    Value is … but is fixed to … in the profile http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…#Identifier.system
+  2    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  2    Constraint failed: cpt-…: …
+  1    Identifier.system: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-medicareprovidernumber|….….…)
+  1    Identifier.value: minimum required = …, but only found … (from http://hl….org.au/fhir/StructureDefinition/au-hpii|….….…)
+  1    Identifier.extension:ihiStatus: max allowed = …, but found … (from http://hl….org.au/fhir/StructureDefinition/au-ihi|….….…)
+

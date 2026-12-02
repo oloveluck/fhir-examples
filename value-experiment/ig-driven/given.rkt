@@ -318,11 +318,44 @@
         (printf "  ~a [HL7: ~a] ~a\n" id (if (hash-ref c 'valid) "valid" "invalid")
                 (let ([g (hash-ref c 'got)]) (substring g 0 (min 200 (string-length g)))))))))
 
+;; reasons : (listof Stage) dir Arm -> void   for each case HL7's validator refuses and half the arm's
+;; services or more accepted: HL7's own errors, read from the outcomes its labelling run kept
+;; (`<profile>.outcomes.json` in `dir`), and how many cases each message, its values left out, stands for
+(define (reasons stages dir arm)
+  (define mine (filter (lambda (s) (equal? (hash-ref s 'arm) (symbol->string arm))) stages))
+  (define (missed? id) (>= (* 2 (count (lambda (s) (not (hash-ref (hash-ref (hash-ref s 'cases) id) 'right))) mine)) (length mine)))
+  (define ids (for/list ([id (in-list (sort (hash-keys (hash-ref (car mine) 'cases)) symbol<?))]
+                         #:when (and (missed? id) (not (hash-ref (hash-ref (hash-ref (car mine) 'cases) id) 'valid))))
+                (symbol->string id)))
+  (define (errors-of profile)
+    (define result (read-json-file (build-path dir (string-append profile ".outcomes.json"))))
+    (for/hash ([o (in-list (if (equal? (hash-ref result 'resourceType #f) "Bundle")
+                               (map (lambda (e) (hash-ref e 'resource)) (hash-ref result 'entry '()))
+                               (list result)))])
+      (define file (for/first ([e (in-list (hash-ref o 'extension '()))] #:when (regexp-match? #rx"operationoutcome-file$" (hash-ref e 'url "")))
+                     (hash-ref e 'valueString "")))
+      (values (cadr (or (regexp-match #rx"([^/]*)[.]json$" (or file "")) (list #f "")))
+              (for/list ([i (in-list (hash-ref o 'issue '()))] #:when (member (hash-ref i 'severity #f) '("error" "fatal")))
+                (hash-ref (hash-ref i 'details (hasheq)) 'text "")))))
+  (define by-profile (make-hash))
+  (define (general text) (regexp-replace* #px"'[^']*'|[0-9]+" text "…"))
+  (define tally (make-hash))
+  (printf "~a: ~a records HL7's validator refuses that half its services or more accepted\n" arm (length ids))
+  (for ([id (in-list ids)])
+    (define parts (string-split id "/"))
+    (define errors (hash-ref (hash-ref! by-profile (car parts) (lambda () (errors-of (car parts)))) (cadr parts) '()))
+    (printf "  ~a\n" id)
+    (for ([e (in-list errors)]) (printf "      ~a\n" (substring e 0 (min 220 (string-length e)))))
+    (unless (null? errors) (hash-update! tally (general (car errors)) add1 0)))
+  (printf "by HL7's first message (values left out):\n")
+  (for ([p (in-list (sort (hash->list tally) > #:key cdr))])
+    (printf "  ~a  ~a\n" (padded (number->string (cdr p)) 3) (substring (car p) 0 (min 160 (string-length (car p)))))))
+
 ;; ---- command line ---------------------------------------------------------------------------------------
 (module+ main
   (define args (vector->list (current-command-line-arguments)))
   (define (option name default) (let ([m (member name args)]) (if (and m (pair? (cdr m))) (cadr m) default)))
-  (define (usage) (eprintf "usage: racket given.rkt run|score|report|misses|keep OUT …\n") (exit 2))
+  (define (usage) (eprintf "usage: racket given.rkt run|score|report|misses|reasons|keep OUT …\n") (exit 2))
   (when (< (length args) 2) (usage))
   (define out (cadr args))
   (case (car args)
@@ -345,6 +378,8 @@
                         (lambda (s) (score-stage! out (car s) (cdr s)))))]
     [("report") (report (stages out))]
     [("misses") (misses (stages out))]
+    ;; reasons OUT DIR [ARM] : DIR holds HL7's kept outcomes (profile-cases.rkt label's directory)
+    [("reasons") (reasons (stages out) (caddr args) (string->symbol (if (> (length args) 3) (cadddr args) "L2")))]
     [("keep") (write-json-file (caddr args) (stages out)) (printf "~a stages kept\n" (length (stages out)))]
     [else (usage)]))
 

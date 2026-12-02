@@ -1,0 +1,493 @@
+L: 251 of 493 cases missed by half its services or more
+  au-core-condition/condition-masked [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~code-8 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~code-9 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~remove-1 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~remove-3 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~remove-4 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~remove-6 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~twice-13 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~twice-14 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~twice-15 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/condition-masked~twice-16 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~code-10 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~code-11 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~code-12 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~remove-2 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~remove-4 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~remove-5 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~twice-13 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~twice-14 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~twice-15 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/noknown~twice-16 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~code-11 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~code-12 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~code-7 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~remove-1 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~remove-4 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~remove-6 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~twice-13 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~twice-14 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~twice-15 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~twice-16 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~twice-17 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-condition/uti~twice-18 [HL7: valid] 405 interaction update is not supported on Condition
+  au-core-diagnosticresult-path/lipid-ldl-1 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~code-10 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~code-11 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~code-12 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~code-7 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~code-9 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~remove-1 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~remove-3 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~remove-4 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-14 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-15 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-16 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-17 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-18 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~code-10 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~code-11 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~code-8 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~remove-2 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~remove-4 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~remove-6 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-13 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-14 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-15 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-16 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-17 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-18 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-10 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-12 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-7 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-8 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-9 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~remove-6 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-13 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-14 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-15 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-17 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-18 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~code-11 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~code-7 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~code-8 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~code-9 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~remove-1 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~remove-2 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~remove-3 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~remove-6 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-13 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-14 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-15 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-16 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-18 [HL7: valid] 405 interaction update is not supported on Observation
+  au-core-medicationstatement/completed-bactrim [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~code-11 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~code-7 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~code-8 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~code-9 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~remove-1 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~remove-4 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~remove-5 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~remove-6 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~twice-12 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-bactrim~twice-13 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~code-10 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~code-11 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~code-7 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~code-9 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~remove-1 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~remove-2 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~remove-3 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~remove-4 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~twice-12 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~twice-13 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/completed-chloramphenicol~twice-14 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~code-10 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~code-11 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~code-7 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~code-8 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~code-9 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~remove-3 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~remove-5 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~twice-13 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~twice-14 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~twice-15 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~twice-17 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-medicationstatement/previous-use-diflucan~twice-18 [HL7: valid] 405 interaction update is not supported on MedicationStatement
+  au-core-patient/bennelong-anne [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~code-10 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~code-12 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~code-7 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~code-8 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~code-9 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~remove-1 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~remove-3 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~remove-4 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~remove-5 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~remove-6 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~twice-13 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~twice-14 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~twice-15 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~twice-16 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~twice-17 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/bennelong-anne~twice-18 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~code-12 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~code-7 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~code-8 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~remove-1 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~remove-2 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~remove-3 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~remove-4 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~remove-5 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~remove-6 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~twice-14 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~twice-15 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~twice-17 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/howe-deangelo~twice-18 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~code-7 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~remove-2 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~remove-3 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~remove-4 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~remove-5 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~remove-6 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~twice-13 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~twice-14 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~twice-15 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~twice-16 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/ronny-irvine~twice-17 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~code-10 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~code-12 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~code-7 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~code-8 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~code-9 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~remove-2 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~remove-3 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~remove-4 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~remove-5 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~twice-13 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~twice-15 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~twice-16 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~twice-17 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-patient/wang-li~twice-18 [HL7: valid] 405 interaction update is not supported on Patient
+  au-core-practitioner/chau-fryer [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~code-9 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~remove-1 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~remove-2 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~remove-3 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~remove-4 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~remove-6 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~twice-11 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~twice-12 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~twice-13 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/chau-fryer~twice-14 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay~code-8 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay~remove-2 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay~remove-4 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay~remove-5 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay~remove-6 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay~twice-11 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay~twice-12 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/darleen-mackay~twice-13 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~code-10 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~remove-1 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~remove-2 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~remove-3 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~remove-4 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~remove-6 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~twice-11 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~twice-12 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~twice-13 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitioner/sallie-sutherland~twice-14 [HL7: valid] 405 interaction update is not supported on Practitioner
+  au-core-practitionerrole/cardiologist-sallie-sutherland [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-11 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-12 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-8 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-2 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-5 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-6 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-13 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-14 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-15 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-17 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-18 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~code-11 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~code-12 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~code-8 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~code-9 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~remove-1 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~remove-2 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~remove-3 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~remove-5 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~remove-6 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~twice-13 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~twice-14 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~twice-15 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~twice-16 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/nephrologist-darleen-mackay~twice-17 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~code-11 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~remove-1 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~remove-3 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~remove-4 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~remove-6 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~twice-13 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~twice-14 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~twice-15 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~twice-16 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+  au-core-practitionerrole/surgeon-chau-fryer~twice-18 [HL7: valid] 405 interaction update is not supported on PractitionerRole
+L2: 19 of 493 cases missed by half its services or more
+  au-core-condition/condition-masked~code-10 [HL7: invalid] 200 Condition/condition-masked
+  au-core-medicationstatement/previous-use-diflucan~twice-16 [HL7: invalid] 200 MedicationStatement/previous-use-diflucan
+  au-core-patient/howe-deangelo~twice-13 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/ronny-irvine~code-11 [HL7: invalid] 200 Patient/ronny-irvine
+  au-core-patient/ronny-irvine~twice-18 [HL7: invalid] 200 Patient/ronny-irvine
+  au-core-practitioner/chau-fryer~code-8 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/chau-fryer~twice-15 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/darleen-mackay~code-7 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~remove-1 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~twice-10 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/sallie-sutherland~code-7 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitioner/sallie-sutherland~twice-15 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-10 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-16 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/surgeon-chau-fryer~code-7 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~twice-17 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+P: 168 of 493 cases missed by half its services or more
+  au-core-condition/condition-masked~code-7 [HL7: invalid] 200 Condition/condition-masked
+  au-core-condition/condition-masked~unknown-17 [HL7: invalid] 200 Condition/condition-masked
+  au-core-condition/condition-masked~unknown-18 [HL7: invalid] 200 Condition/condition-masked
+  au-core-condition/condition-masked~unknown-19 [HL7: invalid] 200 Condition/condition-masked
+  au-core-condition/condition-masked~unknown-20 [HL7: invalid] 200 Condition/condition-masked
+  au-core-condition/condition-masked~unknown-21 [HL7: invalid] 200 Condition/condition-masked
+  au-core-condition/condition-masked~unknown-22 [HL7: invalid] 200 Condition/condition-masked
+  au-core-condition/noknown~code-9 [HL7: invalid] 200 Condition/noknown
+  au-core-condition/noknown~unknown-18 [HL7: invalid] 200 Condition/noknown
+  au-core-condition/noknown~unknown-19 [HL7: invalid] 200 Condition/noknown
+  au-core-condition/noknown~unknown-20 [HL7: invalid] 200 Condition/noknown
+  au-core-condition/noknown~unknown-21 [HL7: invalid] 200 Condition/noknown
+  au-core-condition/noknown~unknown-22 [HL7: invalid] 200 Condition/noknown
+  au-core-condition/noknown~unknown-23 [HL7: invalid] 200 Condition/noknown
+  au-core-condition/uti~unknown-21 [HL7: invalid] 200 Condition/uti
+  au-core-condition/uti~unknown-22 [HL7: invalid] 200 Condition/uti
+  au-core-condition/uti~unknown-23 [HL7: invalid] 200 Condition/uti
+  au-core-condition/uti~unknown-24 [HL7: invalid] 200 Condition/uti
+  au-core-condition/uti~unknown-25 [HL7: invalid] 200 Condition/uti
+  au-core-condition/uti~unknown-26 [HL7: invalid] 200 Condition/uti
+  au-core-diagnosticresult-path/lipid-ldl-1 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~code-10 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~code-11 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~code-12 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~code-7 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~code-9 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~remove-1 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~remove-3 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~remove-4 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-14 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-15 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-16 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-17 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-ldl-1~twice-18 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~code-10 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~code-11 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~code-8 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~remove-2 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~remove-4 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~remove-6 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-13 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-14 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-15 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-16 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-17 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-total-chol-1~twice-18 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-10 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-12 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-7 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-8 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-9 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~remove-6 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-13 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-14 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-15 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-17 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/lipid-triglyceride-1~twice-18 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~code-11 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~code-7 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~code-8 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~code-9 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~remove-1 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~remove-2 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~remove-3 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~remove-6 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-13 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-14 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-15 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-16 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-diagnosticresult-path/pathresult-covid-1~twice-18 [HL7: valid] 422 profile.element.invariant.unsupported.au-core-obs-02 Observation.effective[x]: FHIRPath invariant could not be evaluated: (($this is dateTime implies $this.toString().length() >= 10) and extension
+  au-core-medicationstatement/completed-bactrim~unknown-15 [HL7: invalid] 200 MedicationStatement/completed-bactrim
+  au-core-medicationstatement/completed-bactrim~unknown-16 [HL7: invalid] 200 MedicationStatement/completed-bactrim
+  au-core-medicationstatement/completed-bactrim~unknown-17 [HL7: invalid] 200 MedicationStatement/completed-bactrim
+  au-core-medicationstatement/completed-bactrim~unknown-18 [HL7: invalid] 200 MedicationStatement/completed-bactrim
+  au-core-medicationstatement/completed-bactrim~unknown-19 [HL7: invalid] 200 MedicationStatement/completed-bactrim
+  au-core-medicationstatement/completed-chloramphenicol~unknown-16 [HL7: invalid] 200 MedicationStatement/completed-chloramphenicol
+  au-core-medicationstatement/completed-chloramphenicol~unknown-17 [HL7: invalid] 200 MedicationStatement/completed-chloramphenicol
+  au-core-medicationstatement/completed-chloramphenicol~unknown-18 [HL7: invalid] 200 MedicationStatement/completed-chloramphenicol
+  au-core-medicationstatement/completed-chloramphenicol~unknown-19 [HL7: invalid] 200 MedicationStatement/completed-chloramphenicol
+  au-core-medicationstatement/completed-chloramphenicol~unknown-20 [HL7: invalid] 200 MedicationStatement/completed-chloramphenicol
+  au-core-medicationstatement/previous-use-diflucan [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~code-10 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~code-11 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~code-7 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~code-8 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~code-9 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~remove-3 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~remove-5 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~twice-13 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~twice-14 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~twice-15 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~twice-17 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-medicationstatement/previous-use-diflucan~twice-18 [HL7: valid] 422 extension.context MedicationStatement.medicationCodeableConcept.coding: The extension http://hl7.org.au/fhir/StructureDefinition/medication-type is not allowed to be used at this point (allowed = 
+  au-core-patient/bennelong-anne~unknown-21 [HL7: invalid] 200 Patient/bennelong-anne
+  au-core-patient/bennelong-anne~unknown-22 [HL7: invalid] 200 Patient/bennelong-anne
+  au-core-patient/bennelong-anne~unknown-23 [HL7: invalid] 200 Patient/bennelong-anne
+  au-core-patient/bennelong-anne~unknown-24 [HL7: invalid] 200 Patient/bennelong-anne
+  au-core-patient/bennelong-anne~unknown-25 [HL7: invalid] 200 Patient/bennelong-anne
+  au-core-patient/howe-deangelo~twice-13 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/howe-deangelo~unknown-20 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/howe-deangelo~unknown-21 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/howe-deangelo~unknown-22 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/howe-deangelo~unknown-23 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/howe-deangelo~unknown-24 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/howe-deangelo~unknown-25 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/ronny-irvine [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~code-7 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~remove-2 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~remove-3 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~remove-4 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~remove-5 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~remove-6 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~twice-13 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~twice-14 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~twice-15 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~twice-16 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/ronny-irvine~twice-17 [HL7: valid] 422 profile.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for Patient.birthDate; profile.element.cardinality.min Patient.birthDate: Profile requires at least 1 value(s) for P
+  au-core-patient/wang-li~twice-16 [HL7: valid] 422 profile.slice.cardinality.max Patient.identifier:dva: Profile slice identifier:dva allows at most 1 matching item(s); profile.slice.cardinality.max Patient.identifier:ihi: Profile slice identifier
+  au-core-patient/wang-li~unknown-21 [HL7: invalid] 200 Patient/wang-li
+  au-core-patient/wang-li~unknown-23 [HL7: invalid] 200 Patient/wang-li
+  au-core-patient/wang-li~unknown-24 [HL7: invalid] 200 Patient/wang-li
+  au-core-patient/wang-li~unknown-25 [HL7: invalid] 200 Patient/wang-li
+  au-core-patient/wang-li~unknown-26 [HL7: invalid] 200 Patient/wang-li
+  au-core-practitioner/chau-fryer~code-8 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/chau-fryer~unknown-16 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/chau-fryer~unknown-17 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/chau-fryer~unknown-18 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/chau-fryer~unknown-19 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/darleen-mackay~code-7 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~remove-1 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~unknown-14 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~unknown-15 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~unknown-16 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~unknown-17 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/sallie-sutherland~code-7 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitioner/sallie-sutherland~unknown-16 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitioner/sallie-sutherland~unknown-17 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitioner/sallie-sutherland~unknown-18 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitioner/sallie-sutherland~unknown-19 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-10 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-1 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-19 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-20 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-21 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-22 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-23 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~unknown-24 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/nephrologist-darleen-mackay~twice-15 [HL7: valid] 422 profile.slice.cardinality.max PractitionerRole.identifier:medicareProvider: Profile slice identifier:medicareProvider allows at most 1 matching item(s)
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-18 [HL7: invalid] 200 PractitionerRole/nephrologist-darleen-mackay
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-19 [HL7: invalid] 200 PractitionerRole/nephrologist-darleen-mackay
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-20 [HL7: invalid] 200 PractitionerRole/nephrologist-darleen-mackay
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-21 [HL7: invalid] 200 PractitionerRole/nephrologist-darleen-mackay
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-22 [HL7: invalid] 200 PractitionerRole/nephrologist-darleen-mackay
+  au-core-practitionerrole/nephrologist-darleen-mackay~unknown-23 [HL7: invalid] 200 PractitionerRole/nephrologist-darleen-mackay
+  au-core-practitionerrole/surgeon-chau-fryer~code-7 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~remove-5 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-19 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-20 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-21 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-22 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-23 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~unknown-24 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+G0: 21 of 493 cases missed by half its services or more
+  au-core-diagnosticresult-path/lipid-ldl-1~code-12 [HL7: valid] 422 Observation.referenceRange.high: invalid UCUM code not-a-code
+  au-core-diagnosticresult-path/lipid-ldl-1~code-9 [HL7: valid] 422 Observation.valueQuantity: invalid UCUM code not-a-code
+  au-core-diagnosticresult-path/lipid-triglyceride-1~code-9 [HL7: valid] 422 Observation.valueQuantity: invalid UCUM code not-a-code
+  au-core-medicationstatement/previous-use-diflucan~code-11 [HL7: valid] 422 MedicationStatement.dosage.doseAndRate.doseQuantity: invalid UCUM code not-a-code
+  au-core-patient/howe-deangelo~twice-13 [HL7: invalid] 200 ok
+  au-core-patient/ronny-irvine~code-11 [HL7: invalid] 200 ok
+  au-core-patient/ronny-irvine~twice-18 [HL7: invalid] 200 ok
+  au-core-practitioner/chau-fryer~code-8 [HL7: invalid] 200 ok
+  au-core-practitioner/chau-fryer~twice-15 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/darleen-mackay~code-7 [HL7: invalid] 200 ok
+  au-core-practitioner/darleen-mackay~remove-1 [HL7: invalid] 200 ok
+  au-core-practitioner/darleen-mackay~twice-10 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/sallie-sutherland~code-7 [HL7: invalid] 200 ok
+  au-core-practitioner/sallie-sutherland~twice-15 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-10 [HL7: invalid] 200 ok
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3 [HL7: invalid] 200 ok
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4 [HL7: invalid] 200 ok
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-16 [HL7: invalid] 200 ok
+  au-core-practitionerrole/surgeon-chau-fryer~code-7 [HL7: invalid] 200 ok
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2 [HL7: invalid] 200 ok
+  au-core-practitionerrole/surgeon-chau-fryer~twice-17 [HL7: invalid] 200 ok
+G1: 11 of 493 cases missed by half its services or more
+  au-core-patient/howe-deangelo~twice-13 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-practitioner/chau-fryer~code-8 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/chau-fryer~twice-15 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/darleen-mackay~code-7 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~remove-1 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~twice-10 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/sallie-sutherland~code-7 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitioner/sallie-sutherland~twice-15 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+G2: 17 of 493 cases missed by half its services or more
+  au-core-patient/howe-deangelo~twice-13 [HL7: invalid] 200 Patient/howe-deangelo
+  au-core-patient/ronny-irvine~code-11 [HL7: invalid] 200 Patient/ronny-irvine
+  au-core-patient/ronny-irvine~twice-18 [HL7: invalid] 200 Patient/ronny-irvine
+  au-core-practitioner/chau-fryer~code-8 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/chau-fryer~twice-15 [HL7: invalid] 200 Practitioner/chau-fryer
+  au-core-practitioner/darleen-mackay~code-7 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~remove-1 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/darleen-mackay~twice-10 [HL7: invalid] 200 Practitioner/darleen-mackay
+  au-core-practitioner/sallie-sutherland~code-7 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitioner/sallie-sutherland~twice-15 [HL7: invalid] 200 Practitioner/sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~code-10 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-3 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~remove-4 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/cardiologist-sallie-sutherland~twice-16 [HL7: invalid] 200 PractitionerRole/cardiologist-sallie-sutherland
+  au-core-practitionerrole/surgeon-chau-fryer~code-7 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~remove-2 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer
+  au-core-practitionerrole/surgeon-chau-fryer~twice-17 [HL7: invalid] 200 PractitionerRole/surgeon-chau-fryer

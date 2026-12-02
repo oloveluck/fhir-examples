@@ -2575,3 +2575,98 @@ can carry the comparisons this pilot points to, each to be stated before it is r
    never named, written by an agent that has seen neither: how much of FHIR each answers.
 3. *Two parties.* A server and a client built apart from a brief that is NOT complete, the
    contract between them a guide or a document one party writes: do they interoperate.
+
+## J. The guide exists already (2026-12-02)
+
+I's pilot started from requirements in prose. This starts where implementation guides are
+used: a published guide, and a service that must enforce it. The owner, on I: "Even if writing
+python from a spec works without any way to validate or verify I'm thinking this could be
+problematic", and asked what else in Python is worth using. Protocol: "J: the guide exists
+already" and the three entries after it. Code: `ig-driven/given.rkt`; the kept run, report,
+misses and HL7's reasons: `results/2026-12-02-given-guide/`.
+
+**The task.** AU Core 2.0.0, a guide this toolkit's validator had never been set beside
+HL7's on. Six profiles (Patient, pathology result, Condition, MedicationStatement,
+PractitionerRole, Practitioner), their 26 published examples and 602 copies with one change:
+628 records, each judged by HL7's validator (offline), 493 of them held out. A service takes
+`PUT /Type/id` and must accept exactly the records HL7's validator finds valid.
+
+**The arms**, `sonnet`, five sessions for each hand-built arm:
+
+| arm | what it is | right | valid refused | invalid accepted | input tokens | time | code |
+|---|---|---|---|---|---|---|---|
+| L | this toolkit's server over the package as published | 49.1% | 251 | 0 | none | none | one command |
+| **L2** | this toolkit's server over a 25-line guide that depends on the package | **96.1%** | **0** | 19 | none | none | 25 lines of FSH |
+| P | `pyfhircheck` 0.2.0 from PyPI, thirty lines around it | 65.9% | 80 | 88 | none | none | 30 lines |
+| G0 | Python by hand from the definitions, nothing to check against | 94.7% | 4.8 | 21.4 | 1.74M | 507 s | 51k characters |
+| G1 | the same, with HL7's validator's verdicts on the sample records | 96.8% | 5.0 | 11.0 | 2.63M | 530 s | 49k characters |
+| G2 | the same as G0, with `fhir.resources` and `fhirpathpy` | 94.1% | 7.6 | 21.4 | 2.28M | 327 s | 32k characters |
+
+L2 − G0 = +1.5 points (+0.4 to +2.7); L2 − G1 = −0.6 (−2.5 to +1.3); L2 − G2 = +2.0 (+0.2 to
++4.2); L2 − P = +30.2 (+26.0 to +34.7); G1 − G0 = +2.1 (+0.1 to +4.1); G2 − G0 = −0.6 (−2.8
+to +1.3).
+
+### What happened to each
+
+**L, as I stated it, could not do the task.** AU Core's own server CapabilityStatement asks
+for read and search and no write, and a server generated from a guide does what its statement
+says: every PUT was a 405. That is the arm's result. It is also the point of the method: the
+guide is the program, so a service that takes writes is a guide that says so. L2 is that
+guide — a sushi-config.yaml naming AU Core as a dependency and one CapabilityStatement in FSH
+(`ig-driven/given-service/`) — stated in the protocol and committed before it was scored, and
+not adjusted afterwards.
+
+**L2 refused no valid record and accepted 19 invalid ones.** 17 are one cause, and it is this
+toolkit's validator: AU Core types the entries of `identifier` with AU Base's Identifier
+profiles (the HPI-I, Medicare provider number, DVA number and IHI), and this validator does
+not hold a value to the profile its element's type names — so a provider number with no
+value, or of another system, or given twice, went through. One more is a code its code
+system lacks, one an extension given twice inside a coding. This is the fourth experiment in
+a row in which a fresh guide showed the validator silent somewhere new (N, N2, N2's rerun, J).
+
+**The hand-built services** were each about a thousand lines of Python that took five to
+nine minutes and one to five million tokens to write. Every one refused some valid records
+(four to eight of the 251): mostly a made-up unit code, which HL7's validator offline passes
+and a careful program refuses — the service is stricter than the judge, and a client sending
+what HL7 calls valid is turned away. And they accepted 11 to 21 invalid ones. The same 17
+identifier cases are in every arm's list, for a different reason: the definitions the
+sessions were given (a profile, its types, extensions and terminology, by V-profile's rule)
+do not hold a dependency's datatype profiles. They could not have known; on those cases the
+experiment compares nothing.
+
+**Verification is worth two points** (G1 − G0 = +2.1, interval just above zero), and it
+halves the invalid records let through (11.0 against 21.4), at one and a half times the
+tokens. That is the owner's worry, measured: Python from a specification with nothing to
+check against works to about 95%, does not know which 5% it has wrong, and what it has wrong
+is silent — a record stored that should not have been. Checking against HL7's validator on
+35 sample records is what moved it. The Python libraries did not (G2 − G0 = −0.6): 
+`fhir.resources` checks FHIR's own shape, which the hand-written validators already did, and
+knows nothing of a guide.
+
+**The Python validator off the shelf is not there yet.** `pyfhircheck` refused 80 of 251
+valid records (53 because it could not evaluate one of the guide's FHIRPath invariants, and
+says so as an error; 13 for an extension's context; 12 for a required element that is
+present with an extension) and accepted 88 of 242 invalid ones, 74 of them an element the
+type does not have. It is a beta, and its own account is of HL7's test cases, not of a
+national guide.
+
+### What J says
+
+- For a guide that already exists, **the toolkit's route is level with the best hand-built
+  route and costs nothing to build**: 25 lines of FSH and one command against a thousand
+  lines of Python, two and a half million tokens, nine minutes and a Java validator to check
+  against. By the protocol's second definition of significant value (not worse by three
+  points at two thirds of the cost) this is the first comparison of the ROUTE that meets it:
+  the interval's lower end against G1 is −2.5, against G0 and G2 it is above zero. It is not
+  the first definition (five points): the toolkit is not more often right than a hand-built
+  service that was checked against HL7's validator.
+- **It was the only route that refused no valid record.** Each hand-built service, and the
+  Python validator, turned away records the reference accepts.
+- **What it is not.** L as I first stated it scored 49%; the 25 lines were written after I
+  saw why, by me, with the published statement open. One guide, six profiles, single changes,
+  writes only, one model. The judge is HL7's validator without a terminology server, which
+  passes things a careful reader refuses. No HAPI server is in the comparison, and that —
+  not Python by hand — is what most teams would set beside this.
+- **What it found in the toolkit**: a datatype profile named by an element's type is not
+  enforced. Until it is, a guide that profiles its identifiers (AU Base, and others built
+  that way) is enforced by this toolkit to about 96%, by HL7's validator fully.
