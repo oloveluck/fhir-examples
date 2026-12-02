@@ -2084,3 +2084,39 @@ next guide.
 The change was made (fhir f8338cf), its gates held, and arm L2 was scored again: 491 of 493,
 none refused that HL7's validator passes, the two left being the two the entry named. The
 validators on all 628 cases: 605 the same before, 623 after. Nothing else of J was run again.
+
+### 2026-12-02, the gaps J left, and the next unread sets (stated before any of it)
+
+The owner, on J: "Deal with the gaps in my toolkit." J left five AU Core cases on which this
+toolkit's validator passes what HL7's refuses, each with a known cause, and one cause behind
+them that is not the validator's: a guide's declared dependencies that are not installed are
+left out of validation without a word (AU Core declares the extensions and terminology
+packages; this repository's fetcher skips both by rule). No agents and no bar here, as in H:
+the validator beside HL7's, by cause.
+
+**What changes, in the fhir repository**, each behind its gates:
+1. a slice nested inside a typed choice's slice (`medication[x]:medicationCodeableConcept
+   .coding.extension:medicationClass`) holds its maximum;
+2. a coding's code is checked against its code system when the packages hold that system
+   whole, also under a binding whose value set is DEFINED but selects from content that is not
+   here (HL7's validator: "Unknown code … in the CodeSystem …"); a value set nothing defines
+   still decides nothing;
+3. a dependency a guide declares and nothing here provides is said (the validator's command
+   line, a generated server's start), and a command fetches a package with its dependencies
+   from the registry. AU Core is then validated with the extensions package in context.
+
+**Measured first on AU Core's 628 cases** (623 the same now, none refused that HL7's passes):
+expected 626 to 628, and still none refused that HL7's passes — if the larger context (more
+definitions of extensions and code systems) makes this validator refuse a record HL7's passes,
+that is said and the cause read before anything is kept.
+
+**Then the next unread sets**, by `verify/profile-cases.rkt`'s rules unchanged, HL7's verdicts
+committed before this validator is run on them, the first measurement reported as it comes:
+- AU Core's third set (every profile with at least two examples outside the first six);
+- IPA 1.1.0 and SDC 4.0.0, first sets (both fetched here and both in the validator's own
+  cache, so its labelling needs no network): another international guide and a guide of
+  Questionnaires, where the validator has been held only to published examples.
+A set whose guide has no profile meeting the rule is said and skipped. Disagreements are then
+read by cause on each set's sample cases only, fixed as classes where the cause is this
+validator's, and the held-out agreement reported before and after. What is HL7's (offline
+limits, departures from the specification) is named, not followed.
