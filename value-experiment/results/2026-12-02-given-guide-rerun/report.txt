@@ -1,0 +1,26 @@
+AU Core 2.0.0; held-out cases a service is judged on: 493; sessions flagged by the audit 0
+
+right, by arm (each service)
+  L2  99.6%    99.6%     the toolkit's server over a 25-line service guide that depends on the package
+
+every held-out case           L2 99.6%    
+  records HL7 finds valid     L2 100.0%   
+  records HL7 refuses         L2 99.2%    
+  published examples          L2 100.0%   
+  an element removed          L2 100.0%   
+  a code or its system changed L2 99.1%    
+  a list entry doubled        L2 99.0%    
+  a value that is no value    L2 100.0%   
+  an element the type lacks   L2 100.0%   
+  au-core-practitioner        L2 100.0%   
+  au-core-practitionerrole    L2 100.0%   
+  au-core-patient             L2 100.0%   
+  au-core-diagnosticresult-path L2 100.0%   
+  au-core-medicationstatement L2 98.6%    
+  au-core-condition           L2 98.6%    
+
+
+L2  a service: valid records refused 0, invalid records accepted 2.0; 0k input and 0k output tokens, 0 turns, 0 s, $0; 334 characters of code
+L2: 2 of 493 cases missed by half its services or more
+  au-core-condition/condition-masked~code-10 [HL7: invalid] 200 Condition/condition-masked
+  au-core-medicationstatement/previous-use-diflucan~twice-16 [HL7: invalid] 200 MedicationStatement/previous-use-diflucan

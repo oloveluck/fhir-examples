@@ -2078,3 +2078,9 @@ Expected: the 17 identifier cases right, the other two as they were (491 of 493)
 no record refused that HL7's validator passes — if one is, the change is wrong or too wide,
 and that is said. It measures that the cause was the one named; it says nothing about the
 next guide.
+
+### 2026-12-02, J after the fact: as it came out
+
+The change was made (fhir f8338cf), its gates held, and arm L2 was scored again: 491 of 493,
+none refused that HL7's validator passes, the two left being the two the entry named. The
+validators on all 628 cases: 605 the same before, 623 after. Nothing else of J was run again.

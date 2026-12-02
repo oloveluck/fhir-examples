@@ -659,6 +659,38 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   `turns` beside the commands); a requirements author told to be complete writes a
   specification, and then there is nothing left for an executable one to decide — that is the
   design's limit, not the harness's.
+  **J: the guide exists already** (2026-12-02; the protocol's "J: the guide exists already" and the
+  four entries after it; RESULTS.md "J"). The owner, on I: "Even if writing python from a spec
+  works without any way to validate or verify I'm thinking this could be problematic", and asked
+  what else in Python is worth using. `value-experiment/ig-driven/`: `given-guide.rkt` (the guide
+  by environment: AU Core 2.0.0 from `ig-servers/packages`, truth under `given-truth/aucore/`),
+  `given.rkt` (`run`, `score`, `report`, `misses`, `reasons OUT DIR [ARM]` — HL7's own message
+  for each record a service wrongly accepted, from the outcomes its labelling kept —, `keep`),
+  `try-given.py`, `check-given.py` (HL7's validator on the sample records: arm G1's check),
+  `serve-pyfhircheck.py`, `given-service/` (the 25-line guide that depends on AU Core and states
+  the writes). Six profiles by V-profile's rule, 628 records (26 published examples, 602 single
+  changes) judged by HL7's validator offline, 493 held out; a service takes `PUT /Type/id` and
+  must accept exactly the valid ones. Arms, `sonnet`, five sessions a hand-built arm: L (the
+  toolkit's server over the package as published) 49.1% — every write a 405, because AU Core's
+  own statement asks for none; **L2 (the toolkit's server over `given-service/`, no session)
+  96.1%, no valid record refused**; G0 (Python by hand, nothing to check against) 94.7%; G1
+  (with HL7's validator on the sample) 96.8%; G2 (with `fhir.resources` and `fhirpathpy`) 94.1%;
+  P (`pyfhircheck` 0.2.0 off the shelf) 65.9%. L2 − G0 +1.5 (+0.4 to +2.7), L2 − G1 −0.6 (−2.5
+  to +1.3), G1 − G0 +2.1 (+0.1 to +4.1), G2 − G0 −0.6. A hand-built service is ~1,000 lines,
+  1.7M to 2.6M input tokens and five to nine minutes; ten of the fifteen refused valid records.
+  The first comparison of the ROUTE that meets the protocol's second bar (not worse by three at
+  two thirds of the cost), and not the first. 17 of L2's 19 misses were this toolkit's
+  validator (a datatype profile named by a slice's type was not enforced: AU Base's Identifier
+  profiles); the same 17 are in every hand-built arm's list because the definitions tree
+  (`spec-files`) holds no dependency's datatype profiles — on them the experiment compares
+  nothing. After the fact (fhir f8338cf): the two validators the same on 623 of AU Core's 628
+  cases (605), L2 491 of 493; `given.rkt`'s test holds 623 where the guide is fetched. Lessons:
+  (1) READ the guide's CapabilityStatement before stating an arm that serves it — L as stated
+  could not do the task, and L2 had to be stated after L was seen; (2) the audit's url rule
+  flags a guide's identifier systems in program text (six sessions, no request sent): read a
+  flag before counting it; (3) a session's record can hold one turn's tokens (aucore-G0-3);
+  (4) `fhircraft` was not run (161 MB installed, 290 MB free); HAPI is the comparison a sceptic
+  would add and is not here.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.

@@ -2673,3 +2673,27 @@ national guide.
 - **What it found in the toolkit**: a datatype profile named by an element's type is not
   enforced. Until it is, a guide that profiles its identifiers (AU Base, and others built
   that way) is enforced by this toolkit to about 96%, by HL7's validator fully.
+
+### J, after the fact: the validator changed, and the same records again
+
+Stated in the protocol before the change ("J after the fact"). fhir-validation now holds a
+value to the datatype profile its element's type names, and tells a slice by what that profile
+pins (the fhir repository's CLAUDE.md, "A datatype profile named by a type"; every gate of the
+validator, the servers, the FSH corpora and this repository's suite where it was). On AU
+Core's 628 cases this toolkit's validator and HL7's gave the same verdict on 605 before the
+change and give it on **623** now; neither refuses a record HL7's passes (`ig-driven/given.rkt`'s
+test holds 623 as a floor where the guide has been fetched).
+
+The service guide, scored again on the same 493 held-out records
+(`results/2026-12-02-given-guide-rerun/`): **491 right (99.6%)**, no valid record refused, two
+invalid ones accepted — as the entry expected. The two: a code its terminology.hl7.org code
+system lacks, under a binding left undecided; an extension given twice inside a typed choice's
+coding. Three more of the five cases still differing are sample cases, and are the context's:
+a nested extension given twice, whose definition is in the extensions package, which was not
+among the packages fetched.
+
+This is measured on the records the change was read from. It shows the cause was the one
+named, and that 25 lines of FSH now enforce this guide as HL7's validator does on 491 of 493
+records. It is not a result of the experiment: the comparison with the hand-built arms is the
+one above (96.1%), and the next guide may show the validator silent somewhere else, as each
+of the last four did.

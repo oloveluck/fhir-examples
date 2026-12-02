@@ -384,7 +384,7 @@
     [else (usage)]))
 
 (module+ test
-  (require rackunit)
+  (require rackunit (only-in "../verify/profile-cases.rkt" [agreement toolkit-agreement]))
   (check-equal? (change-kind-of "patient-1~remove-3") "remove")
   (check-equal? (change-kind-of "patient-1") "example")
   ;; the three hand-built arms' prompts differ in one line and one clause
@@ -396,6 +396,15 @@
     (check-regexp-match #rx"fhirpathpy" (task-prompt 'G2)))
   ;; the material is made only where the guide's package has been fetched
   (when (file-exists? guide-file)
+    ;; this toolkit's validator beside HL7's on every case of the guide (J, after the fact): floors
+    (let* ([rows (toolkit-agreement)]
+           [same (count (lambda (r) (eq? (caddr r) (cadddr r))) rows)]
+           [refused-wrongly (count (lambda (r) (and (caddr r) (not (cadddr r)))) rows)])
+      (printf "AU Core 2.0.0: this toolkit's validator and HL7's give the same verdict on ~a of ~a cases; it refuses ~a that HL7's passes\n"
+              same (length rows) refused-wrongly)
+      (check-equal? (length rows) 628)
+      (check-true (>= same 623))
+      (check-equal? refused-wrongly 0))
     (check-equal? (length (profiles)) 6)
     (check-regexp-match #rx"au-core-patient" (guide-text))
     (check-regexp-match #rx"the profile it claims" (guide-text))
