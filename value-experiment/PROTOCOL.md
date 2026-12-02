@@ -2120,3 +2120,32 @@ A set whose guide has no profile meeting the rule is said and skipped. Disagreem
 read by cause on each set's sample cases only, fixed as classes where the cause is this
 validator's, and the held-out agreement reported before and after. What is HL7's (offline
 limits, departures from the specification) is named, not followed.
+
+### 2026-12-02, the unread sets as first measured, and their second pass (stated before any held-out case is read)
+
+As first measured, before anything was read (fhir ca8ed50; HL7's verdicts committed in 3918bf2):
+- **AU Core's third set** (13 profiles, 740 cases, every one held out — a third set has no
+  sample): the same verdict on **721** (97.4%); this validator passes 17 that HL7's refuses (14
+  of them one profile's, au-core-bloodpressure) and refuses 2 that HL7's passes (au-core-location).
+- **SDC 4.0.0's first set** (4 profiles, 736 cases, 114 of them the sample): **697** (94.7%),
+  588 of the 622 held out; it passes 32 that HL7's refuses and refuses 7 that HL7's passes.
+- **IPA 1.1.0**: no profile with four published examples. Skipped, as stated.
+
+SDC's five sample disagreements were read (the entry above allows the sample), two causes:
+SDC declares five dependencies that were not installed (the `version-algorithm` code system is
+in one of them), and a profile's snapshot writes its nested items as a `contentReference` to the
+BASE type's `item` (`http://hl7.org/fhir/StructureDefinition/Questionnaire#Questionnaire.item`),
+which this validator followed into the profile's own `item`. With the three small dependencies
+fetched (`raco fhir fetch`; `hl7.fhir.r4.examples` and `hl7.fhir.uv.xver-r5.r4` are not: no
+room on this machine) and the reference followed into the definition its url names: the sample
+114 of 114, the held out 588 -> **601** of 622 (715 of 736), none of the held-out cases read.
+
+**Second pass.** The entry above let only sample cases be read. That leaves 19 AU Core cases
+(no sample exists) and 21 SDC cases unread and unexplained, and the owner's instruction is to
+deal with the gaps, so both sets' held-out disagreements are now opened, by cause, as H's and
+V-profile's second passes were. From here neither set has an unread case, and the numbers after
+this pass describe the sets, not the validator on unseen material; the next unseen sets are
+other guides'. Rules as before: a cause that is this validator's is fixed behind every gate; one
+that is HL7's (offline limits, departures from the specification) is named and not followed;
+nothing is kept that makes this validator refuse a record HL7's passes, unless said as a
+decision with its reason.
