@@ -1,0 +1,9 @@
+id: example.aucore.service
+canonical: http://example.org/fhir/aucore-service
+name: AuCoreService
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1
+FSHOnly: true
+dependencies:
+  hl7.fhir.au.core: 2.0.0

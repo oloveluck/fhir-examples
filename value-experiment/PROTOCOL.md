@@ -2002,3 +2002,26 @@ Scored as the others, on the same held-out cases. Prediction: between G0 and L o
 refuses; I do not know how it treats a national guide's slicing and extensions, and say so.
 (`fhircraft`, which makes pydantic models from a guide's profiles, was found by the same
 search; it is 161 MB installed and this machine has 290 MB free: not run, named.)
+
+### 2026-12-02, J: what arm L did, and a sixth arm stated before it is scored
+
+Arm L was scored first, as stated: the generated server over the package as published. It
+refused every write, valid or not — 405, "interaction update is not supported on Patient" —
+and is right on 242 of 493 held-out cases, the share HL7 refuses. The reason is not the
+validator: AU Core's own server CapabilityStatement asks for read and search and no write,
+and a server generated from a guide does what the guide's statement says. I did not look at
+the guide's statement before writing the entry; the arm as I stated it could not do the task
+I stated. That is L's result and stays in the report.
+
+What IG-driven development says to do is not to patch the server but to state the service:
+a guide of one's own that depends on the published one and says what this service takes.
+- **L2, the toolkit with a service guide**: no session. `given-service/` — a
+  sushi-config.yaml with `dependencies: hl7.fhir.au.core: 2.0.0` and one CapabilityStatement
+  in FSH (25 lines: the six types, read, create and update, each with its AU Core profile as
+  `supportedProfile`) — served by `raco fhir-server serve-ig given-service`. Written by me
+  from fhir-server's `store/app-guide.md`, tried on one Patient of my own (refused for its
+  missing identifier, as the profile says), committed with this entry, and not adjusted to
+  the answers. Nothing of this toolkit's validator on J's cases has been seen: every answer
+  so far was the 405.
+Arm P's score was also seen before this entry (325 of 493); it does not bear on L2. The
+prediction for L2 is the one the first entry made for L: 96 to 99.5%, no valid record refused.

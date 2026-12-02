@@ -34,12 +34,16 @@
 (define-runtime-path try-script "try-given.py")
 (define-runtime-path check-script "check-given.py")
 (define-runtime-path pyfhircheck-serve "serve-pyfhircheck.py")
+(define-runtime-path service-guide "given-service")
 
-;; An Arm is 'L | 'P | 'G0 | 'G1 | 'G2. L and P need no session: a server made of the package.
-(define arms '(L P G0 G1 G2))
-(define ready-made '(L P))
+;; An Arm is 'L | 'L2 | 'P | 'G0 | 'G1 | 'G2. L, L2 and P need no session: a server made of the
+;; package (L), of a service guide that depends on it (L2: given-service/), or of a library (P).
+(define arms '(L L2 P G0 G1 G2))
+(define ready-made '(L L2 P))
 (define arm-words
-  '((L . "the toolkit's generated server") (P . "pyfhircheck 0.2.0 (PyPI), no session") (G0 . "Python by hand") (G1 . "Python by hand, with HL7's validator to check against")
+  '((L . "the toolkit's server over the package as published (its statement takes no writes)")
+    (L2 . "the toolkit's server over a 25-line service guide that depends on the package")
+    (P . "pyfhircheck 0.2.0 (PyPI), no session") (G0 . "Python by hand") (G1 . "Python by hand, with HL7's validator to check against")
     (G2 . "Python by hand, with fhir.resources and fhirpathpy")))
 
 (define (validator-jar)
@@ -168,9 +172,9 @@
 
 ;; ---- score ----------------------------------------------------------------------------------------------
 ;; toolkit-serve : -> string   arm L's ./serve: the generated server over the package as published
-(define (toolkit-serve)
-  (format "#!/bin/sh\n# ./serve PORT : this toolkit's server, generated from the guide's package as published\nexport FHIR_PACKAGE_PATH=~a\nexec raco fhir-server serve-ig ~a --port \"$1\" --no-examples\n"
-          (path->string (path->complete-path packages-directory)) (path->string (path->complete-path guide-file))))
+(define (toolkit-serve [of guide-file])
+  (format "#!/bin/sh\n# ./serve PORT : this toolkit's server, generated from a guide (a new, empty store at each start)\nexport FHIR_PACKAGE_PATH=~a\nexec raco fhir-server serve-ig ~a --port \"$1\" --no-examples\n"
+          (path->string (path->complete-path packages-directory)) (path->string (path->complete-path of))))
 
 ;; python-validator-serve : -> string   arm P's ./serve: serve-pyfhircheck.py over the library's
 ;; folder and the guide's packages with FHIR R4's core
@@ -201,7 +205,8 @@
   (define work (stage-dir out arm i))
   (when (memq arm ready-made)
     (make-directory* work)
-    (display-to-file (if (eq? arm 'L) (toolkit-serve) (python-validator-serve)) (build-path work "serve") #:exists 'truncate)
+    (display-to-file (case arm [(L) (toolkit-serve)] [(L2) (toolkit-serve service-guide)] [else (python-validator-serve)])
+                     (build-path work "serve") #:exists 'truncate)
     (file-or-directory-permissions (build-path work "serve") #o755))
   ;; a hand-built service reads spec/ beside it: put it back for the scoring, and take it away after
   (unless (memq arm ready-made) (write-spec-tree! (build-path work "spec")))
@@ -280,11 +285,11 @@
   (for ([p (in-list (remove-duplicates (for*/list ([s (in-list stages)] [c (in-list (hash-values (hash-ref s 'cases)))]) (hash-ref c 'profile))))])
     (line (format "  ~a" p) (lambda (c) (equal? (hash-ref c 'profile) p))))
   (newline)
-  (for ([a (in-list (cdr arms))] #:unless (or (null? (of-arm all 'L)) (null? (of-arm all a))))
+  (for ([a (in-list '(P G0 G1 G2))] #:unless (or (null? (of-arm all 'L2)) (null? (of-arm all a))))
     ;; (against P, one system against one: the interval is over cases alone)
-    (define d (difference all 'L a))
-    (define ci (bootstrap-difference all 'L a))
-    (printf "L − ~a = ~a points (95% interval ~a to ~a)\n" a (points d) (points (car ci)) (points (cdr ci))))
+    (define d (difference all 'L2 a))
+    (define ci (bootstrap-difference all 'L2 a))
+    (printf "L2 − ~a = ~a points (95% interval ~a to ~a)\n" a (points d) (points (car ci)) (points (cdr ci))))
   (for ([pair (in-list '((G1 . G0) (G2 . G0)))] #:unless (or (null? (of-arm all (car pair))) (null? (of-arm all (cdr pair)))))
     (define d (difference all (car pair) (cdr pair)))
     (define ci (bootstrap-difference all (car pair) (cdr pair)))
@@ -330,7 +335,7 @@
        (void (in-parallel (string->number (option "--parallel" "4")) todo
                           (lambda (l) (run-lineage! out (car l) (cdr l) (option "--model" "sonnet"))))))]
     [("score")
-     (define todo (append (list (cons 'L 1))
+     (define todo (append (list (cons 'L 1) (cons 'L2 1))
                           (if (getenv "PYFHIRCHECK") (list (cons 'P 1)) '())
                         (for*/list ([arm (in-list '(G0 G1 G2))] [i (in-range 1 50)]
                                     #:when (file-exists? (build-path (stage-dir out arm i) "record.json")))
