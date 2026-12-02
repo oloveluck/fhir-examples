@@ -2064,3 +2064,17 @@ no score). What they showed that bears on the design, said here and in RESULTS.m
   rules; the toolkit had the package and did not look. On those 17 cases the experiment
   compares nothing.
 Any change to the validator for this is after the fact and will be reported apart.
+
+### 2026-12-02, J after the fact: a datatype profile named by a type (stated before the change)
+
+J's cause in this toolkit is one rule the validator does not have: an element (or a slice)
+whose type names a PROFILE of a datatype — AU Core's `identifier:hpii` is an Identifier
+`au-hpii` — holds its values to that profile, and a slice told by a discriminator the profile
+pins (`type`, by pattern, in `au-hpii`) is told by it. To be added to fhir-validation, with
+the gates it has (every published guide's examples clean, validator differential fp 0, the
+fetched guides, the generated servers). Then, and reported apart as after the fact, on the
+material the change was read from: arm L2 scored again on the same held-out records.
+Expected: the 17 identifier cases right, the other two as they were (491 of 493), and still
+no record refused that HL7's validator passes — if one is, the change is wrong or too wide,
+and that is said. It measures that the cause was the one named; it says nothing about the
+next guide.
