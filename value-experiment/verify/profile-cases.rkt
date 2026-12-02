@@ -367,7 +367,7 @@
   (parameterize ([current-profile-set 'third])
     (define third (agreement))
     (check-equal? (length third) 1118)
-    (check-true (>= (count agree? third) 1100) "agreement on the third set fell")
+    (check-true (>= (count agree? third) 1112) "agreement on the third set fell")
     ;; the one refusal left (sixth pass): a required binding's CodeableConcept with text alone, which
     ;; FHIR's definition of `required` refuses and HL7's validator passes when the value set is not here
     (check-true (<= (count over-reported? third) 1) "refused more on the third set that HL7's passes"))
