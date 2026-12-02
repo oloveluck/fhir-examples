@@ -18,7 +18,7 @@
 
 (require racket/file racket/list racket/string racket/runtime-path racket/port racket/system json file/untgz
          (only-in fhir/spec-package spec-package-path)
-         (only-in fhir/package-set package-set)
+         (only-in fhir/package-set package-set missing-dependencies)
          (only-in fhir/conformance/validate write-errors/rows)
          ;; the guide is FHIR R4: its types, loaded, are what the validator reads a resource's
          ;; typed form with (no invariant is evaluated without them)
@@ -367,10 +367,15 @@
   (parameterize ([current-profile-set 'third])
     (define third (agreement))
     (check-equal? (length third) 1118)
-    (check-true (>= (count agree? third) 1112) "agreement on the third set fell")
     ;; the one refusal left (sixth pass): a required binding's CodeableConcept with text alone, which
-    ;; FHIR's definition of `required` refuses and HL7's validator passes when the value set is not here
-    (check-true (<= (count over-reported? third) 1) "refused more on the third set that HL7's passes"))
+    ;; FHIR's definition of `required` refuses and HL7's validator passes when the value set is not here.
+    ;; With the terminology package the guide declares in context (`raco fhir fetch`), five more, by
+    ;; decision (the fhir repository's CLAUDE.md, "A guide's dependencies as it declares them"): a
+    ;; code its terminology.hl7.org system lacks, beside a SNOMED coding, of which HL7's validator
+    ;; offline says nothing.
+    (define terminology? (not (assoc "hl7.terminology.r4" (missing-dependencies guide-package))))
+    (check-true (>= (count agree? third) (if terminology? 1107 1112)) "agreement on the third set fell")
+    (check-true (<= (count over-reported? third) (if terminology? 6 1)) "refused more on the third set that HL7's passes"))
   ;; the guide's profiles by the rule, each with its examples, its cases and a sample
   (define ps (profiles))
   (check-equal? (length ps) 6)

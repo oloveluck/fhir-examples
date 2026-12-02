@@ -384,7 +384,7 @@
     [else (usage)]))
 
 (module+ test
-  (require rackunit (only-in "../verify/profile-cases.rkt" [agreement toolkit-agreement])
+  (require rackunit (only-in "../verify/profile-cases.rkt" [agreement toolkit-agreement] current-profile-set)
            (only-in fhir/package-set missing-dependencies))
   (check-equal? (change-kind-of "patient-1~remove-3") "remove")
   (check-equal? (change-kind-of "patient-1") "example")
@@ -409,6 +409,21 @@
       ;; that are not in context
       (check-true (>= same (if (null? (missing-dependencies guide-file)) 628 624)))
       (check-equal? refused-wrongly 0))
+    ;; the guide's third set (PROTOCOL.md, "the next unread sets" and its second pass): every
+    ;; profile with two examples or more outside the six, 740 cases, all read since. The two it
+    ;; refuses and HL7's validator passes are a decision: a code its terminology.hl7.org system
+    ;; lacks, beside a SNOMED coding HL7's validator cannot check offline. Held where the guide's
+    ;; dependencies are fetched (the terminology package decides those codes).
+    (when (null? (missing-dependencies guide-file))
+      (parameterize ([current-profile-set 'third])
+        (let* ([rows (toolkit-agreement)]
+               [same (count (lambda (r) (eq? (caddr r) (cadddr r))) rows)]
+               [refused-wrongly (count (lambda (r) (and (caddr r) (not (cadddr r)))) rows)])
+          (printf "AU Core 2.0.0, third set: the same verdict on ~a of ~a cases; it refuses ~a that HL7's passes\n"
+                  same (length rows) refused-wrongly)
+          (check-equal? (length rows) 740)
+          (check-true (>= same 738))
+          (check-true (<= refused-wrongly 2)))))
     (check-equal? (length (profiles)) 6)
     (check-regexp-match #rx"au-core-patient" (guide-text))
     (check-regexp-match #rx"the profile it claims" (guide-text))

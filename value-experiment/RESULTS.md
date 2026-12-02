@@ -2697,3 +2697,104 @@ named, and that 25 lines of FSH now enforce this guide as HL7's validator does o
 records. It is not a result of the experiment: the comparison with the hand-built arms is the
 one above (96.1%), and the next guide may show the validator silent somewhere else, as each
 of the last four did.
+
+## The gaps J left, and two guides the validator had not been set beside HL7's on (2026-12-02)
+
+The owner, on J: "Deal with the gaps in my toolkit." No agents and no bar, as in H: this
+toolkit's validator beside HL7's (7.0.6, offline), by cause. Stated first in the protocol ("the
+gaps J left, and the next unread sets", then "the unread sets as first measured, and their second
+pass"); HL7's verdicts on the new sets were committed before this validator was run on them.
+
+| set | cases | same verdict, as first measured | after | refused here, passed by HL7's |
+|---|---|---|---|---|
+| AU Core 2.0.0, J's six profiles | 628 | 623 | **628** | 0 |
+| US Core 9.0.0, third set (20 profiles) | 1,118 | 1,100 | **1,112** | 1, by decision (as before) |
+| AU Core 2.0.0, third set (13 profiles), unread | 740 | 721 (97.4%) | **738** | 2, by decision |
+| SDC 4.0.0, first set (4 profiles), unread | 736 | 697 (94.7%); 588 of the 622 held out | **717**; the sample 114 of 114 | 2, by decision |
+| IPA 1.1.0 | — | no profile with four published examples: skipped | | |
+
+US Core's first and fresh sets are where they were (740 of 741; 3,145 of 3,145). The numbers
+"after" for the two new sets are of sets whose every disagreement has been read: they describe
+those sets. The numbers "as first measured" are what the validator did on material nobody had
+looked at.
+
+### What J's five cases were
+
+Two were the walk. Three were not the validator at all: AU Core declares the extensions and the
+terminology packages as dependencies, and this toolkit left both out of every validation context
+by rule, and dropped a dependency that is not installed without a word.
+- **A guide's dependencies are what it declares** (fhir `package-set`): the terminology and
+  extensions packages a guide names are in its context like any other package; one that is not
+  installed is said (`raco fhir-validate --package`, `raco fhir-server serve-ig`), with the
+  command that gets it — `raco fhir fetch <package> [version]`, which downloads a published
+  package and everything it depends on from packages.fhir.org and checks each against the
+  registry's checksum.
+- **A slice inside a slice** holds its maximum (an extension given twice inside a typed
+  choice's coding).
+- **A code its code system lacks is refused under a binding that decides nothing**, where the
+  packages hold that system whole — except a terminology.hl7.org system read from a core
+  package's own old copy with no terminology package in context.
+
+The third is not what the protocol stated ("a value set nothing defines still decides
+nothing"). Measuring it on US Core's third set showed why the stated rule could not stand as
+written, and where HL7's validator is silent: of an unknown code beside a SIBLING coding in a
+system it cannot check offline (SNOMED CT). This validator refuses such a code when its system
+is FHIR's own, a guide's own, or read from the terminology package the guide declares — a
+decided departure, and the "2, by decision" of the two AU Core rows and of SDC's are not the
+same thing: AU Core's two are exactly this (`not-a-code` in `v3-RoleCode` beside a SNOMED
+coding); with the terminology package in context US Core's third set has five more of them
+(1,107 of 1,118: `verify/profile-cases.rkt`'s test states which context it ran in).
+
+### What the unread sets showed
+
+**AU Core's third set**, 19 disagreements, three causes, all this validator's but the two above:
+- 14, one profile: FHIR's blood pressure profile tells `component` by `code.coding.code` and
+  fixes the code inside a slice OF that path (`component:SystolicBP.code.coding:SBPCode.code`;
+  AU Core adds a SNOMED slice beside it). Nothing was read at the discriminator's own path, so
+  the slice was undecided and held nothing. Read as HL7's validator reads it — an entry is the
+  slice's when it holds every value pinned in a required slice of the path — all 14 agree.
+- 3: a Quantity's `system` and `code` were not held to the code system (a dose in
+  `v3-orderableDrugForm`).
+
+**SDC's first set**, 39 disagreements:
+- the sample's five (read under the first entry): SDC's dependencies were not installed (the
+  `version-algorithm` code system), and a profile's snapshot writes a nested item as a
+  `contentReference` to the BASE type's `item`, which this validator followed into the
+  profile's own. 18 cases with the three small dependencies fetched and the reference followed
+  where its url points.
+- 1: a constraint of an element was evaluated on the outermost occurrences only (que-1 on an
+  item inside an item): what an element says is now said of every element defined as it, at
+  every depth.
+- 1: a canonical written `#id` with no contained resource of that id.
+- 13, **HL7's**: one published example (`framingham-hchd-lhc`) and its changes. HL7's validator
+  loads the newest extensions package it has (5.4.1), not the one the guide declares
+  (5.3.0-ballot-tc1), and the `questionnaire-minOccurs` extension's context invariant changed
+  between them: under the newer one the guide's own example is refused. Named, not followed.
+  (This validator does not evaluate an extension's `contextInvariant` at all: named below.)
+- 2, **HL7's**: R4 publishes que-12 as `enableWhen.count() > 2 implies …` under the words "more
+  than one"; HL7's validator applies the corrected rule (R5's `> 1`). This validator evaluates
+  what the definition publishes. Named.
+- 2, **HL7's**: an extension slice's maximum on an item three deep. Asked of HL7's validator
+  directly with one record moved between depths: the same doubled extension is refused at
+  depth 1, passed at depth 2 and refused at depth 3 — it follows the reference to the base
+  type's `item`, and from there back into the profile. This validator holds every nested item
+  to the base type, as the snapshot says.
+- 2, **by decision**: a date that is no date (`not-a-value`) in an item two deep, which HL7's
+  validator passes for the same reason.
+
+### What it says
+
+Two more guides, and the same lesson as N, N2 and J: each guide showed the validator silent, or
+wrong, somewhere the ones before had not — here nested slices on a discriminator's path, the
+definition a `contentReference` names, constraints on nested elements, a Quantity's code, a
+local canonical — and two things that were never the validator's: what a guide's context is
+made of, and what HL7's validator itself does off the specification (a newer package than the
+guide declares; a corrected erratum; an alternation by depth). As first measured on unread
+material the agreement was 97.4% and 94.7%, with 9 of 1,476 cases refused that HL7's passes
+(5 of them one cause, read in SDC's sample and fixed; the other 4 the two decisions above). That is the number to carry to the next guide, not
+the 99.6% after.
+
+Not done, named: an extension's `contextInvariant` is not evaluated; a guide's invariant that
+calls `memberOf()` is a warning that it was not checked; SDC's two large dependencies
+(`hl7.fhir.r4.examples`, `hl7.fhir.uv.xver-r5.r4`) were not fetched on this machine, so SDC was
+measured without them; R4's que-12 is evaluated as published.

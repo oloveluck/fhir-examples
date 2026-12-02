@@ -2149,3 +2149,31 @@ other guides'. Rules as before: a cause that is this validator's is fixed behind
 that is HL7's (offline limits, departures from the specification) is named and not followed;
 nothing is kept that makes this validator refuse a record HL7's passes, unless said as a
 decision with its reason.
+
+### 2026-12-02, the gaps J left: as it came out
+
+RESULTS.md, "The gaps J left, and two guides the validator had not been set beside HL7's on".
+Against what was stated:
+- **AU Core's 628 cases**: expected 626 to 628, none refused that HL7's passes. Measured: 628, none.
+- **Change 2 was not built as stated.** The entry said a code is checked "under a binding whose
+  value set is DEFINED but selects from content that is not here … a value set nothing defines
+  still decides nothing". Built that way it missed AU Core's case (its value set is not
+  defined here either), and built the wider way it refused five US Core records HL7's passes.
+  What stands is a different line: a code is held to its code system under any undecided
+  binding, except a terminology.hl7.org system read from a core package's old copy when no
+  terminology package is in context. That leaves a decided departure from HL7's validator (an
+  unknown code beside a SNOMED coding), which the entry did not foresee: two cases in AU Core's
+  third set, five in US Core's third set when the terminology package is in context.
+- **The unread sets**: measured before anything was read, as stated; IPA skipped, as stated.
+  The second pass (its own entry, stated before any held-out case was read) opened both sets.
+- **Fixed as classes, this validator's**: nested slices on a discriminator's path; the
+  definition a `contentReference` names; constraints on elements defined by reference; a
+  Quantity's code; a `#id` canonical with no contained target. **Named, HL7's**: a newer
+  extensions package than the guide declares; R4's que-12 corrected; items held to the profile
+  at odd depths only (asked of its validator directly at depths 1, 2 and 3). **By decision**:
+  an invalid date two items deep; the code beside a SNOMED coding.
+- Not as stated: SDC was measured without two of its five dependencies (no room for them on
+  this machine), which the entry had not said.
+Floors: `ig-driven/given.rkt` (AU Core 628; third set 738, 2 refused), `verify/sdc-cases-test.rkt`
+(717, 2 refused, the sample whole), `verify/profile-cases.rkt` (US Core's third set 1,112, or
+1,107 with the terminology package in context).

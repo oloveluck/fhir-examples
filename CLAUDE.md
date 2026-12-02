@@ -691,6 +691,35 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   flag before counting it; (3) a session's record can hold one turn's tokens (aucore-G0-3);
   (4) `fhircraft` was not run (161 MB installed, 290 MB free); HAPI is the comparison a sceptic
   would add and is not here.
+  **The gaps J left; two guides unread** (2026-12-02; the protocol's "the gaps J left, and the next
+  unread sets", "the unread sets as first measured, and their second pass", "as it came out";
+  RESULTS.md "The gaps J left, and two guides the validator had not been set beside HL7's on").
+  The owner: "Deal with the gaps in my toolkit." No agents: the validator beside HL7's, by cause.
+  AU Core's 628 cases 623 -> 628; US Core's third set 1,100 -> 1,112. Three of J's five cases
+  were not the validator: AU Core declares the extensions and terminology packages, which the
+  toolkit left out of every context by rule and dropped without a word when missing (now
+  dependencies like any other, a missing one said, `raco fhir fetch <package> [version]` gets
+  them from packages.fhir.org). Then two sets nobody had read, HL7's verdicts committed first
+  (`ig-driven/given-truth/aucore/third/`, `verify/truth-sdc/`; `verify/sdc-guide.rkt`,
+  `verify/sdc-cases-test.rkt`): AU Core's third set 721 of 740 as first measured, SDC 4.0.0's
+  first set 697 of 736; IPA has no profile with four examples. After every disagreement was read
+  (a second pass, stated before any held-out case was opened): 738 and 717. This validator's:
+  nested slices on a discriminator's path (FHIR's blood pressure profile: 14 cases), the
+  definition a `contentReference` names, constraints on elements defined by reference, a
+  Quantity's code, a `#id` canonical with no contained target. HL7's, named: a newer extensions
+  package than the guide declares (SDC's own framingham example is refused), R4's que-12
+  corrected, items held to the profile at odd depths only (asked of the jar with one record at
+  depths 1, 2, 3). By decision, refused here and passed there: a code its terminology.hl7.org
+  system lacks beside a SNOMED coding (2 AU Core; 5 more in US Core's third set when the
+  terminology package is in context — the test states its context), an invalid date two items
+  deep (2 SDC). Lessons: (1) a guide's CONTEXT is part of what is measured: look at
+  `missing-dependencies` before reading a disagreement; (2) HL7's validator loads the newest
+  extensions and terminology packages in ITS cache, whatever the guide declares, so two runs of
+  it on two machines can differ; (3) the disk: a labelling run plus the package store's cache of
+  newly fetched packages filled it during a test run, and a full disk makes suites FAIL with
+  stack traces (run them one at a time when under 300 MB, and delete case files once measured —
+  `write` makes them again); (4) a protocol entry that limits reading to "sample cases" leaves a
+  third set (which has none) unreadable: say what a second pass may open when stating the first.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.
