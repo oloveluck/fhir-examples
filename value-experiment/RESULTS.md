@@ -2624,11 +2624,13 @@ value, or of another system, or given twice, went through. One more is a code it
 system lacks, one an extension given twice inside a coding. This is the fourth experiment in
 a row in which a fresh guide showed the validator silent somewhere new (N, N2, N2's rerun, J).
 
-**The hand-built services** were each about a thousand lines of Python that took five to
-nine minutes and one to five million tokens to write. Every one refused some valid records
-(four to eight of the 251): mostly a made-up unit code, which HL7's validator offline passes
-and a careful program refuses — the service is stricter than the judge, and a client sending
-what HL7 calls valid is turned away. And they accepted 11 to 21 invalid ones. The same 17
+**The hand-built services** were each about a thousand lines of Python that took four to
+seventeen minutes and one to five million tokens to write. Ten of the fifteen refused valid
+records (4 to 15 of the 251; five refused none) — for example a made-up unit code, which
+HL7's validator offline passes and a careful program refuses: the service is stricter than
+the judge, and a client sending what HL7 calls valid is turned away. Each accepted 5 to 29
+invalid ones. The spread between services of one arm is wide: G1's five are at 94.3 to
+99.0%, and two of them are above L2. The same 17
 identifier cases are in every arm's list, for a different reason: the definitions the
 sessions were given (a profile, its types, extensions and terminology, by V-profile's rule)
 do not hold a dependency's datatype profiles. They could not have known; on those cases the
@@ -2639,14 +2641,14 @@ halves the invalid records let through (11.0 against 21.4), at one and a half ti
 tokens. That is the owner's worry, measured: Python from a specification with nothing to
 check against works to about 95%, does not know which 5% it has wrong, and what it has wrong
 is silent — a record stored that should not have been. Checking against HL7's validator on
-35 sample records is what moved it. The Python libraries did not (G2 − G0 = −0.6): 
+the 135 sample records is what moved it. The Python libraries did not (G2 − G0 = −0.6): 
 `fhir.resources` checks FHIR's own shape, which the hand-written validators already did, and
 knows nothing of a guide.
 
 **The Python validator off the shelf is not there yet.** `pyfhircheck` refused 80 of 251
 valid records (53 because it could not evaluate one of the guide's FHIRPath invariants, and
-says so as an error; 13 for an extension's context; 12 for a required element that is
-present with an extension) and accepted 88 of 242 invalid ones, 74 of them an element the
+says so as an error; 13 for an extension's context; 12 for a required birth date given as a
+data-absent-reason extension, which FHIR counts as present) and accepted 88 of 242 invalid ones, 74 of them an element the
 type does not have. It is a beta, and its own account is of HL7's test cases, not of a
 national guide.
 
@@ -2660,8 +2662,9 @@ national guide.
   the interval's lower end against G1 is −2.5, against G0 and G2 it is above zero. It is not
   the first definition (five points): the toolkit is not more often right than a hand-built
   service that was checked against HL7's validator.
-- **It was the only route that refused no valid record.** Each hand-built service, and the
-  Python validator, turned away records the reference accepts.
+- **It refused no valid record.** Ten of the fifteen hand-built services, and the Python
+  validator, turned away records the reference accepts; which five would not could not be
+  told from the inside.
 - **What it is not.** L as I first stated it scored 49%; the 25 lines were written after I
   saw why, by me, with the published statement open. One guide, six profiles, single changes,
   writes only, one model. The judge is HL7's validator without a terminology server, which
