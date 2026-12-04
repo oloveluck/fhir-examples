@@ -258,14 +258,14 @@ Cases either engine gets wrong:
 
 Speed per case (compiled measure reused), seconds
   measure                                                    cql compile  fhir4ds compile  cql median  fhir4ds median
-  BreastCancerScreeningFHIR                                  0.27         2.69             0.0005      1.0305
+  BreastCancerScreeningFHIR                                  0.26         2.69             0.0006      1.0305
   CervicalCancerScreeningFHIR                                0.01         0.65             0.0005      0.4595
-  ControllingHighBloodPressureFHIR                           0.01         failed           0.0009      -
+  ControllingHighBloodPressureFHIR                           0.01         failed           0.0008      -
   DiabetesGlycemicStatusAssessmentGreaterThan9PercentFHIR    0.01         2.21             0.0007      1.0748
 
 At scale: every case copied 200 times into one population, seconds (data given, populations computed)
   measure                                                    patients  cql       cql 4 workers  fhir4ds   cql wrong  fhir4ds wrong
-  BreastCancerScreeningFHIR                                  11600     4.31      2.53           4.28      0          0
-  CervicalCancerScreeningFHIR                                5800      1.74      1.62           1.96      0          0
-  ControllingHighBloodPressureFHIR                           12000     7.13      4.08           failed    0          -
-  DiabetesGlycemicStatusAssessmentGreaterThan9PercentFHIR    8600      4.49      2.66           4.96      0          0
+  BreastCancerScreeningFHIR                                  11600     4.17      2.44           4.28      0          0
+  CervicalCancerScreeningFHIR                                5800      1.85      1.54           1.96      0          0
+  ControllingHighBloodPressureFHIR                           12000     7.81      4.28           failed    0          -
+  DiabetesGlycemicStatusAssessmentGreaterThan9PercentFHIR    8600      4.92      2.6            4.96      0          0

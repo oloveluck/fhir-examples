@@ -80,16 +80,21 @@ both engines.
 
 | measure | patients | cql, one thread | cql, 4 workers | fhir4ds (4 cores) |
 |---|---|---|---|---|
-| Breast | 11,600 | 4.31 (was 6.63) | 2.53 | 4.28 |
-| Cervical | 5,800 | 1.74 (2.52) | 1.62 | 1.96 |
-| Blood pressure | 12,000 | 7.13 (9.88) | 4.08 | failed |
-| Diabetes | 8,600 | 4.49 (6.12) | 2.66 | 4.96 |
+| Breast | 11,600 | 4.17 (was 6.63) | 2.44 | 4.28 |
+| Cervical | 5,800 | 1.85 (2.52) | 1.54 | 1.96 |
+| Blood pressure | 12,000 | 7.81 (9.88) | 4.28 | failed |
+| Diabetes | 8,600 | 4.92 (6.12) | 2.60 | 4.96 |
 
 - The four-worker time is everything: the workers started, each translating the measure's
   libraries and reading the 47 value sets, the patients sent to them, the answers back (about
   0.85 s of it is the workers' start, measured with 256 patients). fhir4ds's time excludes its
   compile (2.2 to 2.7 s a measure).
 - On one machine one run differs from the next by up to a fifth (a run of the same code the same
-  hour gave Breast 5.01 and 3.10); the order of the columns did not change between runs.
-- What a patient costs now, one thread: about 0.37 ms on Breast, where it was 0.57; fhir4ds's
+  hour gave Breast 5.01 and 3.10, another 4.31 and 2.53); the order of the columns did not change between
+  runs.
+- What a patient costs now, one thread: about 0.36 ms on Breast, where it was 0.57; fhir4ds's
   marginal cost was 0.18 ms on four cores.
+- Parallel threads in one process (Racket 9's `#:pool 'own`) were tried instead of processes, on
+  the same 11,600 patients sharing one linker: one thread 4.6 s, two 4.7 s, four 26 s (the same
+  answers each time). The threads share one heap, and the evaluator allocates enough that its
+  collections, and the shared caches, serialise them; separate processes scale.

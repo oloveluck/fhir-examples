@@ -298,4 +298,4 @@
     [_ (eprintf "usage: racket compare.rkt <qicore-2024 dir> <out dir> <copies>\n") (exit 2)]))
 
 ;; for a benchmark or a profile of one engine's run (bench-cql.rkt)
-(module+ engine (provide read-cases run-cql-cases run-cql-scale case-measure case-resources))
+(module+ engine (provide read-cases run-cql-cases run-cql-scale case-measure case-resources copy-of measure-linker populations-of resolver-for period-text))
