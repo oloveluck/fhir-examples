@@ -1,0 +1,271 @@
+Correctness: cases whose populations equal MADiE's expected report
+  measure                                                    cases  cql    fhir4ds
+  BreastCancerScreeningFHIR                                  58     58     58
+  CervicalCancerScreeningFHIR                                29     29     29
+  ControllingHighBloodPressureFHIR                           60     60     0
+  DiabetesGlycemicStatusAssessmentGreaterThan9PercentFHIR    43     41     41
+  all                                                        190    188    128
+
+Cases either engine gets wrong:
+  ControllingHighBloodPressureFHIR | IPPass InitialOfficeVisit
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass ChronicKidneyDiseaseStage5DuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass ESRDDxDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass HospiceProcedureStartsDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass DementiaStartsDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail PregnancyAfterMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass HospiceDischargeToFacilityDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass DementiaDoNotPerformIsFalse
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass KidneyTransplantRecipientDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass HospiceObsValueIsYes
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass PregnancyDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail PalliativeCareSurveyStatusNotFinal
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass DementiaMedAsReferenceCQLIT412
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass FrailtyDeviceUsed
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass AdvIllnessDxWithin2Yrs
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass DialysisServiceDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass PalliativeCareEncounterDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | SDEPass SDECoverage
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPPass HypertensionDuringFirst6Months
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass PalliativeCareDiagnosisDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass FrailtyDxOverlapsMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPPass HomeHealthcareService
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail AdvIllnessDxBefore2Yrs
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass DementiaNoDoNotPerform
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPFail HypertensionOnsetsAfterFirst6Months
+    expected #hash(("denominator" . 0) ("denominator-exclusion" . 0) ("initial-population" . 0) ("numerator" . 0))
+    cql      #hash(("denominator" . 0) ("denominator-exclusion" . 0) ("initial-population" . 0) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPPass TelephoneVisit
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | SDEPass SDECoverage2
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPFail HospiceProcedureStartsAfterMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass FrailtySymptomOverlapsMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | NUMERFail SBP139DBP89TakenDuringEMER
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPFail InpatientEncNoHospiceDisch
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail Age80FrailtyOnly
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | NUMERPass SBP139DBP89StartOfMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 1))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 1))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail DementiaStartsAfterMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass ESRDEncDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass FrailtyObsDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass KidneyTransplantProcedureDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass FrailtyDeviceRequestNoDoNotPerformExtension
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPFail HospiceEncEndsB4MP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass PalliativeCareInterventionDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail HospiceServiceRequestDraft
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass HospiceDiagnosisOverlapsMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass FrailtyEncOverlapsMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPPass AnnualWellness
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass PalliativeCareSurveyOverlapsB4MP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail LastHousingStatusNotNursingHome
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPPass EstablishedOfficeVisit
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass HospiceDischargeToHomeDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | NUMERFail SBP140DBP89DuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPFail HospiceObsValueIsNo
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail FrailtyDeviceRequestDoNotPerform
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass PalliativeCareSurveyOverlapsAfterMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail PalliativeCareDiagnosisStartsAfterMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass HospiceEncOverlapsMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | IPPass OnlineAssessment
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass HospiceServiceRequestDuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXFail HospiceDiagnosisStartsAfterMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | NUMERPass SBP139DBP89DuringMP
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 1))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 1))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass Age81FrailtyOnly
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  ControllingHighBloodPressureFHIR | DENEXPass LivingInNursingHome
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 1) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  "DQMError: Compilation failed for group '650b4f94da013638e7b3dd9a': Unknown FHIR resource type 'observation-bp' in retrieve [observation-bp].…"
+  DiabetesGlycemicStatusAssessmentGreaterThan9PercentFHIR | NUMPass GMIGreaterThan9
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 1))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+  DiabetesGlycemicStatusAssessmentGreaterThan9PercentFHIR | NUMPass HbA1cGreaterThan9
+    expected #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 1))
+    cql      #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+    fhir4ds  #hash(("denominator" . 1) ("denominator-exclusion" . 0) ("initial-population" . 1) ("numerator" . 0))
+
+Speed per case (compiled measure reused), seconds
+  measure                                                    cql compile  fhir4ds compile  cql median  fhir4ds median
+  BreastCancerScreeningFHIR                                  0.27         2.69             0.0005      1.0305
+  CervicalCancerScreeningFHIR                                0.01         0.65             0.0005      0.4595
+  ControllingHighBloodPressureFHIR                           0.01         failed           0.0009      -
+  DiabetesGlycemicStatusAssessmentGreaterThan9PercentFHIR    0.01         2.21             0.0007      1.0748
+
+At scale: every case copied 200 times into one population, seconds (data given, populations computed)
+  measure                                                    patients  cql       cql 4 workers  fhir4ds   cql wrong  fhir4ds wrong
+  BreastCancerScreeningFHIR                                  11600     4.31      2.53           4.28      0          0
+  CervicalCancerScreeningFHIR                                5800      1.74      1.62           1.96      0          0
+  ControllingHighBloodPressureFHIR                           12000     7.13      4.08           failed    0          -
+  DiabetesGlycemicStatusAssessmentGreaterThan9PercentFHIR    8600      4.49      2.66           4.96      0          0

@@ -23,6 +23,7 @@
          (only-in cql/error cql-error? cql-error-string)
          (only-in cql/value current-evaluation-offset)
          cql/run
+         (only-in cql/population population-populations)
          (only-in fhir/result/result ok? ok-value))
 
 (struct case (measure id name resources expected period) #:transparent)
@@ -82,19 +83,27 @@
      (define f (build-path root libraries (format "~a.cql" n)))
      (and (file-exists? f) (let ([r (parse-cql (file->string f))]) (and (ok? r) (ok-value r)))))))
 
-;; period-value : (cons start end) -> Interval<DateTime>   [start 00:00:00.000Z, end 23:59:59.999Z]
+;; period-text : (cons start end) -> string   the CQL of [start 00:00:00.000Z, end 23:59:59.999Z]
+(define (period-text p) (format "Interval[@~aT00:00:00.000Z, @~aT23:59:59.999Z]" (car p) (cdr p)))
+;; period-value : (cons start end) -> Interval<DateTime>
 (define (period-value p)
   (parameterize ([current-evaluation-offset 0])
-    (eval-elm (ok-value (compile-expr (ok-value (parse-cql-expr (format "Interval[@~aT00:00:00.000Z, @~aT23:59:59.999Z]" (car p) (cdr p))))))
-              (make-ienv))))
+    (eval-elm (ok-value (compile-expr (ok-value (parse-cql-expr (period-text p))))) (make-ienv))))
 
-;; cql-populations : measure resolver terminology period data -> Answer
-(define (cql-populations measure name res tx period data)
+;; measure-linker : resolver terminology name period -> (Data -> rlib)   the measure's library over
+;; each patient's data, what does not depend on the patient worked out once
+(define (measure-linker res tx name period)
+  (library-linker (res (string->symbol name) #f) #:resolver res #:valuesets tx #:offset 0
+                  #:parameters (hash "Measurement Period" (period-value period))))
+
+;; populations-of : measure (Data -> rlib) data -> Answer
+(define (populations-of measure link data)
   (with-handlers ([cql-error? cql-error-string] [exn:fail? exn-message])
-    (measure-populations
-     measure
-     (load-runtime-library (res (string->symbol name) #f) #:resolver res #:data data #:valuesets tx #:offset 0
-                           #:parameters (hash "Measurement Period" (period-value period))))))
+    (measure-populations measure (link data))))
+
+;; cql-populations : measure resolver terminology period data -> Answer   one case, linked on its own
+(define (cql-populations measure name res tx period data)
+  (populations-of measure (measure-linker res tx name period) data))
 
 (define (seconds thunk)
   (define t (current-inexact-milliseconds))
@@ -159,13 +168,26 @@
       (seconds
        (lambda ()
          (define data-of (patients-data all-of))
+         (define link (measure-linker res tx m period))
          (for/list ([cc (in-list copies-of)])
            (define pid (for/first ([r (in-list (cdr cc))] #:when (equal? (hash-ref r 'resourceType) "Patient")) (hash-ref r 'id)))
-           (cons (car cc) (cql-populations measure m res tx period (data-of pid)))))))
+           (cons (car cc) (populations-of measure link (data-of pid)))))))
+    ;; the same population through cql/population on worker processes: their start, the library's
+    ;; translation in each and the value sets read are inside the time
+    (define spec (hash 'measure measure 'library m 'libraries (path->string (build-path root libraries))
+                       'valuesets (path->string (build-path root "valueset")) 'offset 0
+                       'parameters (hash "Measurement Period" (period-text period))))
+    (define-values (answers-w s-w)
+      (seconds (lambda () (population-populations spec (map cdr copies-of) #:workers workers))))
+    (define (wrong rs) (for/list ([r (in-list rs)]
+                                  #:unless (equal? (cdr r) (hash-ref case-answers (cons m (case-id (car r))))))
+                         (case-id (car r))))
     (hash 'measure m 'patients (length copies-of) 'resources (length all) 'seconds s
-          'wrong (for/list ([r (in-list results)]
-                            #:unless (equal? (cdr r) (hash-ref case-answers (cons m (case-id (car r))))))
-                   (case-id (car r))))))
+          'wrong (wrong results)
+          'workers workers 'seconds-workers s-w 'wrong-workers (wrong (map cons (map car copies-of) answers-w)))))
+
+;; the cores cql/population is given at scale
+(define workers (string->number (or (getenv "CQL_WORKERS") "4")))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; fhir4ds's answers, as run_fhir4ds.py wrote them
@@ -240,13 +262,15 @@
   (define cql-scale (run-cql-scale root cases copies cql-answers))
   (define f4-scale (if (file-exists? scale-file) (fhir4ds-scale-rows scale-file f4-raws) '()))
   (printf "\nAt scale: every case copied ~a times into one population, seconds (data given, populations computed)\n" copies)
-  (printf "  ~a ~a ~a ~a ~a ~a\n" (~a "measure" #:width 58) (~a "patients" #:width 9) (~a "cql" #:width 9) (~a "fhir4ds" #:width 9) (~a "cql wrong" #:width 10) "fhir4ds wrong")
+  (printf "  ~a ~a ~a ~a ~a ~a ~a\n" (~a "measure" #:width 58) (~a "patients" #:width 9) (~a "cql" #:width 9)
+          (~a (format "cql ~a workers" workers) #:width 14) (~a "fhir4ds" #:width 9) (~a "cql wrong" #:width 10) "fhir4ds wrong")
   (for ([r (in-list cql-scale)])
     (define f (for/first ([x (in-list f4-scale)] #:when (equal? (hash-ref x 'measure) (hash-ref r 'measure))) x))
-    (printf "  ~a ~a ~a ~a ~a ~a\n" (~a (hash-ref r 'measure) #:width 58) (~a (hash-ref r 'patients) #:width 9)
+    (printf "  ~a ~a ~a ~a ~a ~a ~a\n" (~a (hash-ref r 'measure) #:width 58) (~a (hash-ref r 'patients) #:width 9)
             (~a (~r (hash-ref r 'seconds) #:precision 2) #:width 9)
+            (~a (~r (hash-ref r 'seconds-workers) #:precision 2) #:width 14)
             (~a (cond [(not f) "-"] [(hash-has-key? f 'error) "failed"] [else (~r (hash-ref f 'seconds) #:precision 2)]) #:width 9)
-            (~a (length (hash-ref r 'wrong)) #:width 10)
+            (~a (+ (length (hash-ref r 'wrong)) (length (hash-ref r 'wrong-workers))) #:width 10)
             (cond [(not f) "-"] [(hash-has-key? f 'error) "-"] [else (length (hash-ref f 'wrong))])))
   (call-with-output-file (build-path out "comparison.json") #:exists 'replace
     (lambda (o)
@@ -272,3 +296,6 @@
   (match (current-command-line-arguments)
     [(vector root out copies) (main root out (string->number copies))]
     [_ (eprintf "usage: racket compare.rkt <qicore-2024 dir> <out dir> <copies>\n") (exit 2)]))
+
+;; for a benchmark or a profile of one engine's run (bench-cql.rkt)
+(module+ engine (provide read-cases run-cql-cases run-cql-scale case-measure case-resources))

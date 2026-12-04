@@ -51,7 +51,9 @@ other, nothing else running.
 - **At scale**: every case of a measure copied N times, each copy's ids and references given a
   suffix naming the case and the copy (`-c3k7`: ids repeat across cases), all copies in one population evaluated at once (fhir4ds: one table, one
   evaluation; cql: the records sorted to their patients once, each patient evaluated). Each
-  copy must answer what its original case answered by the same engine.
+  copy must answer what its original case answered by the same engine. cql is timed twice: on
+  one thread, and through `cql/population` on four worker processes (their start, and each one
+  translating the libraries and reading the value sets, inside the time).
 
 ## Running it
 

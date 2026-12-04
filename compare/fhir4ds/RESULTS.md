@@ -66,3 +66,30 @@ uses the four cores; cql evaluated patients on one thread.
 - Found on the way, in this comparison's own method (fixed before the numbers above): copies
   must be renamed per case as well as per copy (ids repeat across cases), and a case's references
   to MADiE's pre-export patient id must be given to the case's patient for strict scoping.
+
+## After the engine work (2026-12-04)
+
+The table above made two things of cql's plain: it re-did, for every patient, work that depends
+only on the library (linking each library's runtime, each value set's members, the data model's
+look-ups), and it used one core where fhir4ds used four. Both changed in cql (its CLAUDE.md, "A
+population at scale"): `library-linker` does the patient-independent work once, and
+`cql/population` evaluates a population on worker processes. The comparison was run again
+(`results/2026-12-04/compare-200.txt`), fhir4ds's answers being the ones recorded on 2026-12-03,
+cql's computed afresh. Correctness is unchanged: 188 and 128 of 190, every copy at scale right in
+both engines.
+
+| measure | patients | cql, one thread | cql, 4 workers | fhir4ds (4 cores) |
+|---|---|---|---|---|
+| Breast | 11,600 | 4.31 (was 6.63) | 2.53 | 4.28 |
+| Cervical | 5,800 | 1.74 (2.52) | 1.62 | 1.96 |
+| Blood pressure | 12,000 | 7.13 (9.88) | 4.08 | failed |
+| Diabetes | 8,600 | 4.49 (6.12) | 2.66 | 4.96 |
+
+- The four-worker time is everything: the workers started, each translating the measure's
+  libraries and reading the 47 value sets, the patients sent to them, the answers back (about
+  0.85 s of it is the workers' start, measured with 256 patients). fhir4ds's time excludes its
+  compile (2.2 to 2.7 s a measure).
+- On one machine one run differs from the next by up to a fifth (a run of the same code the same
+  hour gave Breast 5.01 and 3.10); the order of the columns did not change between runs.
+- What a patient costs now, one thread: about 0.37 ms on Breast, where it was 0.57; fhir4ds's
+  marginal cost was 0.18 ms on four cores.
