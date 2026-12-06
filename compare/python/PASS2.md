@@ -24,8 +24,12 @@ pass's in what is said afterwards; both are kept.
 The first pass's validation numbers for this toolkit were not held out: its validator had been
 set beside HL7's on those very cases and fixed. This measure is one where it has not.
 
-- **Guides**: QI-Core 7.0.2 (`hl7.fhir.us.qicore`) and CH Core 6.0.0 (`ch.fhir.ig.ch-core`), from
-  packages.fhir.org with what they depend on. Neither has been a gate, a corpus or an experiment
+- **Guides**: QI-Core 6.0.0 (`hl7.fhir.us.qicore`) and CH Core 6.0.0 (`ch.fhir.ig.ch-core`), from
+  packages.fhir.org with what they depend on. (As first committed this said QI-Core 7.0.2. HL7's
+  validator could not load it: it depends on `us.nlm.vsac` 0.18.0, which only packages2.fhir.org
+  holds, a host this session cannot reach. Changed to 6.0.0, whose dependencies are all on
+  packages.fhir.org, before HL7's validator had judged a case of either version and before any
+  library was asked anything.) Neither has been a gate, a corpus or an experiment
   of this toolkit's validator; no example of either has been validated by it. (Rejected for
   having no profile that two published examples claim: CA Baseline 1.2.0, PDex 2.2.0, the EU
   laboratory guide 2.1.0. Left for another time: BE Core, FR Core, CARIN BB 2.2.0, PAS.)
@@ -46,9 +50,7 @@ set beside HL7's on those very cases and fixed. This measure is one where it has
 - **Reported**: agreement with HL7's verdicts; invalid cases passed; valid cases refused; cases
   with no verdict; by kind of change.
 
-A dependency a guide declares that is not installed (QI-Core's `us.nlm.vsac`) is not installed
-for anyone: codes of its value sets are then undecided here as they are for HL7's validator
-without a terminology server.
+Every library is given the same packages: the guide and everything it declares, as fetched.
 
 ## 3. Where the error is
 
