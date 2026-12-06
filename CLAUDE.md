@@ -724,3 +724,25 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.
   (A `system` call with string ports once hung for 90 minutes after the model exited; do not go back.)
+- **FHIR from Python, beside the alternatives** (2026-12-06; `compare/python/`: README.md is the
+  method, committed before any scored run; RESULTS.md; `results/2026-12-06/`). The owner: "Once
+  more I want to evaluate how good my FHIR tooling is compared to alternatives … maybe compare
+  using FHIR from python?" `bridges/*.py` only call a library and print (fhirpath, view, validate,
+  model, map: agentfhir, fhirpathpy, fhircraft, fhir4ds, pyfhircheck, fhir.resources);
+  `compare.rkt` (`views`, `validation <set>`, `models`, `maps`) decides, with the judges this
+  toolkit is held by (sql-on-fhir's `judge-answer`, `../../value-experiment/verify/
+  profile-cases.rkt`'s cases and HL7 verdicts, fml's `judge-tutorial`); FHIRPath is the fhir
+  repository's `fhirpath-suite.rkt --bridge`; `speed.py` times. Right: FHIRPath 933 of 934
+  (fhir4ds 927, fhirpathpy 788, fhircraft 617); views 144 (fhir4ds 144); validation 1,112 of
+  1,118 and 740 of 741 — as first measured, unread, 1,095 and 659 — (fhircraft 932 and 548,
+  fhir.resources 912 and 632, pyfhircheck 742 and 499); classes from a profile 216 of 216
+  (fhircraft 197, fhir.resources 144); the mapping tutorial 5 of 37 as found (the hub pinned a
+  logical model's first definition: fixed in fhir), 37 after (fhircraft 11). Speed: quickest
+  over many resources in one call, five to six times slower for one small question, 0.8 s to
+  start. Method notes: install the other libraries into `/dev/shm` (a venv with
+  `--system-site-packages`: 520 MB the disk does not have); pyfhircheck prints `TRACE:` lines on
+  standard OUTPUT (keep a bridge's answers apart: `ask` reads only lines that begin with `{`);
+  fhircraft takes 20 s to import and 4 minutes to register a guide with the base specification;
+  fhir4ds 0.0.27's `fhirpath.models` import fails on a `__pycache__` pip leaves, its views need
+  `create_connection()` to be fast (2.6 s to connect, then 137 ms; 21 s without), and it refuses
+  `resourceType: "ViewDefinition"` in a view.

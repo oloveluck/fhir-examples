@@ -1,0 +1,17 @@
+HL7's FHIRPath suite for R4, 934 tests with their input resources
+  fhir4ds: 927 right (a value right when it equals the expected one, whatever its type)
+  not right: 7 — 0 gave other values, 0 raised an error, 7 gave an answer where an error is expected
+    testSimpleFail  name.given1
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testSimpleWithWrongContext  Encounter.name.given
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testPolymorphismB  Observation.valueQuantity.unit
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testPolymorphismAsB  (Observation.value as Period).unit
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testDollarOrderNotAllowed  Patient.children().skip(1)
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testIif6  iif('non boolean criteria', 'true-result', 'true-result')
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testPolymorphicsB  Observation.valueQuantity.exists()
+      expected ("false") (invalid: semantic); no-error: an error (semantic) was expected

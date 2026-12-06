@@ -1,0 +1,29 @@
+The FHIR mapping tutorial: 37 results expected of 23 maps (4 of them an error)
+  agentfhir: 5 right of 37
+    32 raised an error where a result is expected (FhirSourceError (32)); 0 gave another result; 0 gave a result where an error is expected
+      step2/step2.source2.json: FhirSourceError: map:9:3: error: `a1` is not an element of TLeft (did you mean `a`?) map:9:18: error: `a2` is not an element of TRight (did you mean `a`?)
+      step3/step3a.source3.json: FhirSourceError: map:9:3: error: `a2` is not an element of TLeft (did you mean `a`?) map:9:18: error: `a2` is not an element of TRight (did you mean `a`?)
+      step3/step3a.source3min.json: FhirSourceError: map:9:3: error: `a2` is not an element of TLeft (did you mean `a`?) map:9:18: error: `a2` is not an element of TRight (did you mean `a`?)
+      step3/step3b.source3.json: FhirSourceError: map:10:3: error: `a2` is not an element of TLeft (did you mean `a`?) map:10:43: error: `a2` is not an element of TRight (did you mean `a`?)
+      step3/step3b.source3min.json: FhirSourceError: map:10:3: error: `a2` is not an element of TLeft (did you mean `a`?) map:10:43: error: `a2` is not an element of TRight (did you mean `a`?)
+      step3/step3c.source3min.json: FhirSourceError: map:10:3: error: `a2` is not an element of TLeft (did you mean `a`?) map:10:43: error: `a2` is not an element of TRight (did you mean `a`?)
+      step4/step4a.source4.json: FhirSourceError: map:9:3: error: `a21` is not an element of TLeft map:9:19: error: `a21` is not an element of TRight
+      step4/step4b.source4b.json: FhirSourceError: map:10:3: error: `a21` is not an element of TLeft map:10:39: error: `a21` is not an element of TRight
+      step4/step4b2.source4.json: FhirSourceError: map:9:3: error: `a21` is not an element of TLeft map:9:45: error: `a21` is not an element of TRight
+      step4/step4b2.source4b.json: FhirSourceError: map:9:3: error: `a21` is not an element of TLeft map:9:45: error: `a21` is not an element of TRight
+      step4/step4b3.source4.json: FhirSourceError: map:9:3: error: `a21` is not an element of TLeft map:9:43: error: `a21` is not an element of TRight
+      step4/step4b3.source4b.json: FhirSourceError: map:9:3: error: `a21` is not an element of TLeft map:9:43: error: `a21` is not an element of TRight
+  fhircraft: 11 right of 37
+    17 raised an error where a result is expected (MapperParsingError (15), MapperExecutionError (2)); 7 gave another result; 2 gave a result where an error is expected
+      step3/step3c.source3.json: expected an error, got '#hasheq()
+      step4/step4a.source4b.json: expected an error, got '#hasheq((a21 . null))
+      step4/step4b.source4b.json: MapperParsingError: [mapper] Failed to parse mapping script: 'NoneType' object has no attribute 'splitlines'
+      step4/step4b2.source4.json: MapperParsingError: [mapper] Failed to parse mapping script: 'NoneType' object has no attribute 'splitlines'
+      step4/step4b2.source4b.json: MapperParsingError: [mapper] Failed to parse mapping script: 'NoneType' object has no attribute 'splitlines'
+      step4/step4b3.source4.json: MapperParsingError: [mapper] Failed to parse mapping script: 'NoneType' object has no attribute 'splitlines'
+      step4/step4b3.source4b.json: MapperParsingError: [mapper] Failed to parse mapping script: 'NoneType' object has no attribute 'splitlines'
+      step4/step4c.source4.json: MapperParsingError: [mapper] Failed to parse mapping script: 'NoneType' object has no attribute 'splitlines'
+      step4/step4c.source4b.json: MapperParsingError: [mapper] Failed to parse mapping script: 'NoneType' object has no attribute 'splitlines'
+      step5/step5.source5.json: mismatch expected '#hasheq((a22 . ("12345")) (resourceType . "TRight")) actual   '#hasheq((a22 . "12345") (resourceType . "TRight"))
+      step5/step5.source5b.json: MapperExecutionError: [mapper] Mapping execution failed: [fhirpath] The expression does not address a writable location: literals, environment variables and root resources cannot be modified
+      step6/step6a.source6.json: mismatch expected '#hasheq((a23 . 12345) (resourceType . "TRight")) actual   '#hasheq((a23 . "12345") (resourceType . "TRight"))

@@ -1,0 +1,22 @@
+US Core 9.0.0's published examples that claim one of its profiles: 216, of 51 profiles
+  fhircraft: read and written back as the same JSON: 197 of 216
+    the class did not build: 15 (4 profiles); it refused the example: 1; the object did not write: 0; written differently: 3
+      class DocumentReference/adi-dnr: FactoryAssemblerError: [factory] Builder failed for element 'DocumentReference.extension': [registry] Structure definition not found for http://hl7.org/fhir/5.0/StructureDefinition/extension-DocumentReference.attester. Either load it locally, load the appropri
+      class DocumentReference/living-will: FactoryAssemblerError: [factory] Builder failed for element 'DocumentReference.extension': [registry] Structure definition not found for http://hl7.org/fhir/5.0/StructureDefinition/extension-DocumentReference.attester. Either load it locally, load the appropri
+      class DocumentReference/polst: FactoryAssemblerError: [factory] Builder failed for element 'DocumentReference.extension': [registry] Structure definition not found for http://hl7.org/fhir/5.0/StructureDefinition/extension-DocumentReference.attester. Either load it locally, load the appropri
+      class QuestionnaireResponse/AUDIT-C: DefinitionNotFoundError: [registry] Structure definition not found for http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaireresponse. Either load it locally, load the appropriate package, or enable internet access to download it.
+      class QuestionnaireResponse/prapare-example: DefinitionNotFoundError: [registry] Structure definition not found for http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaireresponse. Either load it locally, load the appropriate package, or enable internet access to download it.
+      read Observation/length: ValidationError: 1 validation error for USCoreBodyHeightProfile
+code
+  Value does not fulfill pattern:
+{
+  "coding": [
+    {
+      "system": "http://loinc.org",
+      "code": "8302-2"
+    }
+  ]
+} [type=fhir_pattern_violation, input_value={'coding': [{'code': '
+      differs Encounter/1036: .class is not written
+      differs Encounter/delivery: .class is not written
+      differs Encounter/example-1: .class is not written

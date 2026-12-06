@@ -1,0 +1,78 @@
+HL7's FHIRPath suite for R4, 934 tests with their input resources
+  fhircraft: 617 right (a value right when it equals the expected one, whatever its type)
+  not right: 317 — 91 gave other values, 216 raised an error, 10 gave an answer where an error is expected
+  errors raised, by kind: FHIRPathParsingError (128), FHIRPathException (22), FHIRPathRuntimeError (22), TypeError (12), TypePrecisionError (12), FHIRPathLexingError (7), ValueError (6), FHIRPathEvaluationError (3)
+    testExtractBirthDate  birthDate
+      expected ("@1974-12-25"); wrong: 
+    testSimpleBackTick1  `Patient`.name.`given`
+      expected ("Peter" "James" "Jim" "Peter" "James"); wrong: 
+    testSimpleFail  name.given1
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testPolymorphismB  Observation.valueQuantity.unit
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testPolymorphismAsB  (Observation.value as Period).unit
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testDollarOrderNotAllowed  Patient.children().skip(1)
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testLiteralIntegerNegative1Invalid  -1.convertsToInteger()
+      expected () (invalid: execution); no-error: an error (execution) was expected
+    testLiteralDecimalNegative01Invalid  -0.1.convertsToDecimal()
+      expected () (invalid: execution); no-error: an error (execution) was expected
+    testLiteralDateTimeUTC  @2015-02-04T14:34:28Z.is(DateTime)
+      expected ("true"); raised: FHIRPathParsingError: [fhirpath] FHIRPath parser error at 8:20 - Invalid token "Z" (IDENTIFIER):
+@2015-02-04T14:34:28Z.is(DateTime)...
+                    —
+    testLiteralDateTimeTimezoneOffset  @2015-02-04T14:34:28+10:00.is(DateTime)
+      expected ("true"); raised: FHIRPathLexingError: [fhirpath] FHIRPath lexer error at 8:23 - Unexpected character: :
+    testPolarityPrecedence  -Patient.name.given.count() = -5
+      expected ("true"); raised: FHIRPathParsingError: [fhirpath] FHIRPath parser error at 8:1 - Invalid token "Patient" (ROOT_NODE):
+-Patient.name.given.cou...
+ ———————
+    testDateEqual  Patient.birthDate = @1974-12-25
+      expected ("true"); raised: TypeError: Comparisons only supported between Date or date objects
+    testDateNotEqual  Patient.birthDate != @1974-12-25T12:34:00
+      expected (); raised: TypeError: Comparison can only be performed between DateTime objects or datetime instances
+    testDateNotEqualTimezoneOffsetBefore  Patient.birthDate != @1974-12-25T12:34:00-10:00
+      expected (); raised: FHIRPathLexingError: [fhirpath] FHIRPath lexer error at 8:44 - Unexpected character: :
+    testDateNotEqualTimezoneOffsetAfter  Patient.birthDate != @1974-12-25T12:34:00+10:00
+      expected (); raised: FHIRPathLexingError: [fhirpath] FHIRPath lexer error at 8:44 - Unexpected character: :
+    testDateNotEqualUTC  Patient.birthDate != @1974-12-25T12:34:00Z
+      expected (); raised: FHIRPathParsingError: [fhirpath] FHIRPath parser error at 8:41 - Invalid token "Z" (IDENTIFIER):
+Patient.birthDate != @1974-12-25T12:34:00Z...
+                                         —
+    testDateNotEqualTimeSecond  Patient.birthDate != @T12:14:15
+      expected ("true"); raised: TypeError: Comparison can only be performed between Time objects or time instances
+    testDateNotEqualTimeMinute  Patient.birthDate != @T12:14
+      expected ("true"); raised: TypeError: Comparison can only be performed between Time objects or time instances
+    testDateNotEqualToday  Patient.birthDate < today()
+      expected ("true"); raised: TypeError: Comparisons only supported between Date or date objects
+    testDateTimeGreaterThanDate1  now() > Patient.birthDate
+      expected ("true"); raised: TypeError: Comparison can only be performed between DateTime objects or datetime instances
+    testDateGreaterThanDate  today() > Patient.birthDate
+      expected ("true"); raised: TypeError: Comparisons only supported between Date or date objects
+    testDateTimeGreaterThanDate2  now() > today()
+      expected (); raised: TypeError: Comparison can only be performed between DateTime objects or datetime instances
+    testLiteralDateTimeTZGreater  @2017-11-05T01:30:00.0-04:00 > @2017-11-05T01:15:00.0-05:00
+      expected ("false"); raised: FHIRPathParsingError: [fhirpath] FHIRPath parser error at 8:21 - Invalid token "0" (INTEGER):
+@2017-11-05T01:30:00.0-04:00 > @2017-...
+                     —
+    testLiteralDateTimeTZLess  @2017-11-05T01:30:00.0-04:00 < @2017-11-05T01:15:00.0-05:00
+      expected ("true"); raised: FHIRPathParsingError: [fhirpath] FHIRPath parser error at 8:21 - Invalid token "0" (INTEGER):
+@2017-11-05T01:30:00.0-04:00 < @2017-...
+                     —
+    testLiteralDateTimeTZEqualFalse  @2017-11-05T01:30:00.0-04:00 = @2017-11-05T01:15:00.0-05:00
+      expected ("false"); raised: FHIRPathParsingError: [fhirpath] FHIRPath parser error at 8:21 - Invalid token "0" (INTEGER):
+@2017-11-05T01:30:00.0-04:00 = @2017-...
+                     —
+    testLiteralDateTimeTZEqualTrue  @2017-11-05T01:30:00.0-04:00 = @2017-11-05T00:30:00.0-05:00
+      expected ("true"); raised: FHIRPathParsingError: [fhirpath] FHIRPath parser error at 8:21 - Invalid token "0" (INTEGER):
+@2017-11-05T01:30:00.0-04:00 = @2017-...
+                     —
+    testLiteralUnicode  Patient.name.given.first() = 'P\u0065ter'
+      expected ("true"); wrong: false
+    testCollectionNotEqualEmpty  Patient.name.given != {}
+      expected (); wrong: true
+    testExpressions  Patient.name.select(given | family).distinct()
+      expected ("Peter" "James" "Chalmers" "Jim" "Windsor"); wrong: Peter, James, Jim, Windsor, Chalmers
+    testLiteralNotOnEmpty  {}.not().empty()
+      expected ("true"); wrong: false

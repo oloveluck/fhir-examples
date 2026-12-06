@@ -1,0 +1,13 @@
+HL7's validator's verdicts, the first set: 6 profiles of US Core 9.0.0, 741 cases, 393 of them valid
+  agentfhir: the same verdict on 740 of 741 (99.9%)
+    passes what HL7's refuses: 1 of 348 invalid; refuses what HL7's passes: 0 of 393 valid; gave no verdict: 0
+    by what was done to the example: published 28/28, remove 167/168, code 158/158, twice 157/157, text 65/65, unknown 165/165
+  fhir.resources: the same verdict on 632 of 741 (85.3%)
+    passes what HL7's refuses: 109 of 348 invalid; refuses what HL7's passes: 0 of 393 valid; gave no verdict: 0
+    by what was done to the example: published 28/28, remove 134/168, code 94/158, twice 146/157, text 65/65, unknown 165/165
+  pyfhircheck: the same verdict on 499 of 741 (67.3%)
+    passes what HL7's refuses: 135 of 348 invalid; refuses what HL7's passes: 107 of 393 valid; gave no verdict: 0
+    by what was done to the example: published 20/28, remove 129/168, code 132/158, twice 114/157, text 55/65, unknown 49/165
+  fhircraft: the same verdict on 548 of 741 (74.0%)
+    passes what HL7's refuses: 74 of 348 invalid; refuses what HL7's passes: 0 of 393 valid; gave no verdict: 119 (NoVerdict (119))
+    by what was done to the example: published 24/28, remove 131/168, code 76/158, twice 132/157, text 44/65, unknown 141/165

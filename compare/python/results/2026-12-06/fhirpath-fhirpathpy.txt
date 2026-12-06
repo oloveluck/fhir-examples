@@ -1,0 +1,28 @@
+HL7's FHIRPath suite for R4, 934 tests with their input resources
+  fhirpathpy: 788 right (a value right when it equals the expected one, whatever its type)
+  not right: 146 — 27 gave other values, 102 raised an error, 17 gave an answer where an error is expected
+  errors raised, by kind: not implemented: lowBoundary (29), not implemented: highBoundary (24), not implemented: sort (10), TypeError (7), Exception (7), not implemented: matchesFull (5), ValueError (5), not implemented: precision (5)
+    testComment8  2 + 2 /* not finished
+      expected () (invalid: syntax); no-error: an error (syntax) was expected
+    testSimpleFail  name.given1
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testSimpleWithWrongContext  Encounter.name.given
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testPolymorphismB  Observation.valueQuantity.unit
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testPolymorphismAsB  (Observation.value as Period).unit
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testDollarOrderNotAllowed  Patient.children().skip(1)
+      expected () (invalid: semantic); no-error: an error (semantic) was expected
+    testLiteralDateYear  @2015.is(Date)
+      expected ("true"); wrong: false
+    testLiteralDateMonth  @2015-02.is(Date)
+      expected ("true"); wrong: false
+    testLiteralDateDay  @2015-02-04.is(Date)
+      expected ("true"); wrong: false
+    testLiteralDateTimeYear  @2015T.is(DateTime)
+      expected ("true"); wrong: 2015
+    testLiteralDateTimeMonth  @2015-02T.is(DateTime)
+      expected ("true"); wrong: 2015-02-06T00:00:00
+    testLiteralDateTimeDay  @2015-02-04T.is(DateTime)
+      expected ("true"); wrong: 2015-02-04

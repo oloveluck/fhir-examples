@@ -1,0 +1,9 @@
+US Core 9.0.0's published examples that claim one of its profiles: 216, of 51 profiles
+  agentfhir: read and written back as the same JSON: 216 of 216
+    the class did not build: 0 (0 profiles); it refused the example: 0; the object did not write: 0; written differently: 0
+  fhir.resources: read and written back as the same JSON: 144 of 216
+    the class did not build: 0 (0 profiles); it refused the example: 0; the object did not write: 0; written differently: 72
+      differs Observation/AHC-HRSN-item-example-68517-2: .effectiveDateTime differs
+      differs DiagnosticReport/cardiology-report: .effectiveDateTime differs
+      differs DiagnosticReport/chest-xray-report: .effectiveDateTime differs
+      differs Observation/10-minute-apgar-color: .effectiveDateTime differs

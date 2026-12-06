@@ -1,0 +1,9 @@
+| job | agentfhir | fhirpathpy | fhir4ds | fhircraft | pyfhircheck | fhir.resources |
+|---|---|---|---|---|---|---|
+| one FHIRPath expression of one Patient | 0.092 ms | 0.014 ms | 0.017 ms | 0.031 ms (over its class) | — | — |
+| the expression over 5000 Patients | 44 ms (one call) | 68 ms | 85 ms | 9843 ms (from 500, each read into its class) | — | — |
+| one US Core example (a blood pressure) against its profile | 2.43 ms | — | — | 13.63 ms (its class built in 213 s) | 6.40 ms | 0.18 ms (the base type only) |
+| 1,000 of them | 2743 ms (one call) | — | — | — | — | — |
+| a view of two columns over 5000 Observations | 115 ms (resources sent in the call) | — | 2577 ms (a connection, the load, the query) | — | — | — |
+| a view of two columns over 5000 Observations, the data loaded once | 59 ms first, then 7.00 ms | — | 137 ms | — | — | — |
+| a new process to its first FHIRPath answer | 0.80 s | 0.07 s | 0.45 s | 22.62 s | — | — |

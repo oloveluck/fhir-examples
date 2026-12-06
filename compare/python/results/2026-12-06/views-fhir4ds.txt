@@ -1,0 +1,2 @@
+The SQL on FHIR suite, 144 tests in 22 files
+  fhir4ds: 144 right
