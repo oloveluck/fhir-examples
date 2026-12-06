@@ -1,0 +1,18 @@
+HL7's validator's verdicts, the all set: 11 profiles of hl7.fhir.us.qicore 6.0.0, 953 cases, 463 of them valid
+  agentfhir: the same verdict on 952 of 953 (99.9%)
+    passes what HL7's refuses: 1 of 490 invalid; refuses what HL7's passes: 0 of 463 valid; gave no verdict: 0
+    by what was done to the example: published 35/35, remove 209/210, code 203/203, twice 171/171, text 124/124, unknown 210/210
+    where the error is: of 490 invalid changed cases it refuses 489 (99.8%); points at the change 481 (98.2%); only names the element 5 (1.0%); neither 3
+  fhir.resources: the same verdict on 817 of 953 (85.7%)
+    passes what HL7's refuses: 136 of 490 invalid; refuses what HL7's passes: 0 of 463 valid; gave no verdict: 0
+    by what was done to the example: published 35/35, remove 148/210, code 133/203, twice 167/171, text 124/124, unknown 210/210
+    where the error is: of 490 invalid changed cases it refuses 354 (72.2%); points at the change 353 (72.0%); only names the element 1 (0.2%); neither 0
+  pyfhircheck: the same verdict on 606 of 953 (63.6%)
+    passes what HL7's refuses: 130 of 490 invalid; refuses what HL7's passes: 217 of 463 valid; gave no verdict: 0
+    by what was done to the example: published 18/35, remove 147/210, code 140/203, twice 85/171, text 106/124, unknown 110/210
+    where the error is: of 490 invalid changed cases it refuses 360 (73.5%); points at the change 252 (51.4%); only names the element 9 (1.8%); neither 99
+  fhircraft: the same verdict on 661 of 953 (69.4%)
+    passes what HL7's refuses: 65 of 490 invalid; refuses what HL7's passes: 19 of 463 valid; gave no verdict: 208 (NoVerdict (208))
+    by what was done to the example: published 26/35, remove 160/210, code 93/203, twice 128/171, text 86/124, unknown 168/210
+    where the error is: of 490 invalid changed cases it refuses 325 (66.3%); points at the change 316 (64.5%); only names the element 2 (0.4%); neither 7
+    HL7's validator itself (the bar): of 490 invalid changed cases it refuses 490 (100.0%); points at the change 451 (92.0%); only names the element 33 (6.7%); neither 6

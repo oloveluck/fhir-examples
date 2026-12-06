@@ -1,0 +1,18 @@
+HL7's validator's verdicts, the all set: 10 profiles of ch.fhir.ig.ch-core 6.0.0, 862 cases, 374 of them valid
+  agentfhir: the same verdict on 828 of 862 (96.1%)
+    passes what HL7's refuses: 34 of 488 invalid; refuses what HL7's passes: 0 of 374 valid; gave no verdict: 0
+    by what was done to the example: published 38/38, remove 211/225, code 166/171, twice 171/186, text 47/47, unknown 195/195
+    where the error is: of 488 invalid changed cases it refuses 454 (93.0%); points at the change 424 (86.9%); only names the element 24 (4.9%); neither 6
+  fhir.resources: the same verdict on 632 of 862 (73.3%)
+    passes what HL7's refuses: 230 of 488 invalid; refuses what HL7's passes: 0 of 374 valid; gave no verdict: 0
+    by what was done to the example: published 38/38, remove 145/225, code 64/171, twice 143/186, text 47/47, unknown 195/195
+    where the error is: of 488 invalid changed cases it refuses 258 (52.9%); points at the change 256 (52.5%); only names the element 0 (0.0%); neither 2
+  pyfhircheck: the same verdict on 566 of 862 (65.7%)
+    passes what HL7's refuses: 146 of 488 invalid; refuses what HL7's passes: 150 of 374 valid; gave no verdict: 0
+    by what was done to the example: published 24/38, remove 158/225, code 147/171, twice 105/186, text 46/47, unknown 86/195
+    where the error is: of 488 invalid changed cases it refuses 342 (70.1%); points at the change 169 (34.6%); only names the element 79 (16.2%); neither 94
+  fhircraft: the same verdict on 127 of 862 (14.7%)
+    passes what HL7's refuses: 14 of 488 invalid; refuses what HL7's passes: 0 of 374 valid; gave no verdict: 721 (NoVerdict (698), FHIRPathRuntimeError (23))
+    by what was done to the example: published 6/38, remove 35/225, code 13/171, twice 24/186, text 10/47, unknown 39/195
+    where the error is: of 488 invalid changed cases it refuses 77 (15.8%); points at the change 77 (15.8%); only names the element 0 (0.0%); neither 0
+    HL7's validator itself (the bar): of 488 invalid changed cases it refuses 488 (100.0%); points at the change 363 (74.4%); only names the element 104 (21.3%); neither 21

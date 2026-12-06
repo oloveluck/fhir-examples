@@ -1,0 +1,9 @@
+TRACE:[test] ['Jim', 'Peter', 'James']
+TRACE:[n] ['', 'ONE', '', 'TWO', '', '', 'THREE', '', '']
+TRACE:[test] ['Peter', 'James', 'Jim', 'Peter', 'James']
+TRACE:[test] ['Peter', 'James', 'Jim', 'Peter', 'James']
+TRACE:[c] ['vital-signs']
+TRACE:[codes] ['vital-signs', 'vital-signs2']
+HL7's FHIRPath suite for R4, 934 tests with their input resources
+  fhir4ds: 927 right (a value right when it equals the expected one, whatever its type)
+  not right: 7 — 0 gave other values, 0 raised an error, 7 gave an answer where an error is expected

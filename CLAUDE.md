@@ -746,3 +746,33 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   fhir4ds 0.0.27's `fhirpath.models` import fails on a `__pycache__` pip leaves, its views need
   `create_connection()` to be fast (2.6 s to connect, then 137 ms; 21 s without), and it refuses
   `resourceType: "ViewDefinition"` in a view.
+  **Second pass** (the same day; `compare/python/PASS2.md` the method, committed first;
+  `RESULTS-2.md`; `POSITIONING.md`; `results/2026-12-06-pass2/`; `truth/qicore/`, `truth/chcore/`).
+  The owner: "another pass evaluating agentfhir as a python library compared to alternatives and
+  help me understand how I can market it as better". (1) Newest versions: fhirpathpy 3.0.2 is 796
+  of 934 (2.2.4: 788); the rest as they were. (2) Validation on two guides the validator had
+  NEVER been set beside HL7's on, HL7's verdicts (validator_cli 7.0.9) committed before any
+  library was asked, each asked once: QI-Core 6.0.0 952 of 953 and CH Core 6.0.0 828 of 862 —
+  1,780 of 1,815 (98.1%), nothing valid refused — against fhir.resources 1,449, pyfhircheck
+  1,172, fhircraft 788 (no class for 8 of 21 profiles). 33 of the 35 misses are one gap: a
+  resource inside a Bundle held to the profile the Bundle's slice or a reference names (CH
+  Core's documents). (3) Where the error is, by the path of each case's one change
+  (`profile-cases.rkt` `case-changes`; `compare.rkt` `where`, `points-at?`, `hl7-said`): of 978
+  invalid cases agentfhir's report has a location at the change for 905 (92.5%), HL7's own 814,
+  fhir.resources 609, pyfhircheck 421, fhircraft 393. (4) The wheel: 81 MB, 143 MB installed,
+  the same 933 of 934 with no Racket on the PATH, first answer 1.3 s (source: 0.78 s).
+  (5) A survey (downloads, stars, licences, each project's own claims; the FHIR MCP servers).
+  `profile-cases.rkt` has the set `all` (`--all`: every profile two examples claim; a guide and
+  its truth by PROFILE_GUIDE / PROFILE_TRUTH); `compare.rkt validation` reads COMPARE_HL7 (the
+  labelling directory, for HL7's own report) and COMPARE_KEEP. Method notes: a NEW CONTAINER has
+  the repositories and nothing else — link the packages by directory (`raco pkg install --link
+  --deps force --no-setup ./vcl/ …`: a bare name is looked up in catalogs, and
+  planet-compats.racket-lang.org is not reachable), install db-lib and unix-socket-lib, then
+  `raco setup` EVERYTHING before `build-tools.sh`: an executable that embeds an uncompiled
+  module compiles it at every start (3.0 s to answer `version` instead of 1.0;
+  `PLT_LINKLET_TIMES=1` shows "compile-linklet … 242 times"). QI-Core 7.0.2 cannot be loaded by
+  HL7's validator here (us.nlm.vsac 0.18.0 is on packages2.fhir.org alone). HL7's validator
+  loads a guide in about 20 s once its cache is filled. fhircraft does not find an extension
+  named by a versioned canonical though its package is registered. pypistats, pepy and other
+  GitHub repositories are not reachable; a research agent with web search got the adoption
+  numbers.

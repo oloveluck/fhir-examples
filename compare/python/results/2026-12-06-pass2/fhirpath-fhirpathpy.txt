@@ -1,0 +1,10 @@
+TRACE:[test] [<fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd7551d0>, <fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd757e70>, <fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd754bb0>]
+TRACE:[n] ['', 'ONE', '', 'TWO', '', '', 'THREE', '', '']
+TRACE:[test] [<fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd747620>, <fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd7463c0>, <fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd746ba0>, <fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd745010>, <fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd745940>]
+TRACE:[test] [<fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd745d30>, <fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd744050>, <fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd745470>]
+TRACE:[c] [<fhirpathpy.engine.nodes.ResourceNode object at 0x7fc4dd779e80>]
+TRACE:[codes] ['vital-signs', 'vital-signs2']
+HL7's FHIRPath suite for R4, 934 tests with their input resources
+  fhirpathpy: 796 right (a value right when it equals the expected one, whatever its type)
+  not right: 138 — 21 gave other values, 101 raised an error, 16 gave an answer where an error is expected
+  errors raised, by kind: not implemented: lowBoundary (29), not implemented: highBoundary (24), Exception (10), not implemented: sort (10), not implemented: matchesFull (5), ValueError (5), not implemented: precision (5), TypeError (4)

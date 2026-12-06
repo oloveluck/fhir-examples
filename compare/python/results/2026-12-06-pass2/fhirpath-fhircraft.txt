@@ -1,0 +1,11 @@
+fhircraft: ExplanationOfBenefit read as a dict (ValidationError)
+fhircraft: Appointment read as a dict (ValidationError)
+/dev/shm/cmp/env/lib/python3.13/site-packages/fhircraft/fhir/path/engine/types.py:63: FHIRPathWarning: Unsupported %fhirRelease 'None' found in environment. Defaulting to R4 for type resolution.
+  type_: type = self.type_specifier.evaluate(FHIRPathCollection(), environment)[0]
+/dev/shm/cmp/env/lib/python3.13/site-packages/fhircraft/fhir/path/engine/additional.py:890: FHIRPathWarning: Could not resolve structure definition 'http://trash' for conformsTo() function. Current implementation is limited to core resources. Returning empty result.
+  warnings.warn(
+fhircraft: Patient read as a dict (ValidationError)
+HL7's FHIRPath suite for R4, 934 tests with their input resources
+  fhircraft: 624 right (a value right when it equals the expected one, whatever its type)
+  not right: 310 — 84 gave other values, 216 raised an error, 10 gave an answer where an error is expected
+  errors raised, by kind: FHIRPathParsingError (128), FHIRPathException (22), FHIRPathRuntimeError (22), TypeError (12), TypePrecisionError (12), FHIRPathLexingError (7), ValueError (6), FHIRPathEvaluationError (3)

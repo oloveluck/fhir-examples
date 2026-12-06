@@ -14,7 +14,7 @@
 (define pkg-authors '(oloveluck))
 (define license 'MIT)
 (define deps '("base" "fhir" "fhir-spec" "fhir-tx" "fhir-validation" "fhir-server" "fhirpath" "fsh" "fml" "cql" "vcl"
-               "sql-on-fhir" "net-lib"))
+               "sql-on-fhir" "net-lib" "db-lib" "rackunit-lib"))
 (define build-deps '("rackunit-lib" "scribble-lib" "racket-doc"))
 (define scribblings '(("scribblings/fhir-examples.scrbl" ())))
 (define raco-commands
