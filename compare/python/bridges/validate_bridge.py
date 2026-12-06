@@ -5,8 +5,10 @@
 
 The packages are the guide's and what it depends on, the guide first. It decides nothing: each
 line of standard input is a job {"id", "profile": canonical, "resource"} (the resource claims the
-profile in meta.profile); each line written is {"id", "valid": true|false} — whether the library
-reported no error — or {"id", "error": message} when it could not be asked at all.
+profile in meta.profile); each line written is {"id", "valid": true|false, "errors": [{"at",
+"says"}, …]} — whether the library reported no error, and each error it reported with the place
+and the words the library gives (the first forty) — or {"id", "error": message} when it could not
+be asked at all.
 """
 import io
 import json
@@ -26,12 +28,20 @@ class NoVerdict(Exception):
     """The library could not be asked (a class that does not build), which is no verdict."""
 
 
+def pydantic_errors(e):
+    """A pydantic ValidationError's errors: `loc` as a dotted path, `msg` as it is."""
+    return [{"at": ".".join(str(step) for step in err.get("loc", ())) or None, "says": str(err.get("msg", ""))}
+            for err in e.errors(include_url=False, include_context=False, include_input=False)]
+
+
 if LIBRARY == "agentfhir":
     from agentfhir import FhirContext
     fhir = FhirContext("4.0.1", packages=PACKAGES)
 
-    def valid(profile, resource):
-        return not fhir.validate(resource, profile).errors
+    def errors(profile, resource):
+        return [{"at": (i.get("expression") or i.get("location") or [None])[0],
+                 "says": (i.get("details") or {}).get("text") or i.get("diagnostics") or ""}
+                for i in fhir.validate(resource, profile).errors]
 
 elif LIBRARY == "pyfhircheck":
     from pyfhircheck import Validator
@@ -42,8 +52,9 @@ elif LIBRARY == "pyfhircheck":
         "packageCacheDir": os.path.join(scratch, "cache"), "evidenceOutputDir": os.path.join(scratch, "evidence"),
         "terminology": {"mode": "local"}}))
 
-    def valid(profile, resource):
-        return not list(validator.validate_resource(resource, input_source="request").errors)
+    def errors(profile, resource):
+        return [{"at": getattr(i, "path", None), "says": " ".join(filter(None, [getattr(i, "message", ""), getattr(i, "diagnostics", "")]))}
+                for i in validator.validate_resource(resource, input_source="request").errors]
 
 elif LIBRARY == "fhircraft":
     import pydantic
@@ -63,7 +74,7 @@ elif LIBRARY == "fhircraft":
                         sys.stderr.write("fhircraft: %s not registered (%s)\n" % (member.name, type(e).__name__))
     classes = {}
 
-    def valid(profile, resource):
+    def errors(profile, resource):
         if profile not in classes:
             try:
                 classes[profile] = factory.build(canonical_url=profile)
@@ -74,20 +85,20 @@ elif LIBRARY == "fhircraft":
             raise model
         try:
             model.model_validate(resource)
-            return True
-        except pydantic.ValidationError:
-            return False
+            return []
+        except pydantic.ValidationError as e:
+            return pydantic_errors(e)
 
 elif LIBRARY == "fhir.resources":
     import pydantic
     from fhir.resources.R4B import get_fhir_model_class     # its R4 classes are R4B's (4.3.0)
 
-    def valid(profile, resource):
+    def errors(profile, resource):
         try:
             get_fhir_model_class(resource["resourceType"]).model_validate(resource)
-            return True
-        except pydantic.ValidationError:
-            return False
+            return []
+        except pydantic.ValidationError as e:
+            return pydantic_errors(e)
 
 else:
     raise SystemExit("unknown library %s" % LIBRARY)
@@ -95,7 +106,9 @@ else:
 for line in sys.stdin:
     job = json.loads(line)
     try:
-        answer = {"id": job["id"], "valid": bool(valid(job["profile"], job["resource"]))}
+        found = errors(job["profile"], job["resource"])
+        answer = {"id": job["id"], "valid": not found,
+                  "errors": [{"at": e["at"], "says": (e["says"] or "")[:400]} for e in found[:40]]}
     except BaseException as e:
         if isinstance(e, KeyboardInterrupt):
             raise

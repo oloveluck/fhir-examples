@@ -24,7 +24,7 @@
          ;; typed form with (no invariant is evaluated without them)
          (only-in fhir/r4/schemas))
 
-(provide guide-package profiles current-profile-set profile-definition profile-url profile-examples changes cases
+(provide guide-package profiles current-profile-set profile-definition profile-url profile-examples changes cases case-changes
          sample-case? truth toolkit-valid? base-valid? case-example agreement agree? held-out? change-kind
          outcome-file outcome-errors?)
 
@@ -84,11 +84,14 @@
   (define (slice l from to) (take (drop l (min from (length l))) (max 0 (- (min to (length l)) from))))
   (define four (ranked 4))
   (case (current-profile-set)
+    ;; every profile at least two examples claim: what a guide with few examples gives at all
+    ;; (../../compare/python/PASS2.md), in the same order
+    [(all) (ranked 2)]
     [(fresh) (slice four 6 12)]
     [(third) (let ([earlier (slice four 0 12)]) (filter (lambda (p) (not (member p earlier))) (ranked 2)))]
     [else (slice four 0 6)]))
 
-;; current-profile-set : (parameter 'first | 'fresh | 'third)   the six profiles V-profile was run
+;; current-profile-set : (parameter 'first | 'fresh | 'third | 'all)   the six profiles V-profile was run
 ;; on; the six that come next in the same ranking (PROTOCOL.md, "V-profile's validator, second
 ;; pass"), its verdicts under truth/fresh/, read by the third and fourth passes; and the six after
 ;; those (PROTOCOL.md, "V-profile's validator, fifth pass"), under truth/third/
@@ -176,7 +179,15 @@
    (for/list ([ex (in-list (profile-examples p))])
      (cons ex
            (for/list ([c (in-list (chosen (changes (cdr ex)) (car ex)))] [n (in-naturals 1)])
-             (cons (format "~a~~~a-~a" (car ex) (car c) n) (caddr c)))))))
+             (cons (change-name ex c n) (caddr c)))))))
+(define (change-name ex c n) (format "~a~~~a-~a" (car ex) (car c) n))
+
+;; case-changes : Profile -> (hash case-name (cons kind path))   where each changed case's one
+;; change was made: the kind and the path into the example's JSON (keys and list indexes)
+(define (case-changes p)
+  (for*/hash ([ex (in-list (profile-examples p))]
+              [c+n (in-list (let ([cs (chosen (changes (cdr ex)) (car ex))]) (map cons cs (range 1 (add1 (length cs))))))])
+    (values (change-name ex (car c+n) (cdr c+n)) (cons (car (car c+n)) (cadr (car c+n))))))
 
 ;; case-example : string -> string   the example a case is, or was changed from
 (define (case-example name) (car (string-split name "~")))
@@ -301,9 +312,10 @@
 (module+ main
   ;; `--fresh` or `--third` first: the commands over that set of profiles
   (define all-args (vector->list (current-command-line-arguments)))
-  (define set (and (pair? all-args) (member (car all-args) '("--fresh" "--third")) (car all-args)))
+  (define set (and (pair? all-args) (member (car all-args) '("--fresh" "--third" "--all")) (car all-args)))
   (define args (if set (cdr all-args) all-args))
-  (current-profile-set (cond [(equal? set "--fresh") (quote fresh)] [(equal? set "--third") (quote third)] [else (quote first)]))
+  (current-profile-set (cond [(equal? set "--fresh") (quote fresh)] [(equal? set "--third") (quote third)]
+                            [(equal? set "--all") (quote all)] [else (quote first)]))
   (cond [(and (= (length args) 2) (equal? (car args) "write")) (write-cases! (cadr args))]
         [(and (= (length args) 3) (equal? (car args) "label")) (label! (cadr args) (caddr args))]
         [(equal? args '("ceiling")) (print-agreement (agreement))]
@@ -328,6 +340,12 @@
                 (hash-set r 'name (list (hasheq 'family "X" 'given '("Ann")))))
   (check-equal? (removed r '(name 0 given)) (hash-set r 'name (list (hasheq 'family "Ng"))))
   (define cs (changes r))
+  ;; a changed case's name leads to its change: the same draw, the same numbering
+  (let ([named (for/list ([c (in-list (chosen cs "a"))] [n (in-naturals 1)])
+                 (list (change-name (cons "a" r) c n) (car c) (cadr c)))])
+    (check-equal? (length (remove-duplicates (map car named))) (length named))
+    (check-equal? (for/list ([x (in-list named)] #:when (eq? (cadr x) 'code)) (caddr x)) '((gender)))
+    (check-true (for/and ([x (in-list named)]) (regexp-match? (format "^a~~~a-[0-9]+$" (cadr x)) (car x)))))
   ;; one change each, of the five kinds, never to the resource's type, id, meta or narrative
   (check-equal? (remove-duplicates (map car cs)) '(remove code twice text unknown))
   (check-false (for/or ([c (in-list cs)]) (memq (car (cadr c)) kept-keys)))

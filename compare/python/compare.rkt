@@ -19,7 +19,7 @@
          (only-in fhir/package read-package)
          (only-in fml/tests/matchbox-harness tutorial-material judge-tutorial)
          (only-in "../../value-experiment/verify/profile-cases.rkt"
-                  guide-package profiles current-profile-set profile-url cases truth change-kind))
+                  guide-package profiles current-profile-set profile-url cases truth change-kind case-changes outcome-file))
 
 (define-runtime-path bridges "bridges")
 
@@ -90,7 +90,8 @@
 (define (claimed resource url)
   (hash-set resource 'meta (hash-set (let ([m (hash-ref resource 'meta #f)]) (if (hash? m) m (hasheq))) 'profile (list url))))
 
-;; A Verdict row is (list profile case hl7-valid? answer): answer #t | #f | (string: no verdict).
+;; A Verdict row is (list profile case hl7-valid? answer errors): answer #t | #f | (string: no
+;; verdict); errors the (listof Said) the library reported.
 ;; verdict-rows : python library -> (listof Verdict)   every case of the set in force
 (define (verdict-rows python library)
   (define all (for*/list ([p (in-list (profiles))] [c (in-list (cases p))]) (list p (car c) (cdr c))))
@@ -101,13 +102,104 @@
   (for/list ([c (in-list all)] [i (in-naturals)])
     (define a (hash-ref got i #f))
     (list (car c) (cadr c) (hash-ref (hash-ref truths (car c)) (cadr c))
-          (cond [(not a) "no answer"] [(hash-has-key? a 'error) (hash-ref a 'error)] [else (hash-ref a 'valid)]))))
+          (cond [(not a) "no answer"] [(hash-has-key? a 'error) (hash-ref a 'error)] [else (hash-ref a 'valid)])
+          (if (and a (hash-has-key? a 'errors)) (map said (hash-ref a 'errors)) '()))))
+
+;; ---- where the error is (PASS2.md, 3) ------------------------------------------------------------
+;; A Said is (cons at says): one error a validator reported — the place it gives (a string or #f)
+;; and its words. A Place is a (listof string): element names from the resource down, list indexes
+;; and the resource's own name left out. A Change is (cons kind path), as the case module made it.
+
+;; said : jsexpr -> Said   an error as the bridge printed it
+(define (said e)
+  (cons (let ([at (hash-ref e 'at #f)]) (and (string? at) at))
+        (let ([w (hash-ref e 'says "")]) (if (string? w) w ""))))
+
+;; change-place : (listof (or symbol natural)) -> Place   the element names of a change's path
+(define (change-place path) (for/list ([step (in-list path)] #:when (symbol? step)) (symbol->string step)))
+
+;; location-place : string -> Place   a location as validators write one ("Patient.name[0].given[1]",
+;; "name.0.given", "Observation.value[x]"): its steps that are element names, a leading resource
+;; type dropped
+(define (location-place at)
+  (define steps
+    (for/list ([step (in-list (string-split at "."))]
+               #:when (regexp-match? #px"^[A-Za-z_][A-Za-z0-9_]*(\\[[^]]*\\])*$" step))
+      (regexp-replace #px"\\[[0-9]*\\]$" step "")))
+  (if (and (pair? steps) (char-upper-case? (string-ref (car steps) 0))) (cdr steps) steps))
+
+;; same-element? : string string -> boolean   two names of one element: the same, or a choice
+;; element named with and without its type (valueQuantity, value[x], value)
+(define (same-element? a b)
+  (define (base n) (regexp-replace #rx"\\[x\\]$" n ""))
+  (define (typed-of? long short)
+    (and (> (string-length long) (string-length short)) (string-prefix? long short)
+         (char-upper-case? (string-ref long (string-length short)))))
+  (let ([a (base a)] [b (base b)]) (or (string=? a b) (typed-of? a b) (typed-of? b a))))
+
+;; points-at? : Place Place -> boolean   a location agrees with a change's place: one a prefix of
+;; the other, the location naming at least one element and no more than two short of the change
+(define (points-at? change location)
+  (and (pair? location)
+       (<= (- (length change) (length location)) 2)
+       (for/and ([c (in-list change)] [l (in-list location)]) (same-element? c l))))
+
+;; changed-name : Change -> string   the element a change is about: the one added, for an element
+;; the type lacks; else the last element of its path
+(define (changed-name change)
+  (cond [(eq? (car change) 'unknown) "notAnElement"]
+        [else (let ([place (change-place (cdr change))]) (if (null? place) "" (last place)))]))
+
+;; where : Change (listof Said) -> 'points | 'names | 'neither   what a refusal says of the one
+;; change that caused it. An element the type lacks is at the object it was put in, or at itself.
+(define (where change errors)
+  (define place (change-place (cdr change)))
+  (define places (if (eq? (car change) 'unknown) (list place (append place '("notAnElement"))) (list place)))
+  (define name (changed-name change))
+  (define word (pregexp (string-append "(?<![A-Za-z0-9])" (regexp-quote name) "(?![A-Za-z0-9])")))
+  (cond [(for*/or ([e (in-list errors)] #:when (car e) [p (in-list places)]) (points-at? p (location-place (car e)))) 'points]
+        [(and (non-empty-string? name)
+              (for/or ([e (in-list errors)]) (or (regexp-match? word (cdr e)) (and (car e) (regexp-match? word (car e))))))
+         'names]
+        [else 'neither]))
+
+;; hl7-said : path -> (hash (cons profile case) (listof Said))   the errors HL7's validator reported
+;; for each case, from the OperationOutcomes its labelling run wrote in a directory
+(define (hl7-said dir)
+  (for*/hash ([p (in-list (profiles))]
+              [f (in-value (build-path dir (string-append p ".outcomes.json")))]
+              #:when (file-exists? f)
+              [oo (in-list (let ([r (call-with-input-file f read-json)])
+                             (if (equal? (hash-ref r 'resourceType #f) "Bundle")
+                                 (map (lambda (e) (hash-ref e 'resource)) (hash-ref r 'entry '()))
+                                 (list r))))]
+              #:when (outcome-file oo))
+    (values (cons p (outcome-file oo))
+            (for/list ([i (in-list (hash-ref oo 'issue '()))] #:when (member (hash-ref i 'severity #f) '("error" "fatal")))
+              (cons (let ([x (append (hash-ref i 'expression '()) (hash-ref i 'location '()))]) (and (pair? x) (car x)))
+                    (string-append (hash-ref (hash-ref i 'details (hasheq)) 'text "") " " (hash-ref i 'diagnostics "")))))))
+
+;; locality-line : string (listof (list Change refused? (listof Said))) -> void
+(define (locality-line who rows)
+  (define kinds (for/list ([r (in-list rows)] #:when (cadr r)) (where (car r) (caddr r))))
+  (define (n k) (count (lambda (x) (eq? x k)) kinds))
+  (define (pct x) (if (null? rows) "-" (real->decimal-string (* 100.0 (/ x (length rows))) 1)))
+  (printf "    ~a: of ~a invalid changed cases it refuses ~a (~a%); points at the change ~a (~a%); only names the element ~a (~a%); neither ~a\n"
+          who (length rows) (length kinds) (pct (length kinds)) (n 'points) (pct (n 'points)) (n 'names) (pct (n 'names)) (n 'neither)))
 
 (define (validation python set libraries)
   (current-profile-set (string->symbol set))
-  (printf "HL7's validator's verdicts, the ~a set: ~a profiles of US Core 9.0.0, ~a cases, ~a of them valid\n"
-          set (length (profiles)) (for/sum ([p (in-list (profiles))]) (length (cases p)))
+  (define-values (manifest _r _e) (read-package guide-package))
+  (printf "HL7's validator's verdicts, the ~a set: ~a profiles of ~a ~a, ~a cases, ~a of them valid\n"
+          set (length (profiles)) (hash-ref manifest 'name "?") (hash-ref manifest 'version "?")
+          (for/sum ([p (in-list (profiles))]) (length (cases p)))
           (for/sum ([p (in-list (profiles))]) (count values (hash-values (truth p)))))
+  (define changes (for/hash ([p (in-list (profiles))]) (values p (case-changes p))))
+  ;; invalid-changed : rows (row -> (listof Said)) (row -> boolean) -> the invalid changed cases,
+  ;; each with its change, whether it was refused and what was said
+  (define (invalid-changed rows errors-of refused?)
+    (for/list ([r (in-list rows)] #:when (and (not (caddr r)) (hash-has-key? (hash-ref changes (car r)) (cadr r))))
+      (list (hash-ref (hash-ref changes (car r)) (cadr r)) (refused? r) (errors-of r))))
   (for ([library (in-list libraries)])
     (define rows (verdict-rows python library))
     (define (agree? r) (eq? (caddr r) (cadddr r)))
@@ -124,7 +216,20 @@
             (string-join (for/list ([kind (in-list '("published" "remove" "code" "twice" "text" "unknown"))])
                            (define mine (filter (lambda (r) (equal? kind (change-kind (cadr r)))) rows))
                            (format "~a ~a/~a" kind (count agree? mine) (length mine)))
-                         ", "))))
+                         ", "))
+    (locality-line "where the error is" (invalid-changed rows (lambda (r) (list-ref r 4)) (lambda (r) (eq? (cadddr r) #f))))
+    ;; COMPARE_KEEP: a directory to keep each library's verdicts in, a file a guide and library
+    (when (getenv "COMPARE_KEEP")
+      (call-with-output-file (build-path (getenv "COMPARE_KEEP") (format "~a-~a.json" (hash-ref manifest 'name "guide") library))
+        #:exists 'truncate
+        (lambda (o)
+          (write-json (for/list ([r (in-list rows)]) (hasheq 'profile (car r) 'case (cadr r) 'hl7 (caddr r) 'verdict (cadddr r))) o)))))
+  ;; COMPARE_HL7: the directory HL7's validator's labelling run wrote its OperationOutcomes in
+  (when (getenv "COMPARE_HL7")
+    (define saids (hl7-said (getenv "COMPARE_HL7")))
+    (define rows (for*/list ([p (in-list (profiles))] [(name valid?) (in-hash (truth p))]) (list p name valid?)))
+    (locality-line "HL7's validator itself (the bar)"
+                   (invalid-changed rows (lambda (r) (hash-ref saids (cons (car r) (cadr r)) '())) (lambda (_) #t)))))
 
 ;; ---- typed classes: a guide's published examples through the class of the profile they claim ------
 ;; same-json? : jsexpr jsexpr -> boolean   equal as JSON: a number is its value, an object its keys
@@ -237,6 +342,27 @@
 
 (module+ test
   (require rackunit)
+  ;; where the error is
+  (check-equal? (change-place '(name 0 given 1)) '("name" "given"))
+  (check-equal? (location-place "Patient.name[0].given[1]") '("name" "given"))
+  (check-equal? (location-place "name.0.given") '("name" "given"))
+  (check-equal? (location-place "Observation.value[x]") '("value[x]"))
+  (check-equal? (location-place "Patient") '())
+  (check-true (same-element? "valueQuantity" "value[x]"))
+  (check-true (same-element? "value" "valueQuantity"))
+  (check-false (same-element? "valueset" "value"))
+  (check-true (points-at? '("category" "coding" "code") '("category")))
+  (check-false (points-at? '("a" "b" "c" "d") '("a")))                ; three short
+  (check-false (points-at? '("name" "family") '()))                   ; only the resource
+  (check-false (points-at? '("name" "family") '("telecom")))
+  (check-true (points-at? '("name") '("name" "family")))
+  (check-equal? (where '(code gender) (list (cons "Patient.gender" "code `x` not in …"))) 'points)
+  (check-equal? (where '(remove subject) (list (cons "Observation" "Observation.subject: minimum required = 1"))) 'names)
+  (check-equal? (where '(remove subject) (list (cons #f "something is wrong"))) 'neither)
+  (check-equal? (where '(unknown name 0) (list (cons "Patient.name[0]" "Unrecognized property 'notAnElement'"))) 'points)
+  (check-equal? (where '(unknown name 0) (list (cons "Patient" "extra field notAnElement"))) 'names)
+  (check-equal? (said (hasheq 'at "Patient.gender" 'says "no")) (cons "Patient.gender" "no"))
+  (check-equal? (said (hasheq 'says "no")) (cons #f "no"))
   ;; JSON compared as JSON: a number by its value, an object whatever its keys' order
   (check-true (same-json? (hasheq 'a 1 'b (list 2.0 "x")) (hasheq 'b (list 2 "x") 'a 1.0)))
   (check-false (same-json? (hasheq 'a 1) (hasheq 'a 1 'b 2)))
