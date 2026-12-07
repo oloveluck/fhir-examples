@@ -2251,3 +2251,33 @@ the number is written down.
 **Expected**: the Bundle profile near the others' level (the earlier sets: 97 to 99% unread),
 and no refusal of a case HL7's passes. If the Bundle profile shows such refusals, the rules
 are narrowed before anything is committed to the validator, and that is said.
+
+### 2026-12-07, V-profile: the IPS set as first measured, and its second pass
+
+As first measured, unread, HL7's verdicts committed first (7e9131e): the same verdict on 554 of
+the 599 cases (92.5%), none refused that HL7's validator passes; the Bundle profile 122 of
+155, the seven others 432 of 444. The validator as it was before the rules for a resource
+inside a resource, on the same set: 551 (the Bundle profile 119). Against what was stated: no
+wrong refusal, as expected; the Bundle profile is NOT near the others' level, and the rules
+read from CH Core moved three of its cases — CH Core's documents and IPS's fail in different
+places. HL7's validator refuses 3 of the 26 published examples itself.
+
+**Second pass, stated before a disagreement is opened**: all 45 may be read, with HL7's own
+messages (kept by the labelling run), by cause; a cause that is this validator's is fixed with a
+case in its tests and every gate, a cause that is HL7's is named, and the set is then reported
+as read. No other set is opened by this entry.
+
+### 2026-12-07, V-profile: the IPS set after its second pass
+
+RESULTS.md, "V-profile: a resource inside a resource". All 45 were read. This validator's: a
+`type` discriminator was not read (IPS tells its Bundle's entries by `type` and `profile` at
+one path): +1; a choice element given only by its `_` sibling was never walked: +10. HL7's,
+named and not followed: 32 cases are its "Element matches more than one slice", which comes of
+running it with no terminology server (an Observation's LOINC code cannot be held to a
+profile's value set, so it meets every Observation profile) — three published IPS examples and
+every change to them; 1 a DICOM code from a package not in this context; 1 a constraint of FHIR
+itself that answers nothing. After the pass: 565 of 599, none refused that HL7's passes. Not
+foreseen by the entry: that most of what was left would be the reference's limit, and that an
+error for an entry of two slices — written while reading — could not be measured on this
+material at all; it is not in the validator.
+

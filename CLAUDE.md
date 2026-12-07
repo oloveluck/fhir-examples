@@ -815,3 +815,27 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   named by a versioned canonical though its package is registered. pypistats, pepy and other
   GitHub repositories are not reachable; a research agent with web search got the adoption
   numbers.
+  **After it: a resource inside a resource** (2026-12-07; the protocol's "V-profile: a resource
+  inside a resource, and a set nobody read" and the two entries after it; RESULTS.md, the
+  section of that name; RESULTS-2.md, "After the fact: CH Core, read"). The 34 CH Core misses
+  run case by case through both validators: 5 were `profile-cases.rkt`'s `toolkit-valid?`
+  dropping a case's own `meta.profile` (HL7's validator is given the file as written: it keeps
+  them now — every other floor held under that), 29 the validator's (the fhir repository's
+  CLAUDE.md, "A resource inside a resource"): 862 of 862, read. Then IPS 2.0.1 as a set nobody
+  read (`verify/truth-ips/`, HL7's verdicts committed first; `verify/ips-guide.rkt`,
+  `ips-cases-test.rkt`; `compare/python/chcore-guide.rkt`, `chcore-cases-test.rkt`): 554 of 599
+  as first measured (551 the day before), none refused that HL7's passes, the Bundle profile
+  122 of 155; 565 after its second pass (a `type` discriminator, a choice's `_` sibling). 32 of
+  the 34 left are HL7's validator run OFFLINE refusing an entry as "matches more than one
+  slice" because it cannot check a LOINC code against a profile's value set — three of IPS's
+  own published examples. Method notes: (1) the note this started from grouped the misses by
+  HL7's messages and was wrong — run each miss through this validator before naming its cause;
+  (2) a guide module that sets FHIR_PACKAGE_PATH must do so BEFORE anything loads
+  fhir/spec-package (`ips-guide.rkt` asks for `spec-package-path` by `dynamic-require` after
+  the `putenv`; required statically, the test skipped itself for "missing" dependencies);
+  (3) while agents edit the language repositories, a `raco setup` or a test that compiles
+  against them fails or crawls for reasons that are not the change under test (`tokenize:
+  contract violation`, a corpus test at fifteen minutes that takes fifteen seconds): look at
+  which module the error blames before reading it; (4) HL7's validator labels IPS's 599 cases
+  in about ten minutes.
+

@@ -173,6 +173,31 @@ What they say of themselves, beside what was measured here:
   waits for a process.
 - One machine, one run, two guides, HL7's validator offline.
 
+## After the fact: CH Core, read (2026-12-07)
+
+The numbers above stand as measured. Since then the 34 CH Core misses were run, case by case,
+through this validator and through HL7's again (its message beside each), and the grouping
+written above from HL7's messages alone was wrong: not "33 of 34 one gap".
+
+- **5 were the harness.** `toolkit-valid?` replaced a case's own `meta.profile` with the one
+  profile; HL7's validator was given the file as written, its own claims in it (CH Core's
+  examples claim two: `ch-core-organization` and `ch-core-organization-epr`). Asked the same
+  question, this validator already agreed on 833.
+- **20 were a resource inside another**: an entry's own claimed profiles, the profile a
+  reference resolved inside the Bundle (or to a contained resource) may point at, and the entry
+  slice told by profile.
+- **7** a datatype profile named inside a slice or a typed choice, and an extension slice typed
+  with a profile of another extension; **1** a `_prefix` entry with neither value nor
+  extension; **1** a RESTful fullUrl on a resource with no id.
+
+All are the validator's now (the fhir repository's CLAUDE.md, "A resource inside a resource"):
+**862 of 862**, none refused that HL7's passes — a number about cases that were read, held as
+a floor by `chcore-cases-test.rkt`. The unread number for the same rules is IPS 2.0.1's, in
+`value-experiment/RESULTS.md` ("V-profile: a resource inside a resource"): 554 of 599 as first
+measured, 565 after its second pass, 32 of the 34 left being HL7's validator run offline.
+agentfhir's row of the table above was made through the Python client, which holds a resource
+to the profile given AND its own claims; it is not re-run here.
+
 ## Commands, as run
 
 ```sh

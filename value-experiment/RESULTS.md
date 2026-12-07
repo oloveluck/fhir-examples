@@ -2996,3 +2996,66 @@ raco test examples/guide-language/guide-language-test.rkt         # law 3
 raco fhir language examples/guide-language/guide home-reading     # the language, said
 raco test ../cql/tests/guide-model-test.rkt                       # the CQL model beside the reference's
 ```
+
+## V-profile: a resource inside a resource (2026-12-07)
+
+Protocol: "V-profile: a resource inside a resource, and a set nobody read" and "the IPS set as
+first measured, and its second pass". No agents: the validator beside HL7's, by cause.
+
+**Where it started.** `compare/python`'s second pass: 828 of CH Core 6.0.0's 862 cases, none
+refused that HL7's validator passes. Each of the 34 was run through both validators again.
+Five were the harness (a case's own `meta.profile` dropped; HL7's validator had it): 833. The
+other 29 were the validator's — 20 a resource inside a Bundle or contained (the profiles it
+claims; what a reference resolved inside the instance may point at; the entry slice told by
+profile), 7 a datatype profile inside a slice or a typed choice and an extension slice typed
+with a profile of another extension, 1 a `_prefix` entry holding nothing, 1 a RESTful fullUrl
+on a resource with no id. With them: **862 of 862**, read.
+
+**A set nobody read.** IPS 2.0.1, every profile two published examples claim: eight profiles,
+599 cases, 155 of them its document Bundle's. HL7's validator 7.0.9 (no terminology server,
+example urls allowed) judged them once; its verdicts were committed (7e9131e) before this
+validator was asked.
+
+| | cases (valid by HL7's) | as it was the day before | as first measured | after the second pass |
+|---|---|---|---|---|
+| Bundle-uv-ips | 155 (21) | 119 | 122 | 123 |
+| the seven other profiles | 444 (217) | 432 | 432 | 442 |
+| all | 599 (238) | 551 | **554 (92.5%)** | 565 (94.3%) |
+| refused that HL7's passes | | 0 | **0** | 0 |
+
+Against what was stated: no wrong refusal, as expected. The Bundle profile is not near the
+others' level, and the rules read from CH Core moved three of its cases: the two guides'
+documents fail in different places.
+
+**The second pass** (all 45 read, with HL7's messages):
+- **IPS tells its entries by two discriminators at one path, a `type` and a `profile`.** A
+  `type` discriminator was not read at all, so the whole slicing was undecidable. Read for
+  resources now: +1 (a Composition that no longer meets its profile: "a matching slice is
+  required").
+- **A choice element given only by its `_` sibling was never walked**
+  (`_onsetDateTime`, `_performedDateTime` with a data-absent-reason): an element the type
+  lacks, an extension without a value or a url, an empty object, all passed. +10.
+- **32 are HL7's validator offline.** Its message: "Element matches more than one slice —
+  observation-pregnancy-edd, observation-pregnancy-outcome", on a laboratory Observation. With
+  no terminology server it cannot hold the Observation's LOINC code to the value set each of
+  IPS's Observation profiles requires, so the Observation meets every one of them and the
+  entry is refused as ambiguous. Three of IPS's own 26 published examples are refused this
+  way, and every change made to those three inherits it. This validator decides the codes
+  from the value sets the guide's package enumerates and finds each entry's one slice. Not
+  followed; an error for "certainly of two slices" was written and taken out again, since on
+  this material it fired nowhere here.
+- **2 more, named**: a DICOM code HL7's validator knows from a package this context does not
+  hold; a Range whose two quantities have different units, where FHIR's rng-2 answers nothing
+  (held here for a constraint of FHIR itself, failed there).
+
+`verify/ips-cases-test.rkt` and `compare/python/chcore-cases-test.rkt` hold both sets as
+floors where the guides' dependencies are fetched. Every earlier floor is where it was (US Core
+740/741, 3,145, 1,112; AU Core 628; SDC 717; QI-Core 952/953).
+
+What this says: on documents — resources inside resources — the validator had been measured
+on almost nothing (US Core's, AU Core's and QI-Core's sets hold few Bundles), and the first
+guide whose examples are documents found twenty cases. The unread number for the new rules is
+the IPS row's 554, not CH Core's 862. And a third party's verdict is worth what the third
+party could check: 32 of 34 remaining disagreements are the reference deciding less than it
+would with its terminology server.
+
