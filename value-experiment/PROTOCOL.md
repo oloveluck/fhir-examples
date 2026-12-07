@@ -2222,3 +2222,32 @@ The round-trip law, run while the language was built, was then held over seven f
 as well as the four vendored ones (871 resources, all in the guide's words); it found a
 validator false positive on two QI-Core examples, fixed, and two FR Core examples the validator
 refuses, named.
+
+### 2026-12-07, V-profile: a resource inside a resource, and a set nobody read
+
+`compare/python`'s second pass left this validator at 828 of CH Core 6.0.0's 862 cases, none
+refused that HL7's validator passes. The 34 were read (after the fact, as RESULTS-2 says that
+set now is). Five were the harness: `toolkit-valid?` replaced a case's own `meta.profile` with
+the one profile, where HL7's validator was given the file as written (its own claims in it) and
+`-profile`; it now keeps them. The other 29 were the validator's: a resource inside a Bundle
+or contained, held to the profiles it claims, to what a reference resolved inside the instance
+may point at, and to the profile a slice is told by (20); a datatype profile named inside a
+slice or a typed choice, and an extension slice typed with a profile of another extension (7);
+a `_name` entry with neither value nor extensions (1); a RESTful fullUrl on a resource with no
+id (1). With them: 862 of 862 — a number about cases that were read.
+
+**The fresh set, stated before this validator is asked**: IPS 2.0.1 (vendored in fhir-spec),
+every profile two published examples claim (`--all`: eight profiles, 599 cases, 155 of them
+its document Bundle's), made by the same rule and judged once by HL7's validator (7.0.9, no
+terminology server, example urls allowed); its verdicts are committed under
+`verify/truth-ips/` before `ceiling` is run. This validator is then asked once, the dependencies
+IPS declares in context as fetched (`ig-servers/packages`).
+
+**Reported**: agreement per profile and overall; what it refuses that HL7's passes (the count
+that matters most: the new rules refuse more, and a published guide's Bundles are where a wrong
+refusal would show); what it passes that HL7's refuses. The disagreements are not read before
+the number is written down.
+
+**Expected**: the Bundle profile near the others' level (the earlier sets: 97 to 99% unread),
+and no refusal of a case HL7's passes. If the Bundle profile shows such refusals, the rules
+are narrowed before anything is committed to the validator, and that is said.

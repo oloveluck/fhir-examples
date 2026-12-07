@@ -254,10 +254,15 @@
 (define packages (let ([ps #f]) (lambda () (or ps (begin (set! ps (map path->string (package-set guide-package))) ps)))))
 
 ;; toolkit-valid? : Profile jsexpr -> boolean   no error from fhir-validation, the resource held to
-;; the profile (claimed in meta.profile, as the examples claim it) in the guide's package context
+;; the profile and to every other profile it claims itself, in the guide's package context: what
+;; HL7's validator was asked (`-profile` beside the file as written, its own meta.profile in it).
+;; It was held to the one profile alone, its own claims dropped — which no guide showed until one
+;; whose examples claim two (CH Core: ch-core-organization and ch-core-organization-epr).
 (define (toolkit-valid? p resource)
+  (define meta (let ([m (hash-ref resource 'meta #f)]) (if (hash? m) m (hasheq))))
+  (define own (let ([ps (hash-ref meta 'profile '())]) (if (list? ps) (filter string? ps) '())))
   (define claimed
-    (hash-set resource 'meta (hash-set (let ([m (hash-ref resource 'meta #f)]) (if (hash? m) m (hasheq))) 'profile (list (profile-url p)))))
+    (hash-set resource 'meta (hash-set meta 'profile (remove-duplicates (cons (profile-url p) own)))))
   (null? (write-errors/rows (list (with-output-to-string (lambda () (write-json claimed))) (packages)))))
 
 ;; base-valid? : jsexpr -> boolean   no error from fhir-validation with no profile claimed: the
