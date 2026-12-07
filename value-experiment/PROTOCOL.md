@@ -2210,3 +2210,15 @@ give or take a handful where the words refuse a resource the validator leaves un
 than ten differences from the validator's own verdict on a set would mean the builder or the
 decompiler is wrong somewhere the round-trip law did not reach, and is read before anything is
 written up.
+
+### 2026-12-07, G: as it came out
+
+RESULTS.md, "G". Against what was stated: the language's verdict is HL7's on 740 of 741, 952 of
+953 and 828 of 862 — the validator's own agreement exactly, as expected — and it differs from
+the validator's own verdict on none of the 2,556 cases (the entry allowed a handful). No program
+is refused that HL7's validator accepts. Not foreseen: 763 of the 1,290 wrong cases cannot be
+written in the language at all, which the entry counted in advance only as "does not compile".
+The round-trip law, run while the language was built, was then held over seven fetched guides
+as well as the four vendored ones (871 resources, all in the guide's words); it found a
+validator false positive on two QI-Core examples, fixed, and two FR Core examples the validator
+refuses, named.

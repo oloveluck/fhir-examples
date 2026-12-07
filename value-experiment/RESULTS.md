@@ -2798,3 +2798,172 @@ Not done, named: an extension's `contextInvariant` is not evaluated; a guide's i
 calls `memberOf()` is a warning that it was not checked; SDC's two large dependencies
 (`hl7.fhir.r4.examples`, `hl7.fhir.uv.xver-r5.r4`) were not fetched on this machine, so SDC was
 measured without them; R4's que-12 is evaluated as published.
+
+## G. The language derived from a guide (2026-12-07)
+
+The owner: "the ability to develop an IG and derive the language for the IG should be an
+entirely new capability", and "Derived lang should be a racket lang." What was built is in the
+fhir repository (`fhir/ig`): `#lang fhir/ig <guide>` is Racket with the guide's words. Each
+resource profile of the guide, by its id and by its name, is a form; inside a form the words
+are the profile's elements and the names of its slices; what the guide fixes is not written.
+A form whose values are all written is built and held to the profile by the validator when the
+module is COMPILED, and the built module holds the resource as a literal; a form with computed
+values (`,expression`) is built and validated when it runs.
+
+```racket
+#lang fhir/ig hl7.fhir.us.core
+(us-core-blood-pressure
+  (status final)
+  (subject (reference "Patient/ann"))
+  (effectiveDateTime "2026-01-05")
+  (systolic (valueQuantity (value 120) (unit "mmHg")))
+  (diastolic (valueQuantity (value 80) (unit "mmHg"))))
+```
+
+Nothing else derives a language from a guide, so there is no alternative to set it beside and
+no bar. It is shown by laws it holds, each over published material (PROTOCOL.md, "G").
+
+### 1. The language says what the guide's authors wrote
+
+Every resource of a guide's package that claims one of the guide's profiles is written as a form
+(`guide-form/how`), the form is printed as text, read and built again, and must be the resource
+exactly. A resource counts as IN THE GUIDE'S WORDS when that holds with its slices by name and
+what the profile settles left out.
+
+| guide | resources claiming a profile | in the guide's words | compile with no error |
+|---|---|---|---|
+| US Core 9.0.0 | 216 | 216 | 216 |
+| US Core 6.1.0 | 174 | 174 | 174 |
+| IPS 2.0.1 | 44 | 44 | 44 |
+| mCODE 4.0.0 | 121 | 121 | 121 |
+| QI-Core 6.0.0 | 82 | 82 | 82 |
+| CH Core 6.0.0 | 45 | 45 | 45 |
+| CARIN Blue Button 2.2.0 | 42 | 42 | 42 |
+| SDC 4.0.0 | 59 | 59 | 59 |
+| PDex Plan-Net 1.2.0 | 49 | 49 | 49 |
+| FR Core 2.2.0 | 30 | 30 | 28 |
+| BE Core 2.2.0 | 9 | 9 | 9 |
+| **eleven guides** | **871** | **871** | **869** |
+
+The two that do not compile are FR Core's own Organization examples: the guide slices
+`identifier` by `type` and gives each slice its value below it (`type.coding.system`), which this
+validator says cannot be evaluated (the rule it follows since N; HL7's validator was not asked
+on this guide). QI-Core's 82 were 80 as first run: two published examples were refused by a
+defect of the validator, found here and fixed (below).
+
+What the words add to writing every value by its element is naming, not size: 353 of the 871
+forms are written otherwise in the guide's words (a slice by its name, a settled value left
+out), and the text is between 91% of the plain form's and a few characters more. The files that matter are the short
+ones a person writes, not the published examples, which carry narratives and displays.
+
+### 2. A program compiles when HL7's validator accepts the resource
+
+Stated before it was run. On the case sets this repository holds HL7's verdicts for (a
+published example, or one changed in one way; validator_cli's verdict committed earlier), each
+case claimed as its profile, written as a form and held to the guide as a build holds it
+(`guide-language/verdicts.rkt`; every case's verdicts under
+`results/2026-12-07-guide-language/`):
+
+| set | cases | the language's verdict is HL7's | compiles, HL7 refuses | does not compile, HL7 accepts | differs from this validator's own |
+|---|---|---|---|---|---|
+| US Core 9.0.0 (first set) | 741 | 740 | 1 | 0 | 0 |
+| QI-Core 6.0.0 | 953 | 952 | 1 | 0 | 0 |
+| CH Core 6.0.0 | 862 | 828 | 34 | 0 | 0 |
+| **all** | **2,556** | **2,520 (98.6%)** | **36** | **0** | **0** |
+
+As expected, it is the validator's own agreement: the language adds nothing wrong to it and
+takes nothing away (0 differences in 2,556), and the 36 it passes are the validator's known
+gaps (33 are a resource inside a Bundle not held to the profile the Bundle names: CH Core's
+documents). No program is refused that HL7's validator accepts. Of the 1,290 cases that do not
+compile, 763 cannot be WRITTEN: no form states them, because the words are the guide's elements
+and an element the type lacks, a value of the wrong kind or a code outside a small required
+set has no word. The other 527 are build errors. Every one of the 1,266 that compile is in the
+guide's words.
+
+### 3. A change to the guide breaks the programs it concerns, at their lines
+
+`examples/guide-language/`: a guide written new in FSH (`guide/`: two profiles, an extension, a
+value set — blood pressure measured at home) and a program in its language (`diary.rkt`,
+`#lang fhir/ig guide`). The guide's files are what the module is built from, so the compilation
+manager builds it again when they change. `guide-language-test.rkt` edits the guide three ways
+and builds:
+
+| change to the guide | the build's error |
+|---|---|
+| the slice `systolic` renamed | `diary.rkt:23:4: … HomeReading has no element or slice `systolic`` |
+| `telecom 1..*` added to the patient profile | `diary.rkt:12:1: … Patient.telecom: minimum required = 1, but found 0` |
+| the code `left` taken out of the value set | `diary.rkt:22:8: … `valueCode` is "left", which is not one of its codes: right` |
+
+and with the guide as it was, the program builds again. The program's five resources (two
+written, three made by a loop) hold the codes, units, category and status the guide fixes
+without saying any of them, and each written back is in the guide's words.
+
+### 4. The same guide, read: its CQL data model
+
+The owner: "deriving the cql model could also be valuable." cql's `model/guide-package.rkt`
+makes a CQL data model from a guide's package (a class for each profile; the extensions and
+slices by their names; a mapping model over FHIR, as the reference translator's QI-Core and US
+Core models are). The reference's own documents for those two guides are its oracle:
+
+| guide | profile classes of the reference's ModelInfo | derived, under the same name | same elements in the same order | elements with the same type and mapping |
+|---|---|---|---|---|
+| US Core 6.1.0 | 49 | 49 | 48 | 1,045 of 1,071 (97.6%) |
+| QI-Core 6.0.0 | 57 | 57 | 57 | 1,163 of 1,198 (97.1%) |
+
+The rest is the reference's special cases and one departure on purpose: a named slice is read
+here as the entries that hold what its slicing tells it by, where the reference reads most
+slices as the whole element or as nothing. So in the new guide's words
+(`examples/guide-language/Diary.cql`, over the resources `diary.rkt` made):
+
+```
+$ raco fsh guide --pack homebp.tgz
+$ racket -l- cql/model/guide-package homebp.tgz HomeBP models/homebp-0.1.0.rktd
+$ CQL_MODEL_PATH=models raco cql Diary.cql --data data
+Clinic Number: C-1042
+Readings: {@2026-01-05T07:30:00+01:00, @2026-01-05T19:00:00+01:00, @2026-01-06T19:00:00+01:00, @2026-01-07T19:00:00+01:00}
+High Readings: {@2026-01-05T19:00:00+01:00}
+Arms Used: {left}
+```
+
+`High Readings` is `[HomeReading] R where (R.systolic.value as Quantity) > 130 'mm[Hg]'`:
+the profile, the slice and the unit are the guide's. One guide, written once, is then the
+language its data is written in and the model its data is computed over.
+
+### What it found on the way
+
+- **The snapshot generator gave an element stated inside a datatype the wrong base** (fhir
+  `sd/snapshot.rkt`): a profile's `* name.family 1..1`, with no snapshot of its own (every FSH
+  guide before it is published), made `family` an element that repeats, so the structure reader
+  wrote it as a list and the validator passed a list where one name belongs. Fixed; found
+  because the new guide's patient printed `"family": ["Chalmers"]`.
+- **A validator false positive on a published example** (fhir-validation): a choice of several
+  types whose published snapshot lists under it only the children every type shares
+  (`medication[x]` with a sliced extension) had those taken for all its elements, and QI-Core's
+  own MedicationDispense examples were refused ("element 'text' is not defined"). The value's
+  type now says which elements there are.
+- **Named, not fixed**: this FSH compiler does not fill the fixed, required parts of a typed
+  choice inside a slice an Instance writes into (`* component[systolic].valueQuantity.value =
+  128` under a profile that fixes the unit, system and code there); the derived language does.
+  The validator accepts a list of one where an element holds one value. A pattern on a whole
+  element (`valueQuantity = 'mm[Hg]'`) gives the language nothing to fill once a form writes
+  inside the element; fixed parts do — a guide written for its language fixes the parts.
+
+### What this is and is not
+
+It is a capability, shown to be faithful (871 of 871), as strict as the validator behind it
+(2,520 of 2,556 beside HL7's, nothing accepted by HL7 refused), and bound to its guide (a
+change breaks at the line). It is NOT shown that anyone, person or agent, writes FHIR better
+in it than in FSH or JSON: no experiment here asks that, and the experiments that compared
+routes for agents (M, B, C, N) found the checked route level with the general one. Not built:
+a derived language for the guide's extensions, value sets and operations on their own; forms
+for datatype profiles; in the CQL model, an element inside an extension read by its slice's
+name (`Patient.race.text`) and the classes of the guides a guide depends on.
+
+```sh
+raco test ../fhir/fhir-validation/tests/ig-language-test.rkt     # law 1, the four vendored guides
+raco test ig-servers/language-test.rkt                            # law 1, the fetched guides
+racket value-experiment/guide-language/verdicts.rkt               # law 2, US Core (PROFILE_GUIDE / PROFILE_TRUTH / --all for the others)
+raco test examples/guide-language/guide-language-test.rkt         # law 3
+raco fhir language examples/guide-language/guide home-reading     # the language, said
+raco test ../cql/tests/guide-model-test.rkt                       # the CQL model beside the reference's
+```

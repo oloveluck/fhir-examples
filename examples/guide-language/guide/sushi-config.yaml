@@ -1,0 +1,7 @@
+id: example.homebp
+canonical: http://example.org/homebp
+name: HomeBloodPressure
+title: "Blood pressure measured at home"
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1

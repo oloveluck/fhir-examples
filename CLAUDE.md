@@ -720,6 +720,32 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   stack traces (run them one at a time when under 300 MB, and delete case files once measured —
   `write` makes them again); (4) a protocol entry that limits reading to "sample cases" leaves a
   third set (which has none) unreadable: say what a second pass may open when stating the first.
+  **G: the language derived from a guide** (2026-12-07; the protocol's "G" and "G: as it came
+  out"; RESULTS.md "G"). The owner: "the ability to develop an IG and derive the language for the
+  IG should be an entirely new capability", "Derived lang should be a racket lang." Built in the
+  fhir repository (`fhir/ig`, `#lang fhir/ig <guide>`; its CLAUDE.md, "A language derived from each
+  implementation guide"). No agents, no bar: three laws. (1) `ig-servers/language-test.rkt` (the
+  fetched guides; the four vendored ones are held in fhir): every published resource claiming a
+  profile of its guide is written in the guide's words and built again is itself — 871 of 871
+  over eleven guides, 869 compiling (two FR Core Organizations the validator refuses, named).
+  (2) `value-experiment/guide-language/verdicts.rkt` (`--all`, PROFILE_GUIDE, PROFILE_TRUTH as
+  `profile-cases.rkt`; stated before it ran): a program compiles when HL7's validator accepts
+  the resource on 2,520 of 2,556 cases (US Core 740/741, QI-Core 952/953, CH Core 828/862) —
+  the validator's own agreement exactly, 0 differences from it, nothing HL7 accepts refused;
+  763 of the 1,290 wrong cases have no form at all. (3) `examples/guide-language/`: a guide
+  written new in FSH (`guide/`), a program in its language (`diary.rkt`, `#lang fhir/ig guide`)
+  and `guide-language-test.rkt`, which edits the guide three ways (a slice renamed, an element
+  required, a code removed) and sees the build fail at the program's line each time. Found on
+  the way and fixed in fhir: the snapshot generator's base for an element stated inside a
+  datatype (the new guide printed `"family": ["Chalmers"]`), and a validator false positive on
+  QI-Core's own examples (a choice whose snapshot lists only shared children). (4) The same
+  guide READ: cql's `model/guide-package` derives a CQL data model from a guide's package, held
+  to the reference translator's documents (US Core 6.1.0: 49 of 49 classes, 1,045 of 1,071
+  elements the same; QI-Core 6.0.0: 57 of 57, 1,163 of 1,198), and `examples/guide-language/
+  Diary.cql` reads the diary in the guide's words (`R.systolic`, `R.arm`,
+  `Patient.clinicNumber`). Not shown, and
+  not to be claimed: that a person or an agent writes FHIR better in it. HL7's validator jar
+  was no longer on the machine (/dev/shm is not kept): FR Core's two refusals were not asked of it.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.
