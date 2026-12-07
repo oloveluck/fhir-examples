@@ -95,6 +95,17 @@
     (check-equal? (length (rlib-value rl "High Readings")) 1)
     (check-equal? (rlib-value rl "Arms Used") '("left")))
 
+  ;; ---- 2b. the same entries in FHIR Shorthand (fsh-examples/, checked in the guide's context) ----
+  ;; an Instance that writes a pressure's number has the unit the slice fixes, as the form in
+  ;; diary.rkt has: the FSH compiler did not fill it until 2026-12-07, and the validator refused
+  ;; the example for the three elements the profile requires
+  (let ()
+    (define check-fsh-project (dynamic-require 'fsh/check 'check-fsh-project))
+    (define report (check-fsh-project (build-path here "fsh-examples") #:context (list (build-path here "guide"))))
+    (define diagnostics ((dynamic-require 'fsh/check 'check-report-diagnostics) report))
+    (check-equal? diagnostics '())
+    (check-equal? ((dynamic-require 'fsh/check 'check-report-examples) report) 2))
+
   ;; ---- 3. the guide's files are what the program was built from ----------------------------------
   (check-true (for/or ([d (in-list (external-dependencies diary))]) (regexp-match? #rx"homebp[.]fsh" d)))
   (check-true (for/or ([d (in-list (external-dependencies diary))]) (regexp-match? #rx"sushi-config[.]yaml" d)))

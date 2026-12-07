@@ -16,6 +16,10 @@ raco test guide-language-test.rkt        # the guide changed three ways breaks d
 `systolic`, `diastolic`, `pulse` and `arm` are the guide's own names; the codes, units, category
 and status the guide fixes are in the resources and not in the file.
 
+`fsh-examples/readings.fsh` writes the first entries in FHIR Shorthand, for comparison (`raco fsh
+check fsh-examples --context guide`): an Instance says the same few values, and the compiler
+fills what the guide fixes.
+
 `Diary.cql` reads the same data in the same words (`[HomeReading] R where (R.systolic.value as
 Quantity) > 130 'mm[Hg]'`), over the CQL data model derived from the guide:
 

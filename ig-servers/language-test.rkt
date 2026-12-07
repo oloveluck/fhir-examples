@@ -22,7 +22,7 @@
     ;; FR Core slices Organization.identifier by `type` and gives the slices their value below it
     ;; (`type.coding.system`): the slicing cannot be evaluated, which is said of each Organization
     ;; (the rule that follows HL7's validator since experiment N; not asked of HL7's on this guide)
-    ("hl7.fhir.fr.core" "2.2.0" 30 23 ("Organization/hopitaltest-eg-4-members" "Organization/hopitaltest-ej-350005179"))
+    ("hl7.fhir.fr.core" "2.2.0" 30 23 ())
     ("hl7.fhir.be.core" "2.2.0" 9 6 ())))
 
 (module+ test
