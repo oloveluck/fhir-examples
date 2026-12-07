@@ -2177,3 +2177,36 @@ Against what was stated:
 Floors: `ig-driven/given.rkt` (AU Core 628; third set 738, 2 refused), `verify/sdc-cases-test.rkt`
 (717, 2 refused, the sample whole), `verify/profile-cases.rkt` (US Core's third set 1,112, or
 1,107 with the terminology package in context).
+
+### 2026-12-07, G: the language derived from a guide — its verdicts beside HL7's
+
+The owner: "the ability to develop an IG and derive the language for the IG should be an entirely
+new capability", and "Derived lang should be a racket lang." Built in the fhir repository
+(`fhir/ig`: `#lang fhir/ig <guide>`, a guide's profiles as forms, its elements and slice names as
+words; a form whose values are all written is built and held to the guide when its module is
+compiled). No agents and no bar, as H: a capability nothing else has is shown by laws it holds,
+each over published material and, where there is one, a third party's truth. Stated before the
+one law below is run; the others (a published example written as a form and built again is the
+example; a change to a guide breaks a program at its line) have no third party and were run
+while the language was built.
+
+**The law.** A program in a guide's language should compile exactly when HL7's validator
+accepts the resource it states. Measured on the case sets this repository already holds HL7's
+verdicts for (validator_cli, committed before): US Core 9.0.0's first set (741 cases), QI-Core
+6.0.0 (953) and CH Core 6.0.0 (862) — each a published example or one changed in one way. For
+each case, claimed as its profile: the resource is written as a form by `guide-form/how` (the
+profile's word); the LANGUAGE'S VERDICT is "compiles" when a form states it and that form,
+held to the guide as a module's build holds it (`guide-findings`), has no error; "does not
+compile" when no form states it (the words cannot say what the type lacks) or the form has an
+error. `value-experiment/guide-language/verdicts.rkt` decides and counts, in Racket.
+
+**Reported**: agreement with HL7's verdict, per set; programs that compile though HL7 refuses
+the resource; programs that do not compile though HL7 accepts it; and, apart, where the
+language's verdict differs from this toolkit's validator's own on the same case (the language
+adds its words to the validator: a difference there is the language's, not the validator's).
+
+**Expected**: the validator's own agreement on these sets (740 of 741; 952 of 953; 828 of 862),
+give or take a handful where the words refuse a resource the validator leaves undecided. More
+than ten differences from the validator's own verdict on a set would mean the builder or the
+decompiler is wrong somewhere the round-trip law did not reach, and is read before anything is
+written up.
