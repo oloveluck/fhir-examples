@@ -2841,15 +2841,16 @@ what the profile settles left out.
 | CARIN Blue Button 2.2.0 | 42 | 42 | 42 |
 | SDC 4.0.0 | 59 | 59 | 59 |
 | PDex Plan-Net 1.2.0 | 49 | 49 | 49 |
-| FR Core 2.2.0 | 30 | 30 | 28 |
+| FR Core 2.2.0 | 30 | 30 | 30 |
 | BE Core 2.2.0 | 9 | 9 | 9 |
-| **eleven guides** | **871** | **871** | **869** |
+| **eleven guides** | **871** | **871** | **871** |
 
-The two that do not compile are FR Core's own Organization examples: the guide slices
-`identifier` by `type` and gives each slice its value below it (`type.coding.system`), which this
-validator says cannot be evaluated (the rule it follows since N; HL7's validator was not asked
-on this guide). QI-Core's 82 were 80 as first run: two published examples were refused by a
-defect of the validator, found here and fixed (below).
+As first run 869 compiled: FR Core's two Organization examples were refused ("the slicing of
+`identifier` cannot be evaluated"), and HL7's validator had not been asked about them (its jar
+was no longer on the machine). Asked since (validator_cli 7.0.9), it accepts both: the refusal
+was this validator's false positive, fixed ("The four gaps", below). QI-Core's 82 were 80 as
+first run: two published examples were refused by another defect of the validator, found here
+and fixed (below).
 
 What the words add to writing every value by its element is naming, not size: 353 of the 871
 forms are written otherwise in the guide's words (a slice by its name, a settled value left
@@ -2941,12 +2942,41 @@ language its data is written in and the model its data is computed over.
   (`medication[x]` with a sliced extension) had those taken for all its elements, and QI-Core's
   own MedicationDispense examples were refused ("element 'text' is not defined"). The value's
   type now says which elements there are.
-- **Named, not fixed**: this FSH compiler does not fill the fixed, required parts of a typed
-  choice inside a slice an Instance writes into (`* component[systolic].valueQuantity.value =
-  128` under a profile that fixes the unit, system and code there); the derived language does.
-  The validator accepts a list of one where an element holds one value. A pattern on a whole
-  element (`valueQuantity = 'mm[Hg]'`) gives the language nothing to fill once a form writes
-  inside the element; fixed parts do — a guide written for its language fixes the parts.
+- **Named, not fixed**: a pattern on a whole element (`valueQuantity = 'mm[Hg]'`) gives the
+  language nothing to fill once a form writes inside the element; fixed parts do — a guide
+  written for its language fixes the parts.
+
+### The four gaps, dealt with (the same day)
+
+The first write-up named four things as not fixed. The owner: "These should be dealt with."
+Each was read against a third party before anything was changed.
+
+- **FR Core's two refusals, asked of HL7's validator.** It accepts both Organizations. FR Core
+  slices `Organization.identifier` by two discriminators, `system` and `type`; its `finess`
+  slice pins the system and gives a value below `type`. Five variants of that profile given to
+  HL7's validator: with both discriminators it accepts (with or without a binding on `type`);
+  with `type` alone it refuses every identifier ("Slicing cannot be evaluated"), whatever the
+  binding's strength. So it refuses a slice that says nothing at ANY discriminator and tells
+  the others by the discriminators they speak at; this validator wanted a value at every one.
+  Fixed in fhir-validation; all 30 FR Core examples compile.
+- **A list of one where one value belongs** is an error now, and so is one value where a list
+  belongs (HL7's validator, asked: "must be a simple value, not an Array"; "must be a JSON
+  Array, not an Object"). The check found two defects the day it was written: this toolkit's
+  lenient reader raised on a list given for a date, and its FSH compiler wrote an element that
+  may repeat, narrowed to `1..1` with an assigned value, as one object.
+- **The FSH compiler fills what an instance writes into**: `* component[systolic]
+  .valueQuantity.value = 128` has the unit, system and code the slice fixes; so has an optional
+  element written into, each entry of a list, a required choice of one type. Held to SUSHI
+  3.21.1's own output for the same texts (six instances, each the same resource).
+  `examples/guide-language/fsh-examples/` writes the diary's entries that way, beside `diary.rkt`.
+- **`Patient.race.text` in CQL** reads its value, under the model derived from the guide and
+  under the shipped US Core model (where it had read nothing either). The cause was not the one
+  written down ("a mapping under a mapped value"): the extension's class was taken for a FHIR
+  class of its own name, so the mapping's condition compared a value that was not converted.
+
+Measured again after these: the laws' numbers are what they were (871 of 871 stated and built
+again to themselves, now 871 compiling; a program's verdict HL7's on 2,520 of 2,556, 0
+differences from the validator's own, nothing HL7 accepts refused).
 
 ### What this is and is not
 
@@ -2956,8 +2986,7 @@ change breaks at the line). It is NOT shown that anyone, person or agent, writes
 in it than in FSH or JSON: no experiment here asks that, and the experiments that compared
 routes for agents (M, B, C, N) found the checked route level with the general one. Not built:
 a derived language for the guide's extensions, value sets and operations on their own; forms
-for datatype profiles; in the CQL model, an element inside an extension read by its slice's
-name (`Patient.race.text`) and the classes of the guides a guide depends on.
+for datatype profiles; in the CQL model, the classes of the guides a guide depends on.
 
 ```sh
 raco test ../fhir/fhir-validation/tests/ig-language-test.rkt     # law 1, the four vendored guides

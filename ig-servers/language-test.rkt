@@ -19,9 +19,9 @@
     ("hl7.fhir.us.carin-bb" "2.2.0" 42 26 ())
     ("hl7.fhir.uv.sdc" "4.0.0" 59 53 ())
     ("hl7.fhir.us.davinci-pdex-plan-net" "1.2.0" 49 49 ())
-    ;; FR Core slices Organization.identifier by `type` and gives the slices their value below it
-    ;; (`type.coding.system`): the slicing cannot be evaluated, which is said of each Organization
-    ;; (the rule that follows HL7's validator since experiment N; not asked of HL7's on this guide)
+    ;; (FR Core's two Organizations were refused until 2026-12-07: its identifiers are sliced by
+    ;; `system` and `type`, and a slice that says nothing on `type` was held undecidable. HL7's
+    ;; validator, asked, accepts them.)
     ("hl7.fhir.fr.core" "2.2.0" 30 23 ())
     ("hl7.fhir.be.core" "2.2.0" 9 6 ())))
 

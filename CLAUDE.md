@@ -727,7 +727,8 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   implementation guide"). No agents, no bar: three laws. (1) `ig-servers/language-test.rkt` (the
   fetched guides; the four vendored ones are held in fhir): every published resource claiming a
   profile of its guide is written in the guide's words and built again is itself — 871 of 871
-  over eleven guides, 869 compiling (two FR Core Organizations the validator refuses, named).
+  over eleven guides, 871 compiling (869 as first run: two FR Core Organizations were refused —
+  a false positive of the validator, see the end of this entry).
   (2) `value-experiment/guide-language/verdicts.rkt` (`--all`, PROFILE_GUIDE, PROFILE_TRUTH as
   `profile-cases.rkt`; stated before it ran): a program compiles when HL7's validator accepts
   the resource on 2,520 of 2,556 cases (US Core 740/741, QI-Core 952/953, CH Core 828/862) —
@@ -744,8 +745,20 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   elements the same; QI-Core 6.0.0: 57 of 57, 1,163 of 1,198), and `examples/guide-language/
   Diary.cql` reads the diary in the guide's words (`R.systolic`, `R.arm`,
   `Patient.clinicNumber`). Not shown, and
-  not to be claimed: that a person or an agent writes FHIR better in it. HL7's validator jar
-  was no longer on the machine (/dev/shm is not kept): FR Core's two refusals were not asked of it.
+  not to be claimed: that a person or an agent writes FHIR better in it.
+  **The four gaps it named, dealt with the same day** (RESULTS.md, "The four gaps, dealt with";
+  the fhir repository's CLAUDE.md, "The gaps the guide language left"). HL7's validator, fetched
+  again (`validator_cli.jar` from the hapifhir releases: 205 MB, into the scratchpad), accepts
+  FR Core's two Organizations: the validator refused a slice that says something at one of two
+  discriminators; five variants of the profile given to HL7's settle the rule (refused only
+  when a slice says nothing at any). A list of one where one value belongs, and one value where
+  a list belongs, are errors (HL7's says both). fsh fills what an instance writes into, held to
+  SUSHI 3.21.1 run on the same texts (`npm install fsh-sushi@3.21.1` into the scratchpad;
+  `examples/guide-language/fsh-examples/readings.fsh`, checked `--context guide` by the demo's
+  test — kept out of `guide/`, whose test edits the guide and wants the PROGRAM to break, not
+  the guide's own example). `Patient.race.text` reads in CQL. Verdicts re-measured: unchanged.
+  Method: write a cause beside a gap only after reproducing it (the CQL one was wrong), and a
+  refusal "not asked of HL7's" is a question, not a finding.
 - `model.rkt` is the shared model runner (`ask`, `extract-block`); `run-task!` and notes-to-fhir use it.
 - `run-task!` talks to the model through files (`round-N.prompt.md` on stdin, `round-N.answer.txt`),
   kills the process group past `--timeout`, and feeds `check`'s diagnostics into the next round.
