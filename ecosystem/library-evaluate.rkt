@@ -20,9 +20,14 @@
 ;;; Both answers are Parameters resources. The engine's encoding of a CQL value is its own (the
 ;;; reference's README, note 7), so each is read into a NORMAL FORM before comparing, definition by
 ;;; definition:
-;;;   a Norm is  "Type/id" (a resource) | 'null | 'empty | (list 'value key json) |
-;;;              (list 'parts (listof (cons name (listof Norm))))
-;;; with numbers compared by value and the cqf-cqlType extension left out.
+;;;   a Norm is  "Type/id" (a resource) | 'null | 'empty | 'empty-string | 'bare |
+;;;              (list 'value key json) | (list 'parts (listof (cons name (listof Norm))))
+;;; with numbers compared by value and the cqf-cqlType extension left out. 'bare is a parameter
+;;; that holds a name and nothing else, which is how the engine writes a null inside a tuple (it
+;;; is read as null) and also an EMPTY LIST inside a tuple; 'empty-string is this toolkit's string
+;;; with no value (FHIR has no empty string).
+;;; The engine returns a Library's private definitions whatever is asked; this toolkit is asked
+;;; for them too (`includePrivate`), so they are compared.
 ;;;
 ;;; A Finding is (finding case name class detail); the classes:
 ;;;   same               the definition's values are the same
@@ -32,9 +37,22 @@
 ;;;                      error`): nothing to compare
 ;;;   error-here         this toolkit raised for the definition where the engine answered a value
 ;;;   missing-here / missing-there     a definition only one answer names
-;;;   other              the values differ
+;;; and, where the values differ, by what differs leaf by leaf (`kinds`; a definition whose
+;;; differences are of two kinds is `kind+kind`):
+;;;   empty-string       '' here, null there: FHIR has no empty string, and the engine writes none
+;;;   bare-there         an empty list inside a tuple, which the engine writes as a part with a
+;;;                      name and nothing else (at the top level it says cqf-isEmptyList, as here)
+;;;   date-period        an Interval<Date>: a Period of dates here, of midnights (`T00:00:00+00:00`)
+;;;                      there; the same days
+;;;   time-format-there  a Time written `@T10:00` there (no FHIR time), `10:00:00` here; a DateTime
+;;;                      of hours or minutes written without its seconds there (no FHIR dateTime)
+;;;   null-in-list       a list of one null: a part of one `element` with nothing there, the
+;;;                      parameter with no value and the list's type (cqf-cqlType) here
+;;;   clock              an instant computed from Now(): this toolkit is given the second the
+;;;                      engine was asked at, the engine read its own clock some seconds later
+;;;   other              anything else
 
-(require racket/contract racket/list racket/string racket/match racket/port racket/runtime-path
+(require racket/contract racket/list racket/string racket/match racket/port racket/runtime-path racket/date
          json file/gzip file/gunzip
          fhir/operation fhir/data-source fhir/context
          (only-in cql/expression library-source)
@@ -121,6 +139,7 @@
 
 ;; ---- the normal form ----------------------------------------------------------------------------
 (define absent-url "http://hl7.org/fhir/StructureDefinition/data-absent-reason")
+(define cql-type-url "http://hl7.org/fhir/StructureDefinition/cqf-cqlType")
 (define empty-urls '("http://hl7.org/fhir/StructureDefinition/cqf-isEmptyList" "http://hl7.org/fhir/StructureDefinition/cqf-isEmptyTuple"))
 
 ;; plain : jsexpr -> jsexpr   numbers by value, no extension, an id of a datatype left out
@@ -139,11 +158,17 @@
                  #:when (or (equal? (hash-ref e 'url #f) absent-url) (member (hash-ref e 'url #f) empty-urls)))
       (if (equal? (hash-ref e 'url) absent-url) 'null 'empty)))
   (define value-key (for/first ([k (in-list (sort (hash-keys p) symbol<?))] #:when (regexp-match? #rx"^value[A-Z]" (symbol->string k))) k))
-  (cond [(hash-ref p 'resource #f)
+  (define typed-string?                               ; a string with no value, said to be a String
+    (let ([v (hash-ref p '_valueString #f)])
+      (and (hash? v) (for/or ([e (in-list (hash-ref v 'extension '()))])
+                       (and (equal? (hash-ref e 'url #f) cql-type-url) (equal? (hash-ref e 'valueString #f) "System.String"))))))
+  (cond [(equal? (hash-keys p) '(name)) 'bare]
+        [(hash-ref p 'resource #f)
          => (lambda (r) (if (hash? r) (format "~a/~a" (hash-ref r 'resourceType "?") (hash-ref r 'id "?")) r))]
         [(hash-ref p 'part #f) => (lambda (parts) (list 'parts (by-name parts)))]
         [value-key (list 'value (symbol->string value-key) (plain (hash-ref p value-key)))]
         [marker marker]
+        [typed-string? 'empty-string]
         [else 'null]))
 (define (by-name ps)
   (define names (sort (remove-duplicates (map (lambda (p) (hash-ref p 'name "")) ps)) string<?))
@@ -163,11 +188,60 @@
   (define library (findf (lambda (l) (equal? (hash-ref l 'id #f) (case-library c))) ((data-source-all ds) "Library")))
   (parameterize ([current-data-source ds] [current-evaluation-time asked])
     (with-handlers ([exn:fail? (lambda (e) (hasheq 'failed (exn-message e)))])
-      (apply-operation "Library/$evaluate" #:url (or (hash-ref library 'url #f) (hash-ref library 'name)) #:subject (format "Patient/~a" (case-patient c))))))
+      (apply-operation "Library/$evaluate" #:url (or (hash-ref library 'url #f) (hash-ref library 'name)) #:subject (format "Patient/~a" (case-patient c))
+                       #:includePrivate #t))))
 
 (define (shown x) (let ([s (format "~s" x)]) (substring s 0 (min 150 (string-length s)))))
 (define (error-norm? n) (and (string? n) (regexp-match? #rx"^OperationOutcome/" n)))
 (define (outcome? ns) (and (pair? ns) (let ([n (car ns)]) (or (error-norm? n) (and (pair? n) (eq? (car n) 'outcome))))))
+
+;; ---- what differs --------------------------------------------------------------------------------
+;; kinds : (listof Norm) (listof Norm) -> (listof symbol)   the engine's values of a definition and
+;; this toolkit's, compared leaf by leaf: the kind of each difference (none: the same)
+(define (kinds ts os)
+  (cond [(equal? ts os) '()]
+        [(= (length ts) (length os)) (append* (map kind ts os))]
+        [else '(other)]))
+(define (kind t o)
+  (match* (t o)
+    [(_ _) #:when (equal? t o) '()]
+    [('bare 'null) '()]
+    [('bare 'empty) '(bare-there)]
+    [((or 'null 'bare) 'empty-string) '(empty-string)]
+    [((list 'parts (list (cons "element" (list (or 'bare 'null))))) 'null) '(null-in-list)]
+    [((list 'parts tp) (list 'parts op))
+     (if (equal? (map car tp) (map car op))
+         (append* (for/list ([a (in-list tp)] [b (in-list op)]) (kinds (cdr a) (cdr b))))
+         '(other))]
+    [((list 'value "valuePeriod" (? hash? tv)) (list 'value "valuePeriod" (? hash? ov)))
+     (append* (for/list ([k (in-list '(start end))]) (moment-kind (hash-ref tv k #f) (hash-ref ov k #f))))]
+    [((list 'value (and k (or "valueDateTime" "valueTime")) (? string? tv)) (list 'value k (? string? ov)))
+     (moment-kind tv ov)]
+    [(_ _) '(other)]))
+
+;; moment-kind : string|#f string|#f -> (listof symbol)   two dates, times or instants as written
+(define (moment-kind t o)
+  (cond [(equal? t o) '()]
+        [(not (and (string? t) (string? o))) '(other)]
+        [(equal? t (string-append o "T00:00:00+00:00")) '(date-period)]
+        [(equal? (seconds-said (regexp-replace #rx"^@T" t "")) o) '(time-format-there)]
+        [(let ([a (instant t)] [b (instant o)]) (and a b (< (abs (- a b)) 120))) '(clock)]
+        [else '(other)]))
+;; seconds-said : string -> string   a time of hours, or of hours and minutes, with its seconds
+(define (seconds-said s)
+  (match (regexp-match #rx"^(.*T)?([0-9][0-9])(:[0-9][0-9])?(:[0-9][0-9]([.][0-9]+)?)?(Z|[+-][0-9][0-9]:[0-9][0-9])?$" s)
+    [(list _ date h m sec _ zone) (string-append (or date "") h (or m ":00") (or sec ":00") (or zone ""))]
+    [_ s]))
+;; instant : string -> seconds|#f   a dateTime with its zone, as seconds
+(define (instant s)
+  (match (regexp-match #px"^(\\d{4})-(\\d\\d)-(\\d\\d)T(\\d\\d):(\\d\\d):(\\d\\d)(?:[.]\\d+)?(Z|[+-]\\d\\d:\\d\\d)$" s)
+    [(list _ y mo d h mi sec zone)
+     (define n string->number)
+     (- (find-seconds (n sec) (n mi) (n h) (n d) (n mo) (n y) #f)
+        (match (regexp-match #px"^([+-])(\\d\\d):(\\d\\d)$" zone)
+          [(list _ sign zh zm) (* (if (equal? sign "-") -1 1) (+ (* 3600 (n zh)) (* 60 (n zm))))]
+          [_ 0]))]
+    [_ #f]))
 
 ;; case-findings : Case answer asked -> (listof Finding)
 (define (case-findings c answer asked)
@@ -194,9 +268,11 @@
            (finding c name
                     (cond [(not os) 'missing-here]
                           [(member name failed-here) 'error-here]
-                          [(equal? os ts) 'same]
-                          [else 'other])
-                    (if (equal? os ts) "" (format "theirs ~a ours ~a" (shown ts) (shown os)))))
+                          [else (match (sort (remove-duplicates (kinds ts os)) symbol<?)
+                                  ['() 'same]
+                                  [(list k) k]
+                                  [ks (if (memq 'other ks) 'other (string->symbol (string-join (map symbol->string ks) "+")))])])
+                    (if (and os (null? (kinds ts os))) "" (format "theirs ~a ours ~a" (shown ts) (shown os)))))
          (for/list ([name (in-hash-keys o)] #:unless (hash-has-key? t name))
            (finding c name 'missing-there (shown (hash-ref o name)))))])]))
 

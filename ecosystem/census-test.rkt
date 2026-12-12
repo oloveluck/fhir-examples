@@ -8,9 +8,10 @@
 ;;; that is not fetched is skipped with a note (racket ecosystem/guides.rkt fetches them).
 ;;; For the seam: every expression finds an evaluator; what is prepared is a floor that only rises;
 ;;; what is not is in a named class, each a ceiling that only falls. And the guides' Libraries
-;;; translated whole by this CQL translator: a floor (359 of the 363 that carry their CQL; the four
-;;; are this translator's — `context Immunization`, which no ModelInfo context is, in two of WHO's;
-;;; a choice argument to a function that takes a Concept, in two of CDC's).
+;;; translated whole by this CQL translator: all 363 that carry their CQL (359 until phase C: the
+;;; four were this translator's — `context Immunization`, a context that is a class of the model
+;;; and no declared context, in two of WHO's; an argument of the caller's model given to a library
+;;; that declares none, in two of CDC's; cql's tests/published-forms-test.rkt).
 
 (require rackunit racket/list
          "guides.rkt" "census.rkt" "expressions.rkt")
@@ -84,7 +85,7 @@
 ;; translated : name -> (list Libraries-with-CQL floor-that-translate)
 (define translated
   (hash "hl7.fhir.uv.cql" '(9 9) "hl7.fhir.uv.cpg" '(20 20) "hl7.fhir.uv.sdc" '(1 1)
-        "fhir.cdc.opioid-cds-r4" '(27 25) "smart.who.int.immunizations" '(279 277)
+        "fhir.cdc.opioid-cds-r4" '(27 27) "smart.who.int.immunizations" '(279 279)
         "hl7.fhir.us.cqfmeasures" '(27 27)))
 
 (for ([(name expected) (in-hash translated)])

@@ -866,3 +866,40 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   with parameters) where there are 36: the plan's numbers were made again from committed Racket;
   a subagent's harness refuses to write a report `.md` file: ask for its findings as its final
   message and write the file yourself.
+
+- **The Library as the module, held to published content** (2026-12-12; the fhir repository's
+  `docs/ecosystem-alignment-plan.md`, phase C; cql's CLAUDE.md, "The Library as the module").
+  Five things in `ecosystem/`, each a law over other people's Libraries:
+  - `libraries.rkt`, `libraries-test.rkt`: each of the 363 published Libraries that carry their
+    CQL, translated, and its `parameter`, `dataRequirement` and `relatedArtifact` lists compared
+    with the published ones entry by entry; every difference in a class named by a rule over the
+    two sides. `parameter`: 5,609 the same, 35 named (24 wider there, 2 narrower there, 9 not in
+    the CQL). `dataRequirement`: 300 the same. `relatedArtifact`: 1,659 the same. Nothing under no
+    class. All 363 translate (`census-test.rkt`'s floors: CDC 27 of 27, WHO 279 of 279).
+  - `library-evaluate.rkt`, `library-evaluate-test.rkt`, `truth/library-evaluate.jsonl.gz`:
+    `Library/$evaluate` against the reference engine for 594 cases (every Library of the CQL IG,
+    CDC's opioid guide and WHO's immunization guide, for the guide's example patients). The truth
+    was asked (`racket ecosystem/library-evaluate.rkt ask`) and COMMITTED before the operation was
+    run on a case; this toolkit is asked at the instant the engine was (the libraries read the
+    clock) and for private definitions too (the engine returns them whatever is asked). Both
+    answers are read into a normal form (`normal`: the engine's encoding of a value is its own)
+    and each difference classed leaf by leaf (`kinds`). As first measured, unread: 8,530 of 9,051
+    values the same. After reading (cql's CLAUDE.md lists what was this toolkit's: ten things,
+    four of them defects of the engine and one of fhirpath): 8,557 the same and 494 a named
+    difference of encoding or clock — `empty-string` 470, `date-period` 15, `time-format-there`
+    6, `clock` 2, `bare-there+null-in-list` 1 — none an error here, none under no class. Four
+    cases the engine could not evaluate (`error-there`).
+  - `library-elm-test.rkt`: the CQL IG's and CDC's 36 Libraries with their CQL taken out, so each
+    and every Library it includes is held by its PUBLISHED ELM (the reference translator's):
+    `Library/$evaluate` answers the same 534 definitions as from the CQL. WHO publishes no ELM.
+  - `library-profiles-test.rkt`: the 363 Libraries as this toolkit computes them (ELM beside CQL,
+    parameters, dependencies, data requirements) validated against the CQL IG's cql-library,
+    cql-module and elm-json-library and CRMI's computable and shareable Library profiles: nothing
+    the toolkit writes is an error; one CQL and one ELM content in all 363 (75 as published); 59
+    with no error at all (50 as published). One minute.
+  Method notes: (1) `guide-content` builds a guide's whole content at every call (16 s for WHO):
+  bind it once a guide; (2) an issue's severity is a string, not a symbol (my first profile run
+  filtered on `'error` and reported every Library clean); (3) the engine writes a null and an
+  empty list inside a tuple alike, as a part with a name and nothing else, and an empty string as
+  null: read `normal`'s header before reading a difference; (4) asked with one patient the
+  engine takes about a second a Library, 594 cases ten minutes.
