@@ -839,3 +839,30 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   which module the error blames before reading it; (4) HL7's validator labels IPS's 599 cases
   in about ten minutes.
 
+- **The published guides the ecosystem work is held to** (2026-12-12; the fhir repository's
+  `docs/ecosystem-alignment-plan.md`, phases A and B; `ecosystem/`). `guides.rkt`: seven guides other
+  people wrote (CQL IG 2.0.0, CPG 2.0.0, SDC 4.0.0, CDC's opioid decision support, WHO's
+  immunization guide, CQF Measures 5.0.0, the Subscriptions backport), fetched with their
+  dependencies into `ig-servers/packages` and pinned in `packages.lock` (`racket
+  ecosystem/guides.rkt`). `census.rkt`: what they hold (378 Libraries, 363 with their CQL, 359
+  stating `parameter`; 189 PlanDefinitions, 182 of them event-condition-action rules; the
+  expression languages: three, in five spellings) — the plan's section 3, every number held by
+  `census-test.rkt`. `expressions.rkt`: every one of their 2,393 Expressions asked through the
+  foundation's seam (`fhir/expression`): 2,249 prepared (WHO's 1,844 all; CDC's 17 all), 114 that
+  need what applies them (CPG's ActivityDefinitions are read in the Library of the plan that
+  applies them), 26 that name a definition their own Library lacks (read one by one: the guides'
+  own mismatches, and one Library that is a comment from its third line on), two that are not
+  their language (a guide's typo; a query of another server), two that call `weight()`. And the
+  guides' Libraries translated whole by cql: 359 of 363 with no error (the four are cql's: its
+  CLAUDE.md). `reference/` and `reference.rkt`: the reference engine, `cqf-fhir-cr` 4.17.0 from
+  Maven Central behind a bridge that only calls and prints (its README says what it answers and
+  what to know before trusting an answer: errors arrive as answers; it finds a Library by a
+  naming convention CPG's do not follow; it compiles FHIRPath as CQL); built by
+  `reference/build.sh fetch` (222 MB of jars, not committed, pinned by `lib.sha256`), and its
+  tests skip themselves where it is not. Method notes: `ig-servers/fetch.rkt` downloaded from the
+  registry entry's `dist.tarball`, which is another host (packages.simplifier.net) and refused
+  here — it asks the registry's own `<name>/<version>` first now, as the foundation's fetcher
+  does; my first census, a scratch Python script, counted CQF Measures' Libraries as 28 (those
+  with parameters) where there are 36: the plan's numbers were made again from committed Racket;
+  a subagent's harness refuses to write a report `.md` file: ask for its findings as its final
+  message and write the file yourself.

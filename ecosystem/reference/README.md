@@ -1,0 +1,60 @@
+# The reference engine for Clinical Reasoning
+
+`org.opencds.cqf.fhir:cqf-fhir-cr` 4.17.0 (Maven Central; Apache-2.0; the engine HAPI's clinical
+reasoning operations are built on), driven as a library. It plays the part HL7's validator and SUSHI
+play elsewhere in this repository: its answers, case by case, are what this toolkit's Clinical
+Reasoning operations are compared with (the fhir repository's `docs/ecosystem-alignment-plan.md`,
+phase A).
+
+`Bridge.java` only calls and prints: one JSON command per line in, one JSON line out, the engine's
+answer or its exception. Its header is the command grammar. `../reference.rkt` asks it from Racket.
+
+    ./build.sh fetch     # the engine's 130 jars into lib/ (222 MB, repo1.maven.org only), checked
+                         # against lib.sha256, then javac; needs Java 21 and Maven
+    ./build.sh           # javac only
+    ./run.sh < commands.jsonl > answers.jsonl 2> engine.log
+
+`lib/`, `classes/` and `m2/` are not committed. Once the jars are there it runs with no network
+(tried under `unshare -n`).
+
+## What it answers (tried 2026-12-12)
+
+| Operation | Tried on | Result |
+|---|---|---|
+| Library evaluate | CQL IG, CDC opioid, WHO immunizations | works; CPG's Libraries are not found (note 2) |
+| PlanDefinition `$apply` | all 13 CDC plans, CPG's CHF pathway, one WHO plan | works |
+| ActivityDefinition `$apply` | CPG, CDC | works |
+| Questionnaire `$populate` | one SDC form | in part: 6 of 9 expressions (note 4) |
+| QuestionnaireResponse `$extract` | SDC PHQ-9 | observation-based works; the definition-based example throws |
+| Measure evaluate | WHO `IMMZIND01`; three of CPG's | WHO works; CPG's throw |
+
+Every Library of a package evaluated: CQL IG 7 of 13, CPG 0 of 21, CDC opioid 27 of 28, WHO 278 of
+279, SDC 0 of 1. Against the engine's own tests jar: three PlanDefinition fixtures come back with no
+difference from their expected JSON; two measure tests give the asserted counts.
+
+A call takes 1 to 40 ms once a package is loaded and its CQL compiled (`"reuse": true`); the JVM
+starts in 0.3 s, a process's first call takes 1 to 4 s, loading a package 0.2 to 1.4 s.
+
+## Before trusting an answer
+
+1. **Errors arrive as answers.** Library evaluate answers a Parameters with a part named
+   `evaluation error`; `$apply` and `$populate` attach a contained OperationOutcome and carry on; a
+   MeasureReport can have `status: error` with zero counts. Look for these before comparing values.
+2. **A Library is found by `name` equal to the last step of its canonical**, and the CQL's own
+   `library X version 'v'` must agree. CPG publishes `…/Library/sendmessage-library` whose CQL says
+   `library SendMessage`: none of CPG's 21 Libraries evaluates. For CPG, truth is the guide's own
+   worked examples.
+3. **CQL is compiled from `text/cql`; published ELM is ignored.**
+4. **Expression languages are read loosely.** `text/fhirpath` and `text/cql-expression` are both
+   compiled as CQL; `text/cql` is an identifier unless it holds a `.`; `application/x-fhir-query`
+   is never run. For forms, an answer it gives is evidence; one it lacks is not.
+5. **Terminology is the loaded ValueSets, naively**: the expansion, else the codes a compose
+   lists. A compose with filters is refused; a ValueSet that is not loaded throws.
+6. **`Now()` is the machine's clock**: the processors take no evaluation time.
+7. **Its Parameters encoding of CQL values is its own**: against the CQL IG's published
+   type-mapping example, 14 of 43 definitions are identical. Compare values, not shapes.
+8. **Packages loaded into one repository replace one another by `Type/id`** (said on standard
+   error).
+9. What the bridge does beyond calling: reads a reference as a canonical or an id by its form;
+   makes a measure period's dates whole days (UTC unless `"zone"`); passes over JSON files with
+   no `resourceType`.

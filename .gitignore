@@ -2,3 +2,6 @@ compiled/
 ig-servers/packages/
 __pycache__/
 doc/
+ecosystem/reference/lib/
+ecosystem/reference/classes/
+ecosystem/reference/m2/

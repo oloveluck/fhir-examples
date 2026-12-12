@@ -78,7 +78,11 @@
   (define file (build-path (packages-dir) (format "~a-~a.tgz" name version)))
   (unless (file-exists? file)
     (define dist (hash-ref (hash-ref (hash-ref entry 'versions) (string->symbol version)) 'dist))
-    (define bytes (call/input-url (string->url (hash-ref dist 'tarball)) get-pure-port port->bytes))
+    ;; the registry's own address for a version, as fhir/package-fetch asks it; the entry's
+    ;; `dist.tarball` (another host) only when that fails
+    (define (get u) (call/input-url (string->url u) get-pure-port port->bytes))
+    (define bytes (with-handlers ([exn:fail? (lambda (_) (get (hash-ref dist 'tarball)))])
+                    (get (format "~a/~a/~a" registry name version))))
     (define sum (sha1 (open-input-bytes bytes)))
     (unless (equal? sum (hash-ref dist 'shasum))
       (raise-user-error 'fetch "~a ~a: shasum ~a, the registry says ~a" name version sum (hash-ref dist 'shasum)))
