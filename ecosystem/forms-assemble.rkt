@@ -24,6 +24,18 @@
 ;;; every extension in them is made from its definition in the catalogue generated from the
 ;;; guide's package (fhir/questionnaire/sdc/extensions), so no url is typed.
 ;;;
+;;; The reference is a PARTIAL one, and is used as one: it reads a single layout (the placeholders
+;;; inside the form's first root item), writes its own version, and leaves several of the guide's
+;;; rules undone. So each case is read fact by fact:
+;;;
+;;; A Finding is (finding case kind class fact)
+;;;   kind  : 'outcome (assembled against refused) | 'here-only | 'there-only (a fact one side states)
+;;;   class : the cause, by a rule over the case and the fact (`reference-classes` says each in a
+;;;           sentence with the guide's own words) — or #f, and a finding with no class fails the test
+;;;
+;;; Beside the reference: the guide's own assembled form (`published-findings`), which is not what
+;;; its inputs assemble to (written by hand: `published-classes`).
+;;;
 ;;; An Assembled is what an implementation answered, read into one form (`normal`):
 ;;;   (hasheq 'outcome "assembled" | "refused" | "raised"
 ;;;           'facts   (listof string)   sorted: one line for each thing the assembled form states —
@@ -49,9 +61,18 @@
           [normal (-> (or/c hash? #f) hash?)]
           ;; assembled-here : Case -> answer-resource   `Questionnaire/$assemble` applied to the
           ;; case's root over a data source that holds its library
-          [assembled-here (-> acase? hash?)]))
+          [assembled-here (-> acase? hash?)]
+          ;; findings : -> (listof Finding) | #f   beside the reference; #f when its answers are not kept
+          [findings (-> (or/c #f (listof finding?)))]
+          ;; published-findings : -> (listof Finding)   the corrected example beside the guide's
+          ;; own assembled form ('() when the guide is not fetched)
+          [published-findings (-> (listof finding?))]
+          [reference-classes (listof (cons/c symbol? string?))]
+          [published-classes (listof (cons/c symbol? string?))])
+         (struct-out finding))
 
 (struct acase (name about root library) #:transparent)
+(struct finding (case kind class fact) #:transparent)
 
 (define-runtime-path truth-file "truth/forms-assemble.jsonl.gz")
 (define-runtime-path bridge "reference/sdc/SdcReference.cjs")
@@ -317,7 +338,7 @@
    (for/list ([i (in-list items)])
      (define here (string-append place "/" (hash-ref i 'linkId "?")))
      (append (list (format "item ~a ~a" here (hash-ref i 'type "?")))
-             (for/list ([k (in-list '(text definition required repeats answerValueSet))] #:when (hash-has-key? i k))
+             (for/list ([k (in-list '(text definition required repeats maxLength answerValueSet))] #:when (hash-has-key? i k))
                (format "item ~a ~a = ~a" here k (hash-ref i k)))
              (for/list ([w (in-list (hash-ref i 'enableWhen '()))]) (format "item ~a enableWhen ~a" here (hash-ref w 'question "?")))
              (extension-facts (string-append "item " here) i)
@@ -354,9 +375,166 @@
   (parameterize ([current-data-source (resources->data-source (acase-library c))])
     (apply-operation/outcome "Questionnaire/$assemble" (acase-root c))))
 
+;; ---- beside the reference ---------------------------------------------------------------------------
+(define reference-classes
+  '((version-suffix . "the reference writes the version as `<version>-assembled`; the guide: an assembled Questionnaire SHALL have the same URL and Version as the base")
+    (assembled-from . "the reference lists the sub-questionnaires of its first root item, at its own version suffix; the guide: all descendant Questionnaires that were used")
+    (expectation-kept . "the reference leaves assemble-expectation as it was; the guide: `assemble` becomes `independent`, and assemble-root is removed")
+    (constraint-not-propagated . "the reference does not propagate targetConstraint; the guide: to the item that contains the display item")
+    (prefix-not-applied . "the reference does not apply linkIdPrefix; the guide: it SHALL be pre-pended to the linkId and enableWhen.question, and to contained ids and the references to them")
+    (placement . "the reference puts the i-th sub-questionnaire's items in place of the i-th child of the first root item, and leaves a placeholder anywhere else; the guide: in the same position as the replaced display item")
+    (definition . "the reference does not read item.definition (data elements, library items)")
+    ;; outcomes
+    (root-layout . "the reference refuses a form whose first root item holds no placeholder; the guide allows one at the root, and a form with nothing to assemble")
+    (duplicates-not-checked . "the reference assembles a form with duplicate linkIds; the guide: an error")
+    (root-extension-not-checked . "the reference accepts an item population context on a sub-questionnaire's root; the guide: an error")
+    (security-not-checked . "the reference does not compare meta.security; the guide: the sub-questionnaire's must be a subset of the parent's")
+    (adaptive-not-checked . "the reference accepts an adaptive sub-questionnaire; the guide: an error")
+    (context-not-checked . "the reference does not check assembleContext; the guide: an error if the listed variables are not available")))
+
+;; the cases whose OUTCOME differs, each with its cause
+(define outcome-causes
+  (hash "one-child" 'root-layout "nothing" 'root-layout "root-extensions-at-root" 'root-layout
+        "library-item" 'root-layout "library-group" 'root-layout
+        "sdc-example" 'duplicates-not-checked "twice-no-prefix" 'duplicates-not-checked "contained-once" 'duplicates-not-checked
+        "prohibited" 'root-extension-not-checked "security" 'security-not-checked "adaptive" 'adaptive-not-checked
+        "context-missing" 'context-not-checked))
+
+;; item-path : fact -> string | #f   the place of the item a fact is about ("/g/p.asked")
+(define (item-path fact) (let ([m (regexp-match #rx"^item (/[^ ]*)" fact)]) (and m (cadr m))))
+(define (parent-path path) (let ([m (regexp-match #rx"^(.*)/[^/]*$" path)]) (if m (cadr m) "")))
+
+;; prefixes-of : Case -> (listof string)   the literal linkIdPrefix values its forms declare
+(define (prefixes-of c)
+  (remove-duplicates
+   (let walk ([j (cons (acase-root c) (acase-library c))])
+     (cond [(hash? j) (append (let ([e (hash-ref j 'valueExpression #f)])
+                                (cond [(and (hash? e) (equal? (hash-ref e 'name #f) "linkIdPrefix")
+                                            (regexp-match #rx"'([^']*)'" (hash-ref e 'expression "")))
+                                       => (lambda (m) (list (cadr m)))]
+                                      [else '()]))
+                              (append* (for/list ([v (in-hash-values j)]) (walk v))))]
+           [(list? j) (append* (map walk j))]
+           [else '()]))))
+(define (unprefixed fact prefixes)
+  (for/fold ([f fact]) ([p (in-list (sort prefixes > #:key string-length))])
+    (string-replace (string-replace (string-replace f (string-append "/" p) "/") (string-append "#" p) "#")
+                    (string-append " enableWhen " p) " enableWhen ")))
+;; every prefix a nested import may have made: the declared ones, and each two joined
+(define (all-prefixes c)
+  (define ps (prefixes-of c))
+  (remove-duplicates (append (for*/list ([a (in-list ps)] [b (in-list ps)]) (string-append a b)) ps)))
+
+;; defined-paths : Questionnaire -> (listof path)   the items of an assembled form that carry a definition
+(define (defined-paths q)
+  (let walk ([items (hash-ref q 'item '())] [place ""])
+    (append* (for/list ([i (in-list items)])
+               (define here (string-append place "/" (hash-ref i 'linkId "?")))
+               (append (if (hash-has-key? i 'definition) (list here) '()) (walk (hash-ref i 'item '()) here))))))
+
+;; fact-class : kind fact Case here-only there-only kept-placeholders defined -> symbol | #f
+(define (fact-class kind fact c here-only there-only kept defined)
+  (define path (item-path fact))
+  (define prefixes (all-prefixes c))
+  (define (under? p roots) (for/or ([r (in-list roots)]) (or (equal? p r) (string-prefix? p (string-append r "/")))))
+  (cond
+    [(regexp-match? #rx"^version " fact) 'version-suffix]
+    [(regexp-match? #rx"assembledFrom" fact) 'assembled-from]
+    [(regexp-match? #rx"assemble-expectation" fact) 'expectation-kept]
+    [(and (eq? kind 'here-only) (regexp-match? #rx" extension targetConstraint = " fact)
+          (not (and path (under? path defined))))
+     'constraint-not-propagated]
+    ;; the same fact but for a prefix
+    [(and (eq? kind 'here-only) (pair? prefixes) (member (unprefixed fact prefixes) there-only)) 'prefix-not-applied]
+    [(and (eq? kind 'there-only) (pair? prefixes) (for/or ([h (in-list here-only)]) (equal? (unprefixed h prefixes) fact))) 'prefix-not-applied]
+    [(and (regexp-match? #rx"^contained " fact) (pair? prefixes)) 'prefix-not-applied]
+    ;; a placeholder the reference kept, and what stands (here) or was dropped (there) beside it
+    [(and path (under? (parent-path path) (map parent-path kept))) 'placement]
+    [(and path (eq? kind 'here-only) (under? path defined)) 'definition]
+    [(and path (eq? kind 'here-only) (pair? prefixes) (under? (unprefixed path prefixes) defined)) 'definition]
+    [else #f]))
+
+;; placeholders-in : Assembled-facts -> (listof path)   the display items with a subQuestionnaire
+;; extension a form still holds
+(define (placeholders-in facts)
+  (filter values (for/list ([f (in-list facts)]) (and (regexp-match? #rx" extension sdc-questionnaire-subQuestionnaire = " f) (item-path f)))))
+
+(define (case-findings c there-answer)
+  (define here-answer (assembled-here c))
+  (define here (normal here-answer))
+  (define there (normal there-answer))
+  (define hf (hash-ref here 'facts))
+  (define tf (hash-ref there 'facts))
+  (cond
+    [(not (equal? (hash-ref here 'outcome) (hash-ref there 'outcome)))
+     (list (finding (acase-name c) 'outcome (hash-ref outcome-causes (acase-name c) #f)
+                    (format "here ~a, there ~a" (hash-ref here 'outcome) (hash-ref there 'outcome))))]
+    [else
+     (define here-only (remove* tf hf))
+     (define there-only (remove* hf tf))
+     (define kept (placeholders-in tf))
+     (define q (match here-answer
+                 [(hash-table ('resourceType "Questionnaire") _ ...) here-answer]
+                 [(hash-table ('resourceType "Parameters") _ ...)
+                  (or (for/first ([p (in-list (hash-ref here-answer 'parameter '()))] #:when (equal? (hash-ref p 'name #f) "return")) (hash-ref p 'resource))
+                      (hasheq))]
+                 [_ (hasheq)]))
+     (define defined (defined-paths q))
+     (append (for/list ([f (in-list here-only)]) (finding (acase-name c) 'here-only (fact-class 'here-only f c here-only there-only kept defined) f))
+             (for/list ([f (in-list there-only)]) (finding (acase-name c) 'there-only (fact-class 'there-only f c here-only there-only kept defined) f)))]))
+
+(define (findings)
+  (define truth (kept-truth))
+  (and truth
+       (append* (for/list ([c (in-list (cases))])
+                  (case-findings c (hash-ref (hash-ref truth (acase-name c) (hasheq)) 'answer #f))))))
+
+;; ---- beside the guide's own assembled form -------------------------------------------------------
+(define published-classes
+  '((versions . "the published form states no version, and names what it was assembled from as `|3.0`")
+    (expressions . "its expressions are not its inputs': `[0]` and `.first()` exchanged by hand, one left unparseable (`)first()`), and the initial expressions of the two data elements left out")
+    (generated-linkids . "its generated questions are named `4Demographics.address.<x>`, a root no input has; the guide's text: the group's linkId, then the element's path relative to the group's")
+    (constraint-key . "its postal-code constraint has another key and wording than the element's (`sdc-ex-pcode`)")
+    (contact . "its contact group has a definition, a text and no `repeats`, and its first nested question no text: not what the package's contact form and root state")))
+
+(define (published-class kind fact)
+  (cond
+    [(regexp-match? #rx"^version |assembledFrom" fact) 'versions]
+    [(regexp-match? #rx"targetConstraint = .*(postalCode-format|sdc-ex-pcode)" fact) 'constraint-key]
+    [(regexp-match? #rx"^item /4/4" fact) 'generated-linkids]
+    [(regexp-match? #rx" extension (sdc-questionnaire-initialExpression|variable) = " fact) 'expressions]
+    [(regexp-match? #rx"^item /5 repeats|^item /5/patientcontact.1 (definition|text)|^item /5/patientcontact.1/patientcontact.name.1 text" fact) 'contact]
+    [else #f]))
+
+(define (published-findings)
+  (define theirs (published "Parameters-sdc-modular-root-assembled.json"))
+  (define c (findf (lambda (c) (equal? (acase-name c) "sdc-example-corrected")) (cases)))
+  (cond
+    [(not (and theirs c)) '()]
+    [else
+     (define hf (hash-ref (normal (assembled-here c)) 'facts))
+     (define tf (hash-ref (normal theirs) 'facts))
+     (append (for/list ([f (in-list (filter (lambda (f) (member f tf)) hf))]) (finding (acase-name c) 'same 'same f))
+             (for/list ([f (in-list (remove* tf hf))]) (finding (acase-name c) 'here-only (published-class 'here-only f) f))
+             (for/list ([f (in-list (remove* hf tf))]) (finding (acase-name c) 'there-only (published-class 'there-only f) f)))]))
+
+(define (tally fs) (sort (hash->list (for/fold ([h (hash)]) ([f (in-list fs)]) (hash-update h (finding-class f) add1 0)))
+                         string<? #:key (lambda (p) (format "~a" (car p)))))
+
 (module+ main
   (match (vector->list (current-command-line-arguments))
     [(list "ask" node-modules) (ask! node-modules)]
+    [(list "report")
+     (define fs (or (findings) (error "the reference's answers are not kept")))
+     (define truth (kept-truth))
+     (define same-outcome (- (length (cases)) (count (lambda (f) (eq? (finding-kind f) 'outcome)) fs)))
+     (printf "~a cases; the same outcome on ~a\n" (length (cases)) same-outcome)
+     (for ([p (in-list (tally fs))]) (printf "  ~a  ~a\n" (cdr p) (car p)))
+     (for ([f (in-list fs)] #:unless (finding-class f)) (printf "  UNCLASSED ~a ~a ~a\n" (finding-case f) (finding-kind f) (finding-fact f)))
+     (define pf (published-findings))
+     (printf "the guide's assembled form: ~a facts the same\n" (count (lambda (f) (eq? (finding-kind f) 'same)) pf))
+     (for ([p (in-list (tally (filter (lambda (f) (not (eq? (finding-kind f) 'same))) pf)))]) (printf "  ~a  ~a\n" (cdr p) (car p)))
+     (for ([f (in-list pf)] #:unless (finding-class f)) (printf "  UNCLASSED ~a ~a\n" (finding-kind f) (finding-fact f)))]
     [(list)
      (define truth (kept-truth))
      (printf "~a cases~a\n" (length (cases)) (if truth "" "; the reference's answers are not kept (ask NODE_MODULES)"))
@@ -368,7 +546,7 @@
                              (if (null? (hash-ref n 'issues)) "" (format ", ~a" (string-join (hash-ref n 'issues) "; "))))
                    "")
                (acase-about c)))]
-    [_ (eprintf "usage: forms-assemble.rkt [ask NODE_MODULES]\n") (exit 2)]))
+    [_ (eprintf "usage: forms-assemble.rkt [ask NODE_MODULES | report]\n") (exit 2)]))
 
 (module+ test
   (require rackunit)

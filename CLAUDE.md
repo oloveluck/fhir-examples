@@ -1026,3 +1026,28 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   group: a published example is not a calculation oracle until it is checked against itself;
   (2) `resources->data-source` does not search, so an `x-fhir-query` needs a store (or a server)
   as its data: the first run said "this data cannot be searched" for every query.
+
+- **Forms: `Questionnaire/$assemble` over 28 cases, beside a third party** (2026-12-13; phase F;
+  the fhir repository's CLAUDE.md, "Forms: `Questionnaire/$assemble`"). In `ecosystem/`:
+  - `forms-assemble.rkt`: a Case is a root Questionnaire and what a server would hold beside it.
+    The guide publishes one worked example; it is three cases (as the package holds it; with its
+    children at the version the root names; with its second prefix corrected) and 25 more are
+    written, one to a rule of the guide's page, every extension made from the generated catalogue.
+    `ask NODE_MODULES` keeps the reference's answers (`truth/forms-assemble.jsonl.gz`, committed
+    BEFORE the operation existed: 6dbd086, ebc6f1d); `report` prints the comparison. An answer is
+    read into FACTS (`normal`: a line for each item at its place, each extension, each condition's
+    question, each contained id) and each difference classed by a rule over the case and the fact
+    (`fact-class`, `reference-classes`; `outcome-causes` for the cases whose outcome differs).
+    `published-findings` sets the corrected example beside the guide's own assembled form.
+  - `reference/sdc/`: the bridge to CSIRO's `@aehrc/sdc-assemble` 2.0.3 (its README says what the
+    library does and does not do: it is a partial reference).
+  - `forms-assemble-test.rkt`: what each case must give is asserted from the guide's sentences;
+    beside the reference the same outcome on 16 of 28, 96 facts the same where both assemble, and
+    all 12 outcome differences and 144 fact differences classed (13 classes); beside the guide's
+    assembled form 65 facts the same and 54 under five classes of the published form's own.
+  Method notes: (1) the reference refused 17 of the first 27 cases for its own layout rule, so
+  they said nothing: cases were moved into the layout it reads BEFORE any answer of ours existed;
+  (2) a case added after the truth was kept (the corrected example) is asked of the reference
+  first, and the other answers checked unchanged; (3) hl7.org serves a guide's pages under
+  `/en/` (the page at the root is a redirect script of 800 bytes).
+
