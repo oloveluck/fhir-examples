@@ -1,3 +1,4 @@
+CREATE VIEW d_items AS
 SELECT CAST(itemid AS INTEGER) AS itemid, MIN(label) AS label, linksto FROM (
   SELECT itemid, label, 'chartevents' AS linksto FROM fhir_chart
   UNION ALL

@@ -1,3 +1,4 @@
+CREATE VIEW microbiologyevents AS
 SELECT CAST(h.ident AS INTEGER) AS hadm_id,
        CASE WHEN h.id IS NULL AND t.charttime LIKE '% 00:00:00' THEN NULL ELSE t.charttime END AS charttime,
        s.spec_type AS spec_type_desc,

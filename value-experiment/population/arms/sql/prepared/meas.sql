@@ -1,3 +1,4 @@
+CREATE VIEW meas AS
 WITH m(code, measure) AS (VALUES
   ('4548-4','hba1c'),('17856-6','hba1c'),('4549-2','hba1c'),
   ('1558-6','fasting_glucose'),('14771-0','fasting_glucose'),

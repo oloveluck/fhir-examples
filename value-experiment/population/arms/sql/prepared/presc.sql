@@ -1,3 +1,4 @@
+CREATE VIEW presc AS
 SELECT r.patient,
   CASE WHEN length(r.authored) <= 10 THEN r.authored || ' 00:00:00' ELSE datetime(r.authored, '-7 hours') END AS t,
   substr(CASE WHEN length(r.authored) <= 10 THEN r.authored ELSE datetime(r.authored, '-7 hours') END, 1, 10) AS day,

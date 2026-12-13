@@ -1,3 +1,4 @@
+CREATE VIEW admissions AS
 SELECT CAST(p.subject_id AS INTEGER) AS subject_id, CAST(e.ident AS INTEGER) AS hadm_id,
  e.starttime AS admittime, e.endtime AS dischtime,
  CASE e.priority WHEN 'EM' THEN CASE WHEN e.admit_source IN ('PHYSICIAN REFERRAL','CLINIC REFERRAL') THEN 'DIRECT EMER.' ELSE 'EW EMER.' END

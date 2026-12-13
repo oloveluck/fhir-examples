@@ -283,7 +283,7 @@
                                   #:placeholders '("{conventions}" "{question}" "{answer}")
                                   #:prepared-is (if (equal? arm "general")
                                                     "files on the Python programs' module path (its path is also the environment variable PREPARED): modules to import, notes to read"
-                                                    "files copied into the agent's workspace: CQL libraries a query can include by name, views (`<name>.sof`) and tables (`<name>.sql`) a query can read by name, notes")
+                                                    "files copied into the agent's workspace: CQL libraries a query can include by name, views (`<name>.sof`) and tables (`CREATE VIEW <name> AS …` in `.sql` files) a query can read by name, notes")
                                   #:setting "answer one question about every patient of a clinic from its FHIR records"
                                   #:tools (arm-tools arm (build-path runs "no-directory") "http://server" "prepared")
                                   #:development development #:runs earlier

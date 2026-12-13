@@ -10,7 +10,7 @@
 ;;;
 ;;; The benchmark's answers are SQL over MIMIC-IV's tables (schema.md); its agents get the same data
 ;;; as FHIR. This stage is the step between: an agent that has the schema and the workspace's guides
-;;; writes ViewDefinitions (`*.view.json`) and tables over them (`*.sql`) until the benchmark's own
+;;; writes ViewDefinitions (`*.view.json`) and tables over them (`*.sql`: `CREATE VIEW`s) until the benchmark's own
 ;;; train-split queries, asked of the workspace unchanged, give the benchmark's answers
 ;;; (check-tables.rkt, which it runs as `./check`). What it wrote is OUT_DIR/workspace; record.json
 ;;; there has what the session cost and every command it ran.
@@ -67,7 +67,7 @@ EOF
 
 ;; the task of an agent that changes tables already defined
 (define amend-task #<<END
-This directory is a FHIR workspace in which the tables of a relational schema are already defined over a hospital's FHIR data: ViewDefinitions (`*.view.json`, each one resource type flattened) and tables defined over them (`*.sql`). `raco fhir guide tables` explains the two kinds of file. Every `raco fhir-mcp call …` runs in this directory.
+This directory is a FHIR workspace in which the tables of a relational schema are already defined over a hospital's FHIR data: ViewDefinitions (`*.view.json`, each one resource type flattened) and tables defined over them (`*.sql`, each table a `CREATE VIEW name AS SELECT …`). `raco fhir guide tables` explains the two kinds of file. Every `raco fhir-mcp call …` runs in this directory.
 
 Make this change: {change}
 

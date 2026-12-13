@@ -1,3 +1,4 @@
+CREATE VIEW prescriptions AS
 SELECT CAST(h.ident AS INTEGER) AS hadm_id, COALESCE(di.drug, d.drug) AS drug,
        COALESCE(m.starttime, substr(m.authored,1,16) || ':00') AS starttime, m.route AS route,
        CASE WHEN ing.is_base = 1 AND d.mix_base GLOB '[0-9]*' AND d.mix_base NOT GLOB '*[^0-9]*' THEN d.mix_base

@@ -1241,3 +1241,12 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   matched — write a test's pattern against the cut text; (3) HL7's validator, asked with
   `JAVA_TOOL_OPTIONS=` and its own package cache, labels 15 WHO files in about two minutes.
 
+
+- **`.sql` table files are `CREATE VIEW`s now** (2026-12-13; the fhir repository's CLAUDE.md, "The
+  agent workspace's `.sql` files are SQL on FHIR's"). A workspace `.sql` file is read as the SQL
+  on FHIR guide's: `CREATE VIEW name AS SELECT …` is a table, a `SELECT` alone a query (run, never
+  a table). Every file a run still reads was prefixed `CREATE VIEW <stem> AS` — the population
+  SQL arm (`value-experiment/population/arms/sql/prepared/`) and the recorded FHIR-AgentBench table
+  workspaces (`agent-bench/results/2026-11-16-tables/`, `…-17-tables/`); the setup agents' prompt
+  says so. The tuners' iteration directories are records and were left as written. Their rows are
+  the same SQL: a workspace made from them computes its kept `.sql` tables again once.
