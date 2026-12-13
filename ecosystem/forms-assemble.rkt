@@ -35,6 +35,7 @@
 (require racket/contract racket/file racket/list racket/match racket/port racket/runtime-path racket/string
          racket/system racket/path json file/gzip file/gunzip
          fhir/kernel/extension-definition fhir/questionnaire/sdc/extensions
+         fhir/operation fhir/data-source fhir/questionnaire/operations
          "guides.rkt")
 
 (provide (struct-out acase)
@@ -45,7 +46,10 @@
           ;; is (hasheq 'answer resource) or (hasheq 'raised message)
           [kept-truth (-> (or/c #f (hash/c string? hash?)))]
           ;; normal : answer-resource | #f -> Assembled
-          [normal (-> (or/c hash? #f) hash?)]))
+          [normal (-> (or/c hash? #f) hash?)]
+          ;; assembled-here : Case -> answer-resource   `Questionnaire/$assemble` applied to the
+          ;; case's root over a data source that holds its library
+          [assembled-here (-> acase? hash?)]))
 
 (struct acase (name about root library) #:transparent)
 
@@ -98,8 +102,21 @@
   (define root (published "Questionnaire-sdc-modular-root.json"))
   (define children (filter values (map published '("Questionnaire-sdc-modular-name.json" "Questionnaire-sdc-modular-contact.json"))))
   (define library (filter values (list (published "StructureDefinition-SdcQuestionLibrary.json"))))
+  ;; the published root declares the prefix 'patientname.' on BOTH of its groups, so its two
+  ;; imports collide; its published assembled form has 'patientcontact.' on the second
+  (define (corrected root)
+    (hash-set root 'item
+              (for/list ([i (in-list (hash-ref root 'item))])
+                (if (equal? (hash-ref i 'linkId #f) "5")
+                    (hash-set i 'extension
+                              (for/list ([x (in-list (hash-ref i 'extension '()))])
+                                (if (equal? (variable-of x) "linkIdPrefix") (variable "linkIdPrefix" "'patientcontact.'") x)))
+                    i))))
+  (define (variable-of x) (let ([v (extension-value (hasheq 'extension (list x)) ext:variable)]) (and (hash? v) (hash-ref v 'name #f))))
   (if (and root (= (length children) 2))
       (list
+       (acase "sdc-example-corrected" "the guide's example with the second group's prefix as its published assembled form has it"
+              (corrected root) (append (for/list ([c (in-list children)]) (hash-set c 'version "3.0.0")) library))
        ;; the root names its children at version 3.0.0; the package holds them at 4.0.0
        (acase "sdc-example" "the guide's example, its sub-questionnaires held at the version the root names"
               root (append (for/list ([c (in-list children)]) (hash-set c 'version "3.0.0")) library))
@@ -323,7 +340,7 @@
     [#f (hasheq 'outcome "raised" 'facts '() 'issues '())]
     [(hash-table ('resourceType "Questionnaire") _ ...) (hasheq 'outcome "assembled" 'facts (questionnaire-facts answer) 'issues '())]
     [(hash-table ('resourceType "OperationOutcome") _ ...)
-     (hasheq 'outcome (if (member (hash-ref (car (append (hash-ref answer 'issue '()) (list (hasheq)))) 'severity "error") '("error" "fatal")) "refused" "assembled")
+     (hasheq 'outcome (if (for/or ([i (in-list (hash-ref answer 'issue '()))]) (member (hash-ref i 'severity "error") '("error" "fatal"))) "refused" "assembled")
              'facts '() 'issues (issue-lines answer))]
     [(hash-table ('resourceType "Parameters") _ ...)
      (define parts (map (lambda (p) (hash-ref p 'resource (hasheq))) (hash-ref answer 'parameter '())))
@@ -331,6 +348,11 @@
      (define oo (findf (lambda (r) (equal? (hash-ref r 'resourceType #f) "OperationOutcome")) parts))
      (hasheq 'outcome (if q "assembled" "refused") 'facts (if q (questionnaire-facts q) '()) 'issues (if oo (issue-lines oo) '()))]
     [_ (hasheq 'outcome "raised" 'facts '() 'issues '())]))
+
+;; ---- this toolkit's answers -------------------------------------------------------------------------
+(define (assembled-here c)
+  (parameterize ([current-data-source (resources->data-source (acase-library c))])
+    (apply-operation/outcome "Questionnaire/$assemble" (acase-root c))))
 
 (module+ main
   (match (vector->list (current-command-line-arguments))
