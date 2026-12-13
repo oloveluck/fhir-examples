@@ -1208,6 +1208,10 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   examples). What this repository owes next is phase J's measurement — experiment I with the arm
   "guide only" — which no longer waits on a decision: a guide can state a rule across records
   (`targetConstraint`) and an operation of its own (`cqf-library`). Protocol entry first.
+  Method: this repository's build installs the fhir repository's packages from nothing, so the
+  commit of this note failed on CI for a fault that was the foundation's (two of its packages
+  held a test of one module path; fixed there, with a test). A red build here is read from its
+  install step first.
 
 - **Four published guides served whole** (2026-12-13; phase I; the fhir repository's CLAUDE.md, "A
   published guide served whole"). In `ecosystem/`:
