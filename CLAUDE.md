@@ -952,3 +952,41 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   as it states; (4) a full checkout of the content is 4.8 GB (the fetch reads four folders); (5) a
   first tally put 25 requirement differences under "here only" that were one published rule seen
   twice (a filter said twice): de-duplicate before classing.
+
+- **Forms: a response held to its form, by HL7's validator** (2026-12-13; the fhir repository's
+  `docs/ecosystem-alignment-plan.md`, phase F, first part; its CLAUDE.md, "phase F, forms"). In
+  `ecosystem/`:
+  - `forms.rkt`: the material. Three guides publish responses beside the Questionnaires they
+    answer (SDC 5, WHO's immunization guide 33, CPG 3); each response is a case, and so is each
+    of up to four single changes of each of seven kinds (`remove`, `twice`, `type`, `code`,
+    `unknown`, `group`, `moved`: `response-changes*`, a seeded draw). `current-form-set` 2 is a
+    second draw from the changes the first did not take. `racket ecosystem/forms.rkt write DIR
+    [2]` writes the cases (and each guide's Questionnaires to `DIR/<guide>.forms/`: a guide may
+    publish a form as an EXAMPLE, which HL7's validator does not load from the package);
+    `… label DIR JAR [2]` asks HL7's validator and keeps its answers as `truth/forms/*.json`
+    and `truth/forms-2/*.json`.
+  - `reference/ValidatorBridge.java`: HL7's validator as a library (validator_cli 7.0.9: its
+    `ValidationEngine` with the command line's own fetcher, `QuestionnaireMode.REQUIRED`, no
+    terminology server), one answer a file: its errors, or what it RAISED. The command line
+    writes nothing for a whole folder when it raises on one file, which it does on 46 of these
+    cases ("Expected answer and actual answer have incompatible types"). Held equal to the
+    command line on every case the command line answers (SDC's 129, CPG's 15).
+  - `forms-validation.rkt`, `forms-validation-test.rkt`: each case's errors read as KINDS
+    (`type option repeats unknown place order required disabled group both code other`:
+    `kind-there` of HL7's message, `kind-here` of this validator's) and compared as sets. A case
+    is `same`, `raised-there`, `undecided-there` (HL7's validator offline could not check a code
+    the form's own value set lists) or `differs`. Truth committed before the validator was run on
+    a case (a423e17, 4607cbb). **Set 1, as first measured, unread: 739 of the 794 cases HL7's
+    validator decides** (SDC 123 of 129, WHO 601 of 650, CPG 15 of 15; the same verdict on 791).
+    Read by cause, four things were this validator's (`enableWhenExpression` not evaluated; a
+    contained value set with no listed codes not asked by its url; qrs-1 never asked of an item
+    nested through an answer; `!=` of an unanswered question taken as true): 790 the same, 4
+    undecided there, 0 differing. **Set 2, which nobody had read: 606 of 611 as first measured**;
+    one more cause (an item moved out of its place counted for an `enableWhen`): 608, 3 undecided
+    there, 0 differing. The test holds each guide's counts as floors and nothing under `differs`.
+  Method notes: (1) WHO's published responses are mostly INVALID by HL7's validator (2 of 33
+  pass: a `date` answer where the form asks a `dateTime`, thirty times), so "the published
+  examples pass" would have been the wrong oracle here; (2) comparing KINDS, not verdicts, is
+  what found three of the five causes (the verdict agreed on 791 of 794 at the first run);
+  (3) HL7's validator takes about 45 s to start, so a bridge that keeps one engine is the
+  difference between minutes and an afternoon once it has to be asked file by file.
