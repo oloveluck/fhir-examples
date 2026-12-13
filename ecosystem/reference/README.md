@@ -83,3 +83,32 @@ comparison (`fact-classes`, `outcome-causes`):
 StructureMap engine with a guide's package loaded (`../forms-extract.rkt ask-maps VALIDATOR_JAR`).
 It writes what a map says without holding it to the target's types: WHO's D13 map gives a
 Quantity to a Quantity's `value`, and the engine writes `doseQuantity.value.value`.
+
+## For `$apply` (read 2026-12-13)
+
+`../apply.rkt ask` asks `ActivityDefinition/$apply` and `PlanDefinition/$apply` of this engine for
+538 cases (a plan twice: FHIR R4's CarePlan and, by the engine's `r5` switch, the Bundle CPG's
+operation returns); what it answers is kept whatever it is. It never raises: what it could not do
+is an OperationOutcome inside the answer. Read against FHIR R4's "Applying an ActivityDefinition"
+and "Applying a PlanDefinition", it departs from them in these ways, each a class of
+`../apply.rkt` (`fact-classes`):
+
+| class | what the engine does | what FHIR says |
+|---|---|---|
+| `status-not-draft` | a request is `active` (a Task `ready`), and so are the CarePlan and RequestGroup | "Set the status of the target resource to draft" (of the plan and group it says nothing) |
+| `not-an-option` | a request made for a plan's action keeps the activity's intent | "Set the status of the target resource to option" (R5 and CPG: the intent) |
+| `intent-invented` | an activity with no intent gets `order` | nothing: an order is an authorization nobody gave |
+| `definition-extensions` | the definition's extensions are copied onto the request (knowledge capability, part-of, enabled, collect-with) | they say things of the definition |
+| `software-system` | names itself on the result | — |
+| `applicability-carried` | applicability conditions are carried onto the group's actions, with what each evaluated to | "Carry any start and stop conditions" |
+| `one-id-there` | a request takes its definition's id, every goal the id `1`: two requests of one definition, or a plan's several goals, are ONE in its CarePlan | — |
+| `based-on-group` | a Task made for an action is `basedOn` the group | the action's `resource` is the link |
+| `element-not-carried-there` | `priority`, `location` and `timing` of the definition are not on the request | "Apply the structural elements of the ActivityDefinition" |
+| `action-elements-not-carried-there` | an action's selection, grouping, required and precheck behaviours are left out | "Apply the elements of the action to the corresponding elements" |
+| `not-computed-there` | a dynamic value it could not compute (no Library found) | — |
+
+And one limit that decides what it can be a reference FOR: it does not find CPG's Libraries (the
+naming convention of note 2 above), so an applicability condition of a CPG plan is "unknown" to
+it — it then lists the action and makes nothing for it. 40 of the 79 CPG plan cases are so, and are
+not set beside this toolkit's answers; CPG's own scenarios are the truth there. In its Bundle it
+names an entry by a bare id (`weight-chf-bodyweight-ad`), which is no reference.

@@ -1096,3 +1096,42 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   call rebuilds the definitions' context (it is kept by the list's identity): 8 s a case until
   one list a guide was kept; (3) an empty environment variable is not an unset one
   (`FML_INTERVERSION=` made two fml tests fail on `directory-exists?` of "").
+
+- **Behaviour: `$apply` over 538 cases, beside the reference engine and CPG's own examples**
+  (2026-12-13; phase G; the fhir repository's CLAUDE.md, "Behaviour: `ActivityDefinition/$apply` and
+  `PlanDefinition/$apply`"). In `ecosystem/`:
+  - `apply.rkt`: a Case is a definition, a subject and the guide whose package is the data. Every
+    ActivityDefinition and PlanDefinition of CPG, CDC's opioid guide and WHO's immunization guide,
+    with every patient of its guide (two drawn by SHA-1 where there are more than five), and CPG's
+    63 worked examples (requests it publishes as made from a definition). `ask` keeps the reference
+    engine's answers (`truth/apply.jsonl.gz`: a plan as a CarePlan and as a Bundle; committed
+    BEFORE the operations existed: 80b0228). `applied-here` runs this toolkit's operation over the
+    guide's package as the data source. An answer is read into PARTS (a resource's facts; ids left
+    out, a reference to a resource of the answer written by the type it names, a resource's
+    extensions by url). `report`, `unclassed`, `worked`. A Comparison's outcome is `answered` or
+    `undecided-there|-here|-both`: an applicability condition one side could not ask, so the two
+    answers are of different actions and are not set beside each other.
+  - `facts.rkt`: what the fact comparisons share (`lines`, `minus`, `shared`, `paired`,
+    `current-mask`), moved out of `forms-extract.rkt`.
+  - `apply-test.rkt` (5 cases, about four minutes). From FHIR's steps and the guide's own words:
+    CPG's administer-medication Library says which scenario proposes — scenario 1 gives a Task (a
+    draft, an option, for the patient, linked to its definition), 2, 4, 5 and 6 give none, 7 fails
+    in its Library and the answer says so; a plan's goals, in both shapes; a prohibition kept on a
+    Task; WHO's dynamic values computed in the plan's Library. Beside the reference: 170 activity
+    cases and 324 plan cases answered on both sides in each shape, 40 undecided there, 4 on both
+    sides, none here alone; floors of facts the same (1,453; 8,512; 7,610); no fact under no
+    class; every class used. Beside the worked examples: 63 answered, 456 facts the same, six
+    classes.
+  - **As first measured, unread** (whole answers, ids and all, the undecided cases too): no case
+    the same; 19,225 facts the same, 3,636 only here, 14,253 only there.
+  - Five things read there were this toolkit's (the fhir repository's notes list them): the two
+    that mattered beyond `$apply` are that an in-memory data source did not give a patient their
+    Tasks, and that a CQL run-time error escaped the Expression seam.
+  Method notes: (1) the reference "answered" all 538 cases, and for 40 of them its answer is an
+  action list with every condition unknown — look at the MESSAGES inside an answer before
+  comparing its facts; (2) scenario 3 of CPG's example holds a Task `in-progress` where its
+  Library's comment says "rejected proposal": a guide's comment is checked against its data before
+  it is asserted; (3) the worked examples are requests at a LATER moment (completed, with inputs
+  and outputs), so they are held element by element as what an author means, not as an engine's
+  answer; (4) hl7.org serves CPG's pages (`/fhir/uv/cpg/STU2/…`), but the page that would say how
+  a `product` becomes a ServiceRequest's code was not found: left to the owner.

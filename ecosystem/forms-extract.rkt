@@ -48,7 +48,7 @@
          fhir/kernel/extension-definition fhir/questionnaire/sdc/extensions
          fhir/r4/schemas fhir/operation fhir/data-source fhir/spec-package fhir/questionnaire/operations fml/operations
          (only-in fhir/sd/sd-index current-sd-packages)
-         "guides.rkt" "reference.rkt")
+         "guides.rkt" "reference.rkt" "facts.rkt")
 
 (provide (struct-out xcase) (struct-out comparison) (struct-out difference)
          outcome-causes fact-classes
@@ -341,17 +341,13 @@
         [else (regexp-replace* #px"(urn:uuid:)?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
                                v "<uuid>")]))
 
-;; lines : json path -> (listof string)   a line for each leaf
-(define (lines j path)
-  (cond [(hash? j) (append* (for/list ([k (in-list (sort (hash-keys j) symbol<?))]) (lines (hash-ref j k) (if (string=? path "") (symbol->string k) (format "~a.~a" path k)))))]
-        [(list? j) (append* (for/list ([x (in-list j)] [n (in-naturals)]) (lines x (format "~a[~a]" path n))))]
-        [(and (real? j) (not (exact-integer? j)) (= j (floor j))) (list (format "~a = ~a" path (inexact->exact (floor j))))]
-        [else (list (format "~a = ~a" path (masked j)))]))
+;; masked-lines : the facts of a resource (facts.rkt), generated ids masked
+(define (masked-lines j path) (parameterize ([current-mask masked]) (lines j path)))
 
 (define (facts result)
   (define (resource-lines r [request #f])
     (define type (hash-ref r 'resourceType "?"))
-    (append (for/list ([l (in-list (lines (hash-remove (hash-remove r 'resourceType) 'text) ""))]) (format "~a ~a" type l))
+    (append (for/list ([l (in-list (masked-lines (hash-remove (hash-remove r 'resourceType) 'text) ""))]) (format "~a ~a" type l))
             (if request (list (format "~a request ~a ~a" type (hash-ref request 'method "?") (masked (hash-ref request 'url "?")))) '())))
   (sort (cond [(not result) '()]
               [(equal? (hash-ref result 'resourceType #f) "Bundle")
@@ -372,7 +368,7 @@
   (define (part r request)
     (define type (hash-ref r 'resourceType "?"))
     (cons type
-          (sort (append (lines (hash-remove (hash-remove r 'resourceType) 'text) "")
+          (sort (append (masked-lines (hash-remove (hash-remove r 'resourceType) 'text) "")
                         (if request
                             (list (format "request ~a ~a" (hash-ref request 'method "?") (masked (hash-ref request 'url "?"))))
                             '()))
@@ -382,29 +378,6 @@
          (for/list ([e (in-list (hash-ref result 'entry '()))] #:when (hash? (hash-ref e 'resource #f)))
            (part (hash-ref e 'resource) (hash-ref e 'request #f)))]
         [else (list (part result #f))]))
-
-;; minus : (listof x) (listof x) -> (listof x)   as multisets
-(define (minus xs ys) (for/fold ([xs xs]) ([y (in-list ys)]) (remove y xs)))
-(define (shared xs ys) (- (length xs) (length (minus xs ys))))
-
-;; paired : (listof Part) (listof Part) -> (values (listof (cons Part Part)) (listof Part) (listof Part))
-;; each of ours with the reference's resource of its type that shares most facts with it (one at
-;; least), the best pairs first; then ours and theirs left over
-(define (paired here there)
-  (define candidates
-    (sort (for*/list ([h (in-list here)] [t (in-list there)]
-                      #:when (equal? (car h) (car t))
-                      [n (in-value (shared (cdr h) (cdr t)))]
-                      #:when (positive? n))
-            (list n h t))
-          > #:key car))
-  (let loop ([cs candidates] [pairs '()] [here here] [there there])
-    (cond [(null? cs) (values (reverse pairs) here there)]
-          [else
-           (define h (cadr (car cs))) (define t (caddr (car cs)))
-           (if (and (memq h here) (memq t there))
-               (loop (cdr cs) (cons (cons h t) pairs) (remq h here) (remq t there))
-               (loop (cdr cs) pairs here there))])))
 
 ;; A Difference is (difference side type fact paired? class)
 ;;   side    : 'here | 'there   who states the fact
