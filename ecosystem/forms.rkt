@@ -9,6 +9,7 @@
 ;;;   racket ecosystem/forms.rkt                  what there is: forms, responses and cases a guide
 ;;;   racket ecosystem/forms.rkt write DIR        every case as a file, DIR/<guide>/<case>.json
 ;;;   racket ecosystem/forms.rkt label DIR JAR    HL7's validator over them; its verdicts kept
+;;;   … write DIR 2, … label DIR JAR 2            the same for the second set (current-form-set)
 ;;;
 ;;; A Response is (response guide id questionnaire json): a published QuestionnaireResponse whose
 ;;;   Questionnaire (by the canonical it names, a `|version` left out) is in the same guide.
@@ -43,12 +44,20 @@
           ;; case-change : Response case-name -> (cons kind path) | #f   #f for the published one
           [case-change (-> response? string? (or/c #f pair?))]
           ;; form-truth : guide-name -> (hash case-name -> Verdict) | #f   #f: not labelled
-          [form-truth (-> string? (or/c #f hash?))]))
+          [form-truth (-> string? (or/c #f hash?))]
+          [current-form-set (parameter/c (or/c 1 2))]))
 
 (struct response (guide id questionnaire json) #:transparent)
 
 (define form-guides '("hl7.fhir.uv.sdc" "smart.who.int.immunizations" "hl7.fhir.uv.cpg"))
-(define-runtime-path truth-directory "truth/forms")
+(define-runtime-path first-truth "truth/forms")
+(define-runtime-path second-truth "truth/forms-2")
+;; current-form-set : 1 | 2   which draw of changes the cases are. The first set is each response
+;; as published and one draw of changes; the second another draw, of changes the first did not
+;; take, and no published response — made after this toolkit's validator had been read against the
+;; first, to measure it on cases nobody had read.
+(define current-form-set (make-parameter 1))
+(define (truth-directory) (if (= (current-form-set) 1) first-truth second-truth))
 
 ;; ---- the material ------------------------------------------------------------------------------------------
 (define (resources-of name)
@@ -166,24 +175,33 @@
 ;; response's id (the same cases at every run)
 (define (response-changes r)
   (define all (response-changes* (response-json r)))
-  (define rng (make-pseudo-random-generator))
-  (parameterize ([current-pseudo-random-generator rng])
-    (random-seed (for/fold ([h 7]) ([c (in-string (response-id r))]) (modulo (+ (* h 31) (char->integer c)) 2147483647)))
-    (append*
-     (for/list ([kind (in-list kinds)])
-       (define mine (filter (lambda (c) (eq? (car c) kind)) all))
-       (take (shuffle mine) (min changes-kept (length mine)))))))
+  ;; drawn : (listof Change) string -> (listof Change)
+  (define (drawn from seed)
+    (define rng (make-pseudo-random-generator))
+    (parameterize ([current-pseudo-random-generator rng])
+      (random-seed (for/fold ([h 7]) ([c (in-string seed)]) (modulo (+ (* h 31) (char->integer c)) 2147483647)))
+      (append*
+       (for/list ([kind (in-list kinds)])
+         (define mine (filter (lambda (c) (eq? (car c) kind)) from))
+         (take (shuffle mine) (min changes-kept (length mine)))))))
+  (define first-draw (drawn all (response-id r)))
+  (if (= (current-form-set) 1)
+      first-draw
+      (drawn (filter (lambda (c) (not (memq c first-draw))) all) (string-append (response-id r) "#2"))))
 
-(define (change-name r c n) (format "~a~~~a-~a" (response-id r) (car c) n))
+(define (change-name r c n)
+  (if (= (current-form-set) 1)
+      (format "~a~~~a-~a" (response-id r) (car c) n)
+      (format "~a~~~a-2.~a" (response-id r) (car c) n)))
 (define (response-cases r)
-  (cons (cons (response-id r) (response-json r))
-        (for/list ([c (in-list (response-changes r))] [n (in-naturals 1)]) (cons (change-name r c n) (caddr c)))))
+  (append (if (= (current-form-set) 1) (list (cons (response-id r) (response-json r))) '())
+          (for/list ([c (in-list (response-changes r))] [n (in-naturals 1)]) (cons (change-name r c n) (caddr c)))))
 (define (case-change r name)
   (for/first ([c (in-list (response-changes r))] [n (in-naturals 1)] #:when (equal? (change-name r c n) name))
     (cons (car c) (cadr c))))
 
 ;; ---- truth: HL7's validator --------------------------------------------------------------------------------------
-(define (truth-file name) (build-path truth-directory (string-append name ".json")))
+(define (truth-file name) (build-path (truth-directory) (string-append name ".json")))
 (define (form-truth name)
   (define f (truth-file name))
   (and (file-exists? f)
@@ -219,7 +237,7 @@
 ;; are the command line's own, error for error, on the 129 SDC cases the command line answers.
 (define-runtime-path bridge-source "reference/ValidatorBridge.java")
 (define (label! dir jar)
-  (make-directory* truth-directory)
+  (make-directory* (truth-directory))
   (define java-jar (path->string (path->complete-path jar)))
   (define classes (build-path dir "bridge"))
   (make-directory* classes)
@@ -257,6 +275,8 @@
   (match (vector->list (current-command-line-arguments))
     [(list "write" dir) (write-cases! dir)]
     [(list "label" dir jar) (label! dir jar)]
+    [(list "write" dir "2") (parameterize ([current-form-set 2]) (write-cases! dir))]
+    [(list "label" dir jar "2") (parameterize ([current-form-set 2]) (label! dir jar))]
     ['()
      (for ([name (in-list form-guides)])
        (define forms (guide-forms name))
@@ -275,7 +295,7 @@
           (for ([kind (in-list kinds)])
             (define mine (for*/list ([r (in-list responses)] [c (in-list (response-changes r))] [n (in-value 0)] #:when (eq? (car c) kind)) c))
             (printf "  ~a ~a\n" (length mine) kind))]))]
-    [_ (raise-user-error 'forms "usage: forms.rkt | forms.rkt write DIR | forms.rkt label DIR JAR")]))
+    [_ (raise-user-error 'forms "usage: forms.rkt | forms.rkt write DIR [2] | forms.rkt label DIR JAR [2]")]))
 
 (module+ test
   (require rackunit)
@@ -306,5 +326,14 @@
   (define resp (response "guide" "r" (hasheq) r))
   (check-equal? (map car (response-cases resp)) (map car (response-cases resp)))
   (check-equal? (car (car (response-cases resp))) "r")
+  ;; the second set: other changes than the first's, and no published response
+  (let* ([wide (response "guide" "w" (hasheq)
+                         (hasheq 'resourceType "QuestionnaireResponse" 'id "w"
+                                 'item (for/list ([n (in-range 9)]) (hasheq 'linkId (format "i~a" n) 'answer (list (hasheq 'valueString "x"))))))]
+         [first (map caddr (response-changes wide))]
+         [second (parameterize ([current-form-set 2]) (response-cases wide))])
+    (check-true (pair? second))
+    (check-false (member "w" (map car second)))
+    (check-true (for/and ([c (in-list second)]) (not (member (cdr c) first)))))
   (check-true (for/and ([c (in-list (cdr (response-cases resp)))]) (pair? (case-change resp (car c)))))
   (check-false (case-change resp "r")))
