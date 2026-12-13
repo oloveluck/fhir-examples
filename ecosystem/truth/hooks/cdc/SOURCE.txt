@@ -1,0 +1,22 @@
+CDC's opioid prescribing decision support: its CDS Hooks test requests and expected responses.
+
+Source:   https://github.com/cqframework/opioid-cds-r4
+Commit:   9f8b286774599915ff02f37db9d20b3ab131b306 (2026-08-21)
+Licence:  CC0 1.0 (the repository's LICENSE.md)
+Fetched:  2026-12-13, by a shallow clone
+
+What is here, each file as the repository holds it (nothing edited):
+  requests/   input/images/requests/   67 CDS Hooks requests, a folder a recommendation
+  responses/  input/images/responses/  55 expected responses (cards)
+  pages/      input/includes/*test-data*.html   the 13 tables of the guide's pages that pair a
+              request with its expected response and say, in words, what the case is
+
+To know before reading them:
+  - 62 of the 67 request files hold one more `}` after the JSON value. The request is the first
+    JSON value of the file.
+  - A request does not name its service (the URL it is POSTed to does). The page that lists it
+    does: recommendation10-patient-view-test-data.html is the PlanDefinition
+    opioidcds-10-patient-view.
+  - The published package this toolkit reads is fhir.cdc.opioid-cds-r4 2022.1.0; this commit of
+    the source is later. The expected responses were recorded by the guide's authors from their
+    own service (CQF Ruler) at some earlier time: they are a third party's answers, not a proof.
