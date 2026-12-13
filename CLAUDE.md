@@ -903,3 +903,52 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   empty list inside a tuple alike, as a part with a name and nothing else, and an empty string as
   null: read `normal`'s header before reading a difference; (4) asked with one patient the
   engine takes about a second a Library, 594 cases ten minutes.
+
+- **Measures, held to published content** (2026-12-12; the fhir repository's
+  `docs/ecosystem-alignment-plan.md`, phase E; cql's CLAUDE.md, "Measures, completed"). In
+  `ecosystem/`, each a law over other people's measures:
+  - `ecqm.rkt` (`racket ecosystem/ecqm.rkt` fetches it): cqframework/ecqm-content-qicore-2024 at a
+    pinned commit, 71 measures and the 3,509 test cases MADiE exported with them (proportion, ratio,
+    continuous variable and cohort; patient- and episode-based; several groups; stratifiers;
+    supplemental data), into `ecosystem/content/` — 359 MB, NOT committed; a test that reads it
+    skips itself with a note. A measure's cases are read two ways: a Case a patient (ids as
+    written), and the measure's loose files with every id made unique (what a summary is over).
+  - `measure-evaluate.rkt`, `truth/measure-evaluate.jsonl.gz`: the reference engine (`cqf-fhir-cr`
+    4.17.0) asked 3,815 questions (each eCQM patient's individual report, each measure's summary
+    and subject list; WHO's 41 measures the same three ways) and its answers COMMITTED before this
+    toolkit was asked. For reports it is a weak reference, which is itself the finding: no report
+    for 753 of the 3,509 patients, MADiE's populations for 2,528, others for 228.
+  - `ecqm-cases.rkt`, `ecqm-cases-test.rkt`: every case's populations and measure observations
+    against MADiE's expected individual report. **As first measured 2,906 of 3,509 the same (32
+    measures with every case); after the differences were read, 3,378 (59 of 71 measures).** The
+    131 others, every one under a class: 75 the seconds-and-milliseconds rule (the same once cql's
+    `current-subsecond-precision` is `'combined`: the owner's decision, cql's notes), 43 a value
+    set the content does not carry (two value sets), 7 the reference engine's answer and not
+    MADiE's, 6 named in the test (four expect a numerator exclusion outside the numerator, one
+    names resources the export lacks, one a CQL `Message` of severity Error). No case on which the
+    reference engine agrees with MADiE is missed (the test holds that). What reading them fixed in
+    cql is in its notes (ten things, among them that a query's `return` is distinct by default).
+    Three and a half minutes.
+  - `measure-requirements.rkt`, `measure-requirements-test.rkt`: `Measure/$data-requirements`
+    against the effective data requirements each of the 71 Measures publishes of itself (1,773 in
+    all, computed by the authoring tool from the same CQL): 1,407 the same; 180 published with
+    MORE filters (the tool turns conditions around a retrieve into filters); 63 published for a
+    medication by reference (which cql does not follow); none stated here only, none there only.
+  - `measure-reports.rkt`, `measure-reports-test.rkt`: WHO's 41 immunization measures, 164
+    questions, against the reference engine — 160 the same populations and scores, 4 the one
+    measure whose library is in `context Immunization` (the reference counts nobody, this toolkit
+    evaluates once a patient; neither is the count of events it means); and CPG's nine published
+    MeasureReports (continuous-variable "metric" measures, asked with the patient's Encounter as
+    the library's parameter and on the report's day) — 6 the same, 3 the published library's own:
+    its definition subtracts two choices, which its published ELM reads as Integers (null for the
+    weights), while the published reports state a rate in kg/d.
+  The Library comparison of phase C moved with it (`libraries-test.rkt`): `parameter` 5,611 the
+  same and 33 named (5,609 and 35): the two "narrower there" were definitions that subtract a
+  choice from a choice, which cql now types as the reference translator does.
+  Method notes: (1) MADiE writes a measure observation as a population entry coded
+  `<population>-observation` whose `count` is the VALUE observed; (2) a case is one patient's
+  record whatever its resources' `subject` says (some name `Patient/Patient-1`, the id before
+  export); (3) MADiE's report for a two-group measure may state one group: compare as many groups
+  as it states; (4) a full checkout of the content is 4.8 GB (the fetch reads four folders); (5) a
+  first tally put 25 requirement differences under "here only" that were one published rule seen
+  twice (a filter said twice): de-duplicate before classing.

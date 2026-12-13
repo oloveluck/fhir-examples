@@ -23,11 +23,11 @@
                    '(dataRequirement . through-a-reference) 1
                    '(relatedArtifact . same) 41))
      "hl7.fhir.uv.cpg"
-     (list 20 (hash '(parameter . same) 185 '(parameter . narrower-there) 1
+     (list 20 (hash '(parameter . same) 186
                     '(dataRequirement . same) 56 '(dataRequirement . context-here) 20
                     '(relatedArtifact . same) 27 '(relatedArtifact . include-here) 20))
      "hl7.fhir.uv.sdc"
-     (list 1 (hash '(parameter . same) 19 '(parameter . narrower-there) 1
+     (list 1 (hash '(parameter . same) 20
                    '(dataRequirement . same) 6 '(dataRequirement . context-here) 1 '(dataRequirement . stale-there) 8
                    '(relatedArtifact . same) 2 '(relatedArtifact . declared-here) 1 '(relatedArtifact . include-here) 1
                    '(relatedArtifact . not-in-the-cql) 1 '(relatedArtifact . version-there) 2))
@@ -79,8 +79,10 @@
   (when (for/and ([name (in-hash-keys expected)])
           (let ([g (findf (lambda (g) (equal? (guide-name g) name)) guides)]) (and g (guide-file g))))
     (test-case "the totals the plan states"
-      (check-true (>= (hash-ref totals '(parameter . same) 0) 5609))
-      (check-equal? (for/sum ([(k n) (in-hash totals)] #:when (and (eq? (car k) 'parameter) (not (eq? (cdr k) 'same)))) n) 35)
+      ;; (5,609 and 35 until two definitions that subtract a choice from a choice were typed as
+      ;; the reference types them: an Integer, where this translator had said nothing)
+      (check-true (>= (hash-ref totals '(parameter . same) 0) 5611))
+      (check-true (<= (for/sum ([(k n) (in-hash totals)] #:when (and (eq? (car k) 'parameter) (not (eq? (cdr k) 'same)))) n) 33))
       (check-true (>= (hash-ref totals '(dataRequirement . same) 0) 300))
       (check-true (>= (hash-ref totals '(relatedArtifact . same) 0) 1659))
       (for ([element (in-list '(parameter dataRequirement relatedArtifact))])
