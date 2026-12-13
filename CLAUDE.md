@@ -990,3 +990,39 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   what found three of the five causes (the verdict agreed on 791 of 794 at the first run);
   (3) HL7's validator takes about 45 s to start, so a bridge that keeps one engine is the
   difference between minutes and an afternoon once it has to be asked file by file.
+
+- **Forms: `Questionnaire/$populate` over the published forms** (2026-12-13; phase F; the fhir
+  repository's CLAUDE.md, "Forms: generated from the guide's package where the package says it").
+  In `ecosystem/`:
+  - `forms-data/population.json`: no guide publishes what a populated form should hold, so the
+    data is written — a patient with two names, two addresses and identifiers, a practitioner,
+    related persons (one of another patient), observations chosen to turn the observation-based
+    rules (an older weight, a later preliminary one, one with a `focus`, another patient's, a
+    height in another unit), a condition, medication requests, an immunization.
+  - `forms-populate.rkt`: a Question is a Questionnaire of SDC, WHO's immunization guide or CPG
+    (53), populated for that patient with the launch contexts `patient` and `user`. `ask` keeps
+    the reference engine's answers (`truth/forms-populate.jsonl.gz`, committed BEFORE this
+    toolkit's populate was run: 349d4ab). `populated`: this toolkit asked as an operation over a
+    store that holds the data and the guide's definitions (`call-with-guide-store`). `findings`:
+    answer by answer — an Answered's path is its items from the top, each `(linkId . n)`: a
+    linkId may hold `/` and `.`, and a path written as text with either as its separator read
+    wrongly. `mechanism-of` reads off the form which of the guide's mechanisms answers an item;
+    `named` holds the differences read and decided. `map-outcome`, `map-through-operation`: the
+    guide's own example of map-based population, directly and end to end.
+  - `forms-populate-test.rkt`. The reference engine is a WEAK reference for forms (it compiles
+    FHIRPath as CQL and runs no query: reference/README.md, note 4): it gives 23 answers. As
+    first run, before anything was fixed: 17 the same, 7 only there (five a population context
+    whose value — a patient's name, a datatype — was handed on as JSON and read as nothing; two
+    the map route raising on a shadowed name). Now 21 the same and 2 only there, one named
+    cause: the form names a StructureMap, which the guide says takes precedence and the
+    reference engine ignores. 27 answers are given only here, each by a mechanism of the guide
+    (floors by mechanism). What the written data must give is asserted answer by answer. The
+    guide's map over its published Bundle: 7 of the 11 published answers, the 4 others the
+    published response's own; through `$populate` over a store, with the form's queries run as
+    searches (`%patient` where the published text has `%37patient`, which is no FHIRPath), the
+    same 10 answers and no issue.
+  Method notes: (1) the published PHQ-9 response states a total of 13 where its own weights sum
+  to 10, and the form's scoring expression reads top-level items where its questions are inside a
+  group: a published example is not a calculation oracle until it is checked against itself;
+  (2) `resources->data-source` does not search, so an `x-fhir-query` needs a store (or a server)
+  as its data: the first run said "this data cannot be searched" for every query.
