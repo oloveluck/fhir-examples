@@ -80,4 +80,8 @@ racket ../../ecosystem/ecqm.rkt                       # the content, once
 (cd js && npm ci)                                      # cql-execution, cql-exec-fhir
 sh run-js.sh out                                       # cql-execution over every measure
 racket compare.rkt out                                 # cql and cqf-fhir-cr, then the comparison
+sh run-all.sh out <python with fhir4ds>                # everything above, then B, in order
+sh run-attribution.sh > out/attribution.txt            # cql under each evaluator setting
 ```
+
+`ecosystem/reference/build.sh fetch` builds the Java engine (222 MB of jars from Maven Central).

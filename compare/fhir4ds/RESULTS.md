@@ -98,3 +98,9 @@ both engines.
   the same 11,600 patients sharing one linker: one thread 4.6 s, two 4.7 s, four 26 s (the same
   answers each time). The threads share one heap, and the evaluator allocates enough that its
   collections, and the shared caches, serialise them; separate processes scale.
+
+## Again, beside the other open-source engines (2026-12-13)
+
+Run again on one machine with cqf-fhir-cr and cql-execution beside it: `../cql-engines/`
+(RESULTS.md). One thread of cql now takes 1.96 s for Breast's 11,600 patients (it was 6.63 s on
+2026-12-03), where fhir4ds takes 4.50 s on four cores. Correctness is unchanged: 188 and 128 of 190.

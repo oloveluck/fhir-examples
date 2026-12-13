@@ -42,7 +42,10 @@
 (provide (struct-out outcome)
          (contract-out
           [measure-outcomes (-> string? (listof outcome?))]
-          [expected-groups (-> hash? list?)]))
+          [expected-groups (-> hash? list?)]
+          ;; what compare/cql-engines asks too
+          [cases-source (-> (listof ecqm-case?) data-source?)]
+          [computed-groups (-> list? list? list?)]))
 
 (struct outcome (measure case name class detail reference) #:transparent)
 

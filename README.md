@@ -29,7 +29,7 @@ people and AI agents, and the measurements that hold the toolkit to the rest of 
 | [`ecosystem/`](ecosystem/README.md) | Libraries, measures, forms, plans, decision support and subscriptions held to published guides and reference engines |
 | [`value-experiment/`](value-experiment/RESULTS.md) | controlled experiments: does the toolkit's route help an agent, and each engine against its reference implementation |
 | [`agent-bench/`](agent-bench/README.md) | agents on two published benchmarks, MedAgentBench and FHIR-AgentBench |
-| [`compare/`](compare/python/README.md) | the toolkit from Python, beside the other Python FHIR libraries |
+| [`compare/`](compare/python/README.md) | the toolkit from Python, beside the other Python FHIR libraries; the CQL engine beside the other open-source CQL engines ([`compare/cql-engines/`](compare/cql-engines/RESULTS.md)) |
 | `bench.rkt` | a benchmark: a published profile written again from its description, scored |
 
 ## Results, briefly

@@ -1257,3 +1257,28 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   over loaded data 58%. `compare.rkt`'s `claimed` now keeps a case's own `meta.profile` (it
   dropped them, as `profile-cases.rkt` once did: five CH Core cases were the harness's). fhircraft
   needs `jinja2` installed beside it, or `speed.py` leaves it out.
+
+- **The CQL engine beside the other open-source CQL engines** (2026-12-13; `compare/cql-engines/`:
+  README.md the method, committed first in 0491744; RESULTS.md; `results/2026-12-13/`).
+  - What runs:
+    - `compare.rkt` asks cql (`measure-results` a case, twice) and cqf-fhir-cr (the reference
+      bridge, a JVM a measure).
+    - `run-js.sh` / `js/run_cqljs.js` run cql-execution 3.3.2 with cql-exec-fhir 2.2.0, given
+      the published ELM. They only print; the criteria values become populations in Racket by
+      cql/scoring.
+    - `run-all.sh` adds B (`../fhir4ds/` at 200 copies, and cql-execution at 200).
+    - `attribution.rkt` and `run-attribution.sh` time cql under each evaluator setting.
+  - The 71 eCQMs, 3,509 cases:
+    - right: cql 3,378, cqf-fhir-cr 2,528, cql-execution 3,375;
+    - warm median per case: 0.8, 8.6 and 70.6 ms.
+  - Breast at 11,600 patients: cql 1.96 s on one thread, fhir4ds 4.5 s on four cores,
+    cql-execution 766 s.
+  - Attribution: the walker with everything off 2.87 ms, compiled to closures 0.79.
+  - Found first: a per-subject measure call took 55 ms in cql. Fixed there (cql a8e41d3).
+  - The reference bridge's answers carry `callUs` (`timing`).
+  - Method notes:
+    - fhir4ds is installed into /dev/shm (`python3 -m venv`).
+    - cql-execution's own patient source needs a case as a Bundle. Its stderr "Failed to locate
+      element" lines are warnings.
+    - MADiE's engine (fqm-execution) is built on cql-execution, which is why it agrees with
+      MADiE on the seconds-and-milliseconds cases.

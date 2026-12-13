@@ -1,0 +1,7 @@
+| cql, as | right | warm per case, median | all cases, warm |
+|---|---|---|---|
+| an ELM interpreter | 3378 | 2.868 ms | 20.55 s |
+| the walker, with natives and indexes | 3378 | 1.373 ms | 7.52 s |
+| compiled to closures | 3378 | 0.794 ms | 3.92 s |
+| the default, FHIRHelpers interpreted | 3378 | 0.991 ms | 4.69 s |
+| the default (walked, then compiled through the Core IR) | 3378 | 0.92 ms | 4.26 s |
