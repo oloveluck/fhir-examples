@@ -1171,3 +1171,26 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   it is as of before believing a date-dependent difference; (4) `guide-resources` answers (file .
   resource) pairs; (5) the reference engine's jar holds no CDS Hooks classes (they are HAPI's).
 
+- **Events: notifications and triggers, held to published content** (2026-12-13; phase H, second
+  part; the fhir repository's CLAUDE.md, "Events: a store that notifies, triggers, and the loop").
+  In `ecosystem/`:
+  - `subscriptions.rkt`: the Subscriptions R5 Backport package (fhir-spec's `inputs/`).
+    `published-notifications` (its seven R4 notification Bundles), `published-subscriptions` (its
+    three example Subscriptions), `built-for` (the scenario read off a published Bundle — its
+    Subscription's payload content, the kind, the events with their focus and additional context,
+    the counts — given to the foundation's `notification`), `compared` (published and built as
+    facts, `facts.rkt`). `subscriptions-test.rkt`: all seven the same facts, none differing (24,
+    22, 37, 19, 19, 26, 50); **as first measured six of seven** (147 facts), the seventh lacking
+    the additional context a multi-resource notification sends (13 facts there only); what is
+    built, and the seven as published, are valid against the guide's notification and status
+    profiles by this toolkit's validator; the three Subscriptions' filters, payload content,
+    heartbeat, timeout and max count are read by the generated extension definitions. The
+    package's seven R4B Bundles are not held (R4B's SubscriptionStatus resource).
+  - `triggers-test.rkt`: every trigger of CDC's and CPG's plans read by
+    `fhir/reasoning/triggers` — CDC 15 named events (order-sign, order-select, patient-view: each
+    a hook the generated CDS Hooks tables define), CPG 9 periodic, each `once a day` and so
+    decided by `due?` (never 'unknown).
+  No third party runs either here (no implementation of the backport at hand), so the truth is
+  the guide's own examples: an example is held to its own profile first (all seven are valid),
+  then reproduced.
+
