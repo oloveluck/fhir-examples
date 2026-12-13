@@ -6,6 +6,9 @@
 ;;;
 ;;;   racket ecosystem/hooks.rkt          the cases: how many, by hook and by plan, and what the
 ;;;                                       material holds that no page lists
+;;;   racket ecosystem/hooks.rkt report   this toolkit's hook service called with every request,
+;;;                                       beside the expected responses: the same decision, or the
+;;;                                       cause read for the difference
 ;;;
 ;;; A Case is (hook-case name plan hook description request response page)
 ;;;   name        : string   the request file's name without `request-example-` and `.json`
@@ -27,7 +30,10 @@
 ;;; they are for.
 
 (require racket/contract racket/file racket/list racket/match racket/path racket/runtime-path racket/string
-         json
+         json net/base64
+         fhir/r4/schemas fhir/data-source fhir/spec-package fhir/reasoning/hooks
+         (only-in fhir/sd/sd-index current-sd-packages)
+         (only-in cql/value current-evaluation-time)
          "guides.rkt")
 
 (provide (struct-out hook-case)
@@ -40,7 +46,17 @@
           [trigger-names (-> hash? (listof string?))]
           ;; unlisted : -> (values requests responses)   the files no page lists, by path
           [unlisted (-> (values (listof string?) (listof string?)))]
-          [cdc-guide string?]))
+          [cdc-guide string?]
+          ;; called-here : Case -> (values answer applied)   this toolkit's hook service called
+          ;; with the case's request, over the published package as the data the service holds:
+          ;; the response, or (list 'refused status problem…) / (list 'failed message); and the
+          ;; Bundle `$apply` answered (#f when there is none)
+          [called-here (-> hook-case? (values any/c any/c))]
+          [results (-> (listof result?))]
+          [report (-> (listof result?) void?)]
+          [causes list?]
+          [summaries-published (-> (values natural-number/c natural-number/c))])
+         (struct-out result))
 
 (struct hook-case (name plan hook description request response page) #:transparent)
 
@@ -127,6 +143,162 @@
   (or (findf (lambda (c) (equal? (hook-case-name c) name)) (hook-cases))
       (error 'hook-case-named "no case ~a" name)))
 
+;; ---- this toolkit, called ---------------------------------------------------------------------------
+;; the published package is what the service holds: the plans, their Libraries and value sets, and
+;; the guide's example patients (a request's `fhirServer` is the authors' own test server, loaded
+;; with those examples)
+(define held-box (box #f))
+(define (held)
+  (or (unbox held-box)
+      (let* ([g (guide-named cdc-guide)]
+             [resources (map cdr (guide-resources g))]
+             [by-url (for/hash ([r (in-list resources)] #:when (string? (hash-ref r 'url #f))) (values (hash-ref r 'url) r))]
+             [h (list (resources->data-source resources)
+                      (append (guide-packages g) (list (spec-package-path "hl7.fhir.r4.core.tgz")))
+                      (lambda (canonical) (hash-ref by-url (car (string-split canonical "|")) #f)))])
+        (set-box! held-box h)
+        h)))
+
+;; as-of : request -> string | #f   the day the request's data is as of. The guide's test data
+;; says it of itself: every resource carries the guide's `dataDateRoller` extension, whose
+;; `dateLastUpdated` is the day its dates were last moved to (the authors roll them forward so
+;; that "in the past ten days" stays true), and the expected responses are what the rules say ON
+;; that day
+(define (as-of request)
+  (match (regexp-match #rx"\"dateLastUpdated\",\"valueDateTime\":\"([0-9-]+)\"" (jsexpr->string request))
+    [(list _ day) day]
+    [_ #f]))
+
+(define (called-here c)
+  (match-define (list source packages resolve) (held))
+  (define day (as-of (hook-case-request c)))
+  (parameterize ([current-data-source source] [current-sd-packages packages]
+                 [current-evaluation-time (and day (string-append day "T12:00:00-06:00"))])
+    (with-handlers ([exn:fail:hook? (lambda (e) (values (list* 'refused (exn:fail:hook-status e) (exn:fail:hook-problems e)) #f))]
+                    [exn:fail? (lambda (e) (values (list 'failed (exn-message e)) #f))])
+      (hook-call (hash-ref (cdc-plans) (hook-case-plan c)) (hook-case-request c) resolve))))
+
+;; ---- beside the expected responses ----------------------------------------------------------------
+;; A Result is (result case expected here verdict)
+;;   expected : natural          the cards the guide's authors expect
+;;   here     : natural | 'refused-412 | (list 'failed message)
+;;   verdict  : 'same | a cause's name (a symbol of `causes`) | 'unread
+;;
+;; What the expected responses can be held to. Every one of the 17 expected cards was recorded from
+;; EARLIER rules: its summary occurs nowhere in the published plans or their Libraries' CQL
+;; (`summaries-published`: 0 of 17), which were rewritten for CDC's 2022 guideline. So no card's
+;; words are compared; the decision is — a card or none — and where it differs the case was read,
+;; and its cause is one of four, each with evidence this module checks (`causes`):
+(struct result (case expected here verdict) #:transparent)
+
+;; request-resources : request -> (listof resource)   what the request brings: prefetch and context
+(define (request-resources request)
+  (define (of v)
+    (cond [(and (hash? v) (equal? (hash-ref v 'resourceType #f) "Bundle"))
+           (for/list ([e (in-list (hash-ref v 'entry '()))] #:when (hash? (hash-ref e 'resource #f))) (hash-ref e 'resource))]
+          [(and (hash? v) (string? (hash-ref v 'resourceType #f))) (list v)]
+          [else '()]))
+  (append (append-map of (hash-values (hash-ref request 'context (hasheq))))
+          (append-map of (hash-values (let ([p (hash-ref request 'prefetch #f)]) (if (hash? p) p (hasheq)))))))
+
+(define (brings c type)
+  (count (lambda (r) (equal? (hash-ref r 'resourceType #f) type)) (request-resources (hook-case-request c))))
+(define (orders c) (filter (lambda (r) (equal? (hash-ref r 'resourceType #f) "MedicationRequest")) (request-resources (hook-case-request c))))
+(define (says c rx) (regexp-match? rx (hook-case-description c)))
+
+;; library-logic : Case -> string   the CQL of the case's plan's Library, its comments out
+(define (library-logic c)
+  (match-define (list _ _ resolve) (held))
+  (define library (resolve (car (hash-ref (hash-ref (cdc-plans) (hook-case-plan c)) 'library))))
+  (define cql
+    (for/first ([content (in-list (hash-ref library 'content '()))] #:when (equal? (hash-ref content 'contentType #f) "text/cql"))
+      (bytes->string/utf-8 (base64-decode (string->bytes/utf-8 (hash-ref content 'data))) #\?)))
+  (regexp-replace* #px"//[^\n]*" (regexp-replace* #px"(?s:/\\*.*?\\*/)" (or cql "") "") ""))
+
+;; A Cause is (list name what (listof (cons case-name evidence)))   evidence : Case -> boolean,
+;; a fact about the published material that the cause rests on
+(define causes
+  (list
+   (list 'record-not-in-request
+         "the case's description names a record that the request does not bring and no published package holds: it was on the authors' own test server"
+         (list (cons "rec-02-in-careplan-revisited" (lambda (c) (and (says c #rx"Care Plan") (= (brings c "CarePlan") 0))))
+               (cons "rec-10-patient-view-no-screenings" (lambda (c) (and (says c #rx"being prescribed") (= (brings c "MedicationRequest") 0))))
+               (cons "rec-11-benzo-trigger-with-opioid" (lambda (c) (and (says c #rx"also being prescribed") (= (brings c "MedicationRequest") 1))))
+               (cons "rec-11-opioid-trigger-with-benzo" (lambda (c) (and (says c #rx"also being prescribed") (= (brings c "MedicationRequest") 1))))
+               (cons "rec-11-patient-view-benzo-trigger-with-opioid" (lambda (c) (= (brings c "Patient") 0)))
+               (cons "rec-11-patient-view-opioid-trigger-with-benzo" (lambda (c) (and (says c #rx"being prescribed") (= (brings c "MedicationRequest") 0))))
+               (cons "rec-12-patient-view-in-criteria-met" (lambda (c) (and (says c #rx"diagnosis") (= (brings c "Condition") 0))))))
+   (list 'request-not-as-described
+         "the request holds other data than its description says"
+         (list ;; "one tablet per 1 day for 6 days", twice; the request holds a prescription for 30 days
+               (cons "rec-07-six-of-past-ten-days"
+                     (lambda (c) (and (says c #rx"for 6 days")
+                                      (for/or ([o (in-list (orders c))])
+                                        (equal? (hash-ref (hash-ref (hash-ref o 'dispenseRequest (hasheq)) 'expectedSupplyDuration (hasheq)) 'value #f) 30.0)))))
+               ;; a fentanyl patch is described; the order being signed is of another product
+               (cons "rec-08-mme-greater-than-fifty"
+                     (lambda (c) (and (says c #rx"RXNorm 197696")
+                                      (not (regexp-match? #rx"\"197696\"" (jsexpr->string (hash-ref (hash-ref (hook-case-request c) 'context) 'draftOrders)))))))))
+   (list 'expected-of-earlier-rules
+         "the description excludes the patient by a rule the published Library does not have (a dose under 50 MME; naloxone already prescribed)"
+         (list (cons "rec-08-mme-less-than-fifty" (lambda (c) (and (says c #rx"will be excluded") (not (regexp-match? #rx"(?i:TotalMME|naloxone)" (library-logic c))))))
+               (cons "rec-08-on-naloxone" (lambda (c) (and (says c #rx"will be excluded") (not (regexp-match? #rx"(?i:TotalMME|naloxone)" (library-logic c))))))))
+   (list 'response-contradicts-its-description
+         "the page says a message is triggered; the response file beside it holds no card"
+         (list (cons "rec-06-out-extended-release-27-days"
+                     (lambda (c) (and (says c #rx"will be triggered") (null? (hash-ref (hook-case-response c) 'cards)))))))))
+
+;; summaries-published : -> (values found of)   how many of the expected cards' summaries occur in
+;; the published plans or their Libraries (as JSON or as CQL)
+(define (summaries-published)
+  (define published
+    (apply string-append
+           (for/list ([r (in-list (map cdr (guide-resources (guide-named cdc-guide))))]
+                      #:when (member (hash-ref r 'resourceType #f) '("PlanDefinition" "Library" "ActivityDefinition")))
+             (string-append
+              (jsexpr->string r)
+              (apply string-append
+                     (for/list ([content (in-list (hash-ref r 'content '()))] #:when (equal? (hash-ref content 'contentType #f) "text/cql"))
+                       (bytes->string/utf-8 (base64-decode (string->bytes/utf-8 (hash-ref content 'data))) #\?)))))))
+  (define summaries
+    (for*/list ([c (in-list (hook-cases))] #:when (hook-case-response c)
+                [card (in-list (hash-ref (hook-case-response c) 'cards '()))])
+      (hash-ref card 'summary "")))
+  (values (count (lambda (s) (string-contains? published s)) summaries) (length summaries)))
+
+;; results : -> (listof Result)   every case that has an expected response
+(define (results)
+  (for/list ([c (in-list (hook-cases))] #:when (hook-case-response c))
+    (define-values (answer _applied) (called-here c))
+    (define expected (length (hash-ref (hook-case-response c) 'cards '())))
+    (define here
+      (match answer
+        [(? hash?) (length (hash-ref answer 'cards '()))]
+        [(list* 'refused 412 _) 'refused-412]
+        [other (list 'failed (format "~a" other))]))
+    (result c expected here
+            (cond [(equal? expected here) 'same]
+                  [(for/first ([cause (in-list causes)] #:when (assoc (hook-case-name c) (caddr cause))) (car cause)) => values]
+                  [else 'unread]))))
+
+(define (report rs)
+  (printf "~a cases with an expected response; the same decision (a card, or none) on ~a
+" (length rs)
+          (count (lambda (r) (eq? (result-verdict r) 'same)) rs))
+  (for ([cause (in-list causes)])
+    (define mine (filter (lambda (r) (eq? (result-verdict r) (car cause))) rs))
+    (printf "~a ~a: ~a
+" (length mine) (car cause) (cadr cause))
+    (for ([r (in-list mine)])
+      (printf "    ~a   expected ~a, here ~a
+" (hook-case-name (result-case r)) (result-expected r) (result-here r))))
+  (for ([r (in-list rs)] #:when (eq? (result-verdict r) 'unread))
+    (printf "UNREAD ~a   expected ~a, here ~a
+" (hook-case-name (result-case r)) (result-expected r) (result-here r)))
+  (define-values (found of) (summaries-published))
+  (printf "~a of the ~a expected cards' summaries occur in the published plans or their Libraries
+" found of))
+
 ;; files-under : string -> (listof string)   the JSON files of a folder of the material, by path
 (define (files-under folder)
   (define root (build-path material folder))
@@ -149,6 +321,8 @@
         (lambda (a b) (or (> (cdr a) (cdr b)) (and (= (cdr a) (cdr b)) (string<? (car a) (car b)))))))
 
 (module+ main
+  (define args (vector->list (current-command-line-arguments)))
+  (when (equal? args '("report")) (report (results)) (exit 0))
   (define cases (hook-cases))
   (printf "~a cases (a row of one of the guide's ~a test pages each)\n" (length cases)
           (length (remove-duplicates (map hook-case-page cases))))

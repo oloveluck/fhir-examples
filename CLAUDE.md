@@ -1135,3 +1135,39 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   and outputs), so they are held element by element as what an author means, not as an engine's
   answer; (4) hl7.org serves CPG's pages (`/fhir/uv/cpg/STU2/…`), but the page that would say how
   a `product` becomes a ServiceRequest's code was not found: left to the owner.
+
+- **Events and decision support: CDS Hooks over CDC's rules** (2026-12-13; phase H, first part;
+  the fhir repository's CLAUDE.md, "Decision support: CDS Hooks"). In `ecosystem/`:
+  - `truth/hooks/cdc/` (SOURCE.txt): from the guide's SOURCE repository (cqframework/opioid-cds-r4
+    at a named commit, CC0; cloned read-only through the git proxy), its 67 CDS Hooks requests, 55
+    expected responses and the 13 tables of its pages that pair them with a description. Committed
+    (621f269) before a hook was served.
+  - `hooks.rkt`: a Case is a ROW of one of those tables (38: order-sign 26, patient-view 8,
+    order-select 4; the page is one plan's; 36 with an expected response — 19 no card, 17 one —
+    and two whose response file is empty). `called-here` calls this toolkit's service
+    (`fhir/reasoning/hooks` `hook-call`) with the request, the published package as what the service
+    holds, ON THE DAY the request's data says it is as of (the guide's `dataDateRoller` extension:
+    2023-05-01; its authors roll their test data's dates forward). `results`, `report`, `causes`.
+  - `hooks-test.rkt` (two minutes): every one of CDC's 38 requests is a request by the
+    specification's generated tables; discovery is 13 services (order-sign 9, patient-view 3,
+    order-select 1), each with prefetch templates; every case is answered but one whose patient
+    nobody holds (412). **The decision, a card or none: 22 of 36 as first measured, unread** (10
+    expected cards missing, 4 cards unexpected); 23 once evaluated on the data's day; 24 after one
+    defect of the CQL engine was fixed (a dose written `doseQuantity` read as null: cql's CLAUDE.md).
+    The 12 others were each read and have one of four causes, whose evidence the test checks
+    against the published material: 7 `record-not-in-request` (31 of the 38 requests bring only
+    the Patient; the prescriptions, diagnoses and care plans their descriptions name were on the
+    authors' test server and are in no package), 2 `request-not-as-described` (a 30-day
+    prescription where the page says 6 days; an order for another product than the page names), 2
+    `expected-of-earlier-rules` (excluded for a dose under 50 MME or for naloxone, which the
+    published Library does not ask), 1 `response-contradicts-its-description`.
+  - **No card's words are compared, and that is the finding about the oracle**: none of the 17
+    expected summaries occurs anywhere in the published plans or their Libraries' CQL
+    (`summaries-published`: 0 of 17). The responses were recorded from the rules as written for
+    the 2016 guideline and never made again when the rules were rewritten for 2022.
+  Method notes: (1) a public repository outside the session's scope is read by `add_repo` (read)
+  and one shallow clone, per its instructions; (2) cds-hooks.org and cds-hooks.hl7.org are refused
+  by the proxy: the specification is the repository cds-hooks/docs; (3) ask a test corpus what DAY
+  it is as of before believing a date-dependent difference; (4) `guide-resources` answers (file .
+  resource) pairs; (5) the reference engine's jar holds no CDS Hooks classes (they are HAPI's).
+
