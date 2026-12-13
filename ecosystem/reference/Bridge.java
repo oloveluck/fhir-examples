@@ -6,7 +6,8 @@
 //   {"error": {"class": "...", "message": "...", "causes": [{"class": "...", "message": "..."} ...]}}
 //
 // A command's "id" (any JSON value) is echoed first when given; "timing": true adds "ms" (the whole
-// command, loading included) and "callMs" (the engine call alone).  Nothing else is printed on
+// command, loading included), "callMs" and "callUs" (the engine call alone, in milliseconds and
+// microseconds).  Nothing else is printed on
 // standard output: System.out is pointed at standard error before any library is touched, so what
 // the engine or its logger prints never reaches the answers.
 //
@@ -205,14 +206,15 @@ public class Bridge {
             body = "\"error\":" + errorJson(e);
         }
         long ms = (System.nanoTime() - t0) / 1_000_000;
-        System.err.printf("bridge: op=%s ms=%d callMs=%d%n", op, ms, call[0]);
+        System.err.printf("bridge: op=%s ms=%d callMs=%d%n", op, ms, call[0] / 1_000_000);
         StringBuilder out = new StringBuilder("{");
         if (id != null) {
             out.append("\"id\":").append(id).append(',');
         }
         out.append(body);
         if (timing) {
-            out.append(",\"ms\":").append(ms).append(",\"callMs\":").append(call[0]);
+            out.append(",\"ms\":").append(ms).append(",\"callMs\":").append(call[0] / 1_000_000)
+                    .append(",\"callUs\":").append(call[0] / 1_000);
         }
         return out.append('}').toString();
     }
@@ -405,7 +407,7 @@ public class Bridge {
                     throw new IllegalArgumentException("bridge: unknown op: " + op);
             }
         } finally {
-            call[0] = (System.nanoTime() - t0) / 1_000_000;
+            call[0] = System.nanoTime() - t0;
         }
         if (result == null) {
             return "null";

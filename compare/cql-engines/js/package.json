@@ -1,0 +1,9 @@
+{
+  "name": "cql-engines-js",
+  "private": true,
+  "description": "cql-execution over the eCQM content, timed (compare/cql-engines)",
+  "dependencies": {
+    "cql-execution": "3.3.2",
+    "cql-exec-fhir": "2.2.0"
+  }
+}
