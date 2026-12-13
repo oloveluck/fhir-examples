@@ -1,0 +1,3 @@
+US Core 9.0.0's published examples that claim one of its profiles: 216, of 51 profiles
+  agentfhir: read and written back as the same JSON: 216 of 216
+    the class did not build: 0 (0 profiles); it refused the example: 0; the object did not write: 0; written differently: 0

@@ -1,0 +1,3 @@
+HL7's FHIRPath suite for R4, 934 tests with their input resources
+  agentfhir: 933 right (a value right when it equals the expected one, whatever its type)
+  not right: 1 — 1 gave other values, 0 raised an error, 0 gave an answer where an error is expected

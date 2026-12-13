@@ -88,7 +88,12 @@
 ;; ---- validation: HL7's validator's verdicts on examples and single changes to them ---------------
 ;; claimed : jsexpr url -> jsexpr   the resource claiming the profile, as the published examples do
 (define (claimed resource url)
-  (hash-set resource 'meta (hash-set (let ([m (hash-ref resource 'meta #f)]) (if (hash? m) m (hasheq))) 'profile (list url))))
+  ;; the profile asked about first, and the case's own claims kept: HL7's validator was given the
+  ;; file as written (profile-cases.rkt's `toolkit-valid?` keeps them since 2026-12-07; this copy
+  ;; dropped them, and so held CH Core's documents to their profile alone)
+  (define meta (let ([m (hash-ref resource 'meta #f)]) (if (hash? m) m (hasheq))))
+  (define own (let ([ps (hash-ref meta 'profile '())]) (if (list? ps) (filter string? ps) '())))
+  (hash-set resource 'meta (hash-set meta 'profile (remove-duplicates (cons url own)))))
 
 ;; A Verdict row is (list profile case hl7-valid? answer errors): answer #t | #f | (string: no
 ;; verdict); errors the (listof Said) the library reported.

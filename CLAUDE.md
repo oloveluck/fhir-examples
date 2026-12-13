@@ -1250,3 +1250,10 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   workspaces (`agent-bench/results/2026-11-16-tables/`, `…-17-tables/`); the setup agents' prompt
   says so. The tuners' iteration directories are records and were left as written. Their rows are
   the same SQL: a workspace made from them computes its kept `.sql` tables again once.
+
+- **FHIR from Python, third pass** (2026-12-13; `compare/python/RESULTS-3.md`, `results/2026-12-13/`):
+  the same measures after the compiler work. Validation on the two guides of pass 2: 1,814 of
+  1,815 (pass 2: 1,780), a location at the change 926 of 978; validation 27–37% faster, a view
+  over loaded data 58%. `compare.rkt`'s `claimed` now keeps a case's own `meta.profile` (it
+  dropped them, as `profile-cases.rkt` once did: five CH Core cases were the harness's). fhircraft
+  needs `jinja2` installed beside it, or `speed.py` leaves it out.
