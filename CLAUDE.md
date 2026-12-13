@@ -1194,3 +1194,31 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   the guide's own examples: an example is held to its own profile first (all seven are valid),
   then reproduced.
 
+- **Four published guides served whole** (2026-12-13; phase I; the fhir repository's CLAUDE.md, "A
+  published guide served whole"). In `ecosystem/`:
+  - `served.rkt`: `serve-guide name` gives a guide to `make-ig-server` as the capability "held"
+    (read from what the guide holds) over a temporary store and loads every resource;
+    `calls s kind` asks every definition of a kind through the server's HTTP layer (`answer`, no
+    socket) for the guide's first two patients — `populate`, `extract`, `plan`, `activity`,
+    `measure`, `evaluate` —; `cause`/`causes` class what is not answered 200, `listed-causes`
+    what did not validate; `in-process` is the same operation applied in this process over the
+    same resources in memory (Bundles left out: an in-memory source unpacks them, a server does
+    not), `differences`/`verdict`/`law` set the two side by side as facts (ids, times and urns
+    masked). `racket ecosystem/served.rkt <guide> [--law] [kind …]` prints a guide's walk: the
+    numbers of the write-ups come from it.
+  - `served-test.rkt` (28 checks, about 100 s; a guide not fetched is skipped): for WHO's
+    immunization guide, CDC's opioid rules, CPG and SDC, the resources stored (748, 131, 572,
+    201) and listed (47, 1, 2, 0), the calls answered of those asked for each kind, each refusal
+    under a cause the test names, and the law — 653 + 44 + 213 + 43 answers the same as in
+    process, 7 refused both ways, 1 differing (SDC's `demographics` form: a query's refusal).
+  What the first walk measured, before anything was fixed: WHO's 655 calls all answered but
+  took 580 s (a request re-read every Library); after, the walk with the law takes 32 s. And
+  the law's first run: 10 of 11 sampled extractions differed (the wire dropped what the
+  server's types lack); CPG and SDC then showed six differences, four of them the REFERENCE's
+  (it unpacked example Bundles), one a real refusal fixed in the foundation (`$extract` and a
+  contained form), one named.
+  Method notes: (1) `law4`-style whole runs go detached, a guide a process (one FHIR release to
+  a process is no limit here: all four are R4); (2) a cause is cut to 90 characters before it is
+  matched — write a test's pattern against the cut text; (3) HL7's validator, asked with
+  `JAVA_TOOL_OPTIONS=` and its own package cache, labels 15 WHO files in about two minutes.
+
