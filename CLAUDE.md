@@ -1,5 +1,11 @@
 # CLAUDE.md — fhir-examples
 
+**Spec driven, first** (the owner, 2026-12-13: "the core point of the library"): the toolkit's
+behaviour is generated from published packages and specifications, and what this repository adds is
+the measurement — published content, third parties' verdicts, never expectations typed by hand
+where a package or a reference states them. The rule is in the fhir repository's CLAUDE.md, "The
+rule: everything is spec driven".
+
 The examples repo of the fhir family (conventions, HTDP style and the package map live in the main
 `fhir` repo's CLAUDE.md). Collection `fhir-examples`: `notes-to-fhir/` (free-text notes -> a model ->
 FHIR checked against ig/ (FSH) with $validate, issues fed back by path; scored against answer keys;
@@ -1193,6 +1199,15 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   No third party runs either here (no implementation of the backport at hand), so the truth is
   the guide's own examples: an example is held to its own profile first (all seven are valid),
   then reproduced.
+
+- **Subscriptions and rules from published constructs** (2026-12-13; the fhir repository's
+  CLAUDE.md, "Spec driven, all of it"). Nothing here changed: `ecosystem/subscriptions.rkt` reads
+  the foundation's notification module, whose codes are now the backport guide's generated code
+  sets (the seven published notification Bundles still reproduce fact for fact); a server's
+  topics are R5 SubscriptionTopic resources (fhir-server's tests hold R5's two published
+  examples). What this repository owes next is phase J's measurement — experiment I with the arm
+  "guide only" — which no longer waits on a decision: a guide can state a rule across records
+  (`targetConstraint`) and an operation of its own (`cqf-library`). Protocol entry first.
 
 - **Four published guides served whole** (2026-12-13; phase I; the fhir repository's CLAUDE.md, "A
   published guide served whole"). In `ecosystem/`:
