@@ -58,3 +58,28 @@ starts in 0.3 s, a process's first call takes 1 to 4 s, loading a package 0.2 to
 9. What the bridge does beyond calling: reads a reference as a canonical or an id by its form;
    makes a measure period's dates whole days (UTC unless `"zone"`); passes over JSON files with
    no `resourceType`.
+
+## For extraction (read 2026-12-13)
+
+`../forms-extract.rkt ask-cr` asks `QuestionnaireResponse/$extract` of this engine for the
+observation- and definition-based cases; what it answers is kept whatever it is, and each way it
+departs from the guide ("Form Data Extraction", SDC 4.0.0) is a named class of that module's
+comparison (`fact-classes`, `outcome-causes`):
+
+1. It extracts an Observation for EVERY answered item that has a code, whatever
+   `observationExtract` says, on the form, an item or a code (the guide: only where the extension
+   is true); a form that marks nothing gives as many Observations as one that marks everything.
+2. It writes every code of an item; a code-level mark is not read.
+3. `observation-extract-category` is not read: every Observation has the category `survey`,
+   under a system url FHIR retired (`http://hl7.org/fhir/observation-category`).
+4. Each Observation gets the id `<response id>.<linkId>`, an extension of the engine's own
+   (`derivedFromLinkId`), and an entry request with a method and no url.
+5. A decimal answer under a coded group raises (HAPI-1831); the coded-group relationships
+   (component, member) are not done.
+6. Definition-based extraction is the guide's earlier form: a form written with
+   `definitionExtract` raises ("Unable to retrieve definition for item").
+
+`MapBridge.java` is the third party for StructureMap-based extraction: HL7's validator's own
+StructureMap engine with a guide's package loaded (`../forms-extract.rkt ask-maps VALIDATOR_JAR`).
+It writes what a map says without holding it to the target's types: WHO's D13 map gives a
+Quantity to a Quantity's `value`, and the engine writes `doseQuantity.value.value`.

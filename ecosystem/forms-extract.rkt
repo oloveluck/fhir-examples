@@ -10,6 +10,8 @@
 ;;;                                                                  observation- and definition-based
 ;;;   racket ecosystem/forms-extract.rkt ask-templates NODE_MODULES  CSIRO's sdc-template-extract over
 ;;;                                                                  the template-based
+;;;   racket ecosystem/forms-extract.rkt report [CASE…]              this toolkit's operation beside
+;;;                                                                  each kept answer, by class
 ;;;   racket ecosystem/forms-extract.rkt                             the cases, and what is kept
 ;;;
 ;;; The guide has four mechanisms, and no one implementation at hand does all four, so each is set
@@ -44,15 +46,34 @@
 (require racket/contract racket/file racket/list racket/match racket/path racket/port racket/runtime-path
          racket/string racket/system json file/gzip file/gunzip
          fhir/kernel/extension-definition fhir/questionnaire/sdc/extensions
+         fhir/r4/schemas fhir/operation fhir/data-source fhir/spec-package fhir/questionnaire/operations fml/operations
+         (only-in fhir/sd/sd-index current-sd-packages)
          "guides.rkt" "reference.rkt")
 
-(provide (struct-out xcase)
+(provide (struct-out xcase) (struct-out comparison) (struct-out difference)
+         outcome-causes fact-classes
          (contract-out
           [cases (-> (listof xcase?))]
           [case-named (-> string? xcase?)]
           ;; kept-truth : mechanism-group -> (hash name -> answer) | #f   group: 'maps | 'cr | 'templates
           [kept-truth (-> (or/c 'maps 'cr 'templates) (or/c #f (hash/c string? hash?)))]
-          [map-of (-> hash? (or/c string? #f))]))
+          [map-of (-> hash? (or/c string? #f))]
+          ;; extracted-here : Case -> resource   `QuestionnaireResponse/$extract` applied to the
+          ;; case's response with its form, over the definitions of the case's guide (the result,
+          ;; or the OperationOutcome it was refused with)
+          [extracted-here (-> xcase? hash?)]
+          ;; the comparison beside the kept answers: `comparisons` asks this toolkit now
+          [comparisons (->* () ((or/c #f (listof string?))) (listof comparison?))]
+          [reference-of (-> xcase? (or/c 'maps 'templates 'cr))]
+          [wholly-same? (-> comparison? boolean?)]
+          [report (-> (listof comparison?) void?)]
+          [parts (-> (or/c hash? #f) (listof (cons/c string? (listof string?))))]
+          ;; result-of : what a reference or this toolkit answered -> resource | #f   the Bundle or
+          ;; resource extracted (a Parameters' `return`; CSIRO's `bundle`)
+          [result-of (-> any/c (or/c hash? #f))]
+          ;; facts : resource | #f -> (listof string)   sorted: a line for each value of each
+          ;; resource extracted, by its type and path; generated ids and times of extraction masked
+          [facts (-> (or/c hash? #f) (listof string?))]))
 
 (struct xcase (name mechanism about form response guide) #:transparent)
 
@@ -280,11 +301,264 @@
   (keep! 'templates (for/list ([a (in-list (jsonl-lines out))]) (cons (hash-ref a 'name) (hash-remove a 'name))))
   (delete-directory/files dir))
 
+;; ---- this toolkit's answers -------------------------------------------------------------------------
+(define definition-types '("StructureMap" "ConceptMap" "StructureDefinition" "CodeSystem" "ValueSet" "Questionnaire"))
+(define sources (make-hash))                          ; guide name | #f -> data source
+(define (source-of guide)
+  (hash-ref! sources guide
+             (lambda ()
+               (resources->data-source
+                (if guide
+                    (for/list ([r (in-list (map cdr (guide-resources (guide-named guide))))]
+                               #:when (member (hash-ref r 'resourceType #f) definition-types))
+                      r)
+                    '())))))
+;; one list a guide: the definitions index is kept by the IDENTITY of the package list
+(define package-lists (make-hash))
+(define (packages-of guide)
+  (hash-ref! package-lists guide
+             (lambda () (append (if guide (guide-packages (guide-named guide)) '()) (list (spec-package-path "hl7.fhir.r4.core.tgz"))))))
+
+(define (extracted-here c)
+  (parameterize ([current-data-source (source-of (xcase-guide c))]
+                 [current-sd-packages (packages-of (xcase-guide c))])
+    (apply-operation/outcome "QuestionnaireResponse/$extract" (xcase-response c) #:questionnaire (xcase-form c))))
+
+;; ---- one form for an answer ------------------------------------------------------------------------------
+(define (result-of answer)
+  (match answer
+    [(hash-table ('resourceType "Parameters") _ ...)
+     (for/first ([p (in-list (hash-ref answer 'parameter '()))] #:when (equal? (hash-ref p 'name #f) "return")) (hash-ref p 'resource #f))]
+    [(hash-table ('resourceType "OperationOutcome") _ ...) #f]
+    [(hash-table ('resourceType _) _ ...) answer]
+    [(hash-table ('bundle b) _ ...) (and (hash? b) b)]
+    [_ #f]))
+
+;; masked : a text -> the same with every id generated at extraction (a UUID, alone, as a urn or
+;; inside a reference or a request's url) written `<uuid>`
+(define (masked v)
+  (cond [(not (string? v)) v]
+        [else (regexp-replace* #px"(urn:uuid:)?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                               v "<uuid>")]))
+
+;; lines : json path -> (listof string)   a line for each leaf
+(define (lines j path)
+  (cond [(hash? j) (append* (for/list ([k (in-list (sort (hash-keys j) symbol<?))]) (lines (hash-ref j k) (if (string=? path "") (symbol->string k) (format "~a.~a" path k)))))]
+        [(list? j) (append* (for/list ([x (in-list j)] [n (in-naturals)]) (lines x (format "~a[~a]" path n))))]
+        [(and (real? j) (not (exact-integer? j)) (= j (floor j))) (list (format "~a = ~a" path (inexact->exact (floor j))))]
+        [else (list (format "~a = ~a" path (masked j)))]))
+
+(define (facts result)
+  (define (resource-lines r [request #f])
+    (define type (hash-ref r 'resourceType "?"))
+    (append (for/list ([l (in-list (lines (hash-remove (hash-remove r 'resourceType) 'text) ""))]) (format "~a ~a" type l))
+            (if request (list (format "~a request ~a ~a" type (hash-ref request 'method "?") (masked (hash-ref request 'url "?")))) '())))
+  (sort (cond [(not result) '()]
+              [(equal? (hash-ref result 'resourceType #f) "Bundle")
+               (append* (for/list ([e (in-list (hash-ref result 'entry '()))] #:when (hash? (hash-ref e 'resource #f)))
+                          (resource-lines (hash-ref e 'resource) (hash-ref e 'request #f))))]
+              [else (resource-lines result)])
+        string<?))
+
+;; ---- beside the references ---------------------------------------------------------------------------
+;; reference-of : Case -> 'maps | 'templates | 'cr   the third party a case's mechanism is set beside
+(define (reference-of c)
+  (case (xcase-mechanism c) [(map) 'maps] [(template) 'templates] [else 'cr]))
+
+;; A Part is (cons type (listof line)): one resource of an answer, its facts (the request it is to be
+;; written with among them)
+;; parts : result|#f -> (listof Part)
+(define (parts result)
+  (define (part r request)
+    (define type (hash-ref r 'resourceType "?"))
+    (cons type
+          (sort (append (lines (hash-remove (hash-remove r 'resourceType) 'text) "")
+                        (if request
+                            (list (format "request ~a ~a" (hash-ref request 'method "?") (masked (hash-ref request 'url "?"))))
+                            '()))
+                string<?)))
+  (cond [(not result) '()]
+        [(equal? (hash-ref result 'resourceType #f) "Bundle")
+         (for/list ([e (in-list (hash-ref result 'entry '()))] #:when (hash? (hash-ref e 'resource #f)))
+           (part (hash-ref e 'resource) (hash-ref e 'request #f)))]
+        [else (list (part result #f))]))
+
+;; minus : (listof x) (listof x) -> (listof x)   as multisets
+(define (minus xs ys) (for/fold ([xs xs]) ([y (in-list ys)]) (remove y xs)))
+(define (shared xs ys) (- (length xs) (length (minus xs ys))))
+
+;; paired : (listof Part) (listof Part) -> (values (listof (cons Part Part)) (listof Part) (listof Part))
+;; each of ours with the reference's resource of its type that shares most facts with it (one at
+;; least), the best pairs first; then ours and theirs left over
+(define (paired here there)
+  (define candidates
+    (sort (for*/list ([h (in-list here)] [t (in-list there)]
+                      #:when (equal? (car h) (car t))
+                      [n (in-value (shared (cdr h) (cdr t)))]
+                      #:when (positive? n))
+            (list n h t))
+          > #:key car))
+  (let loop ([cs candidates] [pairs '()] [here here] [there there])
+    (cond [(null? cs) (values (reverse pairs) here there)]
+          [else
+           (define h (cadr (car cs))) (define t (caddr (car cs)))
+           (if (and (memq h here) (memq t there))
+               (loop (cdr cs) (cons (cons h t) pairs) (remq h here) (remq t there))
+               (loop (cdr cs) pairs here there))])))
+
+;; A Difference is (difference side type fact paired? class)
+;;   side    : 'here | 'there   who states the fact
+;;   paired? : whether the resource it is of has a counterpart on the other side
+;;   class   : symbol | #f      why (`fact-classes`), #f when no rule says
+(struct difference (side type fact paired? class) #:transparent)
+
+;; A Comparison is (comparison case outcome cause same differences)
+;;   outcome : 'answered (both gave a result) | 'refused-here | 'raised-there | 'not-done-there |
+;;             'neither
+;;   cause   : symbol | #f   for an outcome that is not 'answered: why (`outcome-causes`)
+;;   same    : natural       facts both state
+(struct comparison (case outcome cause same differences) #:transparent)
+
+;; said : answer -> string   the words of a refusal
+(define (said answer)
+  (cond [(not (hash? answer)) ""]
+        [(hash-ref answer 'raised #f) => (lambda (e) (if (hash? e) (format "~a" (hash-ref e 'message "")) (format "~a" e)))]
+        [else
+         (define outcome (cond [(equal? (hash-ref answer 'resourceType #f) "OperationOutcome") answer]
+                               [(hash? (hash-ref answer 'issues #f)) (hash-ref answer 'issues)]
+                               [(hash? (hash-ref answer 'answer #f)) (hash-ref (hash-ref answer 'answer) 'issues (hasheq))]
+                               [else (hasheq)]))
+         (string-join (for/list ([i (in-list (let ([l (hash-ref outcome 'issue '())]) (if (list? l) l '())))])
+                        (format "~a" (or (hash-ref i 'diagnostics #f)
+                                         (let ([d (hash-ref i 'details #f)]) (and (hash? d) (hash-ref d 'text #f)))
+                                         "")))
+                      "; ")]))
+
+;; outcome-causes : why one side gives no result where the other does. Each a rule over the words said.
+(define outcome-causes
+  (list
+   ;; here
+   (list 'refused-here 'object-into-a-number #rx"is a decimal, but the rule assigns an object"
+         "WHO's map gives an answer that is a Quantity to `field.value`, the NUMBER of a Quantity (its helper ItemToValue, used for a field that is a Quantity). The reference engine writes the Quantity inside the number (doseQuantity.value.value): no FHIR. Refused here at the rule.")
+   ;; there
+   (list 'raised-there 'definition-not-read #rx"Unable to retrieve definition for item"
+         "cqf-fhir-cr implements an earlier form of definition-based extraction (an item-level extension naming a profile) and raises on a form written as the guide now has it (definitionExtract).")
+   (list 'raised-there 'decimal-answer #rx"HAPI-1831"
+         "cqf-fhir-cr raises on a decimal answer under a coded group (it puts the DecimalType where Observation.value[x] wants a Quantity).")
+   (list 'not-done-there 'bundle-template #rx"does not contain any .*templateExtract"
+         "CSIRO's library does the templateExtract extension; the guide's other form, a whole Bundle as the template (templateExtractBundle), it does not: it says the form has no template.")))
+
+;; fact-classes : why a fact is stated on one side only, beside cqf-fhir-cr (the two other
+;; references leave none). Each (class side paired? rule words): rule : Case fact -> boolean.
+(define (marked-codes? c)
+  (let loop ([items (hash-ref (xcase-form c) 'item '())])
+    (for/or ([i (in-list items)])
+      (or (for/or ([code (in-list (hash-ref i 'code '()))])
+            (for/or ([e (in-list (hash-ref code 'extension '()))])
+              (regexp-match? #rx"observationExtract$" (hash-ref e 'url ""))))
+          (loop (hash-ref i 'item '()))))))
+(define fact-classes
+  (list
+   (list 'unmarked-extracted 'there #f (lambda (c f) #t)
+         "an Observation for an item the form does not mark for extraction: cqf-fhir-cr extracts every answered item that has a code, whatever observationExtract says (the guide: only where the extension, on the item, its code or an ancestor, is true)")
+   (list 'request-url 'either #t (lambda (c f) (regexp-match? #rx"^request " f))
+         "the entry's request: `POST Observation` here; there a method and no url")
+   (list 'id-assigned 'there #t (lambda (c f) (regexp-match? #rx"^id = " f))
+         "cqf-fhir-cr gives each Observation the id `<response id>.<linkId>`; the guide assigns none (the server does, on the POST)")
+   (list 'linkid-extension 'there #t (lambda (c f) (regexp-match? #rx"^extension\\[" f))
+         "an extension of cqf-fhir-cr's own on each Observation (`derivedFromLinkId`), which the guide's package does not define")
+   (list 'default-category 'there #t
+         (lambda (c f) (regexp-match? #rx"^category\\[0\\][.]coding\\[0\\][.](code = survey|system = http://hl7.org/fhir/observation-category)$" f))
+         "cqf-fhir-cr writes the category `survey` (under a system url FHIR retired) on every Observation, whatever observation-extract-category says; the guide: the category the extension gives")
+   (list 'category-extension 'here #t (lambda (c f) (regexp-match? #rx"^category\\[" f))
+         "the category the form's observation-extract-category extension gives (on the item, or the nearest ancestor that has one), which cqf-fhir-cr does not read")
+   (list 'every-code 'there #t (lambda (c f) (and (marked-codes? c) (regexp-match? #rx"^code[.]coding\\[" f)))
+         "the form marks ONE of an item's codes for extraction (observationExtract on the code); cqf-fhir-cr writes them all")
+   (list 'every-code 'here #t (lambda (c f) (and (marked-codes? c) (regexp-match? #rx"^code[.]coding\\[" f)))
+         "the same: the marked code stands first here, where there it stands after the unmarked ones")))
+
+(define (class-of c side paired? fact)
+  (for/first ([k (in-list fact-classes)]
+              #:when (memq (cadr k) (list side 'either))
+              #:when (eq? (caddr k) paired?)
+              #:when ((cadddr k) c fact))
+    (car k)))
+
+;; compared : Case answer-here answer-there -> Comparison
+(define (compared c here there)
+  (define result-here (result-of here))
+  (define result-there (result-of (hash-ref there 'answer #f)))
+  (define (cause outcome words)
+    (for/first ([k (in-list outcome-causes)] #:when (eq? (car k) outcome) #:when (regexp-match? (caddr k) words)) (cadr k)))
+  (cond
+    [(and result-here result-there)
+     (define-values (pairs only-here only-there) (paired (parts result-here) (parts result-there)))
+     (define same (for/sum ([p (in-list pairs)]) (shared (cdr (car p)) (cdr (cdr p)))))
+     (define differences
+       (append
+        (for*/list ([p (in-list pairs)] [f (in-list (minus (cdr (car p)) (cdr (cdr p))))])
+          (difference 'here (car (car p)) f #t (and (eq? (reference-of c) 'cr) (class-of c 'here #t f))))
+        (for*/list ([p (in-list pairs)] [f (in-list (minus (cdr (cdr p)) (cdr (car p))))])
+          (difference 'there (car (car p)) f #t (and (eq? (reference-of c) 'cr) (class-of c 'there #t f))))
+        (for*/list ([p (in-list only-here)] [f (in-list (cdr p))])
+          (difference 'here (car p) f #f (and (eq? (reference-of c) 'cr) (class-of c 'here #f f))))
+        (for*/list ([p (in-list only-there)] [f (in-list (cdr p))])
+          (difference 'there (car p) f #f (and (eq? (reference-of c) 'cr) (class-of c 'there #f f))))))
+     (comparison c 'answered #f same differences)]
+    [result-there (comparison c 'refused-here (cause 'refused-here (said here)) 0 '())]
+    [result-here
+     (define outcome (if (hash-ref there 'raised #f) 'raised-there 'not-done-there))
+     (comparison c outcome (cause outcome (said there)) 0 '())]
+    [else (comparison c 'neither #f 0 '())]))
+
+;; comparisons : -> (listof Comparison)   every case whose reference's answer is kept, this toolkit
+;; asked now
+(define (comparisons [only #f])
+  (define truths (for/hash ([g (in-list '(maps cr templates))]) (values g (kept-truth g))))
+  (for*/list ([c (in-list (cases))]
+              #:when (or (not only) (member (xcase-name c) only))
+              [there (in-value (let ([t (hash-ref truths (reference-of c))]) (and t (hash-ref t (xcase-name c) #f))))]
+              #:when there)
+    (compared c (with-handlers ([exn:fail? (lambda (e) (hasheq 'resourceType "OperationOutcome"
+                                                               'issue (list (hasheq 'severity "fatal" 'diagnostics (exn-message e)))))])
+                  (extracted-here c))
+              there)))
+
+;; wholly-same? : Comparison -> boolean   both answered, and state the same facts
+(define (wholly-same? k) (and (eq? (comparison-outcome k) 'answered) (null? (comparison-differences k))))
+
+;; report : (listof Comparison) -> void
+(define (report ks)
+  (for ([reference (in-list '(maps templates cr))])
+    (define mine (filter (lambda (k) (eq? (reference-of (comparison-case k)) reference)) ks))
+    (unless (null? mine)
+      (printf "~a: ~a cases — the same facts on ~a; " reference (length mine) (count wholly-same? mine))
+      (printf "~a\n" (string-join (for/list ([o (in-list '(answered refused-here raised-there not-done-there neither))]
+                                           #:when (memf (lambda (k) (eq? (comparison-outcome k) o)) mine))
+                                  (format "~a ~a" o (count (lambda (k) (eq? (comparison-outcome k) o)) mine)))
+                                ", "))
+      (printf "  facts where both answer: the same ~a, here only ~a, there only ~a\n"
+              (for/sum ([k (in-list mine)]) (comparison-same k))
+              (for/sum ([k (in-list mine)]) (count (lambda (d) (eq? (difference-side d) 'here)) (comparison-differences k)))
+              (for/sum ([k (in-list mine)]) (count (lambda (d) (eq? (difference-side d) 'there)) (comparison-differences k))))
+      (define tally (make-hash))
+      (for* ([k (in-list mine)] [d (in-list (comparison-differences k))])
+        (hash-update! tally (cons (difference-class d) (difference-side d)) add1 0))
+      (for ([(key n) (in-hash tally)])
+        (printf "    ~a (~a): ~a\n" (or (car key) "NO CLASS") (cdr key) n))
+      (for ([k (in-list mine)] #:unless (eq? (comparison-outcome k) 'answered))
+        (printf "  ~a: ~a (~a)\n" (xcase-name (comparison-case k)) (comparison-outcome k) (or (comparison-cause k) "NO CAUSE")))
+      (for* ([k (in-list mine)] [d (in-list (comparison-differences k))] #:unless (difference-class d))
+        (printf "  ~a: ~a ~a ~a ~a\n" (xcase-name (comparison-case k)) (if (eq? (difference-side d) 'here) "+" "-")
+                (difference-type d) (difference-fact d) (if (difference-paired? d) "" "(no counterpart)"))))))
+
+
 (module+ main
   (match (vector->list (current-command-line-arguments))
     [(list "ask-maps" jar) (ask-maps! jar)]
     [(list "ask-cr") (ask-cr!)]
     [(list "ask-templates" node-modules) (ask-templates! node-modules)]
+    [(list "report" names ...) (report (comparisons (and (pair? names) names)))]
     [(list)
      (define truths (for/hash ([g (in-list '(maps cr templates))]) (values g (kept-truth g))))
      (define (group-of c) (case (xcase-mechanism c) [(map) 'maps] [(template) 'templates] [else 'cr]))
@@ -297,7 +571,7 @@
                      [(hash-ref a 'raised #f) " [reference raised]"]
                      [else " [reference answered]"])
                (xcase-about c)))]
-    [_ (eprintf "usage: forms-extract.rkt [ask-maps VALIDATOR_JAR | ask-cr | ask-templates NODE_MODULES]\n") (exit 2)]))
+    [_ (eprintf "usage: forms-extract.rkt [ask-maps VALIDATOR_JAR | ask-cr | ask-templates NODE_MODULES | report [CASE…]]\n") (exit 2)]))
 
 (module+ test
   (require rackunit)

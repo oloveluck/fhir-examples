@@ -33,3 +33,20 @@ gives is evidence, and each way it differs from the guide is a named class of
    sub-questionnaire, an item-level extension at a sub-questionnaire's root.
 6. It does check, as the guide asks: a sub-questionnaire that is not found, one that reaches
    itself, a different language, a modifier extension, a duplicated variable.
+
+# The reference for template-based extraction
+
+`@aehrc/sdc-template-extract` 1.0.17 (npm; Apache-2.0; the same project), asked through the same
+bridge (`SdcReference.cjs extract`: one case a line in, `{name, questionnaire, response}`, one line
+out: what the library's `extract` returned, or what it raised).
+`../../forms-extract.rkt ask-templates NODE_MODULES` keeps the answers
+(`../../truth/forms-extract-templates.jsonl.gz`).
+
+    npm install @aehrc/sdc-template-extract@1.0.17
+    racket ecosystem/forms-extract.rkt ask-templates <that directory>/node_modules
+
+What to know (read 2026-12-13): it does the `templateExtract` extension (a contained template a
+resource), with `templateExtractContext`, `templateExtractValue` and `extractAllocateId`; on the
+guide's complex example this toolkit states the same facts, all of them. The guide's other form, a
+whole Bundle as the template (`templateExtractBundle`), it does not do: it answers that the form
+has no template.

@@ -1051,3 +1051,48 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   first, and the other answers checked unchanged; (3) hl7.org serves a guide's pages under
   `/en/` (the page at the root is a redirect script of 800 bytes).
 
+- **Forms: `QuestionnaireResponse/$extract` over 53 cases, beside three third parties** (2026-12-13;
+  phase F; the fhir repository's CLAUDE.md, "Forms: `QuestionnaireResponse/$extract`"). No one
+  implementation at hand does the guide's four mechanisms, so each is set beside the one that does
+  it. In `ecosystem/`:
+  - `forms-extract.rkt`: a Case is a form, a response and the guide whose package holds the form's
+    map and structures. WHO's immunization guide publishes 33 responses to forms wired to
+    StructureMaps (all 33 are cases); SDC's extraction examples are forms with no response, so one
+    is written for the item tree its four "complex" examples share (`forms-data/extract/`, and a
+    second that answers less), one each for its demographics, PHQ-9 and hunger forms; its
+    multi-subject example has a published response; eight small forms are written, one to a rule
+    of observation-based extraction. `ask-maps VALIDATOR_JAR` (HL7's validator's StructureMap
+    engine: `reference/MapBridge.java`), `ask-cr` (cqf-fhir-cr), `ask-templates NODE_MODULES`
+    (CSIRO's `@aehrc/sdc-template-extract` 1.0.17) keep each reference's answers
+    (`truth/forms-extract-{maps,cr,templates}.jsonl.gz`, committed BEFORE the operation was run on
+    a case: 19988ef). `report [CASE…]` prints the comparison. An answer is read into PARTS (a
+    resource's type and a line for each value, generated ids masked wherever they stand, the
+    entry's request among them); ours and theirs are paired resource by resource (`paired`: the
+    most shared facts first); a case that one side does not answer has a cause (`outcome-causes`,
+    a rule over the words said), a fact one side alone states a class (`fact-classes`).
+  - `forms-extract-test.rkt`: what the written cases and the guide's own forms must give is
+    asserted from the guide's sentences (which items are extracted, what an Observation takes
+    from the response, categories, a code-level mark, components and members, an update where an
+    id is answered, a choice named bare, the warning for values with no resource to go into);
+    beside the references nothing is under no class and no case without a cause, with floors.
+  - **As first measured, unread** (scratch, the facts of whole answers): map-based 0 of 36 cases
+    the same (114 facts the same, 2,701 stated there only: all 33 of WHO's were refused here);
+    template-based 2 of 4 the same (the other two the reference does not do); observation-based 0
+    of 10, definition-based: the reference raised on all 3.
+  - **After every difference was read**: map-based **34 of 36 the same, 2,630 facts**, and the two
+    others one named cause — WHO's D13 map gives a Quantity to the NUMBER of a Quantity, which the
+    reference engine writes (`doseQuantity.value.value`) and fml refuses at the rule. Four things
+    were fml's (its CLAUDE.md, "Published maps"). Template-based: the same 91 facts on the two
+    cases CSIRO's library does; a whole-Bundle template it does not do. cqf-fhir-cr is a weak
+    reference here: it raises on 6 of its 13 cases (every definition-based form as the guide now
+    writes one; a decimal under a coded group), and where it answers it extracts every coded item
+    whatever the form marks — 236 facts the same, 24 here only and 449 there only, each under one
+    of seven classes that names what it does and what the guide says (`reference/README.md`, "For
+    extraction"). One thing read there was this toolkit's: a definition path naming a choice by
+    its bare name (`Observation.effective`, the guide's own example) was "no element".
+  Method notes: (1) a comparison of whole fact lists cannot say WHICH resource a fact is of: 325
+  of the 449 facts cqf-fhir-cr alone states are Observations the form does not mark, seen only
+  once answers were paired resource by resource; (2) a new list for `current-sd-packages` at every
+  call rebuilds the definitions' context (it is kept by the list's identity): 8 s a case until
+  one list a guide was kept; (3) an empty environment variable is not an unset one
+  (`FML_INTERVERSION=` made two fml tests fail on `directory-exists?` of "").
