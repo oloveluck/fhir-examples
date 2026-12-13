@@ -1,0 +1,64 @@
+{
+ "resourceType": "QuestionnaireResponse",
+ "status": "completed",
+ "subject": {
+  "reference": "Patient/ann"
+ },
+ "authored": "2026-03-04T10:30:00Z",
+ "author": {
+  "reference": "Practitioner/drew"
+ },
+ "id": "complex-part",
+ "item": [
+  {
+   "linkId": "patient",
+   "item": [
+    {
+     "linkId": "name",
+     "item": [
+      {
+       "linkId": "given",
+       "answer": [
+        {
+         "valueString": "Bo"
+        }
+       ]
+      },
+      {
+       "linkId": "family",
+       "answer": [
+        {
+         "valueString": "Ng"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "linkId": "gender",
+     "answer": [
+      {
+       "valueCoding": {
+        "system": "http://hl7.org/fhir/administrative-gender",
+        "code": "male"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "obs",
+   "item": [
+    {
+     "linkId": "weight",
+     "answer": [
+      {
+       "valueDecimal": 80.25
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "resourceType": "QuestionnaireResponse",
+ "status": "completed",
+ "subject": {
+  "reference": "Patient/ann"
+ },
+ "authored": "2026-03-04T10:30:00Z",
+ "author": {
+  "reference": "Practitioner/drew"
+ },
+ "id": "phq9",
+ "item": [
+  {
+   "linkId": "LittleInterest",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6569-3",
+      "display": "Several days"
+     }
+    }
+   ]
+  },
+  {
+   "linkId": "FeelingDown",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6570-1",
+      "display": "More than half the days"
+     }
+    }
+   ]
+  },
+  {
+   "linkId": "TroubleSleeping",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6568-5",
+      "display": "Not at all"
+     }
+    }
+   ]
+  },
+  {
+   "linkId": "FeelingTired",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6571-9",
+      "display": "Nearly every day"
+     }
+    }
+   ]
+  },
+  {
+   "linkId": "BadAppetite",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6568-5",
+      "display": "Not at all"
+     }
+    }
+   ]
+  },
+  {
+   "linkId": "FeelingBadAboutSelf",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6569-3",
+      "display": "Several days"
+     }
+    }
+   ]
+  },
+  {
+   "linkId": "TroubleConcentrating",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6568-5",
+      "display": "Not at all"
+     }
+    }
+   ]
+  },
+  {
+   "linkId": "MovingSpeaking",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6568-5",
+      "display": "Not at all"
+     }
+    }
+   ]
+  },
+  {
+   "linkId": "TotalScore",
+   "answer": [
+    {
+     "valueInteger": 7
+    }
+   ]
+  },
+  {
+   "linkId": "Difficulty",
+   "answer": [
+    {
+     "valueCoding": {
+      "system": "http://loinc.org",
+      "code": "LA6572-7",
+      "display": "Not difficult at all"
+     }
+    }
+   ]
+  }
+ ]
+}
