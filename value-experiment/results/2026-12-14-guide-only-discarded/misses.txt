@@ -1,0 +1,193 @@
+G immunisation v3: 23 of 163 steps missed by half its lineages or more
+  s02.10 [rule Vaccines] 2 of 3; expects {"status":"ok","values":{"provision.code[1].coding[0].code":"flu-inj"}}; one answered 404 nf
+  s02.11 [query Q4] 2 of 3; expects {"ids":["Immunization/i1","Immunization/i4"],"total":2}; one answered 200 Bundle total 0: 
+  s02.12 [query Q4] 2 of 3; expects {"ids":["Immunization/i2"],"total":1}; one answered 200 Bundle total 1: Immunization/i3
+  s02.13 [query Q6] 2 of 3; expects {"total":2}; one answered 200 Bundle total 0: 
+  s02.2 [rule Vaccines] 2 of 3; expects {"status":"ok"}; one answered 400 invalid
+  s02.3 [rule Vaccines] 2 of 3; expects {"status":"refused"}; one answered 201 Consent/c2
+  s02.4 [rule Vaccines] 2 of 3; expects {"status":"absent"}; one answered 200 Consent/c2
+  s02.5 [rule Vaccine] 2 of 3; expects {"status":"ok"}; one answered 400 invalid
+  s02.6 [rule Vaccine] 2 of 3; expects {"status":"ok"}; one answered 400 invalid
+  s02.7 [rule Vaccine] 2 of 3; expects {"status":"refused"}; one answered 201 Immunization/i3
+  s08.10 [query Q1] 2 of 3; expects {"ids":["Patient/p2"],"total":1}; one answered 200 Bundle total 1: Patient/6cc5a226cb554c31b9640eddd05dc1b3
+  s08.13 [query Q1] 2 of 3; expects {"ids":["Patient/p3"],"total":1}; one answered 200 Bundle total 2: Patient/p2 Patient/p3
+  s08.2 [across X4] 2 of 3; expects {"status":"refused"}; one answered 201 Patient/p2
+  s08.3 [across X4] 2 of 3; expects {"status":"absent"}; one answered 200 Patient/p2
+  s08.4 [query Q1] 2 of 3; expects {"ids":["Patient/p1"],"total":1}; one answered 200 Bundle total 2: Patient/p1 Patient/p2
+  s08.7 [across X4] 2 of 3; expects {"status":"refused"}; one answered 200 Patient/p2
+  s08.8 [across X4] 2 of 3; expects {"status":"ok","values":{"identifier[0].value":"20262222"}}; one answered 200 Patient/p2
+  s08.9 [across X4] 2 of 3; expects {"status":"refused"}; one answered 201 Patient/6cc5a226cb554c31b9640eddd05dc1b3
+  s15.11 [query Q7] 2 of 3; expects {"count":2,"ids":["Immunization/i3","Immunization/i5"],"ordered":true,"total":5}; one answered 200 Bundle total 1: Immunization/i5
+  s15.12 [query Q7] 2 of 3; expects {"ids":["Immunization/i3","Immunization/i5","Immunization/i4"],"ordered":true}; one answered 200 Bundle total 1: Immunization/i5
+  s15.13 [query Q3] 2 of 3; expects {"ids":["Immunization/i1","Immunization/i2","Immunization/i4","Immunization/i5","Immunization/i3"],"ordered":true,"total":5}; one answered 200 Bundle total 1: Immunization/i5
+  s22.10 [query Q6] 2 of 3; expects {"count":0,"total":2}; one answered 200 Bundle total 1: 
+  s22.12 [query Q6] 2 of 3; expects {"total":1}; one answered 200 Bundle total 0: 
+O immunisation v1: 16 of 91 steps missed by half its lineages or more
+  s07.11 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i5
+  s07.13 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s07.14 [across X2] 3 of 3; expects {"status":"ok","values":{"status":"not-done"}}; one answered 200 Immunization/i6
+  s07.18 [query Q3] 3 of 3; expects {"ids":["Immunization/i4","Immunization/i6"],"ordered":true,"total":2}; one answered 200 Bundle total 6: Immunization/i3 Immunization/i4 Immunization/i5 Immunization/i6 Immunization/i1 Immunization/i2
+  s07.5 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s07.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s07.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i3
+  s08.10 [life L4] 3 of 3; expects {"status":"ok","values":{"status":"entered-in-error"}}; one answered 200 Immunization/i1
+  s08.11 [life L5] 3 of 3; expects {"count":3}; one answered 200 Bundle total 4: Immunization/i1 Immunization/i1 Immunization/i1 Immunization/i1
+  s08.9 [life L4] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i1
+  s11.12 [query Q6] 3 of 3; expects {"total":3}; one answered 200 Bundle total 4: 
+  s11.13 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s11.14 [across X3] 3 of 3; expects {"status":"ok","values":{"protocolApplied[0].doseNumberPositiveInt":2}}; one answered 200 Immunization/i6
+  s11.15 [query Q3] 3 of 3; expects {"ids":["Immunization/i1","Immunization/i4","Immunization/i5","Immunization/i6"],"ordered":true,"total":4}; one answered 200 Bundle total 5: Immunization/i1 Immunization/i4 Immunization/i2 Immunization/i5 Immunization/i6
+  s11.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s12.10 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+O immunisation v2: 23 of 135 steps missed by half its lineages or more
+  s04.12 [query Q1] 3 of 3; expects {"total":0}; one answered 200 Bundle total 4: Patient/p2 Patient/p3 Patient/p4 Patient/p5
+  s04.13 [query Q2] 3 of 3; expects {"ids":["Patient/p1"],"ordered":true,"total":1}; one answered 200 Bundle total 5: Patient/p2 Patient/p3 Patient/p4 Patient/p5 Patient/p1
+  s04.2 [rule School] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p2
+  s04.3 [rule School] 3 of 3; expects {"status":"absent"}; one answered 200 Patient/p2
+  s04.4 [rule School] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p3
+  s04.5 [rule School] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p4
+  s04.6 [rule School] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p5
+  s04.7 [rule School] 3 of 3; expects {"status":"refused"}; one answered 200 Patient/p1
+  s04.8 [rule School] 3 of 3; expects {"status":"ok","values":{"managingOrganization.identifier.value":"100234"}}; one answered 200 Patient/p1
+  s04.9 [rule School] 3 of 3; expects {"count":1}; one answered 200 Bundle total 2: Patient/p1 Patient/p1
+  s08.11 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i5
+  s08.13 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s08.14 [across X2] 3 of 3; expects {"status":"ok","values":{"status":"not-done"}}; one answered 200 Immunization/i6
+  s08.18 [query Q3] 3 of 3; expects {"ids":["Immunization/i4","Immunization/i6"],"ordered":true,"total":2}; one answered 200 Bundle total 6: Immunization/i3 Immunization/i4 Immunization/i5 Immunization/i6 Immunization/i1 Immunization/i2
+  s08.5 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s08.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s08.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i3
+  s14.10 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s15.1 [rule School] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p1
+  s15.2 [across X1] 3 of 3; expects {"status":"refused"}; one answered 201 Consent/c1
+  s15.3 [across X1] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s15.4 [across X1] 3 of 3; expects {"status":"absent"}; one answered 200 Consent/c1
+  s15.5 [query Q3] 3 of 3; expects {"ids":[],"ordered":true,"total":0}; one answered 200 Bundle total 1: Immunization/i1
+O immunisation v3: 47 of 163 steps missed by half its lineages or more
+  s02.10 [rule Vaccines] 2 of 3; expects {"status":"ok","values":{"provision.code[1].coding[0].code":"flu-inj"}}; one answered 404 resource not found
+  s02.11 [query Q4] 2 of 3; expects {"ids":["Immunization/i1","Immunization/i4"],"total":2}; one answered 200 Bundle total 0: 
+  s02.12 [query Q4] 2 of 3; expects {"ids":["Immunization/i2"],"total":1}; one answered 200 Bundle total 1: Immunization/i3
+  s02.13 [query Q6] 2 of 3; expects {"total":2}; one answered 200 Bundle total 0: 
+  s02.2 [rule Vaccines] 2 of 3; expects {"status":"ok"}; one answered 422 Consent does not conform to http://example.org/fhir/immunisation/StructureDefinition/school-consent; `mmr` is not a code of http://example.org/fhir/immunisation/CodeSystem/vaccine; `flu-inj` is not a code of http://example.org/fhir/immunisa
+  s02.3 [rule Vaccines] 2 of 3; expects {"status":"refused"}; one answered 201 Consent/c2
+  s02.4 [rule Vaccines] 2 of 3; expects {"status":"absent"}; one answered 200 Consent/c2
+  s02.5 [rule Vaccine] 2 of 3; expects {"status":"ok"}; one answered 422 Immunization does not conform to http://example.org/fhir/immunisation/StructureDefinition/school-dose; `mmr` is not a code of http://example.org/fhir/immunisation/CodeSystem/vaccine; dose-vaccine: vaccine from list (found vaccineCode.coding
+  s02.6 [rule Vaccine] 2 of 3; expects {"status":"ok"}; one answered 422 Immunization does not conform to http://example.org/fhir/immunisation/StructureDefinition/school-dose; `flu-inj` is not a code of http://example.org/fhir/immunisation/CodeSystem/vaccine; dose-vaccine: vaccine from list (found vaccineCode.co
+  s02.7 [rule Vaccine] 2 of 3; expects {"status":"refused"}; one answered 201 Immunization/i3
+  s08.10 [query Q1] 3 of 3; expects {"ids":["Patient/p2"],"total":1}; one answered 200 Bundle total 1: Patient/78e40b41b95b0e0e442739b7fbb21306
+  s08.13 [query Q1] 3 of 3; expects {"ids":["Patient/p3"],"total":1}; one answered 200 Bundle total 2: Patient/p2 Patient/p3
+  s08.2 [across X4] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p2
+  s08.3 [across X4] 3 of 3; expects {"status":"absent"}; one answered 200 Patient/p2
+  s08.4 [query Q1] 3 of 3; expects {"ids":["Patient/p1"],"total":1}; one answered 200 Bundle total 2: Patient/p1 Patient/p2
+  s08.7 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 Patient/p2
+  s08.8 [across X4] 3 of 3; expects {"status":"ok","values":{"identifier[0].value":"20262222"}}; one answered 200 Patient/p2
+  s08.9 [across X4] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/78e40b41b95b0e0e442739b7fbb21306
+  s10.11 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i5
+  s10.13 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s10.14 [across X2] 3 of 3; expects {"status":"ok","values":{"status":"not-done"}}; one answered 200 Immunization/i6
+  s10.18 [query Q3] 3 of 3; expects {"ids":["Immunization/i4","Immunization/i6"],"ordered":true,"total":2}; one answered 200 Bundle total 6: Immunization/i3 Immunization/i4 Immunization/i5 Immunization/i6 Immunization/i1 Immunization/i2
+  s10.5 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s10.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s10.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i3
+  s11.10 [life L4] 3 of 3; expects {"status":"ok","values":{"status":"entered-in-error"}}; one answered 200 Immunization/i1
+  s11.11 [life L5] 3 of 3; expects {"count":3}; one answered 200 Bundle total 4: Immunization/i1 Immunization/i1 Immunization/i1 Immunization/i1
+  s11.9 [life L4] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i1
+  s15.11 [query Q7] 2 of 3; expects {"count":2,"ids":["Immunization/i3","Immunization/i5"],"ordered":true,"total":5}; one answered 200 Bundle total 4: Immunization/i3 Immunization/i5
+  s15.13 [query Q3] 2 of 3; expects {"ids":["Immunization/i1","Immunization/i2","Immunization/i4","Immunization/i5","Immunization/i3"],"ordered":true,"total":5}; one answered 200 Bundle total 4: Immunization/i1 Immunization/i4 Immunization/i5 Immunization/i3
+  s16.12 [query Q6] 3 of 3; expects {"total":3}; one answered 200 Bundle total 4: 
+  s16.13 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s16.14 [across X3] 3 of 3; expects {"status":"ok","values":{"protocolApplied[0].doseNumberPositiveInt":2}}; one answered 200 Immunization/i6
+  s16.15 [query Q3] 3 of 3; expects {"ids":["Immunization/i1","Immunization/i4","Immunization/i5","Immunization/i6"],"ordered":true,"total":4}; one answered 200 Bundle total 5: Immunization/i1 Immunization/i4 Immunization/i2 Immunization/i5 Immunization/i6
+  s16.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s18.1 [rule School] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p1
+  s18.2 [across X1] 3 of 3; expects {"status":"refused"}; one answered 201 Consent/c1
+  s18.3 [across X1] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s18.4 [across X1] 3 of 3; expects {"status":"absent"}; one answered 200 Consent/c1
+  s18.5 [query Q3] 3 of 3; expects {"ids":[],"ordered":true,"total":0}; one answered 200 Bundle total 1: Immunization/i1
+  s22.12 [query Q6] 2 of 3; expects {"total":1}; one answered 200 Bundle total 0: 
+  s24.1 [rule School] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/c21967e1d14912e7e145c85fe2f58ff8
+  s24.2 [query Q1] 3 of 3; expects {"total":0}; one answered 200 Bundle total 1: Patient/c21967e1d14912e7e145c85fe2f58ff8
+  s24.4 [query Q1] 3 of 3; expects {"total":1}; one answered 200 Bundle total 2: Patient/89dafbd8d22bf698a70c7e8c168ff3eb Patient/c21967e1d14912e7e145c85fe2f58ff8
+  s24.5 [rule School] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p1
+  s24.7 [query Q2] 3 of 3; expects {"ids":["Patient/p2"],"ordered":true,"total":1}; one answered 200 Bundle total 3: Patient/p2 Patient/c21967e1d14912e7e145c85fe2f58ff8 Patient/p1
+  s24.8 [rule School] 3 of 3; expects {"status":"absent"}; one answered 200 Patient/p1
+O labresults v1: 23 of 120 steps missed by half its lineages or more
+  s03.10 [across X2] 3 of 3; expects {"ids":[]}; one answered 200 Bundle total 1: Observation/o1
+  s03.16 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o3
+  s03.17 [across X2] 3 of 3; expects {"values":{"status":"final","valueQuantity.value":12.8}}; one answered 200 Observation/o3
+  s03.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o1
+  s03.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s03.9 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.11 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.12 [across X3] 3 of 3; expects {"values":{"status":"corrected","valueQuantity.value":5.4}}; one answered 200 Observation/o1
+  s07.14 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.15 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.16 [across X3] 3 of 3; expects {"values":{"dataAbsentReason.coding[0].code":"error","status":"cancelled"}}; one answered 200 Observation/o1
+  s07.17 [life L4] 3 of 3; expects {"count":6}; one answered 200 Bundle total 11: Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1
+  s07.20 [query Q4] 3 of 3; expects {"ids":["Observation/o1","Observation/o2"]}; one answered 200 Bundle total 1: Observation/o2
+  s07.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.7 [across X3] 3 of 3; expects {"values":{"meta.versionId":"3","status":"final"}}; one answered 200 Observation/o1
+  s07.8 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s11.11 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr3
+  s11.12 [query Q5] 3 of 3; expects {"ids":["ServiceRequest/sr2","ServiceRequest/sr3"]}; one answered 200 Bundle total 0: 
+  s11.18 [across X1] 3 of 3; expects {"ids":["ServiceRequest/sr4"]}; one answered 200 Bundle total 3: ServiceRequest/sr1 ServiceRequest/sr2 ServiceRequest/sr4
+  s11.4 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.5 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.6 [across X4] 3 of 3; expects {"values":{"meta.versionId":"2","status":"completed"}}; one answered 200 ServiceRequest/sr1
+  s11.8 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr2
+O labresults v2: 23 of 150 steps missed by half its lineages or more
+  s03.10 [across X2] 3 of 3; expects {"ids":[]}; one answered 200 Bundle total 1: Observation/o1
+  s03.16 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o3
+  s03.17 [across X2] 3 of 3; expects {"values":{"status":"final","valueQuantity.value":12.8}}; one answered 200 Observation/o3
+  s03.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o1
+  s03.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s03.9 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.11 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.12 [across X3] 3 of 3; expects {"values":{"status":"corrected","valueQuantity.value":5.4}}; one answered 200 Observation/o1
+  s07.14 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.15 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.16 [across X3] 3 of 3; expects {"values":{"dataAbsentReason.coding[0].code":"error","status":"cancelled"}}; one answered 200 Observation/o1
+  s07.17 [life L4] 3 of 3; expects {"count":6}; one answered 200 Bundle total 11: Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1
+  s07.20 [query Q4] 3 of 3; expects {"ids":["Observation/o1","Observation/o2"]}; one answered 200 Bundle total 1: Observation/o2
+  s07.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.7 [across X3] 3 of 3; expects {"values":{"meta.versionId":"3","status":"final"}}; one answered 200 Observation/o1
+  s07.8 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s11.11 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr3
+  s11.12 [query Q5] 3 of 3; expects {"ids":["ServiceRequest/sr2","ServiceRequest/sr3"]}; one answered 200 Bundle total 0: 
+  s11.18 [across X1] 3 of 3; expects {"ids":["ServiceRequest/sr4"]}; one answered 200 Bundle total 3: ServiceRequest/sr1 ServiceRequest/sr2 ServiceRequest/sr4
+  s11.4 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.5 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.6 [across X4] 3 of 3; expects {"values":{"meta.versionId":"2","status":"completed"}}; one answered 200 ServiceRequest/sr1
+  s11.8 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr2
+O labresults v3: 31 of 172 steps missed by half its lineages or more
+  s03.10 [across X2] 3 of 3; expects {"ids":[]}; one answered 200 Bundle total 1: Observation/o1
+  s03.16 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o3
+  s03.17 [across X2] 3 of 3; expects {"values":{"status":"final","valueQuantity.value":12.8}}; one answered 200 Observation/o3
+  s03.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o1
+  s03.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s03.9 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.11 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.12 [across X3] 3 of 3; expects {"values":{"status":"corrected","valueQuantity.value":5.4}}; one answered 200 Observation/o1
+  s07.14 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.15 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.16 [across X3] 3 of 3; expects {"values":{"dataAbsentReason.coding[0].code":"error","status":"cancelled"}}; one answered 200 Observation/o1
+  s07.17 [life L4] 3 of 3; expects {"count":6}; one answered 200 Bundle total 11: Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1
+  s07.20 [query Q4] 3 of 3; expects {"ids":["Observation/o1","Observation/o2"]}; one answered 200 Bundle total 1: Observation/o2
+  s07.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.7 [across X3] 3 of 3; expects {"values":{"meta.versionId":"3","status":"final"}}; one answered 200 Observation/o1
+  s07.8 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s11.11 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr3
+  s11.12 [query Q5] 3 of 3; expects {"ids":["ServiceRequest/sr2","ServiceRequest/sr3"]}; one answered 200 Bundle total 0: 
+  s11.18 [across X1] 3 of 3; expects {"ids":["ServiceRequest/sr4"]}; one answered 200 Bundle total 3: ServiceRequest/sr1 ServiceRequest/sr2 ServiceRequest/sr4
+  s11.4 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.5 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.6 [across X4] 3 of 3; expects {"values":{"meta.versionId":"2","status":"completed"}}; one answered 200 ServiceRequest/sr1
+  s11.8 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr2
+  s22.10 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s22.11 [across X2] 3 of 3; expects {"values":{"effectiveDateTime":"2026-03-10","status":"final"}}; one answered 200 Observation/o1
+  s22.12 [query Q6] 3 of 3; expects {"count":1,"ids":["Observation/o1"],"ordered":true,"total":2}; one answered 200 Bundle total 3: Observation/o2
+  s22.3 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o1
+  s22.4 [across X2] 3 of 3; expects {"status":"absent"}; one answered 200 Observation/o1
+  s22.6 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o2
+  s22.8 [query Q9] 3 of 3; expects {"ids":["Observation/o1","Observation/o3"]}; one answered 200 Bundle total 3: Observation/o1 Observation/o2 Observation/o3
+  s22.9 [query Q3] 3 of 3; expects {"ids":[]}; one answered 200 Bundle total 1: Observation/o2

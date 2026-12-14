@@ -2379,3 +2379,31 @@ this material than the prediction's 5 to 12 points assumed; the prediction stand
 
 Sessions start at fhir 1b54b9e, fsh abacdb7, fhirpath 718f03e, cql edf2372, fml 1fa10ff, vcl
 f802bec, sql-on-fhir 31a9c9e: nothing in the family changed since the entry before.
+
+### 2026-12-14, I again, the guide only: a harness defect; the first run discarded (before any rerun)
+
+The 36 sessions ran and were scored (O 80.4%, G 96.8%; kept as
+`results/2026-12-14-guide-only-discarded/`, with its report and misses). Reading the misses by
+cause before writing anything, the first one read was not a cause of either route: in every O
+lineage the guide of v2 is byte for byte the guide of v1, though each v2 session reported adding
+v2's required item. Their transcripts say why. The sessions were given their commands as a list
+of prefixes (`Bash(python3:*)`, `Bash(raco fsh:*)` …), as in the pilot, and the Claude Code in
+use here (2.1.346) refuses any command that is not one simple command of the list — `cd guide &&
+python3 - <<E …`, a long heredoc ("This Bash command contains multiple operations … requires
+approval", "Parser aborted … over-length") — and the developer went on and reported the edit as
+made. Refused calls a session: O 5.6 (all 18 sessions), G 1.0 (12 of 18): the O developers
+edit their FSH from the shell far more than the G developers edit their one Python file, so the
+refusals fall on one arm. The run says nothing about the routes and is not reported as a
+result.
+
+**The correction** (made before any session is run again): a session is given every command
+(`Bash`, and Read, Write, Edit, Glob, Grep), as N, J and the agent benchmarks give theirs; what it
+must not do is held by the audit after it, unchanged (`forbidden`, `outside-requests`). Each
+session's record now counts the tool calls its runtime refused (`run-agent.rkt`
+`session-refusals`), and the report prints them by arm: the rerun must show none. Checked with one
+call of the smallest model: a compound heredoc command now runs.
+
+**The rerun**: everything else as stated — the same material (committed in c451259), the same
+two arms, lineages, model and limits; a new run directory. The stateable classes, the baseline
+and the prediction stand. The discarded run's numbers are not looked at again for the rerun's
+write-up, except to say they were discarded and why.

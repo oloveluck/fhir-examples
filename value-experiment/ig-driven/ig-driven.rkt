@@ -28,7 +28,7 @@
 (require racket/file racket/list racket/string racket/math racket/port racket/path racket/system racket/tcp json
          net/http-client
          "tasks.rkt" "../implementers.rkt"
-         (only-in "../../agent-bench/run-agent.rkt" run-item in-parallel audit current-resume? read-json-file write-json-file))
+         (only-in "../../agent-bench/run-agent.rkt" run-item in-parallel audit current-resume? read-json-file write-json-file session-refusals))
 
 (provide target meets? same-expectation? asks-of author-prompt checker-prompt after-dropped
          ;; what experiment J (given.rkt) shares: a service started and sent a scenario, the
@@ -347,11 +347,13 @@
   (flush-output))
 
 ;; ---- run: a lineage's three sessions ----------------------------------------------------------------
-(define (allowed arm)
-  (append '("Bash(./try:*)" "Bash(./serve:*)" "Bash(python3:*)" "Bash(curl:*)" "Bash(kill:*)" "Bash(sleep:*)" "Bash(chmod:*)"
-            "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(grep:*)" "Bash(wc:*)" "Bash(diff:*)"
-            "Read" "Write" "Edit" "Glob" "Grep")
-          (if (memq arm '(L O)) '("Bash(raco fsh:*)" "Bash(raco fhir-server:*)") '())))
+;; allowed : Arm -> (listof string)   every command, as both arms' sessions are given them: what a
+;; session must not do is held by the audit after it (`forbidden`, `outside-requests`). It was a list
+;; of command prefixes until 2026-12-14: Claude Code 2.1 refuses any command that is not one simple
+;; command of the list (`cd guide && python3 - <<E …`, a long heredoc), and the first run of "I
+;; again" lost 3 to 11 commands a session of arm O, 0 to 5 of arm G — edits a developer then
+;; reported as made (PROTOCOL.md, "I again, the guide only: a harness defect")
+(define (allowed arm) '("Bash" "Read" "Write" "Edit" "Glob" "Grep"))
 
 ;; what a session's commands must not name: the network's tools, where the material came from, and
 ;; (for G) the toolkit
@@ -570,7 +572,12 @@
        (hash-set* (read-json-file (build-path dir "score.json"))
                   'cost (for/hasheq ([k (in-list '(input_tokens output_tokens seconds turns cost_usd))])
                           (values k (let ([x (hash-ref rec k 0)]) (if (real? x) x 0))))
-                  'audit (file-exists? (build-path dir "AUDIT"))))]
+                  'audit (file-exists? (build-path dir "AUDIT"))
+                  ;; the session's tool calls its runtime refused (recorded since 2026-12-14; read
+                  ;; again from the transcript for a record made before, when it is still here)
+                  'refused (let ([r (hash-ref rec 'refused #f)])
+                             (if (exact-nonnegative-integer? r) r
+                                 (session-refusals (let ([x (hash-ref rec 'session_id #f)]) (and (string? x) x)))))))]
     [else (read-json-file path)]))
 
 ;; impls-of : (listof Stage) (Stage Case-jsexpr -> boolean) -> (listof Impl)   the lineages as
@@ -673,6 +680,8 @@
       (define (m k) (mean (map (lambda (s) (hash-ref (hash-ref s 'cost (hasheq)) k 0)) mine)))
       (printf "~a   ~a: ~a input and ~a output tokens, ~a turns, ~a s, $~a\n" a label (thousands (m 'input_tokens))
               (thousands (m 'output_tokens)) (two (m 'turns)) (exact-round (m 'seconds)) (two (m 'cost_usd))))
+    (printf "~a tool calls the runtime refused: ~a a session (~a sessions with any)\n" a
+            (two (mean (map (lambda (s) (hash-ref s 'refused 0)) (of a)))) (count (lambda (s) (positive? (hash-ref s 'refused 0))) (of a)))
     (printf "~a what a stage holds: ~a characters of guide, ~a of code; served by the generated server ~a of ~a\n" a
             (exact-round (wrote a 'guide)) (exact-round (wrote a 'code))
             (count (lambda (s) (hash-ref (hash-ref s 'written (hasheq)) 'generated #f)) (of a)) (length (of a))))

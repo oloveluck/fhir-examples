@@ -17,7 +17,7 @@
 ;; A Record is a hasheq:
 ;;   id answer final_message status error seconds turns cost_usd input_tokens output_tokens
 ;;   session_id commands — the keys the reports read, as the JSON says them
-(provide
+(provide session-refusals
  (contract-out
   ;; run-item : id prompt workdir model tools -> Record
   ;; #:builtin: the built-in tools the agent has at all (`--tools`; #f = Claude Code's default set,
@@ -189,7 +189,8 @@
             'input_tokens (+ (u 'input_tokens) (u 'cache_read_input_tokens) (u 'cache_creation_input_tokens))
             'output_tokens (u 'output_tokens)
             'session_id (or session (json-null))
-            'commands (session-commands session)))
+            'commands (session-commands session)
+            'refused (session-refusals session)))
   (write-json-file (build-path work "record.json") rec)
   rec)
 
@@ -250,14 +251,34 @@
 
 ;; session-commands : session-id -> (listof string)   every Bash command, from the transcript
 ;; (~/.claude/projects/<the directory, mangled>/<id>.jsonl)
-(define (session-commands session)
+;; session-file : (or/c string #f) -> (or/c path #f)   a session's transcript
+(define (session-file session)
   (define projects (build-path (find-system-path 'home-dir) ".claude" "projects"))
-  (define file
-    (and session (directory-exists? projects)
-         (for*/first ([d (in-list (directory-list projects #:build? #t))]
-                      [f (in-value (build-path d (string-append session ".jsonl")))]
-                      #:when (file-exists? f))
-           f)))
+  (and session (directory-exists? projects)
+       (for*/first ([d (in-list (directory-list projects #:build? #t))]
+                    [f (in-value (build-path d (string-append session ".jsonl")))]
+                    #:when (file-exists? f))
+         f)))
+
+;; session-refusals : (or/c string #f) -> natural   the tool calls of a session the runtime refused
+;; for want of permission (a command the allowed list does not cover, one it cannot parse): an
+;; item whose calls were refused did not do what it may say it did
+(define refusal-words #px"requires approval|Parser aborted|can't be checked before it runs|obfuscation|permission to use|haven't granted")
+(define (session-refusals session)
+  (define file (session-file session))
+  (if (not file) 0
+      (for*/sum ([line (in-list (file->lines file))]
+                 [e (in-value (with-handlers ([exn:fail? (lambda (_) #f)]) (string->jsexpr line)))]
+                 #:when (hash? e)
+                 [c (in-value (let ([m (hash-ref e 'message (hasheq))]) (and (hash? m) (hash-ref m 'content #f))))]
+                 #:when (list? c)
+                 [b (in-list c)]
+                 #:when (and (hash? b) (equal? (hash-ref b 'type #f) "tool_result") (eq? (hash-ref b 'is_error #f) #t)))
+        (define t (let ([x (hash-ref b 'content "")]) (if (string? x) x (jsexpr->string x))))
+        (if (regexp-match? refusal-words (substring t 0 (min 400 (string-length t)))) 1 0))))
+
+(define (session-commands session)
+  (define file (session-file session))
   (if (not file) '()
       (for*/list ([line (in-list (file->lines file))]
                   [e (in-value (with-handlers ([exn:fail? (lambda (_) #f)]) (string->jsexpr line)))]
