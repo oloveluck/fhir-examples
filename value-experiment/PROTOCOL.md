@@ -2359,3 +2359,23 @@ build.
 property of FHIR implementation guides in general: another server could apply a definition's
 constraints otherwise. One author, one model, two use cases, small services; no computed
 answers are asked for (I's contract has none), so `cqf-library` operations are not measured.
+
+### 2026-12-14, I again, the guide only: the material as made, before the first session
+
+The author (`opus`) wrote `immunisation` (Patient, Consent, Immunization; 17, 21 and 24
+scenarios) in 13 minutes and `labresults` (Patient, ServiceRequest, Observation; 17, 20 and 23)
+in 11. The checker (`sonnet`) decided every step of `immunisation` as the author did, and all
+but four steps a version of `labresults` (left out of the score). The rules across records,
+classed from REQUIREMENTS.md alone (`tasks/<slot>/stateable.json`): `immunisation` X1 (a Patient
+held) stateable; X2 (a matching active Consent held), X3 (no second completed dose of a vaccine
+and number), X4 in v3 (a unique pupil number) not. `labresults` X1 stateable; X2 (the order held,
+of the same subject and code, not revoked) not — its reference alone is; X3 and X4 (a reported
+result or a closed order not changed back: the version before) not.
+
+The plain FHIR server (`baseline`) answers 56 of 91, 64 of 135 and 79 of 163 held-out steps of
+`immunisation`, 89 of 120, 103 of 150 and 110 of 172 of `labresults`. Across steps are 14 to 32%
+of the held-out steps here (they were 10 to 18% in the pilot), so the gap above weighs more on
+this material than the prediction's 5 to 12 points assumed; the prediction stands as stated.
+
+Sessions start at fhir 1b54b9e, fsh abacdb7, fhirpath 718f03e, cql edf2372, fml 1fa10ff, vcl
+f802bec, sql-on-fhir 31a9c9e: nothing in the family changed since the entry before.
