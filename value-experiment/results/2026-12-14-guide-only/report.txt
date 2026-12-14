@@ -1,0 +1,42 @@
+lineages: 6 O, 6 G; sessions 36; flagged by the audit 0; arm O's ./serve changed by its developer 0
+held-out steps a lineage is judged on: immunisation 389, labresults 442
+
+right over the three stages, each lineage
+  immunisation
+    G 100.0% 100.0% 100.0%    100.0% 
+    O 87.9%  87.9%  87.9%     87.9%  
+  labresults
+    G 98.0%  89.6%  93.2%     93.6%  
+    O 82.6%  82.6%  82.6%     82.6%  
+
+every held-out step                  O 85.1%, G 96.6%: O − G = -11.5 points (95% interval -14.9 to -8.1; permutation p = 0.0049)
+  v1, the build                      O 81.5%, G 96.4%: O − G = -14.8 points (95% interval -21.5 to -7.9; permutation p = 0.0049)
+  v2, after a change                 O 89.1%, G 97.1%: O − G = -8.0 points (95% interval -12.6 to -3.2; permutation p = 0.0049)
+  v3, after a change                 O 83.9%, G 96.3%: O − G = -12.4 points (95% interval -16.9 to -8.1; permutation p = 0.0049)
+  steps a change decides             O 82.6%, G 96.7%: O − G = -14.1 points (95% interval -22.1 to -6.5; permutation p = 0.0049)
+  a rule of one record               O 100.0%, G 98.8%: O − G = +1.2 points (95% interval +0.0 to +3.2; permutation p = 0.3938)
+  a rule across records              O 51.5%, G 100.0%: O − G = -48.5 points (95% interval -55.6 to -41.9; permutation p = 0.0049)
+  a query                            O 93.6%, G 92.0%: O − G = +1.6 points (95% interval -5.2 to +8.4; permutation p = 0.7143)
+  the life of a record               O 92.5%, G 98.3%: O − G = -5.8 points (95% interval -11.7 to -0.8; permutation p = 0.0514)
+  across, stateable by a guide       O 92.3%, G 100.0%: O − G = -7.7 points (95% interval -15.4 to +0.0; permutation p = 0.0992)
+  across, not stateable              O 41.5%, G 100.0%: O − G = -58.5 points (95% interval -66.0 to -50.9; permutation p = 0.0049)
+  what a guide can state             O 95.4%, G 95.8%: O − G = -0.4 points (95% interval -3.5 to +2.8; permutation p = 0.7148)
+  steps a plain FHIR store gets right  O 100.0%, G 94.7%: O − G = +5.3 points (95% interval +1.8 to +8.7; permutation p = 0.0992)
+  steps the service's rules decide   O 62.4%, G 99.4%: O − G = -37.0 points (95% interval -41.9 to -32.1; permutation p = 0.0049)
+  writes that must be accepted       O 96.6%, G 99.3%: O − G = -2.7 points (95% interval -5.5 to -0.1; permutation p = 0.1016)
+  writes that must be refused        O 65.5%, G 100.0%: O − G = -34.5 points (95% interval -41.1 to -28.4; permutation p = 0.0049)
+
+G services right on every held-out step 11 of 18; that did not start for some scenario 0
+G a session: 104.7k input and 3.3k output tokens, 5.17 turns, 24 s, $0.13
+G   the build: 113.9k input and 7.5k output tokens, 5.0 turns, 47 s, $0.2
+G   a change: 100.2k input and 1.2k output tokens, 5.25 turns, 12 s, $0.1
+G tool calls the runtime refused: 0 a session (0 sessions with any)
+G what a stage holds: 0 characters of guide, 13460 of code; served by the generated server 0 of 18
+O services right on every held-out step 0 of 18; that did not start for some scenario 0
+O a session: 453.7k input and 6.8k output tokens, 13.33 turns, 79 s, $0.27
+O   the build: 707.2k input and 12.4k output tokens, 18.0 turns, 129 s, $0.4
+O   a change: 326.9k input and 4.1k output tokens, 11.0 turns, 54 s, $0.2
+O tool calls the runtime refused: 0 a session (0 sessions with any)
+O what a stage holds: 8600 characters of guide, 160 of code; served by the generated server 18 of 18
+input tokens: O's are 4.33 of G's (95% interval 3.31 to 5.63); output tokens 2.08; seconds 3.34; dollars 2.0
+verdict      G is right more often

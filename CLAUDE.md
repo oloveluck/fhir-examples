@@ -1290,3 +1290,24 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
       and `sameOrAfter`): the 75 cases are durations (PCMaternal's `difference in days`).
   - **After: the specification's rule is cql's default** (2026-12-14, cql's notes): cql right on
     3,452 cases (60 measures); RESULTS.md, "After".
+
+- **I again: the guide only** (2026-12-14; PROTOCOL.md, "I again, the guide only" and the three
+  entries after it; RESULTS.md, the section of that name; `results/2026-12-14-guide-only/`). Arm O
+  (`ig-driven/tasks.rkt`, `ig-driven.rkt`): the service is the generated server over `guide/` and
+  nothing else (the scorer writes the given `./serve` again before scoring); arm G Python by hand;
+  two unseen use cases (`immunisation`, `labresults`; `carehome` and `wardobs` stay unseen), three
+  lineages, `sonnet`. Found before the author started, the owner's decision to run as it stands:
+  `targetConstraint` holds only a record that NAMES its definition, stands on no profile and sees
+  no version before, so of seven rules across records a guide can state one each ("refers to a
+  patient held"); `tasks/<slot>/stateable.json` classes them, committed before any session. Result:
+  O 85.1%, G 96.6% (−11.5, −14.9 to −8.1); on what a guide can state −0.4 (−3.5 to +2.8); the rules
+  out of reach 41.5% against 100%; O's input tokens 4.3 times G's. Every O miss read: 279 such a
+  rule, 87 a later step showing its record, 6 a rule over the version before; none the generated
+  server's. G's: two lineages' own paging bug. **A first run was discarded**
+  (`results/2026-12-14-guide-only-discarded/`): the sessions' commands were a prefix list, Claude
+  Code 2.1 refuses any compound or heredoc command outside it, and the guide-only developers lost
+  5.6 commands a session (G 1.0) — then reported the edits as made (every O lineage's v2 guide was
+  its v1 guide). Sessions now get every command, the audit judges after (`allowed`), and
+  `run-agent.rkt` `session-refusals` counts what a runtime refused into each record (`refused`),
+  printed by arm in the report: look at it before reading any score. Lesson: an agent's own account
+  of what it did is no evidence; diff what it left.

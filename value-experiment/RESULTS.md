@@ -3059,3 +3059,76 @@ the IPS row's 554, not CH Core's 862. And a third party's verdict is worth what 
 party could check: 32 of 34 remaining disagreements are the reference deciding less than it
 would with its terminology server.
 
+
+## I again: the guide only (2026-12-14)
+
+PROTOCOL.md, "I again, the guide only" and the three entries after it. The question: now that a
+guide can state a rule enforced on writes (`targetConstraint`) and an operation answered by a
+Library (`cqf-library`), what share of a small FHIR service is the guide ALONE — its generated
+server, and nothing its developer writes beside it. Two use cases nobody had seen
+(`immunisation`, `labresults`), three versions each, the requirements and held-out scenarios
+written by `opus` and checked by `sonnet`; three lineages an arm, three sessions a lineage,
+`sonnet`. Arm O: the guide only (the scorer serves the guide, whatever else is left in the
+directory). Arm G: Python 3's standard library by hand. Kept as
+`results/2026-12-14-guide-only/` (`racket ig-driven.rkt report results/2026-12-14-guide-only/stages.json`
+prints the table below).
+
+Found before the run and stated in the protocol: a guide alone cannot hold an ordinary client's
+write to most rules across records. `targetConstraint` acts on a record that NAMES the
+definition it follows, may stand on no profile, and sees the store after the write, not the
+version before; the requirements' clients send plain records. Of the seven rules across records
+of the two use cases, one each ("refers to a patient the service holds", `referencePolicy:
+enforced`) is stateable; the others (a dose needs a matching active consent, no second dose of a
+vaccine and number, a unique pupil number, an order of the same patient and test, a reported
+result only corrected or cancelled, a closed order not changed) are not. The owner chose to run
+as the toolkit stands.
+
+A first run was discarded (`results/2026-12-14-guide-only-discarded/`): the harness gave the
+sessions a list of command prefixes, Claude Code 2.1 refused every compound or heredoc command
+outside it, and the guide-only developers — who edit FSH from the shell — lost 5.6 commands a
+session (the Python developers 1.0), then reported the edits as made. Sessions now get every
+command and the audit judges after; the rerun's sessions had no command refused and none was
+flagged.
+
+| held-out steps (6 lineages an arm, 831 a lineage) | O, guide only | G, by hand | O − G (95% interval) |
+|---|---|---|---|
+| every step | 85.1% | 96.6% | −11.5 (−14.9 to −8.1) |
+| what a guide can state (all but the rules out of its reach) | 95.4% | 95.8% | −0.4 (−3.5 to +2.8) |
+| a rule of one record | 100.0% | 98.8% | +1.2 (+0.0 to +3.2) |
+| a query | 93.6% | 92.0% | +1.6 (−5.2 to +8.4) |
+| the life of a record | 92.5% | 98.3% | −5.8 (−11.7 to −0.8) |
+| a rule across records, stateable | 92.3% | 100.0% | −7.7 (−15.4 to +0.0) |
+| a rule across records, not stateable | 41.5% | 100.0% | −58.5 (−66.0 to −50.9) |
+| writes that must be refused | 65.5% | 100.0% | −34.5 (−41.1 to −28.4) |
+
+Cost a session: O 454k input tokens, 13 turns, 79 s; G 105k, 5 turns, 24 s — O's input tokens
+4.3 times G's (3.3 to 5.6). What a stage holds: O 8.6k characters of guide (160 of anything
+else, never run); G 13.5k characters of Python. Services right on every held-out step: G 11 of
+18, O none.
+
+**Every miss read by cause.** O's 372 wrong steps are three things and nothing else: 279 a
+write that a rule out of a guide's reach should have refused, 87 a later step of the same
+scenario that shows that write's record (a search total, a history count, an ordered list), 6
+a lifecycle rule that turns on the version before (a dose marked entered-in-error is not
+changed again). Not one is the generated server answering a request wrongly, or a guide failing
+at something it can state; the stateable column's −7.7 is one step (`labresults` s11.18,
+tagged X1) whose wrong answer is the not-stateable X4's record in a search. G's misses are its
+own code: two `labresults` lineages' sort and paging raise (`req() takes 2 positional
+arguments`, a 500).
+
+**What it says.** The prediction held: O 11.5 points behind overall (predicted 5 to 12), level
+on what a guide can state (predicted within 3; it is −0.4, the interval −3.5 to +2.8), behind
+by the rules out of its reach (predicted most of them lost; 58.5 points on those steps), and
+dearer (predicted more input tokens; 4.3 times). On the steps a guide CAN state, a guide written
+by a model in FSH and served by the generated server is as right as a hand-written Python
+service, with no line of server code; it never answered a request wrongly. Its whole deficit is
+one thing the standard does not give a guide: a rule across records enforced on a write that
+does not name its definition, and a rule over the version before. That gap, not the route's
+execution, is what stands between a guide and a service — and for these use cases it is a
+third of the rules that decide anything.
+
+**Limits.** Two use cases, one model, small services, three lineages an arm. Which rules a
+guide can state is this toolkit's reading of the published constructs; another server could
+apply a definition's constraints otherwise. No computed answers were asked for, so
+`cqf-library` operations are not measured. One O session's record (the discarded run's
+immunisation-O-2-v1) held only its last turn's tokens; none of the rerun's.

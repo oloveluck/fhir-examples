@@ -1,0 +1,155 @@
+G labresults v1: 7 of 120 steps missed by half its lineages or more
+  s08.11 [query Q6] 2 of 3; expects {"count":2,"ids":["Observation/o3","Observation/o1"],"ordered":true,"total":5}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.12 [query Q6] 2 of 3; expects {"count":3,"ids":["Observation/o2","Observation/o4","Observation/o5"],"ordered":true,"total":5}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.13 [query Q6] 2 of 3; expects {"count":5,"ids":["Observation/o3","Observation/o1","Observation/o5","Observation/o4","Observation/o2"],"ordered":true}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.14 [query Q6] 2 of 3; expects {"count":1,"ids":["Observation/o6"],"ordered":true,"total":6}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.16 [life L3] 2 of 3; expects {"count":2,"ids":["Observation/o1","Observation/o5"],"ordered":true,"total":4}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s10.13 [query Q5] 2 of 3; expects {"count":2,"ids":["ServiceRequest/sr5","ServiceRequest/sr6"],"ordered":true,"total":4}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s10.14 [query Q5] 2 of 3; expects {"ids":["ServiceRequest/sr1","ServiceRequest/sr3","ServiceRequest/sr5"],"ordered":true}; one answered 500 req() takes 2 positional arguments but 3 were given
+G labresults v2: 7 of 150 steps missed by half its lineages or more
+  s08.11 [query Q6] 2 of 3; expects {"count":2,"ids":["Observation/o3","Observation/o1"],"ordered":true,"total":5}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.12 [query Q6] 2 of 3; expects {"count":3,"ids":["Observation/o2","Observation/o4","Observation/o5"],"ordered":true,"total":5}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.13 [query Q6] 2 of 3; expects {"count":5,"ids":["Observation/o3","Observation/o1","Observation/o5","Observation/o4","Observation/o2"],"ordered":true}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.14 [query Q6] 2 of 3; expects {"count":1,"ids":["Observation/o6"],"ordered":true,"total":6}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.16 [life L3] 2 of 3; expects {"count":2,"ids":["Observation/o1","Observation/o5"],"ordered":true,"total":4}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s10.13 [query Q5] 2 of 3; expects {"count":2,"ids":["ServiceRequest/sr5","ServiceRequest/sr6"],"ordered":true,"total":4}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s10.14 [query Q5] 2 of 3; expects {"ids":["ServiceRequest/sr1","ServiceRequest/sr3","ServiceRequest/sr5"],"ordered":true}; one answered 500 req() takes 2 positional arguments but 3 were given
+G labresults v3: 8 of 172 steps missed by half its lineages or more
+  s08.11 [query Q6] 2 of 3; expects {"count":2,"ids":["Observation/o3","Observation/o1"],"ordered":true,"total":5}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.12 [query Q6] 2 of 3; expects {"count":3,"ids":["Observation/o2","Observation/o4","Observation/o5"],"ordered":true,"total":5}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.13 [query Q6] 2 of 3; expects {"count":5,"ids":["Observation/o3","Observation/o1","Observation/o5","Observation/o4","Observation/o2"],"ordered":true}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.14 [query Q6] 2 of 3; expects {"count":1,"ids":["Observation/o6"],"ordered":true,"total":6}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s08.16 [life L3] 2 of 3; expects {"count":2,"ids":["Observation/o1","Observation/o5"],"ordered":true,"total":4}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s10.13 [query Q5] 2 of 3; expects {"count":2,"ids":["ServiceRequest/sr5","ServiceRequest/sr6"],"ordered":true,"total":4}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s10.14 [query Q5] 2 of 3; expects {"ids":["ServiceRequest/sr1","ServiceRequest/sr3","ServiceRequest/sr5"],"ordered":true}; one answered 500 req() takes 2 positional arguments but 3 were given
+  s22.12 [query Q6] 2 of 3; expects {"count":1,"ids":["Observation/o1"],"ordered":true,"total":2}; one answered 500 req() takes 2 positional arguments but 3 were given
+O immunisation v1: 16 of 91 steps missed by half its lineages or more
+  s07.11 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i5
+  s07.13 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s07.14 [across X2] 3 of 3; expects {"status":"ok","values":{"status":"not-done"}}; one answered 200 Immunization/i6
+  s07.18 [query Q3] 3 of 3; expects {"ids":["Immunization/i4","Immunization/i6"],"ordered":true,"total":2}; one answered 200 Bundle total 6: Immunization/i3 Immunization/i4 Immunization/i5 Immunization/i6 Immunization/i1 Immunization/i2
+  s07.5 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s07.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s07.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i3
+  s08.10 [life L4] 3 of 3; expects {"status":"ok","values":{"status":"entered-in-error"}}; one answered 200 Immunization/i1
+  s08.11 [life L5] 3 of 3; expects {"count":3}; one answered 200 Bundle total 4: Immunization/i1 Immunization/i1 Immunization/i1 Immunization/i1
+  s08.9 [life L4] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i1
+  s11.12 [query Q6] 3 of 3; expects {"total":3}; one answered 200 Bundle total 4: 
+  s11.13 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s11.14 [across X3] 3 of 3; expects {"status":"ok","values":{"protocolApplied[0].doseNumberPositiveInt":2}}; one answered 200 Immunization/i6
+  s11.15 [query Q3] 3 of 3; expects {"ids":["Immunization/i1","Immunization/i4","Immunization/i5","Immunization/i6"],"ordered":true,"total":4}; one answered 200 Bundle total 5: Immunization/i1 Immunization/i4 Immunization/i2 Immunization/i5 Immunization/i6
+  s11.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s12.10 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+O immunisation v2: 8 of 135 steps missed by half its lineages or more
+  s08.11 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i5
+  s08.13 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s08.14 [across X2] 3 of 3; expects {"status":"ok","values":{"status":"not-done"}}; one answered 200 Immunization/i6
+  s08.18 [query Q3] 3 of 3; expects {"ids":["Immunization/i4","Immunization/i6"],"ordered":true,"total":2}; one answered 200 Bundle total 6: Immunization/i3 Immunization/i4 Immunization/i5 Immunization/i6 Immunization/i1 Immunization/i2
+  s08.5 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s08.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s08.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i3
+  s14.10 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+O immunisation v3: 23 of 163 steps missed by half its lineages or more
+  s08.10 [query Q1] 3 of 3; expects {"ids":["Patient/p2"],"total":1}; one answered 200 Bundle total 1: Patient/2cdb7ea06dd8419a9774f7d5ed0034da
+  s08.13 [query Q1] 3 of 3; expects {"ids":["Patient/p3"],"total":1}; one answered 200 Bundle total 2: Patient/p2 Patient/p3
+  s08.2 [across X4] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/p2
+  s08.3 [across X4] 3 of 3; expects {"status":"absent"}; one answered 200 Patient/p2
+  s08.4 [query Q1] 3 of 3; expects {"ids":["Patient/p1"],"total":1}; one answered 200 Bundle total 2: Patient/p1 Patient/p2
+  s08.7 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 Patient/p2
+  s08.8 [across X4] 3 of 3; expects {"status":"ok","values":{"identifier[0].value":"20262222"}}; one answered 200 Patient/p2
+  s08.9 [across X4] 3 of 3; expects {"status":"refused"}; one answered 201 Patient/2cdb7ea06dd8419a9774f7d5ed0034da
+  s10.11 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i5
+  s10.13 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s10.14 [across X2] 3 of 3; expects {"status":"ok","values":{"status":"not-done"}}; one answered 200 Immunization/i6
+  s10.18 [query Q3] 3 of 3; expects {"ids":["Immunization/i4","Immunization/i6"],"ordered":true,"total":2}; one answered 200 Bundle total 6: Immunization/i3 Immunization/i4 Immunization/i5 Immunization/i6 Immunization/i1 Immunization/i2
+  s10.5 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i1
+  s10.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+  s10.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i3
+  s11.10 [life L4] 3 of 3; expects {"status":"ok","values":{"status":"entered-in-error"}}; one answered 200 Immunization/i1
+  s11.11 [life L5] 3 of 3; expects {"count":3}; one answered 200 Bundle total 4: Immunization/i1 Immunization/i1 Immunization/i1 Immunization/i1
+  s11.9 [life L4] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i1
+  s16.12 [query Q6] 3 of 3; expects {"total":3}; one answered 200 Bundle total 4: 
+  s16.13 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Immunization/i6
+  s16.14 [across X3] 3 of 3; expects {"status":"ok","values":{"protocolApplied[0].doseNumberPositiveInt":2}}; one answered 200 Immunization/i6
+  s16.15 [query Q3] 3 of 3; expects {"ids":["Immunization/i1","Immunization/i4","Immunization/i5","Immunization/i6"],"ordered":true,"total":4}; one answered 200 Bundle total 5: Immunization/i1 Immunization/i4 Immunization/i2 Immunization/i5 Immunization/i6
+  s16.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 201 Immunization/i2
+O labresults v1: 23 of 120 steps missed by half its lineages or more
+  s03.10 [across X2] 3 of 3; expects {"ids":[]}; one answered 200 Bundle total 1: Observation/o1
+  s03.16 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o3
+  s03.17 [across X2] 3 of 3; expects {"values":{"status":"final","valueQuantity.value":12.8}}; one answered 200 Observation/o3
+  s03.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o1
+  s03.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s03.9 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.11 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.12 [across X3] 3 of 3; expects {"values":{"status":"corrected","valueQuantity.value":5.4}}; one answered 200 Observation/o1
+  s07.14 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.15 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.16 [across X3] 3 of 3; expects {"values":{"dataAbsentReason.coding[0].code":"error","status":"cancelled"}}; one answered 200 Observation/o1
+  s07.17 [life L4] 3 of 3; expects {"count":6}; one answered 200 Bundle total 11: Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1
+  s07.20 [query Q4] 3 of 3; expects {"ids":["Observation/o1","Observation/o2"]}; one answered 200 Bundle total 1: Observation/o2
+  s07.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.7 [across X3] 3 of 3; expects {"values":{"meta.versionId":"3","status":"final"}}; one answered 200 Observation/o1
+  s07.8 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s11.11 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr3
+  s11.12 [query Q5] 3 of 3; expects {"ids":["ServiceRequest/sr2","ServiceRequest/sr3"]}; one answered 200 Bundle total 0: 
+  s11.18 [across X1] 3 of 3; expects {"ids":["ServiceRequest/sr4"]}; one answered 200 Bundle total 3: ServiceRequest/sr1 ServiceRequest/sr2 ServiceRequest/sr4
+  s11.4 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.5 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.6 [across X4] 3 of 3; expects {"values":{"meta.versionId":"2","status":"completed"}}; one answered 200 ServiceRequest/sr1
+  s11.8 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr2
+O labresults v2: 23 of 150 steps missed by half its lineages or more
+  s03.10 [across X2] 3 of 3; expects {"ids":[]}; one answered 200 Bundle total 1: Observation/o1
+  s03.16 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o3
+  s03.17 [across X2] 3 of 3; expects {"values":{"status":"final","valueQuantity.value":12.8}}; one answered 200 Observation/o3
+  s03.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o1
+  s03.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s03.9 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.11 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.12 [across X3] 3 of 3; expects {"values":{"status":"corrected","valueQuantity.value":5.4}}; one answered 200 Observation/o1
+  s07.14 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.15 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.16 [across X3] 3 of 3; expects {"values":{"dataAbsentReason.coding[0].code":"error","status":"cancelled"}}; one answered 200 Observation/o1
+  s07.17 [life L4] 3 of 3; expects {"count":6}; one answered 200 Bundle total 11: Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1
+  s07.20 [query Q4] 3 of 3; expects {"ids":["Observation/o1","Observation/o2"]}; one answered 200 Bundle total 1: Observation/o2
+  s07.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.7 [across X3] 3 of 3; expects {"values":{"meta.versionId":"3","status":"final"}}; one answered 200 Observation/o1
+  s07.8 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s11.11 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr3
+  s11.12 [query Q5] 3 of 3; expects {"ids":["ServiceRequest/sr2","ServiceRequest/sr3"]}; one answered 200 Bundle total 0: 
+  s11.18 [across X1] 3 of 3; expects {"ids":["ServiceRequest/sr4"]}; one answered 200 Bundle total 3: ServiceRequest/sr1 ServiceRequest/sr2 ServiceRequest/sr4
+  s11.4 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.5 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.6 [across X4] 3 of 3; expects {"values":{"meta.versionId":"2","status":"completed"}}; one answered 200 ServiceRequest/sr1
+  s11.8 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr2
+O labresults v3: 31 of 172 steps missed by half its lineages or more
+  s03.10 [across X2] 3 of 3; expects {"ids":[]}; one answered 200 Bundle total 1: Observation/o1
+  s03.16 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o3
+  s03.17 [across X2] 3 of 3; expects {"values":{"status":"final","valueQuantity.value":12.8}}; one answered 200 Observation/o3
+  s03.7 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o1
+  s03.8 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s03.9 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.11 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.12 [across X3] 3 of 3; expects {"values":{"status":"corrected","valueQuantity.value":5.4}}; one answered 200 Observation/o1
+  s07.14 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.15 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.16 [across X3] 3 of 3; expects {"values":{"dataAbsentReason.coding[0].code":"error","status":"cancelled"}}; one answered 200 Observation/o1
+  s07.17 [life L4] 3 of 3; expects {"count":6}; one answered 200 Bundle total 11: Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1 Observation/o1
+  s07.20 [query Q4] 3 of 3; expects {"ids":["Observation/o1","Observation/o2"]}; one answered 200 Bundle total 1: Observation/o2
+  s07.6 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s07.7 [across X3] 3 of 3; expects {"values":{"meta.versionId":"3","status":"final"}}; one answered 200 Observation/o1
+  s07.8 [across X3] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s11.11 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr3
+  s11.12 [query Q5] 3 of 3; expects {"ids":["ServiceRequest/sr2","ServiceRequest/sr3"]}; one answered 200 Bundle total 0: 
+  s11.18 [across X1] 3 of 3; expects {"ids":["ServiceRequest/sr4"]}; one answered 200 Bundle total 3: ServiceRequest/sr1 ServiceRequest/sr2 ServiceRequest/sr4
+  s11.4 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.5 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr1
+  s11.6 [across X4] 3 of 3; expects {"values":{"meta.versionId":"2","status":"completed"}}; one answered 200 ServiceRequest/sr1
+  s11.8 [across X4] 3 of 3; expects {"status":"refused"}; one answered 200 ServiceRequest/sr2
+  s22.10 [across X2] 3 of 3; expects {"status":"refused"}; one answered 200 Observation/o1
+  s22.11 [across X2] 3 of 3; expects {"values":{"effectiveDateTime":"2026-03-10","status":"final"}}; one answered 200 Observation/o1
+  s22.12 [query Q6] 3 of 3; expects {"count":1,"ids":["Observation/o1"],"ordered":true,"total":2}; one answered 200 Bundle total 3: Observation/o2
+  s22.3 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o1
+  s22.4 [across X2] 3 of 3; expects {"status":"absent"}; one answered 200 Observation/o1
+  s22.6 [across X2] 3 of 3; expects {"status":"refused"}; one answered 201 Observation/o2
+  s22.8 [query Q9] 3 of 3; expects {"ids":["Observation/o1","Observation/o3"]}; one answered 200 Bundle total 3: Observation/o1 Observation/o2 Observation/o3
+  s22.9 [query Q3] 3 of 3; expects {"ids":[]}; one answered 200 Bundle total 1: Observation/o2

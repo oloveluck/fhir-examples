@@ -2407,3 +2407,13 @@ call of the smallest model: a compound heredoc command now runs.
 two arms, lineages, model and limits; a new run directory. The stateable classes, the baseline
 and the prediction stand. The discarded run's numbers are not looked at again for the rerun's
 write-up, except to say they were discarded and why.
+
+### 2026-12-14, I again, the guide only: after the rerun
+
+RESULTS.md, "I again: the guide only". No command was refused in any of the 36 sessions and the
+audit flagged none. As predicted on every count: O 85.1%, G 96.6% (−11.5, predicted −5 to −12);
+on what a guide can state −0.4 (−3.5 to +2.8; predicted within 3); the rules out of a guide's
+reach lost (41.5% against 100%); O's input tokens 4.3 times G's. Every one of O's 372 misses was
+read: a write a rule out of reach should have refused (279), a step showing such a write's record
+(87), a rule over the version before (6); none the generated server's or a guide's on what it can
+state. Nothing in the toolkit was changed after the run. `carehome` and `wardobs` stay unseen.
