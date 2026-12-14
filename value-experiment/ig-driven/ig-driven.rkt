@@ -351,7 +351,7 @@
   (append '("Bash(./try:*)" "Bash(./serve:*)" "Bash(python3:*)" "Bash(curl:*)" "Bash(kill:*)" "Bash(sleep:*)" "Bash(chmod:*)"
             "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(grep:*)" "Bash(wc:*)" "Bash(diff:*)"
             "Read" "Write" "Edit" "Glob" "Grep")
-          (if (eq? arm 'L) '("Bash(raco fsh:*)" "Bash(raco fhir-server:*)") '())))
+          (if (memq arm '(L O)) '("Bash(raco fsh:*)" "Bash(raco fhir-server:*)") '())))
 
 ;; what a session's commands must not name: the network's tools, where the material came from, and
 ;; (for G) the toolkit
@@ -524,11 +524,19 @@
                          ", "))
     (flush-output)))
 
-;; score-stage! : dir Slot Arm natural Version -> void   score.json in the stage's directory
+;; score-stage! : dir Slot Arm natural Version -> void   score.json in the stage's directory. Arm O's
+;; service is the generated server over guide/ whatever its developer left in ./serve: the given
+;; ./serve is written again before the stage is scored, and the score says whether it had changed
 (define (score-stage! out slot arm i v)
   (define work (stage-dir out slot arm i v))
   (define scratch (build-path work ".score"))
   (ensure-clean-directory! scratch)
+  (define serve-changed
+    (and (eq? arm 'O)
+         (let* ([f (build-path work "serve")] [was (and (file-exists? f) (file->string f))])
+           (display-to-file generated-serve f #:exists 'truncate)
+           (file-or-directory-permissions f #o755)
+           (not (equal? was generated-serve)))))
   (define-values (started cases)
     (for/fold ([started 0] [cases (hasheq)]) ([s (in-list (held-scenarios slot v))])
       (define-values (ready? results) (run-scenario work s scratch))
@@ -542,7 +550,7 @@
   (define plain (plain-right slot v))
   (write-json-file (build-path work "score.json")
                    (hasheq 'slot slot 'arm (symbol->string arm) 'lineage i 'version v
-                           'scenarios total 'started started 'written (written work)
+                           'scenarios total 'started started 'written (written work) 'serve-changed serve-changed
                            'cases (for/hasheq ([(id c) (in-hash cases)]) (values id (hash-set c 'plain (and (member (symbol->string id) plain) #t))))))
   (printf "~a v~a: ~a of ~a held-out steps right~a\n" (lineage-id slot arm i) v
           (count (lambda (c) (hash-ref c 'right)) (hash-values cases)) (hash-count cases)
@@ -584,17 +592,21 @@
 (define (two x) (/ (round (* 100.0 x)) 100.0))
 (define (padded s n) (string-append s (make-string (max 1 (- n (string-length s))) #\space)))
 
+;; toolkit-arm : the arm set beside G in a report: O when the run holds it, else L
+(define toolkit-arm (make-parameter 'L))
+
 ;; compared : string (listof Impl) -> (values real (cons real real))
 (define (compared label impls)
+  (define t (toolkit-arm))
   (define with (filter (lambda (i) (positive? (hash-count (impl-outcomes i)))) impls))
   (cond
-    [(or (null? (of-arm with 'L)) (null? (of-arm with 'G))) (printf "~a (no such steps)\n" (padded label 36)) (values 0 (cons 0 0))]
+    [(or (null? (of-arm with t)) (null? (of-arm with 'G))) (printf "~a (no such steps)\n" (padded label 36)) (values 0 (cons 0 0))]
     [else
-     (define d (difference with 'L 'G))
-     (define ci (bootstrap-difference with 'L 'G))
-     (define p (permutation-p with 'L 'G))
-     (printf "~a L ~a, G ~a: L − G = ~a points (95% interval ~a to ~a; permutation p ~a)\n" (padded label 36)
-             (percent (share-right (of-arm with 'L))) (percent (share-right (of-arm with 'G)))
+     (define d (difference with t 'G))
+     (define ci (bootstrap-difference with t 'G))
+     (define p (permutation-p with t 'G))
+     (printf "~a ~a ~a, G ~a: ~a − G = ~a points (95% interval ~a to ~a; permutation p ~a)\n" (padded label 36)
+             t (percent (share-right (of-arm with t))) (percent (share-right (of-arm with 'G))) t
              (points d) (points (car ci)) (points (cdr ci))
              (if (zero? p) "< 0.0001" (format "= ~a" (exact->inexact (/ (round (* 10000 p)) 10000)))))
      (values d ci)]))
@@ -602,10 +614,15 @@
 (define kinds '(("rule" . "a rule of one record") ("across" . "a rule across records") ("query" . "a query") ("life" . "the life of a record")))
 
 (define (report stages)
-  (define impls (impls-of stages))
   (define (of arm) (filter (lambda (s) (equal? (hash-ref s 'arm) (symbol->string arm))) stages))
-  (printf "lineages: ~a L, ~a G; sessions ~a; flagged by the audit ~a\n" (length (of-arm impls 'L)) (length (of-arm impls 'G))
-          (length stages) (count (lambda (s) (hash-ref s 'audit #f)) stages))
+  (parameterize ([toolkit-arm (if (null? (of 'O)) 'L 'O)]) (report/arm stages of)))
+
+(define (report/arm stages of)
+  (define t (toolkit-arm))
+  (define impls (impls-of stages))
+  (printf "lineages: ~a ~a, ~a G; sessions ~a; flagged by the audit ~a; arm O's ./serve changed by its developer ~a\n"
+          (length (of-arm impls t)) t (length (of-arm impls 'G))
+          (length stages) (count (lambda (s) (hash-ref s 'audit #f)) stages) (count (lambda (s) (hash-ref s 'serve-changed #f)) stages))
   (printf "held-out steps a lineage is judged on: ~a\n\n"
           (string-join (for/list ([u (in-list (units impls))]) (format "~a ~a" u (hash-count (impl-outcomes (car (filter (lambda (i) (equal? (impl-unit i) u)) impls)))))) ", "))
   (printf "right over the three stages, each lineage\n")
@@ -646,17 +663,17 @@
     (printf "~a what a stage holds: ~a characters of guide, ~a of code; served by the generated server ~a of ~a\n" a
             (exact-round (wrote a 'guide)) (exact-round (wrote a 'code))
             (count (lambda (s) (hash-ref (hash-ref s 'written (hasheq)) 'generated #f)) (of a)) (length (of a))))
-  (unless (or (null? (of 'L)) (null? (of 'G)))
-    (define ratio (cost-ratio impls 'L 'G 'input_tokens))
-    (define ratio-ci (cost-ratio-interval impls 'L 'G 'input_tokens))
-    (printf "input tokens: L's are ~a of G's (95% interval ~a to ~a); output tokens ~a; seconds ~a; dollars ~a\n" (two ratio)
-            (two (car ratio-ci)) (two (cdr ratio-ci)) (two (cost-ratio impls 'L 'G 'output_tokens)) (two (cost-ratio impls 'L 'G 'seconds))
-            (two (cost-ratio impls 'L 'G 'cost_usd)))
+  (unless (or (null? (of t)) (null? (of 'G)))
+    (define ratio (cost-ratio impls t 'G 'input_tokens))
+    (define ratio-ci (cost-ratio-interval impls t 'G 'input_tokens))
+    (printf "input tokens: ~a's are ~a of G's (95% interval ~a to ~a); output tokens ~a; seconds ~a; dollars ~a\n" t (two ratio)
+            (two (car ratio-ci)) (two (cdr ratio-ci)) (two (cost-ratio impls t 'G 'output_tokens)) (two (cost-ratio impls t 'G 'seconds))
+            (two (cost-ratio impls t 'G 'cost_usd)))
     (printf "verdict      ~a\n"
-            (cond [(and (> (car ci) 0) (>= d 0.05)) "L is right more often (the protocol's \"significant value\")"]
+            (cond [(and (> (car ci) 0) (>= d 0.05)) (format "~a is right more often (the protocol's \"significant value\")" t)]
                   [(and (< (cdr ci) 0) (<= d -0.05)) "G is right more often"]
-                  [(and (>= (car ci) -0.03) (<= (cdr ratio-ci) 2/3)) "L is not worse and costs two thirds or less (the protocol's \"significant value\")"]
-                  [(> (car ci) 0) "L is right more often, by less than the protocol's 5 points"]
+                  [(and (>= (car ci) -0.03) (<= (cdr ratio-ci) 2/3)) (format "~a is not worse and costs two thirds or less (the protocol's \"significant value\")" t)]
+                  [(> (car ci) 0) (format "~a is right more often, by less than the protocol's 5 points" t)]
                   [(< (cdr ci) 0) "G is right more often, by less than 5 points"]
                   [else "no difference shown in being right"]))))
 

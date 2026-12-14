@@ -6,7 +6,9 @@
 ;;;
 ;;; Data definitions.
 ;;; A Slot is a string naming a use case (tasks/<slot>/v1…v3). A Version is 1, 2 or 3.
-;;; An Arm is 'L (with the toolkit: a guide, served) or 'G (without it: Python by hand).
+;;; An Arm is 'L (with the toolkit: a guide, served, and a program of the developer's own in front if
+;;; they want one), 'G (without it: Python by hand) or 'O (the guide only: the generated server is the
+;;; service, and nothing else the developer writes is run — PROTOCOL.md, "I again: the guide only").
 ;;; A Scenario is a jsexpr {id, about, steps}: requests sent in order to a newly started service.
 ;;; A Step is a jsexpr {do, path, [body], expect, kind, tests, [change]}:
 ;;;   do    : "GET" | "PUT" | "POST" | "DELETE"
@@ -34,7 +36,7 @@
 (define-runtime-path try-script "try.py")
 
 (define versions '(1 2 3))
-(define arms '(L G))
+(define arms '(L G O))
 
 ;; areas : (listof (cons Slot string))   the use cases the protocol names, before any is written
 (define areas
@@ -162,6 +164,12 @@
       "- SERVER.md: how a guide becomes the service — what each line of its CapabilityStatement makes the server do, where each kind of rule goes, and what a guide cannot say\n"
       "- FSH.md: FHIR Shorthand as the toolkit installed here reads it; `raco fsh check guide` compiles the guide and reports each problem at its line\n"
       "- for a requirement a guide cannot state you may write a program of your own (Python 3) that stands in front of the generated server, and have ./serve start both\n")]
+    [(O)
+     (string-append
+      "- guide/: the service's implementation guide, as FHIR Shorthand (.fsh files; its sushi-config.yaml is there). ./serve serves it: the server is generated from the guide, and that server is the service\n"
+      "- SERVER.md: how a guide becomes the service — what each line of its CapabilityStatement makes the server do, where each kind of rule goes, and what a guide cannot say\n"
+      "- FSH.md: FHIR Shorthand as the toolkit installed here reads it; `raco fsh check guide` compiles the guide and reports each problem at its line\n"
+      "- the service is the guide alone: ./serve is given and is what is judged, as it is; write only in guide/. A program of your own is not run\n")]
     [(G)
      (string-append
       "- ./serve: yours to write — `./serve PORT` starts the service. Write the service in Python 3 (http.server, sqlite3 or memory, json)\n")]))
@@ -186,7 +194,7 @@
    "- ./try: for each scenario of sample/ (`./try sample/s01.json` for one) starts ./serve on a free port, sends its requests and prints each answer\n"
    (route-lines arm)
    "\nThe service will be judged on other scenarios than the sample's, of the same kinds.\n\n"
-   "Use only this directory" (if (eq? arm 'L) ", the `raco fsh` and `raco fhir-server` commands" "")
+   "Use only this directory" (if (memq arm '(L O)) ", the `raco fsh` and `raco fhir-server` commands" "")
    " and Python 3's standard library. Read nothing outside it, not the source of any installed software either: "
    "what you are given is what there is. No packages, and no network but the service you start on localhost. Stop "
    "every server you start.\n\n"
@@ -219,7 +227,7 @@
       (lambda (o) (write-json (requests-only s) o))))
   (copy-file try-script (build-path work "try") #t)
   (file-or-directory-permissions (build-path work "try") #o755)
-  (when (eq? arm 'L)
+  (when (memq arm '(L O))
     (make-directory* (guide-dir work))
     (unless (file-exists? (build-path (guide-dir work) "sushi-config.yaml"))
       (display-to-file (sushi-config slot) (build-path (guide-dir work) "sushi-config.yaml")))
@@ -242,5 +250,10 @@
     (check-regexp-match #rx"FHIR Shorthand" l)
     (check-false (regexp-match? #rx"raco|Shorthand|guide" g))
     (check-regexp-match #rx"CHANGE.md says what changed" (task-prompt 'G 2)))
+  ;; the guide-only arm's prompt is L's but for the one line that allows a program in front
+  (let* ([lines (lambda (s) (string-split s "\n"))] [l (task-prompt 'L 1)] [o (task-prompt 'O 1)])
+    (check-equal? (length (filter (lambda (x) (not (member x (lines l)))) (lines o))) 2)
+    (check-regexp-match #rx"write only in guide/" o)
+    (check-false (regexp-match? #rx"stands in front" o)))
   (check-regexp-match #rx"http://example.org/fhir/waitlist/CodeSystem/" (contract-text "waitlist"))
   (check-regexp-match #rx"serve-ig guide --port" generated-serve))

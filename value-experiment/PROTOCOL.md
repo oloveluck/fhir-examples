@@ -2281,3 +2281,81 @@ foreseen by the entry: that most of what was left would be the reference's limit
 error for an entry of two slices — written while reading — could not be measured on this
 material at all; it is not in the validator.
 
+
+### 2026-12-14, I again: the guide only (stated before its author starts)
+
+The fhir repository's notes have named this measurement as owed since 2026-12-13: experiment I
+with an arm whose service is its implementation guide and nothing else. In I's pilot every
+toolkit developer wrote a guide AND a program in front of the generated server, because the
+requirements held rules across records, which a guide could not state then. A guide can now
+state two things it could not: a rule enforced on writes (the extensions package's
+`targetConstraint`, its expression FHIRPath or a CQL definition asked of the records as they
+would stand) and an operation answered by a Library (`cqf-library`, `cqf-expression`). The
+question is what share of a real service a guide alone now is.
+
+**A gap found before anything was written, and the owner's decision.** Reading what the
+toolkit does with those constructs: `targetConstraint` holds a write only when the record
+NAMES the definition it instantiates (`instantiatesCanonical`, or the workflow extensions); the
+extension may stand only on ActivityDefinition, PlanDefinition, Measure and Questionnaire, not
+on a profile, so no published construct applies one to every record of a type; and its
+expression sees the records after the write, not the version before. I's clients send plain
+records that name nothing (the contract says so). So of the rules across records, a guide alone
+can state "refers to a record the service holds" (`referencePolicy: enforced`, and a profile)
+and, as far as this reading goes, nothing else: not "no second record of a kind for the same
+patient and day", and not "a record that was completed cannot be changed back". Asked how to
+proceed, the owner chose to run the measurement as the toolkit stands, the gap stated and
+predicted, no convention added (the alternatives were a convention of this toolkit's own, which
+the spec-driven rule forbids; clients that name the definition, which flatters the route; and
+not running it).
+
+**The arms.** I's contract, material format, author and checker, unchanged. Two arms:
+- **O, the guide only**: given what L was given (FSH.md, SERVER.md — fhir-server's
+  `store/app-guide.md` as it now stands, with its sections on rules across records and
+  operations of one's own —, `raco fsh` and `raco fhir-server`, a starting guide/ and the
+  generated `./serve`), with the one line that allowed a program in front replaced by "the
+  service is the guide alone: ./serve is given and is what is judged, as it is; write only in
+  guide/" (tasks.rkt `route-lines`). The scorer writes the given `./serve` again before scoring a
+  stage (`score-stage!`) and records whether the developer had changed it; what the developer
+  writes outside guide/ is measured (`written`) and never run.
+- **G, by hand**: I's arm G, unchanged: Python 3's standard library.
+L (a guide and a program) is not run: the pilot measured it, and the question here is the guide
+alone.
+
+**Use cases.** Two of the four the pilot kept unseen, in the protocol's order:
+`immunisation` and `labresults`. `carehome` and `wardobs` stay unseen. Not the pilot's own:
+the application guide's worked example of a rule across records (one open referral a patient)
+was written after the pilot and is close to `waitlist`'s rules, so the pilot's material is no
+longer unseen by the route.
+
+**Before the sessions, after the material is made and checked**: every rule across records (X)
+of each version is classed, from REQUIREMENTS.md alone and before any session runs, as
+*stateable* (a reference to a record the service must hold) or *not stateable* by a guide as
+the toolkit stands; the classes are committed (`tasks/<slot>/stateable.json`) with the
+material. The baseline server (`baseline`) is run as in I.
+
+**Size.** Two use cases, three lineages an arm, three stages a lineage, `sonnet`: 36 sessions;
+the author `opus`, the checker `sonnet`, one session each a use case. Sessions: 150 turns and an
+hour at most, three at a time. The toolkit at fhir 1b54b9e, fsh abacdb7, fhirpath 718f03e, cql
+edf2372, fml 1fa10ff, vcl f802bec, sql-on-fhir 31a9c9e (the commits are recorded again when the
+sessions start; nothing in the family is changed while they run).
+
+**Measured, as in I**: every held-out step, O − G with the lineages as implementers (the
+two-level bootstrap, the permutation), the protocol's bar; beside it by stage, by kind (rule,
+across, query, life), on the steps a plain FHIR store gets right and on those the rules decide,
+and NEW: on the across steps by class (stateable, not stateable), and on every step except the
+across steps not stateable — "what a guide can state". Input and output tokens, turns and
+seconds a session; characters of guide; how many stages' `./serve` the developer changed.
+
+**Prediction.** G is right on 97 to 100% of held-out steps (the pilot: 100%). O loses most
+across steps of the not-stateable class (a write that must be refused is accepted, and the
+search or read after it shows the record), and is within 3 points of G on the rule, query and
+life steps and on "what a guide can state". Overall O is 5 to 12 points behind G. O's sessions
+cost more input tokens than G's (the pilot's L: 2.74 times). What would count against the
+route beyond the gap: O behind G by more than 3 points on what a guide can state; developers
+spending sessions on what SERVER.md says a guide cannot do; changes costing more than the
+build.
+
+**Limits, said now.** The gap above is the toolkit's reading of published constructs, not a
+property of FHIR implementation guides in general: another server could apply a definition's
+constraints otherwise. One author, one model, two use cases, small services; no computed
+answers are asked for (I's contract has none), so `cqf-library` operations are not measured.
