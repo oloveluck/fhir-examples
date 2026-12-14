@@ -1,0 +1,26 @@
+{
+ "classes": {
+  "v1": {
+   "X1": "stateable",
+   "X2": "not",
+   "X3": "not"
+  },
+  "v2": {
+   "X1": "stateable",
+   "X2": "not",
+   "X3": "not"
+  },
+  "v3": {
+   "X1": "stateable",
+   "X2": "not",
+   "X3": "not",
+   "X4": "not"
+  }
+ },
+ "meaning": {
+  "stateable": "a reference to a record the service holds: referencePolicy enforced",
+  "not": "needs other stored records' values, or the version before: no published construct holds an anonymous write to it"
+ },
+ "read": "X1 a Patient held; X2 a matching active Consent held; X3 no second completed Dose of a vaccine and number; X4 (v3) unique pupil number.",
+ "classed": "2026-12-14, from REQUIREMENTS.md alone, before any session"
+}

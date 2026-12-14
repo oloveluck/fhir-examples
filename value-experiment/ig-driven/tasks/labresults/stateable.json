@@ -1,0 +1,28 @@
+{
+ "classes": {
+  "v1": {
+   "X1": "stateable",
+   "X2": "not",
+   "X3": "not",
+   "X4": "not"
+  },
+  "v2": {
+   "X1": "stateable",
+   "X2": "not",
+   "X3": "not",
+   "X4": "not"
+  },
+  "v3": {
+   "X1": "stateable",
+   "X2": "not",
+   "X3": "not",
+   "X4": "not"
+  }
+ },
+ "meaning": {
+  "stateable": "a reference to a record the service holds: referencePolicy enforced",
+  "not": "needs other stored records' values, or the version before: no published construct holds an anonymous write to it"
+ },
+ "read": "X1 a Patient held; X2 the ServiceRequest held AND the same subject and code, not revoked (v3: not dated after the result) \u2014 classed not stateable, the reference alone is; X3 a reported result only corrected or cancelled (the version before); X4 a completed or revoked order is not changed (the version before).",
+ "classed": "2026-12-14, from REQUIREMENTS.md alone, before any session"
+}

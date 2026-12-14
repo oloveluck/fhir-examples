@@ -611,6 +611,16 @@
              (if (zero? p) "< 0.0001" (format "= ~a" (exact->inexact (/ (round (* 10000 p)) 10000)))))
      (values d ci)]))
 
+;; rule-class : Stage Case-jsexpr -> (or/c "stateable" "not" #f)   the class tasks/<slot>/stateable.json
+;; gives the rule across records a step tests (PROTOCOL.md, "I again: the guide only"), #f for any
+;; other step or a use case with no classes
+(define (rule-class s c)
+  (define f (build-path tasks-root (hash-ref s 'slot) "stateable.json"))
+  (and (equal? (hash-ref c 'kind #f) "across") (file-exists? f)
+       (let ([classes (hash-ref (read-json-file f) 'classes (hasheq))])
+         (hash-ref (hash-ref classes (string->symbol (format "v~a" (hash-ref s 'version))) (hasheq))
+                   (string->symbol (format "~a" (hash-ref c 'tests ""))) #f))))
+
 (define kinds '(("rule" . "a rule of one record") ("across" . "a rule across records") ("query" . "a query") ("life" . "the life of a record")))
 
 (define (report stages)
@@ -641,6 +651,9 @@
   (compared "  steps a change decides" (impls-of stages (lambda (s c) (hash-ref c 'change #f))))
   (for ([k (in-list kinds)])
     (compared (format "  ~a" (cdr k)) (impls-of stages (lambda (s c) (equal? (hash-ref c 'kind) (car k))))))
+  (compared "  across, stateable by a guide" (impls-of stages (lambda (s c) (equal? (rule-class s c) "stateable"))))
+  (compared "  across, not stateable" (impls-of stages (lambda (s c) (equal? (rule-class s c) "not"))))
+  (compared "  what a guide can state" (impls-of stages (lambda (s c) (not (equal? (rule-class s c) "not")))))
   (compared "  steps a plain FHIR store gets right" (impls-of stages (lambda (s c) (hash-ref c 'plain #f))))
   (compared "  steps the service's rules decide" (impls-of stages (lambda (s c) (not (hash-ref c 'plain #f)))))
   (compared "  writes that must be accepted" (impls-of stages (lambda (s c) (equal? (hash-ref (hash-ref c 'expect) 'status #f) "ok"))))
