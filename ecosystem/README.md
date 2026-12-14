@@ -21,7 +21,7 @@ How it is done, every time:
 |---|---|---|---|
 | Expressions in published content | `census.rkt`, `expressions.rkt` | the guides' 2,393 Expressions | 2,249 prepared, the rest classed |
 | A Library as a module | `libraries.rkt`, `library-evaluate.rkt`, `library-elm-test.rkt`, `library-profiles-test.rkt` | 363 published Libraries; `cqf-fhir-cr` on 594 cases | every Library translates; 8,557 of 9,051 values the same, the rest named differences of encoding |
-| Measures | `ecqm-cases.rkt`, `measure-requirements.rkt`, `measure-reports.rkt` | MADiE's expected results for 3,509 cases; published data requirements; WHO's and CPG's reports | 3,378 of 3,509 cases (2,906 as first measured), every other one classed |
+| Measures | `ecqm-cases.rkt`, `measure-requirements.rkt`, `measure-reports.rkt` | MADiE's expected results for 3,509 cases; published data requirements; WHO's and CPG's reports | 3,452 of 3,509 cases (2,906 as first measured; 3,378 by HL7's suite's seconds rule), every other one classed |
 | Forms | `forms-validation.rkt`, `forms-populate.rkt`, `forms-assemble.rkt`, `forms-extract.rkt` | HL7's validator; `cqf-fhir-cr`; CSIRO's assemble and template extraction; HL7's map engine | responses: the same kinds of error as HL7's validator on 790 of 794 cases (4 it cannot decide offline); extraction by map: 34 of 36 cases the same |
 | Plans (`$apply`) | `apply.rkt` | `cqf-fhir-cr` on 538 cases; CPG's worked examples | every difference under one of the named classes |
 | Decision support (CDS Hooks) | `hooks.rkt` | CDC's 38 published hook requests and their expected cards | 24 of 36 decisions the same, the 12 others each with a cause |

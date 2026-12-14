@@ -4,6 +4,10 @@ Method: README.md, committed before any scored run (0491744). Every number below
 the scripts in this directory (`results/2026-12-13/`). All runs were on one machine with 4 cores,
 one after the other, with nothing else running.
 
+Since 2026-12-14 cql's default is the specification's seconds-and-milliseconds rule, which
+changes cql's count from 3,378 to 3,452: "After", at the end. The sections before it are the
+2026-12-13 run as it was.
+
 Versions:
 
 - Racket 9.3 CS.
@@ -131,3 +135,30 @@ Read:
 - Found on the way, in cql, and fixed before these numbers (cql a8e41d3): asked one patient at a
   time, `$evaluate-measure` rebuilt the member table of every value set in the content and
   re-prepared the Library at every call. That cost 55 ms a case; it is 0.5 ms now.
+
+## After: the specification's seconds rule as cql's default (2026-12-14)
+
+cql's default rule for a time written to the second against one written to the millisecond is now
+CQL's text: one decimal precision, a missing millisecond `.0`, unless the operator names
+millisecond precision (cql's TESTING.md). `racket compare.rkt results/2026-12-14` again, with
+cql-execution's answers of 2026-12-13 (`js-answers.tar.gz`), then `attribution.rkt` under each rule
+(`results/2026-12-14/`). The machine was quicker than the day before: cqf-fhir-cr's median went from
+8.6 to 7.5 ms with nothing of it changed, so compare times within a day, not across.
+
+| engine | cases right | warm per case, median | all cases, warm | a measure's first case, median |
+|---|---|---|---|---|
+| **cql** | **3,452** | **0.65 ms** | **3.1 s** | **15 ms** |
+| cqf-fhir-cr | 2,528 | 7.5 ms | 39.2 s | 2,583 ms |
+| cql-execution (2026-12-13's run) | 3,375 | 70.6 ms | 268 s | 130 ms |
+
+The two rules, back to back: 3,452 cases right at 0.65 ms (the specification's), 3,378 at 0.63 ms
+(HL7's suite's, `CQL_SUBSECOND=distinct`). The rule costs nothing measurable.
+
+What moved, read case by case: cql-execution, on which MADiE's engine is built, reads seconds as
+one decimal in a DURATION (its `durationBetween`) and as two precisions in a COMPARISON (its
+`sameOrAfter` and the rest). The 75 cases the specification's rule gains are durations (PCMaternal's
+`difference in days between`, in CMS1028 and CMS334). The one it loses is a comparison: an
+HF beta-blocker case whose heart rate at 14:40:00 is `during` an encounter from 14:40:00.000 — at
+its start by CQL's text, a denominator exception here; unknown there, and MADiE expects none.
+cql's 57 others: 43 need value sets the content lacks, 7 are answered as cqf-fhir-cr answers them,
+6 are named in `ecosystem/ecqm-cases-test.rkt`, and that one.

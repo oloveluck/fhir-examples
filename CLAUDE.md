@@ -934,7 +934,11 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
     names resources the export lacks, one a CQL `Message` of severity Error). No case on which the
     reference engine agrees with MADiE is missed (the test holds that). What reading them fixed in
     cql is in its notes (ten things, among them that a query's `return` is distinct by default).
-    Three and a half minutes.
+    Three and a half minutes. **Since cql's default is the specification's seconds rule
+    (2026-12-14): 3,452 (60 measures); the `subsecond` class is the other way round now** — the
+    same once the two are SEPARATE precisions — and holds one case (HF beta-blocker: a heart rate
+    at 14:40:00 `during` an encounter from 14:40:00.000, which cql-execution, MADiE's engine,
+    compares as two precisions while it reads a duration's as one).
   - `measure-requirements.rkt`, `measure-requirements-test.rkt`: `Measure/$data-requirements`
     against the effective data requirements each of the 71 Measures publishes of itself (1,773 in
     all, computed by the authoring tool from the same CQL): 1,407 the same; 180 published with
@@ -1281,4 +1285,8 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
     - cql-execution's own patient source needs a case as a Bundle. Its stderr "Failed to locate
       element" lines are warnings.
     - MADiE's engine (fqm-execution) is built on cql-execution, which is why it agrees with
-      MADiE on the seconds-and-milliseconds cases.
+      MADiE on the seconds-and-milliseconds cases. cql-execution reads seconds and milliseconds
+      as one decimal in a duration and as two precisions in a comparison (its `durationBetween`
+      and `sameOrAfter`): the 75 cases are durations (PCMaternal's `difference in days`).
+  - **After: the specification's rule is cql's default** (2026-12-14, cql's notes): cql right on
+    3,452 cases (60 measures); RESULTS.md, "After".

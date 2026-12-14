@@ -39,7 +39,7 @@
 ;;; (`map-outcome`: its map over its published Bundle of query results, against the response it
 ;;; publishes), and `Questionnaire/$populate` asked as an operation over a store.
 
-(require racket/contract racket/file racket/list racket/match racket/port racket/runtime-path racket/string
+(require racket/contract racket/date racket/file racket/format racket/list racket/match racket/port racket/runtime-path racket/string
          json file/gzip file/gunzip
          fhir/r4/schemas fhir/data-source fhir/operation fhir/spec-package
          fhir/questionnaire/operations fml/operations
@@ -226,15 +226,32 @@
 (define named
   (hash '("questionnaire-sdc-test-fhirpath-prepop-source-query" there-only) 'map-precedence))
 
+;; on-the-day : (listof Answered) String -> (listof Answered)   a date answered that is the day the
+;; form was populated (`today()`) is read as that day, whichever it was: the reference's answers
+;; were asked on another day than this toolkit's (its response's `authored` says which)
+(define (on-the-day as day)
+  (for/list ([a (in-list as)])
+    (if (equal? (answered-value a) (cons 'valueDate day))
+        (answered (answered-path a) (cons 'valueDate 'the-day-populated))
+        a)))
+;; day-of : String -> String   the date part of a dateTime
+(define (day-of s) (if (>= (string-length s) 10) (substring s 0 10) s))
+
 (define (findings)
+  (define today (let ([d (seconds->date (current-seconds))])
+                  (format "~a-~a-~a" (date-year d) (~r (date-month d) #:min-width 2 #:pad-string "0")
+                          (~r (date-day d) #:min-width 2 #:pad-string "0"))))
   (define truth (kept-truth))
   (and truth
        (let ([ours (populated)])
          (append*
           (for/list ([q (in-list (questions))])
             (define form (form-of q))
-            (define here (answers-of (car (hash-ref ours q))))
-            (define there (let ([a (hash-ref truth q (hasheq))]) (if (hash? (hash-ref a 'ok #f)) (answers-of (hash-ref a 'ok)) '())))
+            (define here (on-the-day (answers-of (car (hash-ref ours q))) today))
+            (define there (let ([a (hash-ref truth q (hasheq))])
+                            (if (hash? (hash-ref a 'ok #f))
+                                (on-the-day (answers-of (hash-ref a 'ok)) (day-of (hash-ref (hash-ref a 'ok) 'authored "")))
+                                '())))
             (define (values-at as path) (for/list ([a (in-list as)] #:when (equal? (answered-path a) path)) (answered-value a)))
             (for/list ([path (in-list (remove-duplicates (map answered-path (append here there))))])
               (define h (values-at here path))

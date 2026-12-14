@@ -46,10 +46,13 @@
            (+ (length (of 'differs)) (length (of 'error))))
    (check-equal? (length outcomes) 3509)
    ;; floors
-   (check-true (>= (length (of 'same)) 3378) (format "~a the same" (length (of 'same))))
-   (check-true (>= whole 59) (format "~a measures whole" whole))
-   ;; ceilings: a class does not grow
-   (check-true (<= (length (of 'subsecond)) 75))
+   (check-true (>= (length (of 'same)) 3452) (format "~a the same" (length (of 'same))))
+   (check-true (>= whole 60) (format "~a measures whole" whole))
+   ;; ceilings: a class does not grow. The one subsecond case (HF beta-blocker, d528720a): a heart
+   ;; rate at 14:40:00 during an encounter from 14:40:00.000 — at its start by CQL's text, unknown
+   ;; when the two are separate precisions, as cql-execution compares them (75 cases were the other
+   ;; way when cql read them as separate: a difference in days, which cql-execution reads as decimals)
+   (check-true (<= (length (of 'subsecond)) 1))
    (check-true (<= (length (of 'no-value-set)) 43))
    (check-true (<= (length (of 'as-reference)) 7))
    ;; the other third party: wherever the reference engine gives MADiE's populations, so does
@@ -57,7 +60,8 @@
    (define (theirs r) (filter (lambda (o) (eq? (outcome-reference o) r)) outcomes))
    (printf "  the reference engine: MADiE's populations for ~a cases, others for ~a, no report for ~a\n"
            (length (theirs 'agrees)) (length (theirs 'differs)) (length (theirs 'raises)))
-   (check-equal? (for/list ([o (in-list (theirs 'agrees))] #:unless (eq? (outcome-class o) 'same)) (outcome-case o)) '())
+   ;; (but the subsecond case: the reference engine compares as separate precisions there too)
+   (check-equal? (for/list ([o (in-list (theirs 'agrees))] #:unless (memq (outcome-class o) '(same subsecond))) (outcome-case o)) '())
    ;; nothing under no class but the named cases
    (for ([o (in-list (append (of 'differs) (of 'error)))])
      (check-true (hash-has-key? named (outcome-case o))

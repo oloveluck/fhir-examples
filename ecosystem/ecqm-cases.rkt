@@ -22,9 +22,10 @@
 ;;; reference engine made of the case: 'agrees (MADiE's populations), 'differs, 'raises (no report).
 ;;; Its class is 'same, or why it is not:
 ;;;   'subsecond      the same once a time written to the second and one written to the millisecond
-;;;                   are compared as one precision (cql's `current-subsecond-precision` 'combined).
-;;;                   CQL's text says they are; HL7's test suite and the reference engine answer
-;;;                   null for such a comparison, MADiE's engine true. cql follows the suite.
+;;;                   are compared as separate precisions (cql's `current-subsecond-precision`
+;;;                   'distinct: three of HL7's suite's tests, and the reference engine). cql follows
+;;;                   CQL's text: one decimal precision, for comparisons and durations alike. MADiE's
+;;;                   engine (cql-execution) reads them as one in a duration and as two in a comparison.
 ;;;   'no-value-set   the case needs a value set the content does not carry (cql raises: a value
 ;;;                   set that is not there is never "no member")
 ;;;   'as-reference   not MADiE's answer, and the reference engine's (cqf-fhir-cr, asked before:
@@ -159,8 +160,8 @@
       (define (detail) (if (string? ours) ours (format "expected ~s\n          computed ~s" expected ours)))
       (cond
         [(and (list? ours) (same-groups? expected ours)) (answer 'same #f)]
-        [(let ([combined (parameterize ([current-subsecond-precision 'combined]) (computed c))])
-           (and (list? combined) (same-groups? expected combined)))
+        [(let ([other (parameterize ([current-subsecond-precision 'distinct]) (computed c))])
+           (and (list? other) (same-groups? expected other)))
          (answer 'subsecond (detail))]
         [(and (string? ours) (regexp-match #rx"value set ([^ ]+) is not available" ours))
          => (lambda (m) (if (content-value-set? (cadr m)) (answer 'error ours) (answer 'no-value-set ours)))]
