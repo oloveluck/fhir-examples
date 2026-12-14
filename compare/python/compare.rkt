@@ -376,8 +376,9 @@
   (check-equal? (first-difference (hasheq 'a 1 'c 3) (hasheq 'a 1)) ".c is not written")
   (check-equal? (first-difference (hasheq 'a 1) (hasheq 'a 1 'z 0)) ".z is written and was not there")
   (check-equal? (first-difference (hasheq 'a (list 1 (hasheq 'k "x"))) (hasheq 'a (list 1 (hasheq 'k "y")))) ".a[1].k differs")
-  ;; a resource claims the profile it is held to, whatever it claimed before
-  (check-equal? (hash-ref (hash-ref (claimed (hasheq 'resourceType "Patient" 'meta (hasheq 'versionId "1" 'profile '("x"))) "u") 'meta) 'profile) '("u"))
+  ;; a resource claims the profile it is held to first, and keeps what it claimed (as HL7's
+  ;; validator was given it)
+  (check-equal? (hash-ref (hash-ref (claimed (hasheq 'resourceType "Patient" 'meta (hasheq 'versionId "1" 'profile '("x"))) "u") 'meta) 'profile) '("u" "x"))
   (check-equal? (hash-ref (hash-ref (claimed (hasheq 'resourceType "Patient") "u") 'meta) 'profile) '("u"))
   ;; a result that does not say its type takes the expected one's; one that does keeps its own
   (check-equal? (named (hasheq 'a 1) (hasheq 'resourceType "TRight" 'a 1)) (hasheq 'resourceType "TRight" 'a 1))
