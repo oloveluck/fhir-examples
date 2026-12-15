@@ -3164,3 +3164,31 @@ G lineages of 2026-12-14 (the same material and developer model). Kept: `results
 
 What it needs before it says more: more B lineages, and a G arm with `opus` (or B's build with
 `sonnet`), so that the build and the model are measured apart.
+
+## I again: the build and Python with one model (2026-12-15)
+
+PROTOCOL.md, "I again: the build and Python with one model". The same material, both arms'
+developers `opus`; B's build in its three passes (tests, code, review: fhir cf84224); three lineages
+of each arm for each use case. Kept: `results/2026-12-15-one-model/` (stages, report).
+
+| | right, every held-out step | services right on every step | a stage costs | input tokens a stage |
+|---|---|---|---|---|
+| G, Python by hand (opus) | **100%** (2,493 of 2,493) | 18 of 18 | $0.44 | 201k |
+| B, the guide and its build (opus) | **100%** (2,493 of 2,493) | 18 of 18 | $1.72 ($0.95 of it the build's agent) | 1,497k |
+
+- B − G = 0 on every class of step. As predicted: with the model held equal, Python by hand reaches
+  the ceiling too, so B's +3.4 points of the run before (sonnet against opus) was the model's.
+- B costs 3.9 times G's dollars and 7.5 times its input tokens; the build's agent is 2.1 sessions a
+  stage now (it was 1.2) and the developer's sessions are longer (they wait on and read the build).
+- The build's new passes, read in every B build: no decline anywhere, so the review pass never ran;
+  no test of the test pass changed by a code pass; one dispute (immunisation-B-2: a refusing test
+  whose record the profile already refused, disputed with that reason and corrected by the next
+  round's test pass).
+- The audit flagged three B sessions: each named a made-up identifier system (`http://x`) inside a
+  test record it wrote; no request left the machine. Not counted, as J's lesson says.
+
+What this says: on a small service with complete requirements, judged by scenarios of those
+requirements, an agent good enough to get it right in Python needs no harness, and the harness
+costs four times as much. What it does not test is where the harness is meant to help: obligations
+the brief does not state (a published guide's hundreds of SHALLs), changes over a guide's versions,
+and what the agent's work can be trusted with. That is the next experiment.

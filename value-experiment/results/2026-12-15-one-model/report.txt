@@ -1,0 +1,43 @@
+lineages: 6 B, 6 G; sessions 36; flagged by the audit 3; arm O's ./serve changed by its developer 0
+held-out steps a lineage is judged on: immunisation 389, labresults 442
+
+right over the three stages, each lineage
+  immunisation
+    G 100.0% 100.0% 100.0%    100.0% 
+    B 100.0% 100.0% 100.0%    100.0% 
+  labresults
+    G 100.0% 100.0% 100.0%    100.0% 
+    B 100.0% 100.0% 100.0%    100.0% 
+
+every held-out step                  B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  v1, the build                      B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  v2, after a change                 B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  v3, after a change                 B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  steps a change decides             B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  a rule of one record               B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  a rule across records              B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  a query                            B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  the life of a record               B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  across, stateable by a guide       B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  across, not stateable              B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  what a guide can state             B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  steps a plain FHIR store gets right  B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  steps the service's rules decide   B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  writes that must be accepted       B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  writes that must be refused        B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+
+G services right on every held-out step 18 of 18; that did not start for some scenario 0
+G a session: 201.0k input and 5.9k output tokens, 7.56 turns, 51 s, $0.44
+G   the build: 239.8k input and 13.1k output tokens, 7.33 turns, 102 s, $0.66
+G   a change: 181.6k input and 2.4k output tokens, 7.67 turns, 25 s, $0.34
+G tool calls the runtime refused: 0 a session (0 sessions with any)
+G what a stage holds: 0 characters of guide, 21723 of code; served by the generated server 0 of 18
+B services right on every held-out step 18 of 18; that did not start for some scenario 0
+B a session: 1496.7k input and 20.7k output tokens, 36.78 turns, 536 s, $1.72
+B   the build: 1772.5k input and 28.6k output tokens, 38.83 turns, 566 s, $2.11
+B   a change: 1358.8k input and 16.8k output tokens, 35.75 turns, 522 s, $1.53
+B tool calls the runtime refused: 0 a session (0 sessions with any)
+B   of which the build's agent: 2.11 sessions, 820.5k input and 12.2k output tokens, 155 s, $0.95 a stage
+B what a stage holds: 16272 characters of guide, 248548 of code; served by the generated server 18 of 18
+input tokens: B's are 7.45 of G's (95% interval 6.13 to 8.84); output tokens 3.49; seconds 10.58; dollars 3.89
+verdict      no difference shown in being right

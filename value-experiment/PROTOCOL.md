@@ -2489,3 +2489,11 @@ use case's guide, few standing.
 
 **Read.** Every miss of either arm by cause; every standing `disputed` decline and every dispute of
 a test (`disputes.json`) in B's builds read and said.
+
+### 2026-12-15, I again: the build and Python with one model, after its run
+
+RESULTS.md, the section of that name. As predicted: G with opus at the ceiling (100%, above its
+sonnet 96.6%), B at 100%, B − G = 0 (predicted 0 to +3). B's dollars 3.9 times G's (predicted four to
+eight). The review pass never ran: no build declined a statement (predicted some disputes). One test
+disputed and corrected; none put back. Three audit flags, each a made-up url in a test record, read
+and not counted.
