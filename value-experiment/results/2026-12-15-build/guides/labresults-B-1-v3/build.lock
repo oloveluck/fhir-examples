@@ -1,0 +1,80 @@
+{
+  "capability": null,
+  "fhirVersion": "4.0.1",
+  "guide": "/tmp/claude-0/s/751941100658/scratchpad/runs/i-build/labresults-B-1/v3/guide",
+  "name": "example.fhir.labresults",
+  "statements": {
+    "s0b99b9a6": {
+      "by": ["rules/observation-based-on.rkt"],
+      "conformance": "SHALL",
+      "detail": "9 tests",
+      "status": "implemented",
+      "text": "A create or update of an Observation SHALL be refused with a 4xx status, and the store left unchanged, unless its basedOn refers to a ServiceRequest the server holds that has the same subject reference as the Observation, has the same code (the same code of the lab-test coding) as the Observation, and does not have the status revoked, and has an authoredOn that is not after the effectiveDateTime of the Observation (compared as calendar days).",
+      "unit": "Observation",
+      "where": "CapabilityStatement/lab-server rest.resource[Observation].documentation"
+    },
+    "s12c4f517": {
+      "by": ["the generated server (tests/service-request-delete.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "A DELETE of a ServiceRequest SHALL be refused and it SHALL stay as it was.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/lab-server rest.resource[ServiceRequest].documentation"
+    },
+    "s6e9f3164": {
+      "by": ["the generated server (tests/patient-delete.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "A Patient is never deleted: a DELETE of a Patient SHALL be refused and the Patient SHALL stay as it was.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/lab-server rest.resource[Patient].documentation"
+    },
+    "s7e5ac76e": {
+      "by": ["rules/service-request-subject.rkt"],
+      "conformance": "SHALL",
+      "detail": "2 tests",
+      "status": "implemented",
+      "text": "A ServiceRequest SHALL be refused when its subject does not refer to a Patient the server holds.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/lab-server rest.resource[ServiceRequest].documentation"
+    },
+    "s8bcc8396": {
+      "by": ["rules/service-request-update.rkt"],
+      "conformance": "SHALL",
+      "detail": "7 tests",
+      "status": "implemented",
+      "text": "An update of a ServiceRequest (a PUT to an id the server already holds) SHALL be refused with a 4xx status, and the store left unchanged, when the ServiceRequest the server holds has the status completed or revoked.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/lab-server rest.resource[ServiceRequest].documentation"
+    },
+    "sf8e67676": {
+      "by": ["rules/observation-update-status.rkt"],
+      "conformance": "SHALL",
+      "detail": "15 tests",
+      "status": "implemented",
+      "text": "An update of an Observation (a PUT to an id the server already holds) SHALL be refused when the Observation the server holds has the status cancelled; and when the held Observation has the status final or corrected, the update SHALL be refused unless its status is corrected or cancelled.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/lab-server rest.resource[Observation].documentation"
+    }
+  },
+  "units": {
+    "Observation": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "16947af46b7b826000838ca6a9ea26aa881006a2",
+      "rounds": 1
+    },
+    "Patient": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "fb9bde21bd80b0fde8f7b06afdb34bd242217547",
+      "rounds": 1
+    },
+    "ServiceRequest": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "9bb763c3f7bfe94143938c3b80eba3fae73a95e9",
+      "rounds": 1
+    }
+  },
+  "version": "0.1.0"
+}

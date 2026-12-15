@@ -1,0 +1,112 @@
+[
+  {
+    "statement": "s7e5ac76e",
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/labresults/mrn",
+            "value": "MRN-p1"
+          }
+        ],
+        "name": [
+          {
+            "family": "Doe",
+            "given": [
+              "Ann"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1980-01-02"
+      }
+    ],
+    "write": {
+      "resourceType": "ServiceRequest",
+      "id": "sr1",
+      "status": "active",
+      "intent": "order",
+      "priority": "routine",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "108252007"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/labresults/CodeSystem/lab-test",
+            "code": "GLU"
+          }
+        ]
+      },
+      "subject": {
+        "reference": "Patient/p1"
+      },
+      "authoredOn": "2026-01-01"
+    },
+    "expect": "accept"
+  },
+  {
+    "statement": "s7e5ac76e",
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/labresults/mrn",
+            "value": "MRN-p1"
+          }
+        ],
+        "name": [
+          {
+            "family": "Doe",
+            "given": [
+              "Ann"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1980-01-02"
+      }
+    ],
+    "write": {
+      "resourceType": "ServiceRequest",
+      "id": "sr1",
+      "status": "active",
+      "intent": "order",
+      "priority": "routine",
+      "category": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "108252007"
+            }
+          ]
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/labresults/CodeSystem/lab-test",
+            "code": "GLU"
+          }
+        ]
+      },
+      "subject": {
+        "reference": "Patient/nobody"
+      },
+      "authoredOn": "2026-01-01"
+    },
+    "expect": "refuse"
+  }
+]

@@ -2450,3 +2450,12 @@ at most G's 100%; overall between O's 85.1% and G's 96.6%, nearer G. B's cost a 
 **The toolkit**: fhir 481b96d (the build with the check of 2026-12-15: a rule's test the server
 alone accepts, the compiler's set-aside statements, request tests), the rest as on 2026-12-14.
 Every B miss is read by cause, as O's were.
+
+### 2026-12-15, I again: the build, after its run
+
+RESULTS.md, "I again: the build". As predicted in direction, beyond it in size: B right on 831 of
+831 held-out steps (predicted between O's 85.1% and G's 96.6%, nearer G); rules across records
+100% (predicted above 51.5%); dollars a stage 5.2 times G's (predicted two to five). No command
+refused, the audit flagged nothing, every stage's ./serve and ./build as given. Two lineages: not a
+significant difference by the permutation test, as stated. The comparison confounds the build with
+the model (B's code by opus, G's by sonnet); that is the next arm to run, on the owner's word.

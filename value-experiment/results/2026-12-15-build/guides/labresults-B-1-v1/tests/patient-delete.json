@@ -1,0 +1,34 @@
+[
+  {
+    "statement": "s6e9f3164",
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/labresults/mrn",
+            "value": "MRN-p1"
+          }
+        ],
+        "name": [
+          {
+            "family": "Doe",
+            "given": [
+              "Ann"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1980-01-02"
+      }
+    ],
+    "request": {
+      "method": "DELETE",
+      "url": "Patient/p1"
+    },
+    "expect": {
+      "status": 405
+    }
+  }
+]

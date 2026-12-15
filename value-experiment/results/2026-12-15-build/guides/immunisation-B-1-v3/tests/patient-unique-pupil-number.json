@@ -1,0 +1,453 @@
+[
+ {
+  "statement": "s2550f531",
+  "write": {
+   "resourceType": "Patient",
+   "id": "p2",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "12345678"
+    }
+   ],
+   "name": [
+    {
+     "family": "Lee",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/immunisation/pupil-number",
+      "value": "12345678"
+     }
+    ],
+    "name": [
+     {
+      "family": "Lee",
+      "given": [
+       "Sam"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2012-05-04",
+    "managingOrganization": {
+     "identifier": {
+      "system": "http://example.org/fhir/immunisation/school-urn",
+      "value": "123456"
+     }
+    }
+   }
+  ],
+  "expect": "refuse"
+ },
+ {
+  "statement": "s2550f531",
+  "write": {
+   "resourceType": "Patient",
+   "id": "p2",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "12345678"
+    }
+   ],
+   "name": [
+    {
+     "family": "Lee",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "previous": {
+   "resourceType": "Patient",
+   "id": "p2",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "87654321"
+    }
+   ],
+   "name": [
+    {
+     "family": "Lee",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/immunisation/pupil-number",
+      "value": "12345678"
+     }
+    ],
+    "name": [
+     {
+      "family": "Lee",
+      "given": [
+       "Sam"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2012-05-04",
+    "managingOrganization": {
+     "identifier": {
+      "system": "http://example.org/fhir/immunisation/school-urn",
+      "value": "123456"
+     }
+    }
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/immunisation/pupil-number",
+      "value": "87654321"
+     }
+    ],
+    "name": [
+     {
+      "family": "Lee",
+      "given": [
+       "Sam"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2012-05-04",
+    "managingOrganization": {
+     "identifier": {
+      "system": "http://example.org/fhir/immunisation/school-urn",
+      "value": "123456"
+     }
+    }
+   }
+  ],
+  "expect": "refuse"
+ },
+ {
+  "statement": "s2550f531",
+  "write": {
+   "resourceType": "Patient",
+   "id": "p2",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "87654321"
+    }
+   ],
+   "name": [
+    {
+     "family": "Lee",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/immunisation/pupil-number",
+      "value": "12345678"
+     }
+    ],
+    "name": [
+     {
+      "family": "Lee",
+      "given": [
+       "Sam"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2012-05-04",
+    "managingOrganization": {
+     "identifier": {
+      "system": "http://example.org/fhir/immunisation/school-urn",
+      "value": "123456"
+     }
+    }
+   }
+  ],
+  "expect": "accept"
+ },
+ {
+  "statement": "s2550f531",
+  "write": {
+   "resourceType": "Patient",
+   "id": "p1",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "12345678"
+    }
+   ],
+   "name": [
+    {
+     "family": "Smith",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "previous": {
+   "resourceType": "Patient",
+   "id": "p1",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "12345678"
+    }
+   ],
+   "name": [
+    {
+     "family": "Lee",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/immunisation/pupil-number",
+      "value": "12345678"
+     }
+    ],
+    "name": [
+     {
+      "family": "Lee",
+      "given": [
+       "Sam"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2012-05-04",
+    "managingOrganization": {
+     "identifier": {
+      "system": "http://example.org/fhir/immunisation/school-urn",
+      "value": "123456"
+     }
+    }
+   }
+  ],
+  "expect": "accept"
+ },
+ {
+  "statement": "s2550f531",
+  "write": {
+   "resourceType": "Patient",
+   "id": "p3",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "12345678"
+    }
+   ],
+   "name": [
+    {
+     "family": "Lee",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "data": [],
+  "expect": "accept"
+ },
+ {
+  "statement": "s2550f531",
+  "write": {
+   "resourceType": "Patient",
+   "id": "p1",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "12345678"
+    }
+   ],
+   "name": [
+    {
+     "family": "Smith",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "previous": {
+   "resourceType": "Patient",
+   "id": "p1",
+   "identifier": [
+    {
+     "system": "http://example.org/fhir/immunisation/pupil-number",
+     "value": "12345678"
+    }
+   ],
+   "name": [
+    {
+     "family": "Lee",
+     "given": [
+      "Sam"
+     ]
+    }
+   ],
+   "gender": "female",
+   "birthDate": "2012-05-04",
+   "managingOrganization": {
+    "identifier": {
+     "system": "http://example.org/fhir/immunisation/school-urn",
+     "value": "123456"
+    }
+   }
+  },
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/immunisation/pupil-number",
+      "value": "12345678"
+     }
+    ],
+    "name": [
+     {
+      "family": "Lee",
+      "given": [
+       "Sam"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2012-05-04",
+    "managingOrganization": {
+     "identifier": {
+      "system": "http://example.org/fhir/immunisation/school-urn",
+      "value": "123456"
+     }
+    }
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/immunisation/pupil-number",
+      "value": "87654321"
+     }
+    ],
+    "name": [
+     {
+      "family": "Lee",
+      "given": [
+       "Sam"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2012-05-04",
+    "managingOrganization": {
+     "identifier": {
+      "system": "http://example.org/fhir/immunisation/school-urn",
+      "value": "123456"
+     }
+    }
+   }
+  ],
+  "expect": "accept"
+ }
+]

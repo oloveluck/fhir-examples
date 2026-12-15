@@ -3132,3 +3132,35 @@ guide can state is this toolkit's reading of the published constructs; another s
 apply a definition's constraints otherwise. No computed answers were asked for, so
 `cqf-library` operations are not measured. One O session's record (the discarded run's
 immunisation-O-2-v1) held only its last turn's tokens; none of the rerun's.
+
+## I again: the build (2026-12-15)
+
+PROTOCOL.md, "I again: the build". Arm B: the developer writes the guide as arm O did, writes each
+rule a guide cannot state as a SHALL sentence in it, and `raco fhir-server build` compiles that
+English to code (Claude Code, `opus`, high effort, as the build's agent), checked by the build
+and served with the generated server. One lineage per use case (six stages), set beside the O and
+G lineages of 2026-12-14 (the same material and developer model). Kept: `results/2026-12-15-build/`
+(stages, report, each stage's guide, rules, tests and lock).
+
+| | right, every held-out step | rules across records | a stage costs |
+|---|---|---|---|
+| O, the guide alone | 85.1% | 51.5% | $0.27 |
+| G, Python by hand | 96.6% | 100% | $0.13 |
+| B, the guide and its build | **100%** (831 of 831) | 100% | $0.70 ($0.49 of it the build's agent) |
+
+- Every B stage built with every statement implemented, and was right on every held-out step;
+  none of G's 18 stages was right on all of v2 of labresults. B − G +3.4 points; the bootstrap
+  interval is above zero (+1.2 to +5.8) and the permutation test with two B lineages against six
+  G is not (p = 0.56). As stated: a direction, not a difference shown.
+- What B gained over O is exactly the gap O lost on: rules across records 51.5% → 100%. What a
+  guide can state, B 100% (O 95.4%, G 95.8%).
+- Not equal: B's code was written by `opus` and G's by `sonnet`. The effect of the build cannot be
+  told from the effect of the model from this run. B costs 5.2 times G's dollars and 6.9 times its
+  input tokens.
+- The developers wrote the rules as the build reads them: e.g. "A write of an Immunization SHALL
+  be refused when, among the Immunization records the store holds, the one with the same id as the
+  written one has status entered-in-error, …". The build's agent made each a Racket rule with tests
+  the generated server alone accepts.
+
+What it needs before it says more: more B lineages, and a G arm with `opus` (or B's build with
+`sonnet`), so that the build and the model are measured apart.

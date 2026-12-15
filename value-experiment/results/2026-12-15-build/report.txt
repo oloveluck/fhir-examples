@@ -1,0 +1,51 @@
+lineages: 2 B, 6 G; sessions 42; flagged by the audit 0; arm O's ./serve changed by its developer 0
+held-out steps a lineage is judged on: immunisation 389, labresults 442
+
+right over the three stages, each lineage
+  immunisation
+    G 100.0% 100.0% 100.0%    100.0% 
+    O 87.9%  87.9%  87.9%     87.9%  
+    B 100.0%    100.0% 
+  labresults
+    G 98.0%  89.6%  93.2%     93.6%  
+    O 82.6%  82.6%  82.6%     82.6%  
+    B 100.0%    100.0% 
+
+every held-out step                  B 100.0%, G 96.6%: B − G = +3.4 points (95% interval +1.2 to +5.8; permutation p = 0.5616)
+  v1, the build                      B 100.0%, G 96.4%: B − G = +3.6 points (95% interval +0.0 to +7.7; permutation p = 0.6156)
+  v2, after a change                 B 100.0%, G 97.1%: B − G = +2.9 points (95% interval +0.0 to +6.2; permutation p = 0.5892)
+  v3, after a change                 B 100.0%, G 96.3%: B − G = +3.7 points (95% interval +1.9 to +6.0; permutation p = 0.549)
+  steps a change decides             B 100.0%, G 96.7%: B − G = +3.3 points (95% interval +0.7 to +6.5; permutation p = 0.6666)
+  a rule of one record               B 100.0%, G 98.8%: B − G = +1.2 points (95% interval +0.0 to +3.2; permutation p = 0.2822)
+  a rule across records              B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  a query                            B 100.0%, G 92.0%: B − G = +8.0 points (95% interval +1.0 to +14.5; permutation p = 0.1918)
+  the life of a record               B 100.0%, G 98.3%: B − G = +1.7 points (95% interval +0.0 to +4.4; permutation p = 0.7753)
+  across, stateable by a guide       B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  across, not stateable              B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+  what a guide can state             B 100.0%, G 95.8%: B − G = +4.2 points (95% interval +1.5 to +7.1; permutation p = 0.1522)
+  steps a plain FHIR store gets right  B 100.0%, G 94.7%: B − G = +5.3 points (95% interval +1.7 to +8.8; permutation p = 0.2422)
+  steps the service's rules decide   B 100.0%, G 99.4%: B − G = +0.6 points (95% interval +0.0 to +1.6; permutation p = 0.9942)
+  writes that must be accepted       B 100.0%, G 99.3%: B − G = +0.7 points (95% interval +0.0 to +2.5; permutation p = 0.9132)
+  writes that must be refused        B 100.0%, G 100.0%: B − G = +0 points (95% interval +0.0 to +0.0; permutation p = 1.0)
+
+G services right on every held-out step 11 of 18; that did not start for some scenario 0
+G a session: 104.7k input and 3.3k output tokens, 5.17 turns, 24 s, $0.13
+G   the build: 113.9k input and 7.5k output tokens, 5.0 turns, 47 s, $0.2
+G   a change: 100.2k input and 1.2k output tokens, 5.25 turns, 12 s, $0.1
+G tool calls the runtime refused: 0 a session (0 sessions with any)
+G what a stage holds: 0 characters of guide, 13460 of code; served by the generated server 0 of 18
+O services right on every held-out step 0 of 18; that did not start for some scenario 0
+O a session: 453.7k input and 6.8k output tokens, 13.33 turns, 79 s, $0.27
+O   the build: 707.2k input and 12.4k output tokens, 18.0 turns, 129 s, $0.4
+O   a change: 326.9k input and 4.1k output tokens, 11.0 turns, 54 s, $0.2
+O tool calls the runtime refused: 0 a session (0 sessions with any)
+O what a stage holds: 8600 characters of guide, 160 of code; served by the generated server 18 of 18
+B services right on every held-out step 6 of 6; that did not start for some scenario 0
+B a session: 718.4k input and 11.4k output tokens, 21.83 turns, 218 s, $0.7
+B   the build: 1272.7k input and 23.1k output tokens, 34.5 turns, 386 s, $1.14
+B   a change: 441.2k input and 5.6k output tokens, 15.5 turns, 135 s, $0.48
+B tool calls the runtime refused: 0 a session (0 sessions with any)
+B   of which the build's agent: 1.17 sessions, 414.9k input and 6.4k output tokens, 75 s, $0.49 a stage
+B what a stage holds: 11364 characters of guide, 121567 of code; served by the generated server 6 of 6
+input tokens: B's are 6.86 of G's (95% interval 5.93 to 8.2); output tokens 3.48; seconds 9.18; dollars 5.24
+verdict      B is right more often, by less than the protocol's 5 points

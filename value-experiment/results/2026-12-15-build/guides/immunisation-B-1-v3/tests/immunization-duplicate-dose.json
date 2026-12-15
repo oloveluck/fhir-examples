@@ -1,0 +1,1733 @@
+[
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT1"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "hpv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "lotNumber": "LOT1"
+      }
+    ],
+    "expect": "refuse"
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT1"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "hpv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "lotNumber": "LOT1"
+      }
+    ],
+    "expect": "refuse",
+    "previous": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "not-done",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "statusReason": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/not-done-reason",
+            "code": "absent"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT9"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "hpv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "lotNumber": "LOT1"
+      }
+    ],
+    "expect": "refuse",
+    "previous": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT1"
+    }
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 2
+        }
+      ],
+      "lotNumber": "LOT1"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "hpv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "lotNumber": "LOT1"
+      }
+    ],
+    "expect": "accept"
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT1"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "not-done",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "hpv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "statusReason": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/not-done-reason",
+              "code": "absent"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": "accept"
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT1"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "entered-in-error",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "hpv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "lotNumber": "LOT1"
+      }
+    ],
+    "expect": "accept"
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT1"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c2",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "td-ipv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "td-ipv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "lotNumber": "LOT1"
+      }
+    ],
+    "expect": "accept"
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT1"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c3",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p2"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "hpv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p2"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "lotNumber": "LOT1"
+      }
+    ],
+    "expect": "accept"
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT2"
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "expect": "accept",
+    "previous": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "completed",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "lotNumber": "LOT1"
+    }
+  },
+  {
+    "statement": "sa05be44a",
+    "write": {
+      "resourceType": "Immunization",
+      "id": "imm1",
+      "status": "not-done",
+      "vaccineCode": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+            "code": "hpv"
+          }
+        ]
+      },
+      "patient": {
+        "reference": "Patient/p1"
+      },
+      "occurrenceDateTime": "2026-10-01",
+      "protocolApplied": [
+        {
+          "doseNumberPositiveInt": 1
+        }
+      ],
+      "statusReason": {
+        "coding": [
+          {
+            "system": "http://example.org/fhir/immunisation/CodeSystem/not-done-reason",
+            "code": "absent"
+          }
+        ]
+      }
+    },
+    "data": [
+      {
+        "resourceType": "Patient",
+        "id": "p1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "12345678"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Patient",
+        "id": "p2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/immunisation/pupil-number",
+            "value": "87654321"
+          }
+        ],
+        "name": [
+          {
+            "family": "Lee",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2012-05-04",
+        "managingOrganization": {
+          "identifier": {
+            "system": "http://example.org/fhir/immunisation/school-urn",
+            "value": "123456"
+          }
+        }
+      },
+      {
+        "resourceType": "Consent",
+        "id": "c1",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "treatment"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "59284-0"
+              }
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "dateTime": "2026-09-01",
+        "policyRule": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/consent-policy",
+              "code": "school-immunisation"
+            }
+          ]
+        },
+        "provision": {
+          "type": "permit",
+          "period": {
+            "start": "2026-09-01",
+            "end": "2027-07-31"
+          },
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+                  "code": "hpv"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resourceType": "Immunization",
+        "id": "imm0",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://example.org/fhir/immunisation/CodeSystem/vaccine",
+              "code": "hpv"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "occurrenceDateTime": "2026-10-01",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ],
+        "lotNumber": "LOT1"
+      }
+    ],
+    "expect": "accept"
+  }
+]
