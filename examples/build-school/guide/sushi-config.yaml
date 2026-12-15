@@ -1,0 +1,6 @@
+id: example.school
+canonical: http://example.org/school
+name: School
+version: 0.1.0
+fhirVersion: 4.0.1
+status: draft
