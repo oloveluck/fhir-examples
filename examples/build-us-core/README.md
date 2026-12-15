@@ -3,7 +3,7 @@
 ```sh
 raco fhir fetch hl7.fhir.us.core 8.0.0     # its dependencies (us.nlm.vsac 0.23.0 is not on the registry)
 raco fhir-server build hl7.fhir.us.core-8.0.0.tgz -o app --timeout 3600 \
-  --agent 'claude -p --model sonnet --permission-mode bypassPermissions --output-format json'
+  --agent 'claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json'
 ```
 
 The build reads 346 statements the generated server does not enforce. 280 of them come from the
@@ -13,10 +13,13 @@ them go to one agent session.
 
 ## What happened (2026-12-15)
 
+Runs 1 and 2 used Sonnet, run 3 Opus at high effort.
+
 | run | session | rules written | statements |
 |---|---|---|---|
 | 1 | 5 turns, 37 s, $0.25 | 3 Racket rules | 4 implemented, 343 declined (347 statements) |
 | 2 | 5 turns, 31 s, $0.23 | 1 Racket rule | 2 implemented, 344 declined (346 statements) |
+| 3 (Opus, high effort) | 19 turns, 3.9 min, $1.69 | 6 Racket rules, 37 tests | 9 implemented, 337 declined (346 statements) |
 
 Run 1 showed two defects of the build, both fixed before run 2:
 
@@ -42,3 +45,22 @@ Observation.
 The finding: on a published guide whose formal parts are complete, the English adds very little a
 write can show, and the build's output is mostly a classification. The check accepts every
 decline unexamined, and a large session declines in bulk.
+
+## Run 3: Opus
+
+Opus read the statements one by one rather than by pattern, and ran the check itself. It wrote
+rules for the data-absent reason (two statements), a UCUM code on lab and clinical-result
+quantities (two), the UDI in `carrierHRF` and its parts agreeing with the UDI string (two),
+provenance-1, us-core-13 and the text of the race and ethnicity extensions. It also found a
+mistake in the guide: the example `Device/udi-3` encodes the manufacture date 2019-10-15 and
+records 2015-10-15, so its rule checks that the dates are there, not their values.
+
+Its 19 refusing tests, each validated against US Core alone (`raco fhir-validate --package`):
+
+- 12 are accepted by the generated server and refused by the rule: the rule adds something.
+- 6 are refused already: the race text (the extension's definition requires it), the UCUM code on
+  a record that claims the profile (us-core-3), and one data-absent test that breaks obs-7 for
+  an unrelated reason. Those rules repeat the guide, and that test proves nothing.
+- 1 (us-core-13) claims no profile, so the profile's invariant does not reach it.
+
+The check does not see either kind: it runs a test only with the rules in place.
