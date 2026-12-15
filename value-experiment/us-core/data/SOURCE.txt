@@ -1,0 +1,7 @@
+Inferno's US Core reference data, as published (Apache-2.0, LICENSE beside it):
+  https://github.com/inferno-framework/inferno-reference-server-data  commit d3618f8
+  resources/uscore_bundle_patient_85.json, uscore_bundle_patient_355.json,
+  uscore_bundle_asserted-date.json, uscore_group_1a.json
+Unchanged. The scorer (../us-core.rkt `loaded`) removes one element before POSTing: entry 266 of
+uscore_bundle_patient_355.json has `Period.stop`, which FHIR does not define (HL7's validator:
+"Unrecognized property 'stop'"); see PROTOCOL.md, "U: the material as made".

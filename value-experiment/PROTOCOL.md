@@ -2580,3 +2580,20 @@ the data was loaded by `--load`) found three things, each settled here before an
 
 Second trial (generated server, patient 85's data alone): 330 of 544 passed, 207 skipped (nearly all
 "no resources available" for patient 355), 7 failed. A harness check, not a result.
+
+### 2026-12-15, U: L0 measured once, then a third defect and the judge's configuration (before any session)
+
+L0 was measured once as stated (fhir e46f79e): 519 of 543 tests passed (TLS left out; the ceiling
+525). Reading its 24 non-passes found two things that make that run not the one to keep:
+- **A third defect of the toolkit**, fixed (fhir a85f734): a transaction rewrote EVERY string equal
+  to an entry's fullUrl, so a DocumentReference's Identifier (system `urn:ietf:rfc:3986`, value the
+  fullUrl of a DiagnosticReport) became `DiagnosticReport/…`, which HL7's validator refuses. FHIR
+  rewrites only links (references; uri, url, oid, uuid, canonical elements; the narrative).
+- **The judge's own configuration, left out**: the kit's `.env.production` (and `.env.development`)
+  set `FHIR_RESOURCE_VALIDATOR_EXPANSION_PARAMETERS` — the RxNorm, SNOMED CT and CVX versions the
+  validator expands with. Without it six validation tests failed on "the value set has a stored
+  expansion made with version …". The run script now sets it from `.env.production`, as the kit's
+  deployments do.
+
+The toolkit for every arm is now **fhir a85f734**. L0 is measured again on it; the run of e46f79e is
+reported beside it as a run of the defect, not as L0.
