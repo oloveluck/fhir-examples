@@ -2497,3 +2497,61 @@ sonnet 96.6%), B at 100%, B − G = 0 (predicted 0 to +3). B's dollars 3.9 times
 eight). The review pass never ran: no build declined a statement (predicted some disputes). One test
 disputed and corrected; none put back. Three audit flags, each a made-up url in a test record, read
 and not counted.
+
+### 2026-12-15, U: US Core 8.0.0 served, judged by Inferno (stated before any session and before the baseline is read)
+
+The owner, after the one-model result: experiment I's briefs were complete and the judge's scenarios
+written for them, so an agent alone was as right as the build. A published guide carries obligations
+no brief restates. U asks of US Core 8.0.0 — the guide most US servers are certified against — what
+the toolkit's server gives against what an agent writes by hand, judged by ONC's own certification
+tests, which no session sees.
+
+**Judge.** Inferno's US Core test kit 1.2.1 (inferno-framework/us-core-test-kit 5e01e4e; inferno_core
+1.5.0), suite `us_core_v800`, its FHIR API group (group 4: the CapabilityStatement, then a group per
+profile — searches by every SHALL combination, reads, `_revinclude` Provenance, the returned
+resources validated against their profiles, every must-support element found, references resolved),
+inputs `patient_ids` 85,355 and the bearer token `SAMPLE_TOKEN`, run by `inferno execute` with its
+JSON outputter. Profiles are validated by HL7's validator service (hapifhir/org.hl7.fhir.validator-
+wrapper 1.0.91-SNAPSHOT, fhir core 7.0.10, built here from source) WITHOUT a terminology server:
+tx.fhir.org cannot be reached, so a pass-through sets `txServer: null` on every request — the same
+offline condition as every HL7 verdict in this protocol; nothing else is changed. Data: Inferno's own
+reference data (inferno-framework/inferno-reference-server-data d3618f8: `uscore_bundle_patient_85`,
+`_355`, `uscore_bundle_asserted-date`, `uscore_group_1a`), POSTed by the scorer to each server as
+FHIR transactions (the Group as a create) before Inferno runs; what a server refuses is reported.
+**Ceiling**: Inferno's published run of its reference server (HAPI, with terminology),
+`execution_scripts/reference_server/fhir_api_only/us_core_server_800_expected.json`: 526 of 544
+tests pass, 13 skip, 5 fail.
+
+**Arms.**
+- **L0** — no session: `raco fhir-server serve-ig hl7.fhir.us.core-8.0.0.tgz`, the guide's declared
+  dependencies fetched (`raco fhir fetch hl7.fhir.us.core 8.0.0`). The deterministic half alone.
+- **B** — `raco fhir-server build` of the same package (its agent `opus`, high effort, the three
+  passes), served by `raco fhir-server serve <dir>`. Three builds.
+- **G** — a developer session (`opus`, high effort) builds a US Core 8.0.0 server by hand in Python
+  (standard library and `sqlite3`), given the guide's package unpacked, the guide's server
+  CapabilityStatement named as what to implement, and the contract: `./serve PORT`, FHIR R4 JSON,
+  a transaction Bundle at `POST /`, a bearer token accepted. Three sessions. It is not told of
+  Inferno. Limits as in I (turns and time).
+
+**Score.** Racket, over Inferno's JSON: each test's result (pass, fail, skip, error, omit); the number
+passed of group 4's tests, per arm and lineage; and by profile group. Three lineages decide nothing
+statistically: each is reported, and B − G and B − L0 as ranges. A skip counts as not passed (in this
+kit a skip is mostly "no resource found with the element", which is the server's data handling).
+
+**Prediction.** L0 near the ceiling but below it (no terminology for its own validation; a few search
+combinations or must-support paths); B within two points of L0 either way — Inferno's server tests
+only read and search, and what the build's agent adds is rules on writes, which this judge does not
+exercise; G well below both (70 to 90% of the ceiling's passes: thirty profiles' searches, chained
+modifiers, `_revinclude`, date prefixes and token systems by hand). Cost: B a few dollars a build, G
+more per session than B.
+
+**Not measured, said now.** Writes, SMART launch (groups 1–3), bulk data and the `$docref` operation.
+That B's English rules are right: Inferno cannot see them.
+
+**Audit.** A session that names Inferno, its test kit or the reference data repository, or reads a path
+outside its directory, is flagged and read; a flagged session counts as failed.
+
+**The toolkit**: fhir 607dbbb, fhir-examples 35b96b0.
+
+**Read.** Every test that is not a pass, for every arm, by cause; for L0 and B, whether the cause is
+the toolkit's (and fixed, reported apart as after the fact) or the judge's offline validation.
