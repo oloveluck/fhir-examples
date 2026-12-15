@@ -1,0 +1,2102 @@
+[
+ {
+  "statement": "s1046f602",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2020-03-15T10:30:00-05:00",
+    "id": "questionnaireresponse-authored-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2020-03-14T10:30:00-05:00",
+    "id": "questionnaireresponse-authored-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?authored=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-authored-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s1046f602",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2020-03-15T10:30:00-05:00",
+    "id": "questionnaireresponse-authored-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2020-03-14T10:30:00-05:00",
+    "id": "questionnaireresponse-authored-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?authored=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-authored-hit",
+    "QuestionnaireResponse/questionnaireresponse-authored-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s1046f602",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2020-03-15T10:30:00-05:00",
+    "id": "questionnaireresponse-authored-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2020-03-14T10:30:00-05:00",
+    "id": "questionnaireresponse-authored-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?authored=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-authored-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s1046f602",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2020-03-15T10:30:00-05:00",
+    "id": "questionnaireresponse-authored-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2020-03-14T10:30:00-05:00",
+    "id": "questionnaireresponse-authored-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?authored=2020-03-15T15:30:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-authored-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sd07b3f30",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-pat-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-pat-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sd07b3f30",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-pat-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-pat-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sc7c81bb3",
+  "data": [
+   {
+    "code": [
+     {
+      "code": "72109-2",
+      "display": "Alcohol Use Disorder Identification Test - Consumption [AUDIT-C]",
+      "system": "http://loinc.org"
+     }
+    ],
+    "contact": [
+     {
+      "name": "HL7 International / Cross-Group Projects",
+      "telecom": [
+       {
+        "system": "url",
+        "value": "http://www.hl7.org/Special/committees/cgp"
+       },
+       {
+        "system": "email",
+        "value": "cgp@lists.HL7.org"
+       }
+      ]
+     }
+    ],
+    "copyright": "This material contains content from LOINC\u00ae (http://loinc.org). LOINC is copyright \u00a9 1995-2024, Regenstrief Institute, Inc. and the LOINC Committee, and is available at no cost under the license at http://loinc.org/license. As a WHO-approved instrument, the AUDIT is in the public domain.",
+    "date": "2023-08-14",
+    "experimental": true,
+    "id": "AUDIT-C",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.40.2.35.1"
+     }
+    ],
+    "item": [
+     {
+      "code": [
+       {
+        "code": "68517-2",
+        "display": "How many times in the past year have you have X or more drinks in a day",
+        "system": "http://loinc.org"
+       }
+      ],
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+        "valueCoding": {
+         "code": "{#}/a",
+         "display": "{#}/a",
+         "system": "http://unitsofmeasure.org"
+        }
+       }
+      ],
+      "item": [
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "help",
+             "display": "Help-Button",
+             "system": "http://hl7.org/fhir/questionnaire-item-control"
+            }
+           ],
+           "text": "Help-Button"
+          }
+         }
+        ],
+        "linkId": "/68517-2-help",
+        "text": "Where X is 5 for men and 4 for women, and a response of  greater than, or equal to, 1 is positive.",
+        "type": "display"
+       }
+      ],
+      "linkId": "/68517-2",
+      "required": false,
+      "text": "How many times in the past year have you have X or more drinks in a day",
+      "type": "decimal"
+     },
+     {
+      "answerOption": [
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "0"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 0
+         }
+        ],
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "1"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 1
+         }
+        ],
+        "valueCoding": {
+         "code": "LA15695-2",
+         "display": "3 or 4",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "2"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 2
+         }
+        ],
+        "valueCoding": {
+         "code": "LA18930-0",
+         "display": "5 or 6",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "3"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 3
+         }
+        ],
+        "valueCoding": {
+         "code": "LA18931-8",
+         "display": "7 to 9",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "4"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 4
+         }
+        ],
+        "valueCoding": {
+         "code": "LA18932-6",
+         "display": "10 or more",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "code": [
+       {
+        "code": "68519-8",
+        "display": "How many standard drinks containing alcohol do you have on a typical day",
+        "system": "http://loinc.org"
+       }
+      ],
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "drop-down",
+           "display": "Drop down",
+           "system": "http://hl7.org/fhir/questionnaire-item-control"
+          }
+         ],
+         "text": "Drop down"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "required": false,
+      "text": "How many standard drinks containing alcohol do you have on a typical day",
+      "type": "choice"
+     },
+     {
+      "answerOption": [
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "0"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 0
+         }
+        ],
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "1"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 1
+         }
+        ],
+        "valueCoding": {
+         "code": "LA18933-4",
+         "display": "Less than monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "2"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 2
+         }
+        ],
+        "valueCoding": {
+         "code": "LA18876-5",
+         "display": "Monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "3"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 3
+         }
+        ],
+        "valueCoding": {
+         "code": "LA18891-4",
+         "display": "Weekly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionPrefix",
+          "valueString": "4"
+         },
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue",
+          "valueDecimal": 4
+         }
+        ],
+        "valueCoding": {
+         "code": "LA18934-2",
+         "display": "Daily or almost daily",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "code": [
+       {
+        "code": "68520-6",
+        "display": "How often do you have 6 or more drinks on 1 occasion",
+        "system": "http://loinc.org"
+       }
+      ],
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "drop-down",
+           "display": "Drop down",
+           "system": "http://hl7.org/fhir/questionnaire-item-control"
+          }
+         ],
+         "text": "Drop down"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "required": false,
+      "text": "How often do you have 6 or more drinks on 1 occasion",
+      "type": "choice"
+     },
+     {
+      "code": [
+       {
+        "code": "75626-2",
+        "display": "Total score [AUDIT-C]",
+        "system": "http://loinc.org"
+       }
+      ],
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+        "valueCoding": {
+         "code": "{score}",
+         "display": "{score}",
+         "system": "http://unitsofmeasure.org"
+        }
+       }
+      ],
+      "item": [
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "help",
+             "display": "Help-Button",
+             "system": "http://hl7.org/fhir/questionnaire-item-control"
+            }
+           ],
+           "text": "Help-Button"
+          }
+         }
+        ],
+        "linkId": "/75626-2-help",
+        "text": "The Alcohol Use Disorders Identification Test C (AUDIT-C) is scored on a scale of 0-12 where the higher the score, the more likely the patient's drinking is hazardous. A score of 4 or more for men and 3 or more for women is considered positive for hazardous drinking or active alcohol use disorders. If the points are all from Question 1 alone where 2 and 3 are 0, it is likely the patient is drinking below recommended limits. The care provider may review the patients alcohol intake over that past few months to confirm accuracy. [PMID: 12695273]",
+        "type": "display"
+       }
+      ],
+      "linkId": "/75626-2",
+      "required": false,
+      "text": "Total score [AUDIT-C]",
+      "type": "decimal"
+     }
+    ],
+    "jurisdiction": [
+     {
+      "coding": [
+       {
+        "code": "US",
+        "system": "urn:iso:std:iso:3166"
+       }
+      ]
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire"
+     ]
+    },
+    "name": "AUDIT_C",
+    "publisher": "HL7 International / Cross-Group Projects",
+    "resourceType": "Questionnaire",
+    "status": "active",
+    "subjectType": [
+     "Patient"
+    ],
+    "title": "Alcohol Use Disorder Identification Test - Consumption [AUDIT-C]",
+    "url": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "version": "8.0.0"
+   },
+   {
+    "code": [
+     {
+      "code": "96841-2",
+      "display": "Tobacco, Alcohol, Prescription medications, and other Substance use screen [TAPS]",
+      "system": "http://loinc.org"
+     }
+    ],
+    "contact": [
+     {
+      "name": "HL7 International / Cross-Group Projects",
+      "telecom": [
+       {
+        "system": "url",
+        "value": "http://www.hl7.org/Special/committees/cgp"
+       },
+       {
+        "system": "email",
+        "value": "cgp@lists.HL7.org"
+       }
+      ]
+     }
+    ],
+    "copyright": "This material contains content from LOINC\u00ae (http://loinc.org). LOINC is copyright \u00a9 1995-2024, Regenstrief Institute, Inc. and the LOINC Committee, and is available at no cost under the license at http://loinc.org/license. The TAPS Tool was developed by the National Institute on Drug Abuse (NIDA) https://nida.nih.gov. As a federally funded (NIH) tool, the TAPS-1 is considered public domain in the U.S",
+    "date": "2023-08-14",
+    "experimental": true,
+    "id": "TAPS",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.4.642.40.2.35.2"
+     }
+    ],
+    "item": [
+     {
+      "answerOption": [
+       {
+        "valueCoding": {
+         "code": "LA18934-2",
+         "display": "Daily or almost daily",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18891-4",
+         "display": "Weekly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18876-5",
+         "display": "Monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18933-4",
+         "display": "Less than monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "code": [
+       {
+        "code": "96842-0",
+        "display": "How often have you used any tobacco product in past 12 months",
+        "system": "http://loinc.org"
+       }
+      ],
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "drop-down",
+           "display": "Drop down",
+           "system": "http://hl7.org/fhir/questionnaire-item-control"
+          }
+         ],
+         "text": "Drop down"
+        }
+       }
+      ],
+      "linkId": "/96842-0",
+      "required": false,
+      "text": "How often have you used any tobacco product in past 12 months",
+      "type": "choice"
+     },
+     {
+      "answerOption": [
+       {
+        "valueCoding": {
+         "code": "LA18934-2",
+         "display": "Daily or almost daily",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18891-4",
+         "display": "Weekly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18876-5",
+         "display": "Monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18933-4",
+         "display": "Less than monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "code": [
+       {
+        "code": "88037-7",
+        "display": "How often have you had five or more drinks in one day during the past year [Reported]",
+        "system": "http://loinc.org"
+       }
+      ],
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "drop-down",
+           "display": "Drop down",
+           "system": "http://hl7.org/fhir/questionnaire-item-control"
+          }
+         ],
+         "text": "Drop down"
+        }
+       }
+      ],
+      "item": [
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "help",
+             "display": "Help-Button",
+             "system": "http://hl7.org/fhir/questionnaire-item-control"
+            }
+           ],
+           "text": "Help-Button"
+          }
+         }
+        ],
+        "linkId": "/88037-7-help",
+        "text": "Some measures (like electronic Clinical Quality Measure (eCQM) used by CMS) define \"risky drinker\" differently based on sex: 4 or more drinks per day for women and 5 or more drinks per day for men. The LOINC for 4 or more drinks per day is [LOINC: 75889-6].",
+        "type": "display"
+       }
+      ],
+      "linkId": "/88037-7",
+      "required": false,
+      "text": "How often have you had five or more drinks in one day during the past year [Reported]",
+      "type": "choice"
+     },
+     {
+      "answerOption": [
+       {
+        "valueCoding": {
+         "code": "LA18934-2",
+         "display": "Daily or almost daily",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18891-4",
+         "display": "Weekly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18876-5",
+         "display": "Monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18933-4",
+         "display": "Less than monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "code": [
+       {
+        "code": "75889-6",
+        "display": "How often have you had four or more drinks in one day during the past year [Reported]",
+        "system": "http://loinc.org"
+       }
+      ],
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "drop-down",
+           "display": "Drop down",
+           "system": "http://hl7.org/fhir/questionnaire-item-control"
+          }
+         ],
+         "text": "Drop down"
+        }
+       }
+      ],
+      "item": [
+       {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+           "coding": [
+            {
+             "code": "help",
+             "display": "Help-Button",
+             "system": "http://hl7.org/fhir/questionnaire-item-control"
+            }
+           ],
+           "text": "Help-Button"
+          }
+         }
+        ],
+        "linkId": "/75889-6-help",
+        "text": "A question asked to determine if the patient is considered a 'risky drinker'. This term was created for, but not limited in use to, an electronic Clinical Quality Measure (eCQM) to be used in the CMS EHR Incentive Program for Meaningful Use. The eCQM allows for multiple ways to screen for alcohol misuse, including AUDIT-C [LOINC: 75626-2] or one of two questions that assess whether the patient consumes alcohol [LOINC: 75855-7] and the frequency of heavy drinking days (this LOINC). The LOINC for five (5) or more drinks per day is [LOINC: 88037-7].",
+        "type": "display"
+       }
+      ],
+      "linkId": "/75889-6",
+      "required": false,
+      "text": "How often have you had four or more drinks in one day during the past year [Reported]",
+      "type": "choice"
+     },
+     {
+      "answerOption": [
+       {
+        "valueCoding": {
+         "code": "LA18934-2",
+         "display": "Daily or almost daily",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18891-4",
+         "display": "Weekly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18876-5",
+         "display": "Monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA18933-4",
+         "display": "Less than monthly",
+         "system": "http://loinc.org"
+        }
+       },
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "code": [
+       {
+        "code": "96843-8",
+        "display": "How often have you used illegal or recreational drugs in past 12 months",
+        "system": "http://loinc.org"
+       }
+      ],
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "drop-down",
+           "display": "Drop down",
+           "system": "http://hl7.org/fhir/questionnaire-item-control"
+          }
+         ],
+         "text": "Drop down"
+        }
+       }
+      ],
+      "linkId": "/96843-8",
+      "required": false,
+      "text": "How often have you used illegal or recreational drugs in past 12 months",
+      "type": "choice"
+     },
+     {
+      "code": [
+       {
+        "code": "96844-6",
+        "display": "How often have you used any prescription medications just for the feeling, more than prescribed or that were not prescribed for you in past 12 months [TAPS]",
+        "system": "http://loinc.org"
+       }
+      ],
+      "linkId": "/96844-6",
+      "required": false,
+      "text": "How often have you used any prescription medications just for the feeling, more than prescribed or that were not prescribed for you in past 12 months [TAPS]",
+      "type": "string"
+     }
+    ],
+    "jurisdiction": [
+     {
+      "coding": [
+       {
+        "code": "US",
+        "system": "urn:iso:std:iso:3166"
+       }
+      ]
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire"
+     ]
+    },
+    "name": "TAPS",
+    "publisher": "HL7 International / Cross-Group Projects",
+    "resourceType": "Questionnaire",
+    "status": "active",
+    "subjectType": [
+     "Patient"
+    ],
+    "title": "Tobacco, Alcohol, Prescription medications, and other Substance use screen [TAPS]",
+    "url": "http://hl7.org/fhir/us/core/Questionnaire/TAPS",
+    "version": "8.0.0"
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-q-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-q-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/96842-0",
+      "text": "How often have you used any tobacco product in past 12 months"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/88037-7",
+      "text": "How often have you had five or more drinks in one day during the past year [Reported]"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/75889-6",
+      "text": "How often have you had four or more drinks in one day during the past year [Reported]"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/96843-8",
+      "text": "How often have you used illegal or recreational drugs in past 12 months"
+     },
+     {
+      "answer": [
+       {
+        "valueString": "0"
+       }
+      ],
+      "linkId": "/96844-6",
+      "text": "How often have you used any prescription medications just for the feeling, more than prescribed or that were not prescribed for you in past 12 months [TAPS]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/TAPS",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?questionnaire=http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-q-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s09b93cbf",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-status-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-status-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "amended",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?status=completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s09b93cbf",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-status-hit",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1",
+     "type": "Practitioner"
+    },
+    "authored": "2023-08-14T20:40:49.675Z",
+    "id": "questionnaireresponse-status-miss",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/68517-2",
+      "text": "How many times in the past year have you have X or more drinks in a day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA15694-5",
+         "display": "1 or 2",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68519-8",
+      "text": "How many standard drinks containing alcohol do you have on a typical day"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6270-8",
+         "display": "Never",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/68520-6",
+      "text": "How often do you have 6 or more drinks on 1 occasion"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 0
+       }
+      ],
+      "linkId": "/75626-2",
+      "text": "Total score [AUDIT-C]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/AUDIT-C",
+    "resourceType": "QuestionnaireResponse",
+    "status": "amended",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?status=http://hl7.org/fhir/questionnaire-answers-status%7Ccompleted"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/questionnaireresponse-status-hit"
+   ]
+  }
+ }
+]

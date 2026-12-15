@@ -1,0 +1,232 @@
+[
+ {
+  "statement": "s393d6d09",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "VIRGINIA BEACH",
+      "line": [
+       "1080 FIRST COLONIAL RD"
+      ],
+      "postalCode": "21454-2406",
+      "state": "VA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-identifier-hit",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1245319599"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Kathy",
+      "given": [
+       "Fielding"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner",
+    "telecom": [
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-direct",
+        "valueBoolean": true
+       }
+      ],
+      "system": "email",
+      "use": "work",
+      "value": "Kathy.Fielding@direct.ExampleMedicalPractice.net"
+     }
+    ]
+   },
+   {
+    "address": [
+     {
+      "city": "VIRGINIA BEACH",
+      "line": [
+       "1080 FIRST COLONIAL RD"
+      ],
+      "postalCode": "21454-2406",
+      "state": "VA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-identifier-miss",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Kathy",
+      "given": [
+       "Fielding"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner",
+    "telecom": [
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-direct",
+        "valueBoolean": true
+       }
+      ],
+      "system": "email",
+      "use": "work",
+      "value": "Kathy.Fielding@direct.ExampleMedicalPractice.net"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Practitioner?identifier=1245319599"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Practitioner/practitioner-identifier-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s393d6d09",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "VIRGINIA BEACH",
+      "line": [
+       "1080 FIRST COLONIAL RD"
+      ],
+      "postalCode": "21454-2406",
+      "state": "VA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-identifier-hit",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1245319599"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Kathy",
+      "given": [
+       "Fielding"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner",
+    "telecom": [
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-direct",
+        "valueBoolean": true
+       }
+      ],
+      "system": "email",
+      "use": "work",
+      "value": "Kathy.Fielding@direct.ExampleMedicalPractice.net"
+     }
+    ]
+   },
+   {
+    "address": [
+     {
+      "city": "VIRGINIA BEACH",
+      "line": [
+       "1080 FIRST COLONIAL RD"
+      ],
+      "postalCode": "21454-2406",
+      "state": "VA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-identifier-miss",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Kathy",
+      "given": [
+       "Fielding"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner",
+    "telecom": [
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-direct",
+        "valueBoolean": true
+       }
+      ],
+      "system": "email",
+      "use": "work",
+      "value": "Kathy.Fielding@direct.ExampleMedicalPractice.net"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi%7C1245319599"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Practitioner/practitioner-identifier-hit"
+   ]
+  }
+ }
+]

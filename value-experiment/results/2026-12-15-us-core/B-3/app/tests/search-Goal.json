@@ -1,0 +1,471 @@
+[
+ {
+  "statement": "se558c87d",
+  "data": [
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-lifecycle-status-hit",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   },
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-lifecycle-status-miss",
+    "lifecycleStatus": "completed",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?lifecycle-status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/goal-lifecycle-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "se558c87d",
+  "data": [
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-lifecycle-status-hit",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   },
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-lifecycle-status-miss",
+    "lifecycleStatus": "completed",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?lifecycle-status=http://hl7.org/fhir/goal-status%7Cactive"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/goal-lifecycle-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s8c053600",
+  "data": [
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-pat-hit",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   },
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-pat-miss",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/goal-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s8c053600",
+  "data": [
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-pat-hit",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   },
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-pat-miss",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/goal-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s03623936",
+  "data": [
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-target-date-hit",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2021-09-01"
+     }
+    ]
+   },
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-target-date-miss",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2021-09-02"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?target-date=2021-09-01"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/goal-target-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s03623936",
+  "data": [
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-target-date-hit",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2021-09-01"
+     }
+    ]
+   },
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-target-date-miss",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2021-09-02"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?target-date=ge2021-09-02"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/goal-target-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s03623936",
+  "data": [
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-target-date-hit",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2021-09-01"
+     }
+    ]
+   },
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "goal-target-date-miss",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "target": [
+     {
+      "dueDate": "2021-09-02"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?target-date=lt2021-09-02"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/goal-target-date-hit"
+   ]
+  }
+ }
+]

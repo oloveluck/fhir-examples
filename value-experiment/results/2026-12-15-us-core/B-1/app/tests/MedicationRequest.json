@@ -1,0 +1,1573 @@
+[
+ {
+  "statement": "sa90cf37b",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T09:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?authoredon=ge2020-01-01T15:00:00%2B05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa90cf37b",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T09:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?authoredon=lt2020-01-01T05:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr2"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s7a9d1e96",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    },
+    "encounter": {
+     "reference": "Encounter/e1"
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    },
+    "encounter": {
+     "reference": "Encounter/e2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?encounter=e1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s7a9d1e96",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    },
+    "encounter": {
+     "reference": "Encounter/e1"
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    },
+    "encounter": {
+     "reference": "Encounter/e2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?encounter=Encounter/e1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s5a752fc2",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "plan",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?intent=order"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s5a752fc2",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "plan",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?intent=http://hl7.org/fhir/CodeSystem/medicationrequest-intent|order"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sd741ca3a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sd741ca3a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s7c1e9df2",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "completed",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s7c1e9df2",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "completed",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?status=http://hl7.org/fhir/CodeSystem/medicationrequest-status|active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s8615808a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "206765"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?patient=p1&code=http://www.nlm.nih.gov/research/umls/rxnorm|582620"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s095940e7",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Medication",
+    "id": "m1",
+    "code": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "Medication",
+    "id": "m2",
+    "code": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "206765"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationReference": {
+     "reference": "Medication/m1"
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "mr2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationReference": {
+     "reference": "Medication/m2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?patient=p1&_include=MedicationRequest:medication"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/mr1",
+    "Medication/m1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s92784393",
+  "write": {
+   "authoredOn": "2008-04-05",
+   "dispenseRequest": {
+    "expectedSupplyDuration": {
+     "code": "d",
+     "system": "http://unitsofmeasure.org",
+     "unit": "days",
+     "value": 30
+    },
+    "numberOfRepeatsAllowed": 1,
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    }
+   },
+   "dosageInstruction": [
+    {
+     "doseAndRate": [
+      {
+       "doseQuantity": {
+        "code": "mL",
+        "system": "http://unitsofmeasure.org",
+        "unit": "ml",
+        "value": 10
+       }
+      }
+     ],
+     "text": "10 mL bid",
+     "timing": {
+      "repeat": {
+       "boundsPeriod": {
+        "start": "2008-04-05"
+       },
+       "frequency": 2,
+       "period": 1,
+       "periodUnit": "d"
+      }
+     }
+    }
+   ],
+   "extension": [
+    {
+     "extension": [
+      {
+       "url": "medicationAdherence",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "275928001",
+          "display": "Drugs - partial non-compliance (finding)",
+          "system": "http://snomed.info/sct"
+         }
+        ]
+       }
+      },
+      {
+       "url": "dateAsserted",
+       "valueDateTime": "2023-08-11T08:15:49.449Z"
+      },
+      {
+       "url": "informationSource",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "116154003",
+          "display": "Patient (person)",
+          "system": "http://snomed.info/sct"
+         }
+        ]
+       }
+      },
+      {
+       "url": "informationSource",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "1179-1",
+          "display": "Pharmacy",
+          "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+         }
+        ]
+       }
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+    }
+   ],
+   "id": "s92784393-medicationrequest-ok",
+   "intent": "order",
+   "medicationCodeableConcept": {
+    "coding": [
+     {
+      "code": "476872",
+      "display": "Nizatidine 15 MG/ML Oral Solution",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ],
+    "text": "Nizatidine 15 MG/ML Oral Solution"
+   },
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+    ]
+   },
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "51868009",
+       "display": "Ulcer of duodenum (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Active Duodenal Ulcer"
+    }
+   ],
+   "requester": {
+    "display": "Ronald Bone, MD",
+    "reference": "Practitioner/practitioner-1"
+   },
+   "resourceType": "MedicationRequest",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s92784393",
+  "write": {
+   "authoredOn": "2008-04-05",
+   "dispenseRequest": {
+    "expectedSupplyDuration": {
+     "code": "d",
+     "system": "http://unitsofmeasure.org",
+     "unit": "days",
+     "value": 30
+    },
+    "numberOfRepeatsAllowed": 1,
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    }
+   },
+   "dosageInstruction": [
+    {
+     "doseAndRate": [
+      {
+       "doseQuantity": {
+        "code": "mL",
+        "system": "http://unitsofmeasure.org",
+        "unit": "ml",
+        "value": 10
+       }
+      }
+     ],
+     "text": "10 mL bid",
+     "timing": {
+      "repeat": {
+       "boundsPeriod": {
+        "start": "2008-04-05"
+       },
+       "frequency": 2,
+       "period": 1,
+       "periodUnit": "d"
+      }
+     }
+    }
+   ],
+   "extension": [
+    {
+     "extension": [
+      {
+       "url": "medicationAdherence",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "275928001",
+          "display": "Drugs - partial non-compliance (finding)",
+          "system": "http://snomed.info/sct"
+         }
+        ]
+       }
+      },
+      {
+       "url": "dateAsserted",
+       "valueDateTime": "2023-08-11T08:15:49.449Z"
+      },
+      {
+       "url": "informationSource",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "116154003",
+          "display": "Patient (person)",
+          "system": "http://snomed.info/sct"
+         }
+        ]
+       }
+      },
+      {
+       "url": "informationSource",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "1179-1",
+          "display": "Pharmacy",
+          "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+         }
+        ]
+       }
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+    }
+   ],
+   "id": "s92784393-medicationrequest-bad",
+   "intent": "order",
+   "medicationCodeableConcept": {
+    "coding": [
+     {
+      "code": "476872",
+      "display": "Nizatidine 15 MG/ML Oral Solution",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ],
+    "text": "Nizatidine 15 MG/ML Oral Solution"
+   },
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+    ]
+   },
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "51868009",
+       "display": "Ulcer of duodenum (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Active Duodenal Ulcer"
+    }
+   ],
+   "resourceType": "MedicationRequest",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

@@ -1,0 +1,907 @@
+[
+ {
+  "statement": "sfff0ae02",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-date-hit",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-03-15T10:30:00-05:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-date-miss",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-03-14T10:30:00-05:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/immunization-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sfff0ae02",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-date-hit",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-03-15T10:30:00-05:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-date-miss",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-03-14T10:30:00-05:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/immunization-date-hit",
+    "Immunization/immunization-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "sfff0ae02",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-date-hit",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-03-15T10:30:00-05:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-date-miss",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-03-14T10:30:00-05:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/immunization-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "sfff0ae02",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-date-hit",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-03-15T10:30:00-05:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-date-miss",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-03-14T10:30:00-05:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?date=2020-03-15T15:30:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/immunization-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s6ee572ef",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-pat-hit",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-pat-miss",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/immunization-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s6ee572ef",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-pat-hit",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-pat-miss",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/immunization-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s04c1eac5",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-status-hit",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-status-miss",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "not-done",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    },
+    "statusReason": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+       "code": "PATOBJ"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?status=completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/immunization-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s04c1eac5",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-status-hit",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "immunization-status-miss",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "not-done",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    },
+    "statusReason": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+       "code": "PATOBJ"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?status=http://hl7.org/fhir/event-status%7Ccompleted"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/immunization-status-hit"
+   ]
+  }
+ }
+]

@@ -1,0 +1,5 @@
+agent round 1 (tests, code): AllergyIntolerance, CarePlan, CareTeam, Condition, Coverage, Device, DiagnosticReport, DocumentReference, Encounter, Goal, HealthcareService, Immunization, Location, Medication, MedicationDispense, MedicationRequest, Observation, Organization, Patient, Practitioner, PractitionerRole, Procedure, Provenance, Questionnaire, QuestionnaireResponse, RelatedPerson, ServiceRequest, Specimen, guide (202 statements): 181 implemented, 19 declined, 1 unmet, 1 failing
+agent round 1 (review): 19 declines: 19 agreed, 0 disagreed
+agent round 2 (tests, code): DocumentReference (18 statements): 10 implemented, 7 declined, 1 unmet
+warning: CapabilityStatement/us-core-server rest.resource[DocumentReference].operation[docref].documentation: "If no date range is supplied, then the server SHALL provide references to last or curre..." (sff802aed): the generated server does not meet it: the request GET /DocumentReference/$docref?patient=p1 expects DocumentReference/ccd-2024, got status 200 with DocumentReference/ccd-2019, DocumentReference/ccd-2024
+hl7.fhir.us.core 8.0.0: 346 statements: 182 implemented, 19 declined, 144 set-aside, 1 unmet

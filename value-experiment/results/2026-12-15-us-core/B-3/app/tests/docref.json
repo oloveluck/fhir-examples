@@ -1,0 +1,803 @@
+[
+ {
+  "statement": "sff802aed",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2021-06-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-old",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "superseded",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-06-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-current",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    },
+    "relatesTo": [
+     {
+      "code": "replaces",
+      "target": {
+       "reference": "DocumentReference/ccd-old"
+      }
+     }
+    ]
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-07-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-other-patient",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference/$docref?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/ccd-current"
+   ]
+  }
+ },
+ {
+  "statement": "sff802aed",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2021-06-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-old",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "superseded",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-06-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-current",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    },
+    "relatesTo": [
+     {
+      "code": "replaces",
+      "target": {
+       "reference": "DocumentReference/ccd-old"
+      }
+     }
+    ]
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-07-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-other-patient",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference/$docref?patient=tp2"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/ccd-other-patient"
+   ]
+  }
+ },
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-06-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-current",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    },
+    "relatesTo": [
+     {
+      "code": "replaces",
+      "target": {
+       "reference": "DocumentReference/ccd-old"
+      }
+     }
+    ]
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-07-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-other-patient",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference/$docref?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/ccd-current"
+   ]
+  }
+ },
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-06-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-current",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    },
+    "relatesTo": [
+     {
+      "code": "replaces",
+      "target": {
+       "reference": "DocumentReference/ccd-old"
+      }
+     }
+    ]
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-07-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "ccd-other-patient",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9",
+       "display": "Summary of episode note"
+      }
+     ]
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2023-05-01T10:00:00-05:00",
+    "description": "Pulmonology clinic acute visit",
+    "id": "discharge-note",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "18842-5",
+       "display": "Discharge summary"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "POST",
+   "url": "DocumentReference/$docref",
+   "body": {
+    "resourceType": "Parameters",
+    "parameter": [
+     {
+      "name": "patient",
+      "valueId": "tp1"
+     },
+     {
+      "name": "type",
+      "valueCoding": {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     }
+    ]
+   }
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/ccd-current"
+   ]
+  }
+ }
+]

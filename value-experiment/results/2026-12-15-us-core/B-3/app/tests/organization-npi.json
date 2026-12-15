@@ -1,0 +1,233 @@
+[
+ {
+  "statement": "s0aa17596",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "AMHERST",
+     "country": "USA",
+     "line": [
+      "3300 WASHTENAW AVE STE 227"
+     ],
+     "postalCode": "01002",
+     "state": "MA"
+    }
+   ],
+   "id": "acme-lab",
+   "identifier": [
+    {
+     "system": "http://hl7.org/fhir/sid/us-npi",
+     "value": "1144221847"
+    },
+    {
+     "system": "urn:oid:2.16.840.1.113883.4.7",
+     "value": "12D4567890"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+    ]
+   },
+   "name": "Acme Labs",
+   "resourceType": "Organization",
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(+1) 734-677-7777"
+    },
+    {
+     "system": "email",
+     "value": "hq@acme.org"
+    }
+   ],
+   "type": [
+    {
+     "coding": [
+      {
+       "code": "prov",
+       "display": "Healthcare Provider",
+       "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s0aa17596",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "AMHERST",
+     "country": "USA",
+     "line": [
+      "3300 WASHTENAW AVE STE 227"
+     ],
+     "postalCode": "01002",
+     "state": "MA"
+    }
+   ],
+   "id": "acme-lab",
+   "identifier": [
+    {
+     "system": "http://hl7.org/fhir/sid/us-npi",
+     "value": "1144221848"
+    },
+    {
+     "system": "urn:oid:2.16.840.1.113883.4.7",
+     "value": "12D4567890"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+    ]
+   },
+   "name": "Acme Labs",
+   "resourceType": "Organization",
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(+1) 734-677-7777"
+    },
+    {
+     "system": "email",
+     "value": "hq@acme.org"
+    }
+   ],
+   "type": [
+    {
+     "coding": [
+      {
+       "code": "prov",
+       "display": "Healthcare Provider",
+       "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s0aa17596",
+  "data": [
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "country": "USA",
+      "line": [
+       "3300 WASHTENAW AVE STE 227"
+      ],
+      "postalCode": "01002",
+      "state": "MA"
+     }
+    ],
+    "id": "acme-lab",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1144221847"
+     },
+     {
+      "system": "urn:oid:2.16.840.1.113883.4.7",
+      "value": "12D4567890"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Acme Labs",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "(+1) 734-677-7777"
+     },
+     {
+      "system": "email",
+      "value": "hq@acme.org"
+     }
+    ],
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "prov",
+        "display": "Healthcare Provider",
+        "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "Amherst",
+      "country": "USA",
+      "line": [
+       "100 MANAGING ORGANIZATION AVE"
+      ],
+      "postalCode": "01002",
+      "state": "MA"
+     }
+    ],
+    "id": "holy-healthcare",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Holy Healthcare",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "(+1) 555-555-5555"
+     },
+     {
+      "system": "email",
+      "value": "hq@holyhealthcare.org"
+     }
+    ],
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "prov",
+        "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+       }
+      ],
+      "text": "Provider"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Organization?identifier=http://hl7.org/fhir/sid/us-npi%7C1144221847"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Organization/acme-lab"
+   ]
+  }
+ }
+]

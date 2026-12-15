@@ -1,0 +1,4 @@
+uscore_bundle_patient_85.json: 200, 267 entries 2xx
+uscore_bundle_patient_355.json: 200, 473 entries 2xx
+uscore_bundle_asserted-date.json: 200, 2 entries 2xx
+uscore_group_1a.json: 201, 0 entries 2xx

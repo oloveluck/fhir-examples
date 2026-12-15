@@ -1,0 +1,390 @@
+[
+ {
+  "statement": "s4772060c",
+  "data": [
+   {
+    "resourceType": "PractitionerRole",
+    "id": "practitionerrole-practitioner-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+     ]
+    },
+    "practitioner": {
+     "reference": "Practitioner/practitioner-x1"
+    },
+    "organization": {
+     "reference": "Organization/acme-lab"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207Q00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-5555"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "practitionerrole-practitioner-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+     ]
+    },
+    "practitioner": {
+     "reference": "Practitioner/practitioner-x2"
+    },
+    "organization": {
+     "reference": "Organization/acme-lab"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207Q00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-5555"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "PractitionerRole?practitioner=practitioner-x1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "PractitionerRole/practitionerrole-practitioner-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s4772060c",
+  "data": [
+   {
+    "resourceType": "PractitionerRole",
+    "id": "practitionerrole-practitioner-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+     ]
+    },
+    "practitioner": {
+     "reference": "Practitioner/practitioner-x1"
+    },
+    "organization": {
+     "reference": "Organization/acme-lab"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207Q00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-5555"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "practitionerrole-practitioner-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+     ]
+    },
+    "practitioner": {
+     "reference": "Practitioner/practitioner-x2"
+    },
+    "organization": {
+     "reference": "Organization/acme-lab"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207Q00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-5555"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "PractitionerRole?practitioner=Practitioner/practitioner-x1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "PractitionerRole/practitionerrole-practitioner-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sca99e531",
+  "data": [
+   {
+    "resourceType": "PractitionerRole",
+    "id": "practitionerrole-specialty-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+     ]
+    },
+    "practitioner": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "organization": {
+     "reference": "Organization/acme-lab"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207Q00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-5555"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "practitionerrole-specialty-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+     ]
+    },
+    "practitioner": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "organization": {
+     "reference": "Organization/acme-lab"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207R00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-5555"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "PractitionerRole?specialty=207Q00000X"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "PractitionerRole/practitionerrole-specialty-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sca99e531",
+  "data": [
+   {
+    "resourceType": "PractitionerRole",
+    "id": "practitionerrole-specialty-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+     ]
+    },
+    "practitioner": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "organization": {
+     "reference": "Organization/acme-lab"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207Q00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-5555"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "practitionerrole-specialty-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+     ]
+    },
+    "practitioner": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "organization": {
+     "reference": "Organization/acme-lab"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207R00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-5555"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "PractitionerRole?specialty=http://nucc.org/provider-taxonomy%7C207Q00000X"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "PractitionerRole/practitionerrole-specialty-hit"
+   ]
+  }
+ }
+]

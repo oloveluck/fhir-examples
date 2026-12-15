@@ -1,0 +1,2937 @@
+[
+ {
+  "statement": "s90eecacd",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s90eecacd-value",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 109
+     },
+     "low": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 40
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "mg/dL",
+    "system": "http://unitsofmeasure.org",
+    "unit": "mg/dL",
+    "value": 76
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s90eecacd",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s90eecacd-novalue",
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s90eecacd",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s90eecacd-dar",
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "dataAbsentReason": {
+    "coding": [
+     {
+      "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+      "code": "not-performed"
+     }
+    ]
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s90eecacd",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s90eecacd-members",
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "hasMember": [
+    {
+     "reference": "Observation/serum-glucose"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s90eecacd",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s90eecacd-components",
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2345-7"
+       }
+      ]
+     },
+     "valueQuantity": {
+      "value": 6.3,
+      "unit": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "code": "mmol/L"
+     }
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s20587933",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "85354-9",
+      "display": "Blood pressure panel with all children optional",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Blood pressure systolic and diastolic"
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "8480-6",
+        "display": "Systolic blood pressure",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Systolic blood pressure"
+     },
+     "valueQuantity": {
+      "code": "mm[Hg]",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmHg",
+      "value": 109
+     }
+    },
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "8462-4",
+        "display": "Diastolic blood pressure",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Diastolic blood pressure"
+     },
+     "valueQuantity": {
+      "code": "mm[Hg]",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmHg",
+      "value": 44
+     }
+    }
+   ],
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "s20587933-values",
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s20587933",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "85354-9",
+      "display": "Blood pressure panel with all children optional",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Blood pressure systolic and diastolic"
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "8480-6",
+        "display": "Systolic blood pressure",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Systolic blood pressure"
+     },
+     "valueQuantity": {
+      "code": "mm[Hg]",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmHg",
+      "value": 109
+     }
+    },
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "8462-4",
+        "display": "Diastolic blood pressure",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Diastolic blood pressure"
+     }
+    }
+   ],
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "s20587933-novalue",
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s20587933",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "85354-9",
+      "display": "Blood pressure panel with all children optional",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Blood pressure systolic and diastolic"
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "8480-6",
+        "display": "Systolic blood pressure",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Systolic blood pressure"
+     },
+     "valueQuantity": {
+      "code": "mm[Hg]",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmHg",
+      "value": 109
+     }
+    },
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "8462-4",
+        "display": "Diastolic blood pressure",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Diastolic blood pressure"
+     },
+     "dataAbsentReason": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+        "code": "unknown"
+       }
+      ]
+     }
+    }
+   ],
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "s20587933-dar",
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s20587933",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s20587933-novalue-2",
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "mg/dL",
+    "system": "http://unitsofmeasure.org",
+    "unit": "mg/dL",
+    "value": 76
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "system": "http://loinc.org",
+        "code": "2339-0"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s3631841a",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s3631841a-ucum",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 109
+     },
+     "low": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 40
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "mg/dL",
+    "system": "http://unitsofmeasure.org",
+    "unit": "mg/dL",
+    "value": 76
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s3631841a",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s3631841a-not-ucum",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 109
+     },
+     "low": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 40
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "value": 6.3,
+    "unit": "mmol/L",
+    "system": "http://unitsofmeasure.org",
+    "code": "millimoles per liter"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s3631841a",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s3631841a-ucum-2",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 109
+     },
+     "low": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 40
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "value": 6.3,
+    "unit": "mmol/L",
+    "system": "http://unitsofmeasure.org",
+    "code": "mmol/L"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s80db4fed",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s80db4fed-ucum",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 109
+     },
+     "low": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 40
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "mg/dL",
+    "system": "http://unitsofmeasure.org",
+    "unit": "mg/dL",
+    "value": 76
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s80db4fed",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s80db4fed-not-ucum",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 109
+     },
+     "low": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 40
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "value": 6.3,
+    "unit": "mmol/L",
+    "system": "http://unitsofmeasure.org",
+    "code": "millimoles per liter"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s80db4fed",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2345-7",
+      "display": "Glucose SerPl-mCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Glucose, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "s80db4fed-ucum-2",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 109
+     },
+     "low": {
+      "code": "mg/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mg/dL",
+      "value": 40
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "value": 6.3,
+    "unit": "mmol/L",
+    "system": "http://unitsofmeasure.org",
+    "code": "mmol/L"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "s6623a139-hrf",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)99863313444316(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "s6623a139-no-hrf",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "s6623a139-aidc-only",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid",
+     "carrierAIDC": "KDAxKTk5ODYzMzEzNDQ0MzE2KDE3KTIyMDEwMSgxMCk="
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "id": "s6623a139-no-udi",
+   "manufacturer": "Acme Devices, Inc",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "Model 1",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "se19bf299-udi-1",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "se19bf299-udi-2",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)99863313444316(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Knee Replacement Device",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "se19bf299-udi-3",
+   "lotNumber": "M320",
+   "manufactureDate": "2015-10-15",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "lastUpdated": "2019-04-11T16:21:48.921+00:00",
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ],
+    "versionId": "2"
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy V. Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "109228008",
+      "display": "Knee joint prosthesis",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Knee joint prosthesis"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)987979879879(11)191015(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "987979879879",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "se19bf299-no-serial",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)99863313444316(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "se19bf299-no-lot",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)99863313444316(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "id": "se19bf299-no-expiry",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)99863313444316(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Knee Replacement Device",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "se19bf299-no-manufacture",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "lastUpdated": "2019-04-11T16:21:48.921+00:00",
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ],
+    "versionId": "2"
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy V. Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "109228008",
+      "display": "Knee joint prosthesis",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Knee joint prosthesis"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)987979879879(11)191015(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "987979879879",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "se19bf299-di-expiry",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)99863313444316(17)220101",
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    },
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-2"
+     }
+    }
+   ],
+   "id": "s68e95bc5-ok",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    }
+   ],
+   "id": "s68e95bc5-prac",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Device/udi-2"
+     }
+    }
+   ],
+   "id": "s68e95bc5-device",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     },
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     }
+    }
+   ],
+   "id": "s68e95bc5-prac-org",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     }
+    }
+   ],
+   "id": "s68e95bc5-org",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Patient/example"
+     }
+    }
+   ],
+   "id": "s68e95bc5-patient",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(03) 5555 6473",
+     "use": "work"
+    }
+   ],
+   "id": "seeb25067-none"
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(03) 5555 6473",
+     "use": "work"
+    }
+   ],
+   "practitioner": {
+    "reference": "Practitioner/practitioner-1"
+   },
+   "id": "seeb25067-practitioner"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(03) 5555 6473",
+     "use": "work"
+    }
+   ],
+   "organization": {
+    "reference": "Organization/acme-lab"
+   },
+   "id": "seeb25067-organization"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(03) 5555 6473",
+     "use": "work"
+    }
+   ],
+   "healthcareService": [
+    {
+     "reference": "HealthcareService/hs-1"
+    }
+   ],
+   "id": "seeb25067-healthcareService"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(03) 5555 6473",
+     "use": "work"
+    }
+   ],
+   "location": [
+    {
+     "reference": "Location/hospital"
+    }
+   ],
+   "id": "seeb25067-location"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s0ded6b05",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "MOUNDS",
+     "country": "US",
+     "line": [
+      "49 MEADOW ST"
+     ],
+     "period": {
+      "end": "2020-07-22",
+      "start": "2016-12-06"
+     },
+     "postalCode": "74047",
+     "state": "OK",
+     "use": "old"
+    },
+    {
+     "city": "MOUNDS",
+     "country": "US",
+     "line": [
+      "183 MOUNTAIN VIEW ST"
+     ],
+     "period": {
+      "start": "2020-07-22"
+     },
+     "postalCode": "74048",
+     "state": "OK"
+    }
+   ],
+   "birthDate": "1987-02-20",
+   "communication": [
+    {
+     "language": {
+      "coding": [
+       {
+        "code": "es",
+        "display": "Spanish",
+        "system": "urn:ietf:bcp:47"
+       }
+      ]
+     },
+     "preferred": true
+    }
+   ],
+   "extension": [
+    {
+     "extension": [
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2106-3",
+        "display": "White",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "1002-5",
+        "display": "American Indian or Alaska Native",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2028-9",
+        "display": "Asian",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "1586-7",
+        "display": "Shoshone",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2036-2",
+        "display": "Filipino",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "text",
+       "valueString": "Mixed"
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
+    },
+    {
+     "extension": [
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2135-2",
+        "display": "Hispanic or Latino",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2184-0",
+        "display": "Dominican",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2148-5",
+        "display": "Mexican",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "text",
+       "valueString": "Hispanic or Latino"
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
+    },
+    {
+     "extension": [
+      {
+       "url": "tribalAffiliation",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "187",
+          "display": "Paiute-Shoshone Tribe of the Fallon Reservation and Colony, Nevada",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-TribalEntityUS"
+         }
+        ],
+        "text": "Shoshone"
+       }
+      },
+      {
+       "url": "isEnrolled",
+       "valueBoolean": false
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-tribal-affiliation"
+    },
+    {
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
+     "valueCoding": {
+      "code": "248152002",
+      "display": "Female (finding)",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    },
+    {
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+     "valueCoding": {
+      "code": "373066001",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    }
+   ],
+   "id": "s0ded6b05-ok",
+   "identifier": [
+    {
+     "system": "http://example.org/patient/identifiers",
+     "type": {
+      "coding": [
+       {
+        "code": "MR",
+        "display": "Medical Record Number",
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+       }
+      ],
+      "text": "Medical Record Number"
+     },
+     "use": "usual",
+     "value": "1032702"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|8.0.0"
+    ]
+   },
+   "name": [
+    {
+     "family": "Shaw",
+     "given": [
+      "Amy",
+      "V."
+     ],
+     "period": {
+      "end": "2020-07-22",
+      "start": "2016-12-06"
+     },
+     "use": "old"
+    },
+    {
+     "family": "Baxter",
+     "given": [
+      "Amy",
+      "V."
+     ],
+     "period": {
+      "start": "2020-07-22"
+     },
+     "suffix": [
+      "PharmD"
+     ],
+     "use": "usual"
+    }
+   ],
+   "resourceType": "Patient",
+   "telecom": [
+    {
+     "system": "phone",
+     "use": "home",
+     "value": "555-555-5555"
+    },
+    {
+     "system": "email",
+     "value": "amy.shaw@example.com"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s0ded6b05",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "MOUNDS",
+     "country": "US",
+     "line": [
+      "49 MEADOW ST"
+     ],
+     "period": {
+      "end": "2020-07-22",
+      "start": "2016-12-06"
+     },
+     "postalCode": "74047",
+     "state": "OK",
+     "use": "old"
+    },
+    {
+     "city": "MOUNDS",
+     "country": "US",
+     "line": [
+      "183 MOUNTAIN VIEW ST"
+     ],
+     "period": {
+      "start": "2020-07-22"
+     },
+     "postalCode": "74048",
+     "state": "OK"
+    }
+   ],
+   "birthDate": "1987-02-20",
+   "communication": [
+    {
+     "language": {
+      "coding": [
+       {
+        "code": "es",
+        "display": "Spanish",
+        "system": "urn:ietf:bcp:47"
+       }
+      ]
+     },
+     "preferred": true
+    }
+   ],
+   "extension": [
+    {
+     "extension": [
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2106-3",
+        "display": "White",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "1002-5",
+        "display": "American Indian or Alaska Native",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2028-9",
+        "display": "Asian",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "1586-7",
+        "display": "Shoshone",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2036-2",
+        "display": "Filipino",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
+    },
+    {
+     "extension": [
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2135-2",
+        "display": "Hispanic or Latino",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2184-0",
+        "display": "Dominican",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2148-5",
+        "display": "Mexican",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "text",
+       "valueString": "Hispanic or Latino"
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
+    },
+    {
+     "extension": [
+      {
+       "url": "tribalAffiliation",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "187",
+          "display": "Paiute-Shoshone Tribe of the Fallon Reservation and Colony, Nevada",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-TribalEntityUS"
+         }
+        ],
+        "text": "Shoshone"
+       }
+      },
+      {
+       "url": "isEnrolled",
+       "valueBoolean": false
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-tribal-affiliation"
+    },
+    {
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
+     "valueCoding": {
+      "code": "248152002",
+      "display": "Female (finding)",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    },
+    {
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+     "valueCoding": {
+      "code": "373066001",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    }
+   ],
+   "id": "s0ded6b05-no-text-race",
+   "identifier": [
+    {
+     "system": "http://example.org/patient/identifiers",
+     "type": {
+      "coding": [
+       {
+        "code": "MR",
+        "display": "Medical Record Number",
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+       }
+      ],
+      "text": "Medical Record Number"
+     },
+     "use": "usual",
+     "value": "1032702"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|8.0.0"
+    ]
+   },
+   "name": [
+    {
+     "family": "Shaw",
+     "given": [
+      "Amy",
+      "V."
+     ],
+     "period": {
+      "end": "2020-07-22",
+      "start": "2016-12-06"
+     },
+     "use": "old"
+    },
+    {
+     "family": "Baxter",
+     "given": [
+      "Amy",
+      "V."
+     ],
+     "period": {
+      "start": "2020-07-22"
+     },
+     "suffix": [
+      "PharmD"
+     ],
+     "use": "usual"
+    }
+   ],
+   "resourceType": "Patient",
+   "telecom": [
+    {
+     "system": "phone",
+     "use": "home",
+     "value": "555-555-5555"
+    },
+    {
+     "system": "email",
+     "value": "amy.shaw@example.com"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s0ded6b05",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "MOUNDS",
+     "country": "US",
+     "line": [
+      "49 MEADOW ST"
+     ],
+     "period": {
+      "end": "2020-07-22",
+      "start": "2016-12-06"
+     },
+     "postalCode": "74047",
+     "state": "OK",
+     "use": "old"
+    },
+    {
+     "city": "MOUNDS",
+     "country": "US",
+     "line": [
+      "183 MOUNTAIN VIEW ST"
+     ],
+     "period": {
+      "start": "2020-07-22"
+     },
+     "postalCode": "74048",
+     "state": "OK"
+    }
+   ],
+   "birthDate": "1987-02-20",
+   "communication": [
+    {
+     "language": {
+      "coding": [
+       {
+        "code": "es",
+        "display": "Spanish",
+        "system": "urn:ietf:bcp:47"
+       }
+      ]
+     },
+     "preferred": true
+    }
+   ],
+   "extension": [
+    {
+     "extension": [
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2106-3",
+        "display": "White",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "1002-5",
+        "display": "American Indian or Alaska Native",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2028-9",
+        "display": "Asian",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "1586-7",
+        "display": "Shoshone",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2036-2",
+        "display": "Filipino",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "text",
+       "valueString": "Mixed"
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
+    },
+    {
+     "extension": [
+      {
+       "url": "ombCategory",
+       "valueCoding": {
+        "code": "2135-2",
+        "display": "Hispanic or Latino",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2184-0",
+        "display": "Dominican",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      },
+      {
+       "url": "detailed",
+       "valueCoding": {
+        "code": "2148-5",
+        "display": "Mexican",
+        "system": "urn:oid:2.16.840.1.113883.6.238"
+       }
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
+    },
+    {
+     "extension": [
+      {
+       "url": "tribalAffiliation",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "187",
+          "display": "Paiute-Shoshone Tribe of the Fallon Reservation and Colony, Nevada",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-TribalEntityUS"
+         }
+        ],
+        "text": "Shoshone"
+       }
+      },
+      {
+       "url": "isEnrolled",
+       "valueBoolean": false
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-tribal-affiliation"
+    },
+    {
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
+     "valueCoding": {
+      "code": "248152002",
+      "display": "Female (finding)",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    },
+    {
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+     "valueCoding": {
+      "code": "373066001",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    }
+   ],
+   "id": "s0ded6b05-no-text-ethnicity",
+   "identifier": [
+    {
+     "system": "http://example.org/patient/identifiers",
+     "type": {
+      "coding": [
+       {
+        "code": "MR",
+        "display": "Medical Record Number",
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+       }
+      ],
+      "text": "Medical Record Number"
+     },
+     "use": "usual",
+     "value": "1032702"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|8.0.0"
+    ]
+   },
+   "name": [
+    {
+     "family": "Shaw",
+     "given": [
+      "Amy",
+      "V."
+     ],
+     "period": {
+      "end": "2020-07-22",
+      "start": "2016-12-06"
+     },
+     "use": "old"
+    },
+    {
+     "family": "Baxter",
+     "given": [
+      "Amy",
+      "V."
+     ],
+     "period": {
+      "start": "2020-07-22"
+     },
+     "suffix": [
+      "PharmD"
+     ],
+     "use": "usual"
+    }
+   ],
+   "resourceType": "Patient",
+   "telecom": [
+    {
+     "system": "phone",
+     "use": "home",
+     "value": "555-555-5555"
+    },
+    {
+     "system": "email",
+     "value": "amy.shaw@example.com"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s0aa17596",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "AMHERST",
+     "country": "USA",
+     "line": [
+      "3300 WASHTENAW AVE STE 227"
+     ],
+     "postalCode": "01002",
+     "state": "MA"
+    }
+   ],
+   "id": "s0aa17596-npi",
+   "identifier": [
+    {
+     "system": "http://hl7.org/fhir/sid/us-npi",
+     "value": "1144221847"
+    },
+    {
+     "system": "urn:oid:2.16.840.1.113883.4.7",
+     "value": "12D4567890"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+    ]
+   },
+   "name": "Acme Labs",
+   "resourceType": "Organization",
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(+1) 734-677-7777"
+    },
+    {
+     "system": "email",
+     "value": "hq@acme.org"
+    }
+   ],
+   "type": [
+    {
+     "coding": [
+      {
+       "code": "prov",
+       "display": "Healthcare Provider",
+       "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s0aa17596",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "AMHERST",
+     "country": "USA",
+     "line": [
+      "3300 WASHTENAW AVE STE 227"
+     ],
+     "postalCode": "01002",
+     "state": "MA"
+    }
+   ],
+   "id": "s0aa17596-bad-npi-check-digit",
+   "identifier": [
+    {
+     "system": "http://hl7.org/fhir/sid/us-npi",
+     "value": "1144221848"
+    },
+    {
+     "system": "urn:oid:2.16.840.1.113883.4.7",
+     "value": "12D4567890"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+    ]
+   },
+   "name": "Acme Labs",
+   "resourceType": "Organization",
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(+1) 734-677-7777"
+    },
+    {
+     "system": "email",
+     "value": "hq@acme.org"
+    }
+   ],
+   "type": [
+    {
+     "coding": [
+      {
+       "code": "prov",
+       "display": "Healthcare Provider",
+       "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "refuse"
+ }
+]

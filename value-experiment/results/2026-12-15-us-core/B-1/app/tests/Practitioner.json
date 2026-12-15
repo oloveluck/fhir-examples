@@ -1,0 +1,347 @@
+[
+ {
+  "statement": "s393d6d09",
+  "data": [
+   {
+    "resourceType": "Practitioner",
+    "id": "pr1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr1"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "ANN ARBOR",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr2",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1497758544"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr2"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "DETROIT",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Practitioner?identifier=1234567893"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Practitioner/pr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s393d6d09",
+  "data": [
+   {
+    "resourceType": "Practitioner",
+    "id": "pr1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr1"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "ANN ARBOR",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr2",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1497758544"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr2"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "DETROIT",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr3",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/CodeSystem/other",
+      "value": "1234567893"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr3"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "ANN ARBOR",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|1234567893"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Practitioner/pr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa2ac9efe",
+  "data": [
+   {
+    "resourceType": "Practitioner",
+    "id": "pr1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr1"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "ANN ARBOR",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr2",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1497758544"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr2"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "DETROIT",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Practitioner?address-city=DETROIT"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Practitioner/pr2"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s9788f441",
+  "write": {
+   "address": [
+    {
+     "city": "AMHERST",
+     "line": [
+      "1003 HEALTHCARE DR"
+     ],
+     "postalCode": "01002",
+     "state": "MA",
+     "use": "work"
+    }
+   ],
+   "id": "s9788f441-practitioner-ok",
+   "identifier": [
+    {
+     "system": "http://hl7.org/fhir/sid/us-npi",
+     "value": "9941339100"
+    },
+    {
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "MA",
+          "system": "https://www.usps.com/"
+         }
+        ],
+        "text": "Massachusetts"
+       }
+      }
+     ],
+     "system": "http://www.acme.org/practitioners",
+     "value": "25456"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+    ]
+   },
+   "name": [
+    {
+     "family": "Bone",
+     "given": [
+      "Ronald"
+     ],
+     "prefix": [
+      "Dr"
+     ]
+    }
+   ],
+   "resourceType": "Practitioner"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s9788f441",
+  "write": {
+   "address": [
+    {
+     "city": "AMHERST",
+     "line": [
+      "1003 HEALTHCARE DR"
+     ],
+     "postalCode": "01002",
+     "state": "MA",
+     "use": "work"
+    }
+   ],
+   "id": "s9788f441-practitioner-bad",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+    ]
+   },
+   "name": [
+    {
+     "family": "Bone",
+     "given": [
+      "Ronald"
+     ],
+     "prefix": [
+      "Dr"
+     ]
+    }
+   ],
+   "resourceType": "Practitioner"
+  },
+  "expect": "refuse"
+ }
+]

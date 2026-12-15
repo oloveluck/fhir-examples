@@ -1,0 +1,4 @@
+#!/bin/sh
+# Start the US Core 8.0.0 FHIR R4 server: ./serve PORT
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$DIR/server.py" "$@"

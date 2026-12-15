@@ -1,0 +1,155 @@
+[
+ {
+  "statement": "s0aa17596",
+  "data": [
+   {
+    "resourceType": "Organization",
+    "id": "org1",
+    "active": true,
+    "name": "Org org1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1144221847"
+     }
+    ]
+   },
+   {
+    "resourceType": "Organization",
+    "id": "org2",
+    "active": true,
+    "name": "Org org2",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1386724961"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Organization?identifier=http://hl7.org/fhir/sid/us-npi|1144221847"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Organization/org1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s91ff3d39",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "AMHERST",
+     "country": "USA",
+     "line": [
+      "3300 WASHTENAW AVE STE 227"
+     ],
+     "postalCode": "01002",
+     "state": "MA"
+    }
+   ],
+   "id": "s91ff3d39-organization-ok",
+   "identifier": [
+    {
+     "system": "http://hl7.org/fhir/sid/us-npi",
+     "value": "1144221847"
+    },
+    {
+     "system": "urn:oid:2.16.840.1.113883.4.7",
+     "value": "12D4567890"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+    ]
+   },
+   "name": "Acme Labs",
+   "resourceType": "Organization",
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(+1) 734-677-7777"
+    },
+    {
+     "system": "email",
+     "value": "hq@acme.org"
+    }
+   ],
+   "type": [
+    {
+     "coding": [
+      {
+       "code": "prov",
+       "display": "Healthcare Provider",
+       "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s91ff3d39",
+  "write": {
+   "active": true,
+   "address": [
+    {
+     "city": "AMHERST",
+     "country": "USA",
+     "line": [
+      "3300 WASHTENAW AVE STE 227"
+     ],
+     "postalCode": "01002",
+     "state": "MA"
+    }
+   ],
+   "id": "s91ff3d39-organization-bad",
+   "identifier": [
+    {
+     "system": "http://hl7.org/fhir/sid/us-npi",
+     "value": "1144221847"
+    },
+    {
+     "system": "urn:oid:2.16.840.1.113883.4.7",
+     "value": "12D4567890"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+    ]
+   },
+   "resourceType": "Organization",
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "(+1) 734-677-7777"
+    },
+    {
+     "system": "email",
+     "value": "hq@acme.org"
+    }
+   ],
+   "type": [
+    {
+     "coding": [
+      {
+       "code": "prov",
+       "display": "Healthcare Provider",
+       "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "refuse"
+ }
+]

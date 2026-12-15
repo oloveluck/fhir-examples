@@ -1,0 +1,6936 @@
+[
+ {
+  "statement": "sb71a83da",
+  "data": [
+   {
+    "id": "sb71a83da-ct",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam|8.0.0"
+     ]
+    },
+    "name": "US-Core example CareTeam",
+    "participant": [
+     {
+      "member": {
+       "reference": "Practitioner/sb71a83da-prac"
+      },
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://snomed.info/sct",
+          "code": "17561000"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "resourceType": "CareTeam",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/sb71a83da-pat"
+    }
+   },
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "sb71a83da-prac",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?patient=sb71a83da-pat&_include=CareTeam:participant:Practitioner"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/sb71a83da-ct",
+    "Practitioner/sb71a83da-prac"
+   ]
+  }
+ },
+ {
+  "statement": "s30bac10a",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "s30bac10a-a",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/s30bac10a-pat"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "271807003"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "s30bac10a-b",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/s30bac10a-pat"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "386661006"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?reason-code=http://snomed.info/sct|271807003"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/s30bac10a-a"
+   ]
+  }
+ },
+ {
+  "statement": "sa3a8b636",
+  "data": [
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "MOUNDS",
+      "country": "US",
+      "line": [
+       "49 MEADOW ST"
+      ],
+      "period": {
+       "end": "2020-07-22",
+       "start": "2016-12-06"
+      },
+      "postalCode": "74047",
+      "state": "OK",
+      "use": "old"
+     },
+     {
+      "city": "MOUNDS",
+      "country": "US",
+      "line": [
+       "183 MOUNTAIN VIEW ST"
+      ],
+      "period": {
+       "start": "2020-07-22"
+      },
+      "postalCode": "74048",
+      "state": "OK"
+     }
+    ],
+    "birthDate": "1987-02-20",
+    "communication": [
+     {
+      "language": {
+       "coding": [
+        {
+         "code": "es",
+         "display": "Spanish",
+         "system": "urn:ietf:bcp:47"
+        }
+       ]
+      },
+      "preferred": true
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2106-3",
+         "display": "White",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "1002-5",
+         "display": "American Indian or Alaska Native",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2028-9",
+         "display": "Asian",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "1586-7",
+         "display": "Shoshone",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2036-2",
+         "display": "Filipino",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "Mixed"
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
+     },
+     {
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2135-2",
+         "display": "Hispanic or Latino",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2184-0",
+         "display": "Dominican",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2148-5",
+         "display": "Mexican",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "Hispanic or Latino"
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
+     },
+     {
+      "extension": [
+       {
+        "url": "tribalAffiliation",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "187",
+           "display": "Paiute-Shoshone Tribe of the Fallon Reservation and Colony, Nevada",
+           "system": "http://terminology.hl7.org/CodeSystem/v3-TribalEntityUS"
+          }
+         ],
+         "text": "Shoshone"
+        }
+       },
+       {
+        "url": "isEnrolled",
+        "valueBoolean": false
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-tribal-affiliation"
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
+      "valueCoding": {
+       "code": "248152002",
+       "display": "Female (finding)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     }
+    ],
+    "id": "sa3a8b636-pat",
+    "identifier": [
+     {
+      "system": "http://example.org/patient/identifiers",
+      "type": {
+       "coding": [
+        {
+         "code": "MR",
+         "display": "Medical Record Number",
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+        }
+       ],
+       "text": "Medical Record Number"
+      },
+      "use": "usual",
+      "value": "1032702"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Shaw",
+      "given": [
+       "Amy",
+       "V."
+      ],
+      "period": {
+       "end": "2020-07-22",
+       "start": "2016-12-06"
+      },
+      "use": "old"
+     },
+     {
+      "family": "Baxter",
+      "given": [
+       "Amy",
+       "V."
+      ],
+      "period": {
+       "start": "2020-07-22"
+      },
+      "suffix": [
+       "PharmD"
+      ],
+      "use": "usual"
+     }
+    ],
+    "resourceType": "Patient",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "home",
+      "value": "555-555-5555"
+     },
+     {
+      "system": "email",
+      "value": "amy.shaw@example.com"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Patient/sa3a8b636-pat"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Patient/sa3a8b636-pat"
+   ]
+  }
+ },
+ {
+  "statement": "sbb8bd9cd",
+  "data": [
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "MOUNDS",
+      "country": "US",
+      "line": [
+       "49 MEADOW ST"
+      ],
+      "period": {
+       "end": "2020-07-22",
+       "start": "2016-12-06"
+      },
+      "postalCode": "74047",
+      "state": "OK",
+      "use": "old"
+     },
+     {
+      "city": "MOUNDS",
+      "country": "US",
+      "line": [
+       "183 MOUNTAIN VIEW ST"
+      ],
+      "period": {
+       "start": "2020-07-22"
+      },
+      "postalCode": "74048",
+      "state": "OK"
+     }
+    ],
+    "birthDate": "1987-02-20",
+    "communication": [
+     {
+      "language": {
+       "coding": [
+        {
+         "code": "es",
+         "display": "Spanish",
+         "system": "urn:ietf:bcp:47"
+        }
+       ]
+      },
+      "preferred": true
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2106-3",
+         "display": "White",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "1002-5",
+         "display": "American Indian or Alaska Native",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2028-9",
+         "display": "Asian",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "1586-7",
+         "display": "Shoshone",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2036-2",
+         "display": "Filipino",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "Mixed"
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
+     },
+     {
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2135-2",
+         "display": "Hispanic or Latino",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2184-0",
+         "display": "Dominican",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2148-5",
+         "display": "Mexican",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "Hispanic or Latino"
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
+     },
+     {
+      "extension": [
+       {
+        "url": "tribalAffiliation",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "187",
+           "display": "Paiute-Shoshone Tribe of the Fallon Reservation and Colony, Nevada",
+           "system": "http://terminology.hl7.org/CodeSystem/v3-TribalEntityUS"
+          }
+         ],
+         "text": "Shoshone"
+        }
+       },
+       {
+        "url": "isEnrolled",
+        "valueBoolean": false
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-tribal-affiliation"
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
+      "valueCoding": {
+       "code": "248152002",
+       "display": "Female (finding)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     }
+    ],
+    "id": "sbb8bd9cd-pat",
+    "identifier": [
+     {
+      "system": "http://example.org/patient/identifiers",
+      "type": {
+       "coding": [
+        {
+         "code": "MR",
+         "display": "Medical Record Number",
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+        }
+       ],
+       "text": "Medical Record Number"
+      },
+      "use": "usual",
+      "value": "1032702"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Shaw",
+      "given": [
+       "Amy",
+       "V."
+      ],
+      "period": {
+       "end": "2020-07-22",
+       "start": "2016-12-06"
+      },
+      "use": "old"
+     },
+     {
+      "family": "Baxter",
+      "given": [
+       "Amy",
+       "V."
+      ],
+      "period": {
+       "start": "2020-07-22"
+      },
+      "suffix": [
+       "PharmD"
+      ],
+      "use": "usual"
+     }
+    ],
+    "resourceType": "Patient",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "home",
+      "value": "555-555-5555"
+     },
+     {
+      "system": "email",
+      "value": "amy.shaw@example.com"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Patient/sbb8bd9cd-pat"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Patient/sbb8bd9cd-pat"
+   ]
+  }
+ },
+ {
+  "statement": "s18dbbd08",
+  "data": [
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "206765",
+       "display": "lisinopril 10 MG Oral Tablet [Prinivil]",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Prinivil (lisinopril) oral 10 mg"
+    },
+    "id": "s18dbbd08-med",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication|8.0.0"
+     ]
+    },
+    "resourceType": "Medication"
+   },
+   {
+    "authoredOn": "2008-04-05",
+    "dispenseRequest": {
+     "expectedSupplyDuration": {
+      "code": "d",
+      "system": "http://unitsofmeasure.org",
+      "unit": "days",
+      "value": 30
+     },
+     "numberOfRepeatsAllowed": 1,
+     "quantity": {
+      "code": "mL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mL",
+      "value": 480
+     }
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "medicationAdherence",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "275928001",
+           "display": "Drugs - partial non-compliance (finding)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "dateAsserted",
+        "valueDateTime": "2023-08-11T08:15:49.449Z"
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "116154003",
+           "display": "Patient (person)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "1179-1",
+           "display": "Pharmacy",
+           "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          }
+         ]
+        }
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+     }
+    ],
+    "id": "s18dbbd08-mr",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "51868009",
+        "display": "Ulcer of duodenum (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Active Duodenal Ulcer"
+     }
+    ],
+    "requester": {
+     "display": "Ronald Bone, MD",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "medicationReference": {
+     "reference": "Medication/s18dbbd08-med"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Medication/s18dbbd08-med"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Medication/s18dbbd08-med"
+   ]
+  }
+ },
+ {
+  "statement": "s8615808a",
+  "data": [
+   {
+    "authoredOn": "2008-04-05",
+    "dispenseRequest": {
+     "expectedSupplyDuration": {
+      "code": "d",
+      "system": "http://unitsofmeasure.org",
+      "unit": "days",
+      "value": 30
+     },
+     "numberOfRepeatsAllowed": 1,
+     "quantity": {
+      "code": "mL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mL",
+      "value": 480
+     }
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "medicationAdherence",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "275928001",
+           "display": "Drugs - partial non-compliance (finding)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "dateAsserted",
+        "valueDateTime": "2023-08-11T08:15:49.449Z"
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "116154003",
+           "display": "Patient (person)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "1179-1",
+           "display": "Pharmacy",
+           "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          }
+         ]
+        }
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+     }
+    ],
+    "id": "s8615808a-a",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "51868009",
+        "display": "Ulcer of duodenum (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Active Duodenal Ulcer"
+     }
+    ],
+    "requester": {
+     "display": "Ronald Bone, MD",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/s8615808a-pat"
+    }
+   },
+   {
+    "authoredOn": "2008-04-05",
+    "dispenseRequest": {
+     "expectedSupplyDuration": {
+      "code": "d",
+      "system": "http://unitsofmeasure.org",
+      "unit": "days",
+      "value": 30
+     },
+     "numberOfRepeatsAllowed": 1,
+     "quantity": {
+      "code": "mL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mL",
+      "value": 480
+     }
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "medicationAdherence",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "275928001",
+           "display": "Drugs - partial non-compliance (finding)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "dateAsserted",
+        "valueDateTime": "2023-08-11T08:15:49.449Z"
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "116154003",
+           "display": "Patient (person)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "1179-1",
+           "display": "Pharmacy",
+           "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          }
+         ]
+        }
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+     }
+    ],
+    "id": "s8615808a-b",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "1049221"
+      }
+     ]
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "51868009",
+        "display": "Ulcer of duodenum (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Active Duodenal Ulcer"
+     }
+    ],
+    "requester": {
+     "display": "Ronald Bone, MD",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/s8615808a-pat"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?patient=s8615808a-pat&code=http://www.nlm.nih.gov/research/umls/rxnorm|476872"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/s8615808a-a"
+   ]
+  }
+ },
+ {
+  "statement": "s6f7d97e5",
+  "data": [
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "s6f7d97e5-a",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "reference": "Patient/s6f7d97e5-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   },
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "s6f7d97e5-b",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "1049221"
+      }
+     ]
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "reference": "Patient/s6f7d97e5-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?patient=s6f7d97e5-pat&code=http://www.nlm.nih.gov/research/umls/rxnorm|476872"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/s6f7d97e5-a"
+   ]
+  }
+ },
+ {
+  "statement": "s095940e7",
+  "data": [
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "206765",
+       "display": "lisinopril 10 MG Oral Tablet [Prinivil]",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Prinivil (lisinopril) oral 10 mg"
+    },
+    "id": "s095940e7-med",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication|8.0.0"
+     ]
+    },
+    "resourceType": "Medication"
+   },
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "206765",
+       "display": "lisinopril 10 MG Oral Tablet [Prinivil]",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Prinivil (lisinopril) oral 10 mg"
+    },
+    "id": "s095940e7-other-med",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication|8.0.0"
+     ]
+    },
+    "resourceType": "Medication"
+   },
+   {
+    "authoredOn": "2008-04-05",
+    "dispenseRequest": {
+     "expectedSupplyDuration": {
+      "code": "d",
+      "system": "http://unitsofmeasure.org",
+      "unit": "days",
+      "value": 30
+     },
+     "numberOfRepeatsAllowed": 1,
+     "quantity": {
+      "code": "mL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mL",
+      "value": 480
+     }
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "medicationAdherence",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "275928001",
+           "display": "Drugs - partial non-compliance (finding)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "dateAsserted",
+        "valueDateTime": "2023-08-11T08:15:49.449Z"
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "116154003",
+           "display": "Patient (person)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "1179-1",
+           "display": "Pharmacy",
+           "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          }
+         ]
+        }
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+     }
+    ],
+    "id": "s095940e7-a",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "51868009",
+        "display": "Ulcer of duodenum (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Active Duodenal Ulcer"
+     }
+    ],
+    "requester": {
+     "display": "Ronald Bone, MD",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/s095940e7-pat"
+    },
+    "medicationReference": {
+     "reference": "Medication/s095940e7-med"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?patient=s095940e7-pat&_include=MedicationRequest:medication"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/s095940e7-a",
+    "Medication/s095940e7-med"
+   ]
+  }
+ },
+ {
+  "statement": "sbf1a3956",
+  "data": [
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "206765",
+       "display": "lisinopril 10 MG Oral Tablet [Prinivil]",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Prinivil (lisinopril) oral 10 mg"
+    },
+    "id": "sbf1a3956-med",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication|8.0.0"
+     ]
+    },
+    "resourceType": "Medication"
+   },
+   {
+    "code": {
+     "coding": [
+      {
+       "code": "206765",
+       "display": "lisinopril 10 MG Oral Tablet [Prinivil]",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Prinivil (lisinopril) oral 10 mg"
+    },
+    "id": "sbf1a3956-other-med",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication|8.0.0"
+     ]
+    },
+    "resourceType": "Medication"
+   },
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "sbf1a3956-a",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "reference": "Patient/sbf1a3956-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z",
+    "medicationReference": {
+     "reference": "Medication/sbf1a3956-med"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?patient=sbf1a3956-pat&_include=MedicationDispense:medication"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/sbf1a3956-a",
+    "Medication/sbf1a3956-med"
+   ]
+  }
+ },
+ {
+  "statement": "scda9f5bb",
+  "data": [
+   {
+    "authoredOn": "2008-04-05",
+    "dispenseRequest": {
+     "expectedSupplyDuration": {
+      "code": "d",
+      "system": "http://unitsofmeasure.org",
+      "unit": "days",
+      "value": 30
+     },
+     "numberOfRepeatsAllowed": 1,
+     "quantity": {
+      "code": "mL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mL",
+      "value": 480
+     }
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "medicationAdherence",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "275928001",
+           "display": "Drugs - partial non-compliance (finding)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "dateAsserted",
+        "valueDateTime": "2023-08-11T08:15:49.449Z"
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "116154003",
+           "display": "Patient (person)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "1179-1",
+           "display": "Pharmacy",
+           "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          }
+         ]
+        }
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+     }
+    ],
+    "id": "scda9f5bb-a",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "51868009",
+        "display": "Ulcer of duodenum (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Active Duodenal Ulcer"
+     }
+    ],
+    "requester": {
+     "display": "Ronald Bone, MD",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "reportedBoolean": true
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest/scda9f5bb-a"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/scda9f5bb-a"
+   ]
+  }
+ },
+ {
+  "statement": "s14a9e6a2",
+  "data": [
+   {
+    "authoredOn": "2008-04-05",
+    "dispenseRequest": {
+     "expectedSupplyDuration": {
+      "code": "d",
+      "system": "http://unitsofmeasure.org",
+      "unit": "days",
+      "value": 30
+     },
+     "numberOfRepeatsAllowed": 1,
+     "quantity": {
+      "code": "mL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mL",
+      "value": 480
+     }
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "medicationAdherence",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "275928001",
+           "display": "Drugs - partial non-compliance (finding)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "dateAsserted",
+        "valueDateTime": "2023-08-11T08:15:49.449Z"
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "116154003",
+           "display": "Patient (person)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "1179-1",
+           "display": "Pharmacy",
+           "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          }
+         ]
+        }
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+     }
+    ],
+    "id": "s14a9e6a2-a",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "51868009",
+        "display": "Ulcer of duodenum (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Active Duodenal Ulcer"
+     }
+    ],
+    "requester": {
+     "display": "Ronald Bone, MD",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/s14a9e6a2-pat"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?patient=s14a9e6a2-pat"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/s14a9e6a2-a"
+   ]
+  }
+ },
+ {
+  "statement": "s8346c59d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "problem-list-item",
+        "display": "Problem List Item",
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Problem List Item"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "51868009",
+       "display": "Ulcer of duodenum (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Active Duodenal Ulcer"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2016-08-10"
+     }
+    ],
+    "id": "s8346c59d-cond",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "recordedDate": "2016-08-10T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy V. Shaw",
+     "reference": "Patient/example"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "authoredOn": "2008-04-05",
+    "dispenseRequest": {
+     "expectedSupplyDuration": {
+      "code": "d",
+      "system": "http://unitsofmeasure.org",
+      "unit": "days",
+      "value": 30
+     },
+     "numberOfRepeatsAllowed": 1,
+     "quantity": {
+      "code": "mL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mL",
+      "value": 480
+     }
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "medicationAdherence",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "275928001",
+           "display": "Drugs - partial non-compliance (finding)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "dateAsserted",
+        "valueDateTime": "2023-08-11T08:15:49.449Z"
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "116154003",
+           "display": "Patient (person)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "1179-1",
+           "display": "Pharmacy",
+           "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          }
+         ]
+        }
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+     }
+    ],
+    "id": "s8346c59d-a",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+     ]
+    },
+    "requester": {
+     "display": "Ronald Bone, MD",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "reasonReference": [
+     {
+      "reference": "Condition/s8346c59d-cond"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest/s8346c59d-a"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/s8346c59d-a"
+   ]
+  }
+ },
+ {
+  "statement": "s7137739b",
+  "data": [
+   {
+    "authoredOn": "2024-10-13T10:59:38-08:00",
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "108252007",
+        "display": "Laboratory procedure (procedure)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Laboratory Order"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "58410-2",
+       "display": "CBC panel - Blood by Automated count",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CBC"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s7137739b-sr",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "234360003",
+        "display": "Vegan's anemia (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Vegan's anemia"
+     }
+    ],
+    "requester": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "ServiceRequest",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/s7137739b-pat"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/s7137739b-sr"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s7137739b-proc",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "reference": "Patient/s7137739b-pat"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?patient=s7137739b-pat&_include=Procedure:based-on"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/s7137739b-proc",
+    "ServiceRequest/s7137739b-sr"
+   ]
+  }
+ },
+ {
+  "statement": "s8b56b0f4",
+  "data": [
+   {
+    "authoredOn": "2024-10-13T10:59:38-08:00",
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "108252007",
+        "display": "Laboratory procedure (procedure)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Laboratory Order"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "58410-2",
+       "display": "CBC panel - Blood by Automated count",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CBC"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s8b56b0f4-sr",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "234360003",
+        "display": "Vegan's anemia (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Vegan's anemia"
+     }
+    ],
+    "requester": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "ServiceRequest",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/s8b56b0f4-pat"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/s8b56b0f4-sr"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s8b56b0f4-proc",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "reference": "Patient/s8b56b0f4-pat"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?patient=s8b56b0f4-pat"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/s8b56b0f4-sr"
+   ]
+  }
+ },
+ {
+  "statement": "s3902884a",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s3902884a-a",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "7200002"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s3902884a-b",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "22298006"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?reason-code=http://snomed.info/sct|7200002"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/s3902884a-a"
+   ]
+  }
+ },
+ {
+  "statement": "sc979deab",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "problem-list-item",
+        "display": "Problem List Item",
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Problem List Item"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "51868009",
+       "display": "Ulcer of duodenum (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Active Duodenal Ulcer"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2016-08-10"
+     }
+    ],
+    "id": "sc979deab-cond",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "recordedDate": "2016-08-10T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy V. Shaw",
+     "reference": "Patient/example"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "sc979deab-a",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "reasonReference": [
+     {
+      "reference": "Condition/sc979deab-cond"
+     }
+    ]
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "sc979deab-b",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?reason-reference=Condition/sc979deab-cond"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/sc979deab-a"
+   ]
+  }
+ },
+ {
+  "statement": "s3a131c18",
+  "data": [
+   {
+    "authoredOn": "2024-10-13T10:59:38-08:00",
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "108252007",
+        "display": "Laboratory procedure (procedure)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Laboratory Order"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "58410-2",
+       "display": "CBC panel - Blood by Automated count",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CBC"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s3a131c18-a",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "234360003",
+        "display": "Vegan's anemia (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Vegan's anemia"
+     }
+    ],
+    "requester": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "ServiceRequest",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest/s3a131c18-a"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/s3a131c18-a"
+   ]
+  }
+ },
+ {
+  "statement": "s13c66675",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "problem-list-item",
+        "display": "Problem List Item",
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Problem List Item"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "51868009",
+       "display": "Ulcer of duodenum (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Active Duodenal Ulcer"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2016-08-10"
+     }
+    ],
+    "id": "s13c66675-cond",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "recordedDate": "2016-08-10T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy V. Shaw",
+     "reference": "Patient/example"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "authoredOn": "2024-10-13T10:59:38-08:00",
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "108252007",
+        "display": "Laboratory procedure (procedure)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Laboratory Order"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "58410-2",
+       "display": "CBC panel - Blood by Automated count",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CBC"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s13c66675-a",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+     ]
+    },
+    "requester": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "ServiceRequest",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "reasonReference": [
+     {
+      "reference": "Condition/s13c66675-cond"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest/s13c66675-a"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/s13c66675-a"
+   ]
+  }
+ },
+ {
+  "statement": "sdc29a138",
+  "data": [
+   {
+    "accessionIdentifier": {
+     "system": "http://acme.com/labs/accession-ids",
+     "value": "20220927-00124"
+    },
+    "collection": {
+     "collectedDateTime": "2022-09-27T18:07:12Z"
+    },
+    "container": [
+     {
+      "type": {
+       "text": "Serum Separator Tube"
+      }
+     }
+    ],
+    "id": "sdc29a138-a",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen|8.0.0"
+     ]
+    },
+    "resourceType": "Specimen",
+    "subject": {
+     "reference": "Patient/example"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "119364003",
+       "display": "Serum sample",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "SER",
+       "display": "Serum",
+       "system": "http://terminology.hl7.org/CodeSystem/v2-0487"
+      }
+     ]
+    }
+   },
+   {
+    "accessionIdentifier": {
+     "system": "http://acme.com/labs/accession-ids",
+     "value": "20220927-00125"
+    },
+    "collection": {
+     "collectedDateTime": "2022-09-27T18:07:12Z"
+    },
+    "container": [
+     {
+      "type": {
+       "text": "Serum Separator Tube"
+      }
+     }
+    ],
+    "id": "sdc29a138-b",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen|8.0.0"
+     ]
+    },
+    "resourceType": "Specimen",
+    "subject": {
+     "reference": "Patient/example"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "119364003",
+       "display": "Serum sample",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "SER",
+       "display": "Serum",
+       "system": "http://terminology.hl7.org/CodeSystem/v2-0487"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Specimen?accession=http://acme.com/labs/accession-ids|20220927-00124"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Specimen/sdc29a138-a"
+   ]
+  }
+ },
+ {
+  "statement": "sa2ac9efe",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "sa2ac9efe-a",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   },
+   {
+    "address": [
+     {
+      "line": [
+       "1 Main St"
+      ],
+      "city": "Springfield",
+      "state": "IL",
+      "postalCode": "62701"
+     }
+    ],
+    "id": "sa2ac9efe-b",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Practitioner?address-city=AMHERST"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Practitioner/sa2ac9efe-a"
+   ]
+  }
+ },
+ {
+  "statement": "s0aa17596",
+  "data": [
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "country": "USA",
+      "line": [
+       "3300 WASHTENAW AVE STE 227"
+      ],
+      "postalCode": "01002",
+      "state": "MA"
+     }
+    ],
+    "id": "s0aa17596-a",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1144221847"
+     },
+     {
+      "system": "urn:oid:2.16.840.1.113883.4.7",
+      "value": "12D4567890"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Acme Labs",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "(+1) 734-677-7777"
+     },
+     {
+      "system": "email",
+      "value": "hq@acme.org"
+     }
+    ],
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "prov",
+        "display": "Healthcare Provider",
+        "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "country": "USA",
+      "line": [
+       "3300 WASHTENAW AVE STE 227"
+      ],
+      "postalCode": "01002",
+      "state": "MA"
+     }
+    ],
+    "id": "s0aa17596-b",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Acme Labs",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "(+1) 734-677-7777"
+     },
+     {
+      "system": "email",
+      "value": "hq@acme.org"
+     }
+    ],
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "prov",
+        "display": "Healthcare Provider",
+        "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Organization?identifier=http://hl7.org/fhir/sid/us-npi|1144221847"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Organization/s0aa17596-a"
+   ]
+  }
+ },
+ {
+  "statement": "sbae90b7b",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2016-03-09T15:29:46Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sbae90b7b-a",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sbae90b7b-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "34133-9",
+       "display": "Summary of episode note",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CCD Document"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference?patient=sbae90b7b-pat"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/sbae90b7b-a"
+   ]
+  }
+ },
+ {
+  "statement": "se43e0495",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2016-03-09T15:29:46Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "se43e0495-custodian",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "34133-9",
+       "display": "Summary of episode note",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CCD Document"
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference/se43e0495-custodian"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/se43e0495-custodian"
+   ]
+  }
+ },
+ {
+  "statement": "se43e0495",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2016-03-09T15:29:46Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "se43e0495-prov",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "34133-9",
+       "display": "Summary of episode note",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CCD Document"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "se43e0495-provenance",
+    "target": [
+     {
+      "reference": "DocumentReference/se43e0495-prov"
+     }
+    ],
+    "recorded": "2016-03-09T15:29:46Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference?_id=se43e0495-prov&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/se43e0495-prov",
+    "Provenance/se43e0495-provenance"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "category": [
+     "medication"
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "763875007",
+       "display": "Product containing sulfonamide (product)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "sulfonamide antibacterial"
+    },
+    "criticality": "high",
+    "id": "sc1b0db84-allergyintolerance",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy V. Shaw",
+     "reference": "Patient/example"
+    },
+    "reaction": [
+     {
+      "manifestation": [
+       {
+        "coding": [
+         {
+          "code": "271807003",
+          "display": "skin rash",
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/731000124108"
+         }
+        ],
+        "text": "skin rash"
+       }
+      ],
+      "severity": "mild"
+     }
+    ],
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "AllergyIntolerance",
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-allergyintolerance",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "AllergyIntolerance/sc1b0db84-allergyintolerance"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "AllergyIntolerance?_id=sc1b0db84-allergyintolerance&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "AllergyIntolerance/sc1b0db84-allergyintolerance",
+    "Provenance/sc1b0db84-prov-allergyintolerance"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "sc1b0db84-careplan",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-careplan",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "CarePlan/sc1b0db84-careplan"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?_id=sc1b0db84-careplan&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/sc1b0db84-careplan",
+    "Provenance/sc1b0db84-prov-careplan"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "id": "sc1b0db84-careteam",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam|8.0.0"
+     ]
+    },
+    "name": "US-Core example CareTeam",
+    "participant": [
+     {
+      "member": {
+       "display": "Ronald Bone, MD",
+       "reference": "Practitioner/practitioner-1"
+      },
+      "role": [
+       {
+        "coding": [
+         {
+          "code": "17561000",
+          "display": "Cardiologist",
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/731000124108"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "member": {
+       "display": "Kathy Fielding, MD",
+       "reference": "Practitioner/practitioner-2"
+      },
+      "role": [
+       {
+        "coding": [
+         {
+          "code": "453231000124104",
+          "display": "Primary care provider",
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/731000124108"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "member": {
+       "display": "Amy V. Shaw",
+       "reference": "Patient/example"
+      },
+      "role": [
+       {
+        "coding": [
+         {
+          "code": "116154003",
+          "display": "Patient (person)",
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/731000124108"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "member": {
+       "display": "Sarah van Putten",
+       "reference": "RelatedPerson/shaw-niece"
+      },
+      "role": [
+       {
+        "coding": [
+         {
+          "code": "133932002",
+          "display": "Caregiver (person)",
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/731000124108"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "resourceType": "CareTeam",
+    "status": "active",
+    "subject": {
+     "display": "Amy V. Shaw",
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-careteam",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "CareTeam/sc1b0db84-careteam"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?_id=sc1b0db84-careteam&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/sc1b0db84-careteam",
+    "Provenance/sc1b0db84-prov-careteam"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "problem-list-item",
+        "display": "Problem List Item",
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Problem List Item"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "51868009",
+       "display": "Ulcer of duodenum (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Active Duodenal Ulcer"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2016-08-10"
+     }
+    ],
+    "id": "sc1b0db84-condition",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "recordedDate": "2016-08-10T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy V. Shaw",
+     "reference": "Patient/example"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-condition",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Condition/sc1b0db84-condition"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?_id=sc1b0db84-condition&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/sc1b0db84-condition",
+    "Provenance/sc1b0db84-prov-condition"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "beneficiary": {
+     "reference": "Patient/example"
+    },
+    "class": [
+     {
+      "name": "XYZ employee Group Plan",
+      "type": {
+       "coding": [
+        {
+         "code": "group",
+         "display": "Group",
+         "system": "http://terminology.hl7.org/CodeSystem/coverage-class"
+        }
+       ],
+       "text": "An employee group"
+      },
+      "value": "xyz"
+     },
+     {
+      "name": "Acme Gold Plan",
+      "type": {
+       "coding": [
+        {
+         "code": "plan",
+         "display": "Plan",
+         "system": "http://terminology.hl7.org/CodeSystem/coverage-class"
+        }
+       ],
+       "text": "A specific suite of benefits."
+      },
+      "value": "gold"
+     }
+    ],
+    "id": "sc1b0db84-coverage",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/memberidentifier",
+      "type": {
+       "coding": [
+        {
+         "code": "MB",
+         "display": "Member Number",
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+        }
+       ]
+      },
+      "value": "88800933501"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage|8.0.0"
+     ]
+    },
+    "payor": [
+     {
+      "display": "Acme Health Plan",
+      "reference": "Organization/acme-payer"
+     }
+    ],
+    "period": {
+     "start": "2020-01-01"
+    },
+    "relationship": {
+     "coding": [
+      {
+       "code": "self",
+       "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship"
+      }
+     ],
+     "text": "Self"
+    },
+    "resourceType": "Coverage",
+    "status": "active",
+    "subscriberId": "888009335",
+    "type": {
+     "coding": [
+      {
+       "code": "3712",
+       "display": "PPO",
+       "system": "https://nahdo.org/sopt"
+      },
+      {
+       "code": "PPO",
+       "display": "preferred provider organization policy",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ],
+     "text": "PPO"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-coverage",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Coverage/sc1b0db84-coverage"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Coverage?_id=sc1b0db84-coverage&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Coverage/sc1b0db84-coverage",
+    "Provenance/sc1b0db84-prov-coverage"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "deviceName": [
+     {
+      "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+      "type": "udi-label-name"
+     }
+    ],
+    "expirationDate": "2022-01-01",
+    "id": "sc1b0db84-device",
+    "lotNumber": "M320",
+    "manufacturer": "ACME Biomedical",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "modelNumber": "1.0",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "resourceType": "Device",
+    "serialNumber": "AC221",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "19257004",
+       "display": "Defibrillator, device",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Implant"
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)99863313444316(17)220101(10)M320(21)AC221",
+      "deviceIdentifier": "99863313444316",
+      "entryType": "rfid"
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-device",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Device/sc1b0db84-device"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?_id=sc1b0db84-device&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/sc1b0db84-device",
+    "Provenance/sc1b0db84-prov-device"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "LAB",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "58410-2",
+       "display": "CBC panel - Blood by Automated count",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "effectiveDateTime": "2005-07-05",
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "sc1b0db84-diagnosticreport",
+    "issued": "2005-07-06T11:45:33Z",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Acme Laboratory, Inc",
+      "reference": "Organization/acme-lab"
+     }
+    ],
+    "resourceType": "DiagnosticReport",
+    "result": [
+     {
+      "display": "LEUKOCYTES",
+      "reference": "Observation/cbc-leukocytes"
+     },
+     {
+      "display": "ERYTHROCYTES",
+      "reference": "Observation/cbc-erythrocytes"
+     },
+     {
+      "display": "HEMOGLOBIN",
+      "reference": "Observation/cbc-hemoglobin"
+     },
+     {
+      "display": "HEMATOCRIT",
+      "reference": "Observation/cbc-hematocrit"
+     },
+     {
+      "display": "MCV",
+      "reference": "Observation/cbc-mcv"
+     },
+     {
+      "display": "MCH",
+      "reference": "Observation/cbc-mch"
+     },
+     {
+      "display": "MCHC",
+      "reference": "Observation/cbc-mchc"
+     },
+     {
+      "display": "PLATELETS",
+      "reference": "Observation/cbc-platelets"
+     }
+    ],
+    "resultsInterpreter": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-diagnosticreport",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "DiagnosticReport/sc1b0db84-diagnosticreport"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?_id=sc1b0db84-diagnosticreport&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/sc1b0db84-diagnosticreport",
+    "Provenance/sc1b0db84-prov-diagnosticreport"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "end": "2004-12-23T08:01:00+11:00",
+      "start": "2004-12-23T08:00:00+11:00"
+     }
+    },
+    "date": "2016-03-09T15:29:46Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sc1b0db84-documentreference",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "34133-9",
+       "display": "Summary of episode note",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CCD Document"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-documentreference",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "DocumentReference/sc1b0db84-documentreference"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference?_id=sc1b0db84-documentreference&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/sc1b0db84-documentreference",
+    "Provenance/sc1b0db84-prov-documentreference"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "sc1b0db84-encounter",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/example"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-encounter",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Encounter/sc1b0db84-encounter"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?_id=sc1b0db84-encounter&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/sc1b0db84-encounter",
+    "Provenance/sc1b0db84-prov-encounter"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "description": {
+     "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+    },
+    "expressedBy": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "id": "sc1b0db84-goal",
+    "lifecycleStatus": "active",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+     ]
+    },
+    "resourceType": "Goal",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "target": [
+     {
+      "dueDate": "2016-04-05"
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-goal",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Goal/sc1b0db84-goal"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?_id=sc1b0db84-goal&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/sc1b0db84-goal",
+    "Provenance/sc1b0db84-prov-goal"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "sc1b0db84-immunization",
+    "location": {
+     "display": "Holy Family Hospital",
+     "reference": "Location/hospital"
+    },
+    "lotNumber": "AAJN11K",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization|8.0.0"
+     ]
+    },
+    "occurrenceDateTime": "2020-11-19T12:46:57-08:00",
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Dr Ronald Bone",
+       "reference": "Practitioner/practitioner-1"
+      }
+     }
+    ],
+    "primarySource": false,
+    "resourceType": "Immunization",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "code": "197",
+       "display": "influenza, high-dose, quadrivalent",
+       "system": "http://hl7.org/fhir/sid/cvx"
+      },
+      {
+       "code": "49281012165",
+       "display": "FLUZONE High-Dose Quadrivalent Northern Hemisphere, 10 SYRINGE, GLASS in 1 PACKAGE (49281-121-65) > .7 mL in 1 SYRINGE, GLASS (49281-121-88) (package)",
+       "system": "http://hl7.org/fhir/sid/ndc"
+      }
+     ],
+     "text": "influenza, high-dose, quadrivalent"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-immunization",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Immunization/sc1b0db84-immunization"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?_id=sc1b0db84-immunization&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/sc1b0db84-immunization",
+    "Provenance/sc1b0db84-prov-immunization"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "sc1b0db84-medicationdispense",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-medicationdispense",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "MedicationDispense/sc1b0db84-medicationdispense"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?_id=sc1b0db84-medicationdispense&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/sc1b0db84-medicationdispense",
+    "Provenance/sc1b0db84-prov-medicationdispense"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "authoredOn": "2008-04-05",
+    "dispenseRequest": {
+     "expectedSupplyDuration": {
+      "code": "d",
+      "system": "http://unitsofmeasure.org",
+      "unit": "days",
+      "value": 30
+     },
+     "numberOfRepeatsAllowed": 1,
+     "quantity": {
+      "code": "mL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mL",
+      "value": 480
+     }
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "medicationAdherence",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "275928001",
+           "display": "Drugs - partial non-compliance (finding)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "dateAsserted",
+        "valueDateTime": "2023-08-11T08:15:49.449Z"
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "116154003",
+           "display": "Patient (person)",
+           "system": "http://snomed.info/sct"
+          }
+         ]
+        }
+       },
+       {
+        "url": "informationSource",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "1179-1",
+           "display": "Pharmacy",
+           "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          }
+         ]
+        }
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+     }
+    ],
+    "id": "sc1b0db84-medicationrequest",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "51868009",
+        "display": "Ulcer of duodenum (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Active Duodenal Ulcer"
+     }
+    ],
+    "requester": {
+     "display": "Ronald Bone, MD",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-medicationrequest",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "MedicationRequest/sc1b0db84-medicationrequest"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?_id=sc1b0db84-medicationrequest&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/sc1b0db84-medicationrequest",
+    "Provenance/sc1b0db84-prov-medicationrequest"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2345-7",
+       "display": "Glucose SerPl-mCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Glucose, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "sc1b0db84-observation",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 109
+      },
+      "low": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 40
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "valueQuantity": {
+     "code": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mg/dL",
+     "value": 76
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-observation",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Observation/sc1b0db84-observation"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?_id=sc1b0db84-observation&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/sc1b0db84-observation",
+    "Provenance/sc1b0db84-prov-observation"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "MOUNDS",
+      "country": "US",
+      "line": [
+       "49 MEADOW ST"
+      ],
+      "period": {
+       "end": "2020-07-22",
+       "start": "2016-12-06"
+      },
+      "postalCode": "74047",
+      "state": "OK",
+      "use": "old"
+     },
+     {
+      "city": "MOUNDS",
+      "country": "US",
+      "line": [
+       "183 MOUNTAIN VIEW ST"
+      ],
+      "period": {
+       "start": "2020-07-22"
+      },
+      "postalCode": "74048",
+      "state": "OK"
+     }
+    ],
+    "birthDate": "1987-02-20",
+    "communication": [
+     {
+      "language": {
+       "coding": [
+        {
+         "code": "es",
+         "display": "Spanish",
+         "system": "urn:ietf:bcp:47"
+        }
+       ]
+      },
+      "preferred": true
+     }
+    ],
+    "extension": [
+     {
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2106-3",
+         "display": "White",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "1002-5",
+         "display": "American Indian or Alaska Native",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2028-9",
+         "display": "Asian",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "1586-7",
+         "display": "Shoshone",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2036-2",
+         "display": "Filipino",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "Mixed"
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
+     },
+     {
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "code": "2135-2",
+         "display": "Hispanic or Latino",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2184-0",
+         "display": "Dominican",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "detailed",
+        "valueCoding": {
+         "code": "2148-5",
+         "display": "Mexican",
+         "system": "urn:oid:2.16.840.1.113883.6.238"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "Hispanic or Latino"
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
+     },
+     {
+      "extension": [
+       {
+        "url": "tribalAffiliation",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "187",
+           "display": "Paiute-Shoshone Tribe of the Fallon Reservation and Colony, Nevada",
+           "system": "http://terminology.hl7.org/CodeSystem/v3-TribalEntityUS"
+          }
+         ],
+         "text": "Shoshone"
+        }
+       },
+       {
+        "url": "isEnrolled",
+        "valueBoolean": false
+       }
+      ],
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-tribal-affiliation"
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex",
+      "valueCoding": {
+       "code": "248152002",
+       "display": "Female (finding)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     }
+    ],
+    "id": "sc1b0db84-patient",
+    "identifier": [
+     {
+      "system": "http://example.org/patient/identifiers",
+      "type": {
+       "coding": [
+        {
+         "code": "MR",
+         "display": "Medical Record Number",
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+        }
+       ],
+       "text": "Medical Record Number"
+      },
+      "use": "usual",
+      "value": "1032702"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Shaw",
+      "given": [
+       "Amy",
+       "V."
+      ],
+      "period": {
+       "end": "2020-07-22",
+       "start": "2016-12-06"
+      },
+      "use": "old"
+     },
+     {
+      "family": "Baxter",
+      "given": [
+       "Amy",
+       "V."
+      ],
+      "period": {
+       "start": "2020-07-22"
+      },
+      "suffix": [
+       "PharmD"
+      ],
+      "use": "usual"
+     }
+    ],
+    "resourceType": "Patient",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "home",
+      "value": "555-555-5555"
+     },
+     {
+      "system": "email",
+      "value": "amy.shaw@example.com"
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-patient",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Patient/sc1b0db84-patient"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Patient?_id=sc1b0db84-patient&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Patient/sc1b0db84-patient",
+    "Provenance/sc1b0db84-prov-patient"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "sc1b0db84-procedure",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-procedure",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "Procedure/sc1b0db84-procedure"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?_id=sc1b0db84-procedure&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/sc1b0db84-procedure",
+    "Provenance/sc1b0db84-prov-procedure"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "author": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "authored": "2022-11-29T20:50:32.718Z",
+    "id": "sc1b0db84-questionnaireresponse",
+    "item": [
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6570-1",
+         "display": "More than half the days",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44250-9",
+      "text": "Little interest or pleasure in doing things?"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6570-1",
+         "display": "More than half the days",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44255-8",
+      "text": "Feeling down, depressed, or hopeless?"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6570-1",
+         "display": "More than half the days",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44259-0",
+      "text": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6570-1",
+         "display": "More than half the days",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44254-1",
+      "text": "Feeling tired or having little energy in last 2 weeks [Reported.PHQ]"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6569-3",
+         "display": "Several days",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44251-7",
+      "text": "Poor appetite or overeating in last 2 weeks [Reported.PHQ]"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6569-3",
+         "display": "Several days",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44258-2",
+      "text": "Feeling bad about yourself - or that you are a failure or have let yourself or your family down in last 2 weeks [Reported.PHQ]"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6570-1",
+         "display": "More than half the days",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44252-5",
+      "text": "Trouble concentrating on things, such as reading the newspaper or watching television in last 2 weeks [Reported.PHQ]"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6568-5",
+         "display": "Not at all",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44253-3",
+      "text": "Moving or speaking so slowly that other people could have noticed. Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual in last 2 weeks [Reported.PHQ]"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6568-5",
+         "display": "Not at all",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/44260-8",
+      "text": "Thoughts that you would be better off dead, or of hurting yourself in some way in last 2 weeks [Reported.PHQ]"
+     },
+     {
+      "answer": [
+       {
+        "valueDecimal": 12
+       }
+      ],
+      "linkId": "/44261-6",
+      "text": "Patient health questionnaire 9 item total score"
+     },
+     {
+      "answer": [
+       {
+        "valueCoding": {
+         "code": "LA6573-5",
+         "display": "Somewhat difficult",
+         "system": "http://loinc.org"
+        }
+       }
+      ],
+      "linkId": "/69722-7",
+      "text": "How difficult have these made it for you to do your work, take care of things at home, or get along with other people [Reported.PHQ]"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+     ]
+    },
+    "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/phq-9-example",
+    "resourceType": "QuestionnaireResponse",
+    "status": "completed",
+    "subject": {
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-questionnaireresponse",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "QuestionnaireResponse/sc1b0db84-questionnaireresponse"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?_id=sc1b0db84-questionnaireresponse&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/sc1b0db84-questionnaireresponse",
+    "Provenance/sc1b0db84-prov-questionnaireresponse"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "NEW HOLLAND",
+      "line": [
+       "80A VILLAGE ST"
+      ],
+      "postalCode": "17557",
+      "state": "PA",
+      "use": "home"
+     }
+    ],
+    "birthDate": "1996-01-28",
+    "id": "sc1b0db84-relatedperson",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-relatedperson|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "van Putten",
+      "given": [
+       "Sarah"
+      ],
+      "use": "official"
+     }
+    ],
+    "patient": {
+     "display": "Amy V. Shaw",
+     "reference": "Patient/example"
+    },
+    "relationship": [
+     {
+      "coding": [
+       {
+        "code": "NIECE",
+        "display": "niece",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+       }
+      ]
+     }
+    ],
+    "resourceType": "RelatedPerson",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "home",
+      "value": "555-555-5555"
+     },
+     {
+      "system": "email",
+      "use": "home",
+      "value": "sarah.vanputten@example.com"
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-relatedperson",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "RelatedPerson/sc1b0db84-relatedperson"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "RelatedPerson?_id=sc1b0db84-relatedperson&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "RelatedPerson/sc1b0db84-relatedperson",
+    "Provenance/sc1b0db84-prov-relatedperson"
+   ]
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "authoredOn": "2024-10-13T10:59:38-08:00",
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "108252007",
+        "display": "Laboratory procedure (procedure)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Laboratory Order"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "58410-2",
+       "display": "CBC panel - Blood by Automated count",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "CBC"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "sc1b0db84-servicerequest",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+     ]
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "234360003",
+        "display": "Vegan's anemia (disorder)",
+        "system": "http://snomed.info/sct",
+        "version": "http://snomed.info/sct/731000124108"
+       }
+      ],
+      "text": "Vegan's anemia"
+     }
+    ],
+    "requester": {
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "ServiceRequest",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "sc1b0db84-prov-servicerequest",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "ServiceRequest/sc1b0db84-servicerequest"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Practitioner/practitioner-1"
+      },
+      "onBehalfOf": {
+       "reference": "Organization/acme-lab"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?_id=sc1b0db84-servicerequest&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sc1b0db84-servicerequest",
+    "Provenance/sc1b0db84-prov-servicerequest"
+   ]
+  }
+ },
+ {
+  "statement": "s7e972319",
+  "data": [
+   {
+    "category": [
+     "medication"
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "763875007",
+       "display": "Product containing sulfonamide (product)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "sulfonamide antibacterial"
+    },
+    "criticality": "high",
+    "id": "s7e972319-ai",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy V. Shaw",
+     "reference": "Patient/example"
+    },
+    "reaction": [
+     {
+      "manifestation": [
+       {
+        "coding": [
+         {
+          "code": "271807003",
+          "display": "skin rash",
+          "system": "http://snomed.info/sct",
+          "version": "http://snomed.info/sct/731000124108"
+         }
+        ],
+        "text": "skin rash"
+       }
+      ],
+      "severity": "mild"
+     }
+    ],
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "AllergyIntolerance",
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "s7e972319-prov",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+     ]
+    },
+    "target": [
+     {
+      "reference": "AllergyIntolerance/s7e972319-ai"
+     }
+    ],
+    "recorded": "2020-01-01T10:00:00-05:00",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+         "code": "transmitter"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/acme-lab"
+      }
+     },
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "display": "Dr. John Smith"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "AllergyIntolerance?_id=s7e972319-ai&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "AllergyIntolerance/s7e972319-ai",
+    "Provenance/s7e972319-prov"
+   ]
+  }
+ },
+ {
+  "statement": "s2436744c",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "survey",
+        "display": "Survey",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ]
+     },
+     {
+      "coding": [
+       {
+        "code": "disability-status",
+        "display": "Disability Status",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "44259-0",
+       "display": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]"
+    },
+    "effectiveDateTime": "2022-11-29T20:50:32.718000+00:00",
+    "id": "s2436744c-a",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "resourceType": "Observation",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/s2436744c-pat"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "code": "LA6570-1",
+       "display": "More than half the days",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "More than half the days"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2345-7",
+       "display": "Glucose SerPl-mCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Glucose, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "s2436744c-b",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 109
+      },
+      "low": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 40
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/s2436744c-pat"
+    },
+    "valueQuantity": {
+     "code": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mg/dL",
+     "value": 76
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?patient=s2436744c-pat&category=survey"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/s2436744c-a"
+   ]
+  }
+ },
+ {
+  "statement": "s0a2d955f",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "survey",
+        "display": "Survey",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ]
+     },
+     {
+      "coding": [
+       {
+        "code": "disability-status",
+        "display": "Disability Status",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "44259-0",
+       "display": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]"
+    },
+    "effectiveDateTime": "2022-11-29T20:50:32.718000+00:00",
+    "id": "s0a2d955f-a",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "resourceType": "Observation",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/s0a2d955f-pat"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "code": "LA6570-1",
+       "display": "More than half the days",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "More than half the days"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2345-7",
+       "display": "Glucose SerPl-mCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Glucose, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "s0a2d955f-b",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 109
+      },
+      "low": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 40
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "reference": "Patient/s0a2d955f-pat"
+    },
+    "valueQuantity": {
+     "code": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mg/dL",
+     "value": 76
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?patient=s0a2d955f-pat&category=survey"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/s0a2d955f-a"
+   ]
+  }
+ },
+ {
+  "statement": "s645f67a6",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "LAB",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "58410-2",
+       "display": "CBC panel - Blood by Automated count",
+       "system": "http://loinc.org"
+      },
+      {
+       "system": "http://example.org/local-codes",
+       "code": "LOC-1001",
+       "display": "local test code"
+      }
+     ]
+    },
+    "effectiveDateTime": "2005-07-05",
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s645f67a6-a",
+    "issued": "2005-07-06T11:45:33Z",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Acme Laboratory, Inc",
+      "reference": "Organization/acme-lab"
+     }
+    ],
+    "resourceType": "DiagnosticReport",
+    "result": [
+     {
+      "display": "LEUKOCYTES",
+      "reference": "Observation/cbc-leukocytes"
+     },
+     {
+      "display": "ERYTHROCYTES",
+      "reference": "Observation/cbc-erythrocytes"
+     },
+     {
+      "display": "HEMOGLOBIN",
+      "reference": "Observation/cbc-hemoglobin"
+     },
+     {
+      "display": "HEMATOCRIT",
+      "reference": "Observation/cbc-hematocrit"
+     },
+     {
+      "display": "MCV",
+      "reference": "Observation/cbc-mcv"
+     },
+     {
+      "display": "MCH",
+      "reference": "Observation/cbc-mch"
+     },
+     {
+      "display": "MCHC",
+      "reference": "Observation/cbc-mchc"
+     },
+     {
+      "display": "PLATELETS",
+      "reference": "Observation/cbc-platelets"
+     }
+    ],
+    "resultsInterpreter": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "LAB",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "58410-2",
+       "display": "CBC panel - Blood by Automated count",
+       "system": "http://loinc.org"
+      }
+     ]
+    },
+    "effectiveDateTime": "2005-07-05",
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "s645f67a6-b",
+    "issued": "2005-07-06T11:45:33Z",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Acme Laboratory, Inc",
+      "reference": "Organization/acme-lab"
+     }
+    ],
+    "resourceType": "DiagnosticReport",
+    "result": [
+     {
+      "display": "LEUKOCYTES",
+      "reference": "Observation/cbc-leukocytes"
+     },
+     {
+      "display": "ERYTHROCYTES",
+      "reference": "Observation/cbc-erythrocytes"
+     },
+     {
+      "display": "HEMOGLOBIN",
+      "reference": "Observation/cbc-hemoglobin"
+     },
+     {
+      "display": "HEMATOCRIT",
+      "reference": "Observation/cbc-hematocrit"
+     },
+     {
+      "display": "MCV",
+      "reference": "Observation/cbc-mcv"
+     },
+     {
+      "display": "MCH",
+      "reference": "Observation/cbc-mch"
+     },
+     {
+      "display": "MCHC",
+      "reference": "Observation/cbc-mchc"
+     },
+     {
+      "display": "PLATELETS",
+      "reference": "Observation/cbc-platelets"
+     }
+    ],
+    "resultsInterpreter": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?code=http://example.org/local-codes|LOC-1001"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/s645f67a6-a"
+   ]
+  }
+ },
+ {
+  "statement": "s59fe8cce",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "LP29684-5",
+        "display": "Radiology",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Radiology"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "30746-2",
+       "display": "Portable XR Chest Views",
+       "system": "http://loinc.org"
+      },
+      {
+       "system": "http://example.org/local-codes",
+       "code": "LOC-1001",
+       "display": "local test code"
+      }
+     ],
+     "text": "Portable XR Chest Views"
+    },
+    "effectiveDateTime": "2019-02-03T19:43:30.000Z",
+    "id": "s59fe8cce-a",
+    "issued": "2019-02-04T19:43:30.000Z",
+    "media": [
+     {
+      "link": {
+       "display": "Chest Xray",
+       "reference": "Media/chest-xray"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "presentedForm": [
+     {
+      "contentType": "application/xhtml",
+      "data": "PCFET0NUWVBFIGh0bWwgUFVCTElDICItLy9XM0MvL0RURCBYSFRNTCAxLjAgVHJhbnNpdGlvbmFsLy9FTiIgIkRURC94aHRtbDEtdHJhbnNpdGlvbmFsLmR0ZCI+CgkJPGh0bWwgeG1sOmxhbmc9ImVuIiBsYW5nPSJlbiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiPgkJCiAgPGhlYWQ+CiAgICA8dGl0bGU+Q2hlc3QgUG9ydGFibGU8L3RpdGxlPgogIDwvaGVhZD4KICA8Ym9keT4KICAgIDxwPlJlc3VsdDwvcD4KICAgIDxici8+Q2hlc3QgUG9ydGFibGUgCiAgICAgIAogICAgICA8cD5JTkRJQ0FUSU9OL0NMSU5JQ0FMIFFVRVNUSU9OOiBGZXZlciAvIFBuZXVtb25pYTwvcD4KICAgICAgCiAgICAgIDxwPkNPTVBBUklTT046IE5vbmUuPC9wPgogICAgICAKICAgICAgPHA+RklORElOR1M6PC9wPgogICAgICAKICAgICAgPHA+TElORVMgQU5EIFRVQkVTOiBOb25lLjwvcD4KICAgICAgCiAgICAgIDxwPkxVTkdTIEFORCBQTEVVUkE6PC9wPgogICAgICA8YnIvPkNsZWFyIGx1bmdzLiBOb3JtYWwgcHVsbW9uYXJ5IHZhc2N1bGFyaXR5LgogICAgICA8YnIvPk5vIHBsZXVyYWwgZWZmdXNpb24uCiAgICAgIDxici8+Tm8gcG5ldW1vdGhvcmF4LgogICAgICAKICAgICAgPHA+SEVBUlQsIE1FRElBU1RJTlVNIEFORCBISUxBOjwvcD4KICAgICAgPGJyLz5IZWFydCBpcyBub3JtYWwgaW4gc2l6ZS4KICAgICAgPGJyLz5Ob3JtYWwgbWVkaWFzdGluYWwgYW5kIGhpbGFyIGNvbnRvdXIuCiAgICAgIAogICAgICA8cD5CT05FUyBBTkQgU09GVCBUSVNTVUVTOjwvcD4KICAgICAgPGJyLz5ObyBhY3V0ZSBhYm5vcm1hbGl0eS4KICAgICAgCiAgICAgIDxwPklNUFJFU1NJT046PC9wPgogICAgICA8YnIvPk5vIGFjdXRlIGFibm9ybWFsaXR5LgogICAgICAKICAgICAgPHA+V1NOOiBPMTlJQy1TQy0wMjExPC9wPgogICAgICAKICAgICAgPHA+RGljdGF0ZWQgQnk6IEN1cmUgTUQsIENocmlzdGluZSBKCiAgICAgICAgRGljdGF0ZWQgRGF0ZS9UaW1lOiAwMi8wMy8xOSA3OjQ0IHBtCiAgICAgICAgUmV2aWV3ZWQgQnk6IEN1cmUgTUQsIENocmlzdGluZSBKCiAgICAgICAgU2lnbmVkIEJ5OiBDdXJlIE1ELCBDaHJpc3RpbmUgSgogICAgICAgIFNpZ25lZCBEYXRlL1RpbWU6IDAyLzAzLzE5IDc6NDQgcG0KICAgICAgICBUcmFuc2NyaWJlZCBCeTogQ1NCCiAgICAgICAgVHJhbnNjcmliZWQgRGF0ZS9UaW1lOiAwMi8wMy8xOSA3OjQzIHBtPC9wPgogICAgICAKICAgICAgCiAgPC9ib2R5Pgo8L2h0bWw+Cg=="
+     }
+    ],
+    "resourceType": "DiagnosticReport",
+    "result": [
+     {
+      "display": "Findings",
+      "reference": "Observation/xray-chest-findings"
+     },
+     {
+      "display": "Impression",
+      "reference": "Observation/xray-chest-impression"
+     }
+    ],
+    "resultsInterpreter": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "status": "final",
+    "subject": {
+     "reference": "Patient/example"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "LP29684-5",
+        "display": "Radiology",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Radiology"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "30746-2",
+       "display": "Portable XR Chest Views",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Portable XR Chest Views"
+    },
+    "effectiveDateTime": "2019-02-03T19:43:30.000Z",
+    "id": "s59fe8cce-b",
+    "issued": "2019-02-04T19:43:30.000Z",
+    "media": [
+     {
+      "link": {
+       "display": "Chest Xray",
+       "reference": "Media/chest-xray"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "presentedForm": [
+     {
+      "contentType": "application/xhtml",
+      "data": "PCFET0NUWVBFIGh0bWwgUFVCTElDICItLy9XM0MvL0RURCBYSFRNTCAxLjAgVHJhbnNpdGlvbmFsLy9FTiIgIkRURC94aHRtbDEtdHJhbnNpdGlvbmFsLmR0ZCI+CgkJPGh0bWwgeG1sOmxhbmc9ImVuIiBsYW5nPSJlbiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiPgkJCiAgPGhlYWQ+CiAgICA8dGl0bGU+Q2hlc3QgUG9ydGFibGU8L3RpdGxlPgogIDwvaGVhZD4KICA8Ym9keT4KICAgIDxwPlJlc3VsdDwvcD4KICAgIDxici8+Q2hlc3QgUG9ydGFibGUgCiAgICAgIAogICAgICA8cD5JTkRJQ0FUSU9OL0NMSU5JQ0FMIFFVRVNUSU9OOiBGZXZlciAvIFBuZXVtb25pYTwvcD4KICAgICAgCiAgICAgIDxwPkNPTVBBUklTT046IE5vbmUuPC9wPgogICAgICAKICAgICAgPHA+RklORElOR1M6PC9wPgogICAgICAKICAgICAgPHA+TElORVMgQU5EIFRVQkVTOiBOb25lLjwvcD4KICAgICAgCiAgICAgIDxwPkxVTkdTIEFORCBQTEVVUkE6PC9wPgogICAgICA8YnIvPkNsZWFyIGx1bmdzLiBOb3JtYWwgcHVsbW9uYXJ5IHZhc2N1bGFyaXR5LgogICAgICA8YnIvPk5vIHBsZXVyYWwgZWZmdXNpb24uCiAgICAgIDxici8+Tm8gcG5ldW1vdGhvcmF4LgogICAgICAKICAgICAgPHA+SEVBUlQsIE1FRElBU1RJTlVNIEFORCBISUxBOjwvcD4KICAgICAgPGJyLz5IZWFydCBpcyBub3JtYWwgaW4gc2l6ZS4KICAgICAgPGJyLz5Ob3JtYWwgbWVkaWFzdGluYWwgYW5kIGhpbGFyIGNvbnRvdXIuCiAgICAgIAogICAgICA8cD5CT05FUyBBTkQgU09GVCBUSVNTVUVTOjwvcD4KICAgICAgPGJyLz5ObyBhY3V0ZSBhYm5vcm1hbGl0eS4KICAgICAgCiAgICAgIDxwPklNUFJFU1NJT046PC9wPgogICAgICA8YnIvPk5vIGFjdXRlIGFibm9ybWFsaXR5LgogICAgICAKICAgICAgPHA+V1NOOiBPMTlJQy1TQy0wMjExPC9wPgogICAgICAKICAgICAgPHA+RGljdGF0ZWQgQnk6IEN1cmUgTUQsIENocmlzdGluZSBKCiAgICAgICAgRGljdGF0ZWQgRGF0ZS9UaW1lOiAwMi8wMy8xOSA3OjQ0IHBtCiAgICAgICAgUmV2aWV3ZWQgQnk6IEN1cmUgTUQsIENocmlzdGluZSBKCiAgICAgICAgU2lnbmVkIEJ5OiBDdXJlIE1ELCBDaHJpc3RpbmUgSgogICAgICAgIFNpZ25lZCBEYXRlL1RpbWU6IDAyLzAzLzE5IDc6NDQgcG0KICAgICAgICBUcmFuc2NyaWJlZCBCeTogQ1NCCiAgICAgICAgVHJhbnNjcmliZWQgRGF0ZS9UaW1lOiAwMi8wMy8xOSA3OjQzIHBtPC9wPgogICAgICAKICAgICAgCiAgPC9ib2R5Pgo8L2h0bWw+Cg=="
+     }
+    ],
+    "resourceType": "DiagnosticReport",
+    "result": [
+     {
+      "display": "Findings",
+      "reference": "Observation/xray-chest-findings"
+     },
+     {
+      "display": "Impression",
+      "reference": "Observation/xray-chest-impression"
+     }
+    ],
+    "resultsInterpreter": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "status": "final",
+    "subject": {
+     "reference": "Patient/example"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?code=http://example.org/local-codes|LOC-1001"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/s59fe8cce-a"
+   ]
+  }
+ },
+ {
+  "statement": "s5a032612",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2345-7",
+       "display": "Glucose SerPl-mCnc",
+       "system": "http://loinc.org"
+      },
+      {
+       "system": "http://example.org/local-codes",
+       "code": "LOC-1001",
+       "display": "local test code"
+      }
+     ],
+     "text": "Glucose, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "s5a032612-a",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 109
+      },
+      "low": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 40
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "valueQuantity": {
+     "code": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mg/dL",
+     "value": 76
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2345-7",
+       "display": "Glucose SerPl-mCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Glucose, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "s5a032612-b",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 109
+      },
+      "low": {
+       "code": "mg/dL",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mg/dL",
+       "value": 40
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "valueQuantity": {
+     "code": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mg/dL",
+     "value": 76
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?code=http://example.org/local-codes|LOC-1001"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/s5a032612-a"
+   ]
+  }
+ }
+]

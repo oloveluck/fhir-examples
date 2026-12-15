@@ -1,0 +1,2 @@
+#!/bin/sh
+exec raco fhir-server serve-ig /home/user/fhir/fhir-spec/hl7.fhir.us.core-8.0.0.tgz --port "$1" --db store.db

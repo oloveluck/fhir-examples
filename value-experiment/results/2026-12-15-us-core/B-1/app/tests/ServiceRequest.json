@@ -1,0 +1,1294 @@
+[
+ {
+  "statement": "sbfa606d7",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T09:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?authored=ge2020-01-01T15:00:00%2B05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sbfa606d7",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T09:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?authored=lt2020-01-01T05:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr2"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s664bde11",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "363679005"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?category=108252007"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s664bde11",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "363679005"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr3",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://example.org/fhir/CodeSystem/other",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?category=http://snomed.info/sct|108252007"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s1d4e556a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?code=24323-8"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s1d4e556a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr3",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/CodeSystem/other",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?code=http://loinc.org|24323-8"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "se5f0bfb9",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "se5f0bfb9",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s1e7912e3",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "completed",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s1e7912e3",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "sr2",
+    "status": "completed",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?status=http://hl7.org/fhir/request-status|active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/sr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa7d9aa00",
+  "write": {
+   "authoredOn": "2024-10-13T10:59:38-08:00",
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "108252007",
+       "display": "Laboratory procedure (procedure)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Laboratory Order"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "58410-2",
+      "display": "CBC panel - Blood by Automated count",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "CBC"
+   },
+   "encounter": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "id": "sa7d9aa00-servicerequest-ok",
+   "intent": "order",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+    ]
+   },
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "234360003",
+       "display": "Vegan's anemia (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Vegan's anemia"
+    }
+   ],
+   "requester": {
+    "reference": "Practitioner/practitioner-1"
+   },
+   "resourceType": "ServiceRequest",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sa7d9aa00",
+  "write": {
+   "authoredOn": "2024-10-13T10:59:38-08:00",
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "108252007",
+       "display": "Laboratory procedure (procedure)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Laboratory Order"
+    }
+   ],
+   "encounter": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "id": "sa7d9aa00-servicerequest-bad",
+   "intent": "order",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+    ]
+   },
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "234360003",
+       "display": "Vegan's anemia (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Vegan's anemia"
+    }
+   ],
+   "requester": {
+    "reference": "Practitioner/practitioner-1"
+   },
+   "resourceType": "ServiceRequest",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

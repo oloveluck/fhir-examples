@@ -1,0 +1,270 @@
+[
+ {
+  "statement": "s92784393",
+  "write": {
+   "authoredOn": "2008-04-05",
+   "dispenseRequest": {
+    "expectedSupplyDuration": {
+     "code": "d",
+     "system": "http://unitsofmeasure.org",
+     "unit": "days",
+     "value": 30
+    },
+    "numberOfRepeatsAllowed": 1,
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    }
+   },
+   "dosageInstruction": [
+    {
+     "doseAndRate": [
+      {
+       "doseQuantity": {
+        "code": "mL",
+        "system": "http://unitsofmeasure.org",
+        "unit": "ml",
+        "value": 10
+       }
+      }
+     ],
+     "text": "10 mL bid",
+     "timing": {
+      "repeat": {
+       "boundsPeriod": {
+        "start": "2008-04-05"
+       },
+       "frequency": 2,
+       "period": 1,
+       "periodUnit": "d"
+      }
+     }
+    }
+   ],
+   "extension": [
+    {
+     "extension": [
+      {
+       "url": "medicationAdherence",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "275928001",
+          "display": "Drugs - partial non-compliance (finding)",
+          "system": "http://snomed.info/sct"
+         }
+        ]
+       }
+      },
+      {
+       "url": "dateAsserted",
+       "valueDateTime": "2023-08-11T08:15:49.449Z"
+      },
+      {
+       "url": "informationSource",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "116154003",
+          "display": "Patient (person)",
+          "system": "http://snomed.info/sct"
+         }
+        ]
+       }
+      },
+      {
+       "url": "informationSource",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "1179-1",
+          "display": "Pharmacy",
+          "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+         }
+        ]
+       }
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+    }
+   ],
+   "id": "medicationrequest-coded-oral-axid",
+   "intent": "order",
+   "medicationCodeableConcept": {
+    "coding": [
+     {
+      "code": "476872",
+      "display": "Nizatidine 15 MG/ML Oral Solution",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ],
+    "text": "Nizatidine 15 MG/ML Oral Solution"
+   },
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+    ]
+   },
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "51868009",
+       "display": "Ulcer of duodenum (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Active Duodenal Ulcer"
+    }
+   ],
+   "requester": {
+    "display": "Ronald Bone, MD",
+    "reference": "Practitioner/practitioner-1"
+   },
+   "resourceType": "MedicationRequest",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s92784393",
+  "write": {
+   "authoredOn": "2008-04-05",
+   "dispenseRequest": {
+    "expectedSupplyDuration": {
+     "code": "d",
+     "system": "http://unitsofmeasure.org",
+     "unit": "days",
+     "value": 30
+    },
+    "numberOfRepeatsAllowed": 1,
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    }
+   },
+   "dosageInstruction": [
+    {
+     "doseAndRate": [
+      {
+       "doseQuantity": {
+        "code": "mL",
+        "system": "http://unitsofmeasure.org",
+        "unit": "ml",
+        "value": 10
+       }
+      }
+     ],
+     "text": "10 mL bid",
+     "timing": {
+      "repeat": {
+       "boundsPeriod": {
+        "start": "2008-04-05"
+       },
+       "frequency": 2,
+       "period": 1,
+       "periodUnit": "d"
+      }
+     }
+    }
+   ],
+   "extension": [
+    {
+     "extension": [
+      {
+       "url": "medicationAdherence",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "275928001",
+          "display": "Drugs - partial non-compliance (finding)",
+          "system": "http://snomed.info/sct"
+         }
+        ]
+       }
+      },
+      {
+       "url": "dateAsserted",
+       "valueDateTime": "2023-08-11T08:15:49.449Z"
+      },
+      {
+       "url": "informationSource",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "116154003",
+          "display": "Patient (person)",
+          "system": "http://snomed.info/sct"
+         }
+        ]
+       }
+      },
+      {
+       "url": "informationSource",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "code": "1179-1",
+          "display": "Pharmacy",
+          "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+         }
+        ]
+       }
+      }
+     ],
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication-adherence"
+    }
+   ],
+   "id": "medicationrequest-coded-oral-axid",
+   "intent": "order",
+   "medicationCodeableConcept": {
+    "coding": [
+     {
+      "code": "476872",
+      "display": "Nizatidine 15 MG/ML Oral Solution",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ],
+    "text": "Nizatidine 15 MG/ML Oral Solution"
+   },
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest|8.0.0"
+    ]
+   },
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "51868009",
+       "display": "Ulcer of duodenum (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Active Duodenal Ulcer"
+    }
+   ],
+   "requester": {
+    "display": "Ronald Bone, MD",
+    "reference": "Practitioner/practitioner-1"
+   },
+   "resourceType": "MedicationRequest",
+   "status": "not-a-status",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

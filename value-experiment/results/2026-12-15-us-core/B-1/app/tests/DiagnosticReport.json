@@ -1,0 +1,1655 @@
+[
+ {
+  "statement": "s30178cc2",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?_lastUpdated=gt2020-01-01T00:00:00%2B05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s30178cc2",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?_lastUpdated=lt2020-01-01T00:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [],
+   "total": 0
+  }
+ },
+ {
+  "statement": "s0ebd511e",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "RAD"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?category=LAB"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s0ebd511e",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "RAD"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr3",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://example.org/fhir/CodeSystem/other",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?category=http://terminology.hl7.org/CodeSystem/v2-0074|LAB"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s65b7d13b",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "51990-0"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?code=58410-2"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s65b7d13b",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "51990-0"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr3",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/CodeSystem/other",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?code=http://loinc.org|58410-2"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s33830956",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T09:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?date=ge2020-01-01T15:00:00%2B05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s33830956",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T09:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?date=lt2020-01-01T05:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr2"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sd3eef5eb",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sd3eef5eb",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s5112ee01",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "preliminary",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?status=final"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s5112ee01",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "dr2",
+    "status": "preliminary",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?status=http://hl7.org/fhir/diagnostic-report-status|final"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/dr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s4517612a",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "LAB",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/v2-0074"
+      }
+     ]
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "58410-2",
+      "display": "CBC panel - Blood by Automated count",
+      "system": "http://loinc.org"
+     }
+    ]
+   },
+   "effectiveDateTime": "2005-07-05",
+   "encounter": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "id": "s4517612a-diagnosticreport-ok",
+   "issued": "2005-07-06T11:45:33Z",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-lab|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Acme Laboratory, Inc",
+     "reference": "Organization/acme-lab"
+    }
+   ],
+   "resourceType": "DiagnosticReport",
+   "result": [
+    {
+     "display": "LEUKOCYTES",
+     "reference": "Observation/cbc-leukocytes"
+    },
+    {
+     "display": "ERYTHROCYTES",
+     "reference": "Observation/cbc-erythrocytes"
+    },
+    {
+     "display": "HEMOGLOBIN",
+     "reference": "Observation/cbc-hemoglobin"
+    },
+    {
+     "display": "HEMATOCRIT",
+     "reference": "Observation/cbc-hematocrit"
+    },
+    {
+     "display": "MCV",
+     "reference": "Observation/cbc-mcv"
+    },
+    {
+     "display": "MCH",
+     "reference": "Observation/cbc-mch"
+    },
+    {
+     "display": "MCHC",
+     "reference": "Observation/cbc-mchc"
+    },
+    {
+     "display": "PLATELETS",
+     "reference": "Observation/cbc-platelets"
+    }
+   ],
+   "resultsInterpreter": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s4517612a",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "58410-2",
+      "display": "CBC panel - Blood by Automated count",
+      "system": "http://loinc.org"
+     }
+    ]
+   },
+   "effectiveDateTime": "2005-07-05",
+   "encounter": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "id": "s4517612a-diagnosticreport-bad",
+   "issued": "2005-07-06T11:45:33Z",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-lab|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Acme Laboratory, Inc",
+     "reference": "Organization/acme-lab"
+    }
+   ],
+   "resourceType": "DiagnosticReport",
+   "result": [
+    {
+     "display": "LEUKOCYTES",
+     "reference": "Observation/cbc-leukocytes"
+    },
+    {
+     "display": "ERYTHROCYTES",
+     "reference": "Observation/cbc-erythrocytes"
+    },
+    {
+     "display": "HEMOGLOBIN",
+     "reference": "Observation/cbc-hemoglobin"
+    },
+    {
+     "display": "HEMATOCRIT",
+     "reference": "Observation/cbc-hematocrit"
+    },
+    {
+     "display": "MCV",
+     "reference": "Observation/cbc-mcv"
+    },
+    {
+     "display": "MCH",
+     "reference": "Observation/cbc-mch"
+    },
+    {
+     "display": "MCHC",
+     "reference": "Observation/cbc-mchc"
+    },
+    {
+     "display": "PLATELETS",
+     "reference": "Observation/cbc-platelets"
+    }
+   ],
+   "resultsInterpreter": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s4a23040a",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "LP29684-5",
+       "display": "Radiology",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Radiology"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "30746-2",
+      "display": "Portable XR Chest Views",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Portable XR Chest Views"
+   },
+   "effectiveDateTime": "2019-02-03T19:43:30.000Z",
+   "id": "s4a23040a-diagnosticreport-ok",
+   "issued": "2019-02-04T19:43:30.000Z",
+   "media": [
+    {
+     "link": {
+      "display": "Chest Xray",
+      "reference": "Media/chest-xray"
+     }
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "presentedForm": [
+    {
+     "contentType": "application/xhtml",
+     "data": "PCFET0NUWVBFIGh0bWwgUFVCTElDICItLy9XM0MvL0RURCBYSFRNTCAxLjAgVHJhbnNpdGlvbmFsLy9FTiIgIkRURC94aHRtbDEtdHJhbnNpdGlvbmFsLmR0ZCI+CgkJPGh0bWwgeG1sOmxhbmc9ImVuIiBsYW5nPSJlbiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiPgkJCiAgPGhlYWQ+CiAgICA8dGl0bGU+Q2hlc3QgUG9ydGFibGU8L3RpdGxlPgogIDwvaGVhZD4KICA8Ym9keT4KICAgIDxwPlJlc3VsdDwvcD4KICAgIDxici8+Q2hlc3QgUG9ydGFibGUgCiAgICAgIAogICAgICA8cD5JTkRJQ0FUSU9OL0NMSU5JQ0FMIFFVRVNUSU9OOiBGZXZlciAvIFBuZXVtb25pYTwvcD4KICAgICAgCiAgICAgIDxwPkNPTVBBUklTT046IE5vbmUuPC9wPgogICAgICAKICAgICAgPHA+RklORElOR1M6PC9wPgogICAgICAKICAgICAgPHA+TElORVMgQU5EIFRVQkVTOiBOb25lLjwvcD4KICAgICAgCiAgICAgIDxwPkxVTkdTIEFORCBQTEVVUkE6PC9wPgogICAgICA8YnIvPkNsZWFyIGx1bmdzLiBOb3JtYWwgcHVsbW9uYXJ5IHZhc2N1bGFyaXR5LgogICAgICA8YnIvPk5vIHBsZXVyYWwgZWZmdXNpb24uCiAgICAgIDxici8+Tm8gcG5ldW1vdGhvcmF4LgogICAgICAKICAgICAgPHA+SEVBUlQsIE1FRElBU1RJTlVNIEFORCBISUxBOjwvcD4KICAgICAgPGJyLz5IZWFydCBpcyBub3JtYWwgaW4gc2l6ZS4KICAgICAgPGJyLz5Ob3JtYWwgbWVkaWFzdGluYWwgYW5kIGhpbGFyIGNvbnRvdXIuCiAgICAgIAogICAgICA8cD5CT05FUyBBTkQgU09GVCBUSVNTVUVTOjwvcD4KICAgICAgPGJyLz5ObyBhY3V0ZSBhYm5vcm1hbGl0eS4KICAgICAgCiAgICAgIDxwPklNUFJFU1NJT046PC9wPgogICAgICA8YnIvPk5vIGFjdXRlIGFibm9ybWFsaXR5LgogICAgICAKICAgICAgPHA+V1NOOiBPMTlJQy1TQy0wMjExPC9wPgogICAgICAKICAgICAgPHA+RGljdGF0ZWQgQnk6IEN1cmUgTUQsIENocmlzdGluZSBKCiAgICAgICAgRGljdGF0ZWQgRGF0ZS9UaW1lOiAwMi8wMy8xOSA3OjQ0IHBtCiAgICAgICAgUmV2aWV3ZWQgQnk6IEN1cmUgTUQsIENocmlzdGluZSBKCiAgICAgICAgU2lnbmVkIEJ5OiBDdXJlIE1ELCBDaHJpc3RpbmUgSgogICAgICAgIFNpZ25lZCBEYXRlL1RpbWU6IDAyLzAzLzE5IDc6NDQgcG0KICAgICAgICBUcmFuc2NyaWJlZCBCeTogQ1NCCiAgICAgICAgVHJhbnNjcmliZWQgRGF0ZS9UaW1lOiAwMi8wMy8xOSA3OjQzIHBtPC9wPgogICAgICAKICAgICAgCiAgPC9ib2R5Pgo8L2h0bWw+Cg=="
+    }
+   ],
+   "resourceType": "DiagnosticReport",
+   "result": [
+    {
+     "display": "Findings",
+     "reference": "Observation/xray-chest-findings"
+    },
+    {
+     "display": "Impression",
+     "reference": "Observation/xray-chest-impression"
+    }
+   ],
+   "resultsInterpreter": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s4a23040a",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "30746-2",
+      "display": "Portable XR Chest Views",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Portable XR Chest Views"
+   },
+   "effectiveDateTime": "2019-02-03T19:43:30.000Z",
+   "id": "s4a23040a-diagnosticreport-bad",
+   "issued": "2019-02-04T19:43:30.000Z",
+   "media": [
+    {
+     "link": {
+      "display": "Chest Xray",
+      "reference": "Media/chest-xray"
+     }
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-diagnosticreport-note|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "presentedForm": [
+    {
+     "contentType": "application/xhtml",
+     "data": "PCFET0NUWVBFIGh0bWwgUFVCTElDICItLy9XM0MvL0RURCBYSFRNTCAxLjAgVHJhbnNpdGlvbmFsLy9FTiIgIkRURC94aHRtbDEtdHJhbnNpdGlvbmFsLmR0ZCI+CgkJPGh0bWwgeG1sOmxhbmc9ImVuIiBsYW5nPSJlbiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGh0bWwiPgkJCiAgPGhlYWQ+CiAgICA8dGl0bGU+Q2hlc3QgUG9ydGFibGU8L3RpdGxlPgogIDwvaGVhZD4KICA8Ym9keT4KICAgIDxwPlJlc3VsdDwvcD4KICAgIDxici8+Q2hlc3QgUG9ydGFibGUgCiAgICAgIAogICAgICA8cD5JTkRJQ0FUSU9OL0NMSU5JQ0FMIFFVRVNUSU9OOiBGZXZlciAvIFBuZXVtb25pYTwvcD4KICAgICAgCiAgICAgIDxwPkNPTVBBUklTT046IE5vbmUuPC9wPgogICAgICAKICAgICAgPHA+RklORElOR1M6PC9wPgogICAgICAKICAgICAgPHA+TElORVMgQU5EIFRVQkVTOiBOb25lLjwvcD4KICAgICAgCiAgICAgIDxwPkxVTkdTIEFORCBQTEVVUkE6PC9wPgogICAgICA8YnIvPkNsZWFyIGx1bmdzLiBOb3JtYWwgcHVsbW9uYXJ5IHZhc2N1bGFyaXR5LgogICAgICA8YnIvPk5vIHBsZXVyYWwgZWZmdXNpb24uCiAgICAgIDxici8+Tm8gcG5ldW1vdGhvcmF4LgogICAgICAKICAgICAgPHA+SEVBUlQsIE1FRElBU1RJTlVNIEFORCBISUxBOjwvcD4KICAgICAgPGJyLz5IZWFydCBpcyBub3JtYWwgaW4gc2l6ZS4KICAgICAgPGJyLz5Ob3JtYWwgbWVkaWFzdGluYWwgYW5kIGhpbGFyIGNvbnRvdXIuCiAgICAgIAogICAgICA8cD5CT05FUyBBTkQgU09GVCBUSVNTVUVTOjwvcD4KICAgICAgPGJyLz5ObyBhY3V0ZSBhYm5vcm1hbGl0eS4KICAgICAgCiAgICAgIDxwPklNUFJFU1NJT046PC9wPgogICAgICA8YnIvPk5vIGFjdXRlIGFibm9ybWFsaXR5LgogICAgICAKICAgICAgPHA+V1NOOiBPMTlJQy1TQy0wMjExPC9wPgogICAgICAKICAgICAgPHA+RGljdGF0ZWQgQnk6IEN1cmUgTUQsIENocmlzdGluZSBKCiAgICAgICAgRGljdGF0ZWQgRGF0ZS9UaW1lOiAwMi8wMy8xOSA3OjQ0IHBtCiAgICAgICAgUmV2aWV3ZWQgQnk6IEN1cmUgTUQsIENocmlzdGluZSBKCiAgICAgICAgU2lnbmVkIEJ5OiBDdXJlIE1ELCBDaHJpc3RpbmUgSgogICAgICAgIFNpZ25lZCBEYXRlL1RpbWU6IDAyLzAzLzE5IDc6NDQgcG0KICAgICAgICBUcmFuc2NyaWJlZCBCeTogQ1NCCiAgICAgICAgVHJhbnNjcmliZWQgRGF0ZS9UaW1lOiAwMi8wMy8xOSA3OjQzIHBtPC9wPgogICAgICAKICAgICAgCiAgPC9ib2R5Pgo8L2h0bWw+Cg=="
+    }
+   ],
+   "resourceType": "DiagnosticReport",
+   "result": [
+    {
+     "display": "Findings",
+     "reference": "Observation/xray-chest-findings"
+    },
+    {
+     "display": "Impression",
+     "reference": "Observation/xray-chest-impression"
+    }
+   ],
+   "resultsInterpreter": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

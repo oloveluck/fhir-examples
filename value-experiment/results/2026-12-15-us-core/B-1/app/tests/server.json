@@ -1,0 +1,164 @@
+[
+ {
+  "statement": "s8af12c2a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Patient/no-such-patient"
+  },
+  "expect": {
+   "status": 404,
+   "ids": []
+  }
+ },
+ {
+  "statement": "s8af12c2a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Patient?birthdate=not-a-date"
+  },
+  "expect": {
+   "status": 400,
+   "ids": []
+  }
+ },
+ {
+  "statement": "s8af12c2a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Patient?_id=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Patient/p1"
+   ],
+   "total": 1
+  }
+ }
+]

@@ -1,0 +1,1435 @@
+[
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "resourceType": "Provenance",
+   "id": "prov-prac",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ],
+   "recorded": "2020-01-01T10:00:00-05:00",
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    }
+   ]
+  },
+  "expect": "refuse",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "4401 WORNALL RD"
+      ],
+      "postalCode": "64111",
+      "state": "MA",
+      "text": "4401 WORNALL RD AMHERST MA 01002"
+     }
+    ],
+    "contained": [
+     {
+      "address": "mailto:Interoperability@DirectAddress.com",
+      "connectionType": {
+       "code": "direct-project",
+       "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
+      },
+      "id": "75",
+      "managingOrganization": {
+       "reference": "Organization/example-organization-2"
+      },
+      "name": "Dr. Ronald Bone Direct Address",
+      "payloadMimeType": [
+       "text/xml"
+      ],
+      "payloadType": [
+       {
+        "coding": [
+         {
+          "code": "urn:hl7-org:sdwg:ccda-structuredBody:1.1",
+          "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+         }
+        ]
+       }
+      ],
+      "resourceType": "Endpoint",
+      "status": "active"
+     }
+    ],
+    "endpoint": [
+     {
+      "reference": "#75"
+     }
+    ],
+    "id": "saint-luke-w-endpoint",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1063494177"
+     },
+     {
+      "system": "http://example.org/fhir/us/argo/sid/us-ein",
+      "value": "00-0000000"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Saint Luke's Hospital of Kansas City",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "work",
+      "value": "(816)932-2000"
+     },
+     {
+      "system": "other",
+      "use": "work",
+      "value": "http://www.saintlukeshealthsystem.org/locations/saint-lukes-hospital-kansas-city"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "udi-1",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "resourceType": "Provenance",
+   "id": "prov-dev",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ],
+   "recorded": "2020-01-01T10:00:00-05:00",
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Device/udi-1"
+     }
+    }
+   ]
+  },
+  "expect": "refuse",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "4401 WORNALL RD"
+      ],
+      "postalCode": "64111",
+      "state": "MA",
+      "text": "4401 WORNALL RD AMHERST MA 01002"
+     }
+    ],
+    "contained": [
+     {
+      "address": "mailto:Interoperability@DirectAddress.com",
+      "connectionType": {
+       "code": "direct-project",
+       "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
+      },
+      "id": "75",
+      "managingOrganization": {
+       "reference": "Organization/example-organization-2"
+      },
+      "name": "Dr. Ronald Bone Direct Address",
+      "payloadMimeType": [
+       "text/xml"
+      ],
+      "payloadType": [
+       {
+        "coding": [
+         {
+          "code": "urn:hl7-org:sdwg:ccda-structuredBody:1.1",
+          "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+         }
+        ]
+       }
+      ],
+      "resourceType": "Endpoint",
+      "status": "active"
+     }
+    ],
+    "endpoint": [
+     {
+      "reference": "#75"
+     }
+    ],
+    "id": "saint-luke-w-endpoint",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1063494177"
+     },
+     {
+      "system": "http://example.org/fhir/us/argo/sid/us-ein",
+      "value": "00-0000000"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Saint Luke's Hospital of Kansas City",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "work",
+      "value": "(816)932-2000"
+     },
+     {
+      "system": "other",
+      "use": "work",
+      "value": "http://www.saintlukeshealthsystem.org/locations/saint-lukes-hospital-kansas-city"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "udi-1",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "resourceType": "Provenance",
+   "id": "prov-two",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ],
+   "recorded": "2020-01-01T10:00:00-05:00",
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     }
+    },
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    }
+   ]
+  },
+  "expect": "refuse",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "4401 WORNALL RD"
+      ],
+      "postalCode": "64111",
+      "state": "MA",
+      "text": "4401 WORNALL RD AMHERST MA 01002"
+     }
+    ],
+    "contained": [
+     {
+      "address": "mailto:Interoperability@DirectAddress.com",
+      "connectionType": {
+       "code": "direct-project",
+       "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
+      },
+      "id": "75",
+      "managingOrganization": {
+       "reference": "Organization/example-organization-2"
+      },
+      "name": "Dr. Ronald Bone Direct Address",
+      "payloadMimeType": [
+       "text/xml"
+      ],
+      "payloadType": [
+       {
+        "coding": [
+         {
+          "code": "urn:hl7-org:sdwg:ccda-structuredBody:1.1",
+          "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+         }
+        ]
+       }
+      ],
+      "resourceType": "Endpoint",
+      "status": "active"
+     }
+    ],
+    "endpoint": [
+     {
+      "reference": "#75"
+     }
+    ],
+    "id": "saint-luke-w-endpoint",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1063494177"
+     },
+     {
+      "system": "http://example.org/fhir/us/argo/sid/us-ein",
+      "value": "00-0000000"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Saint Luke's Hospital of Kansas City",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "work",
+      "value": "(816)932-2000"
+     },
+     {
+      "system": "other",
+      "use": "work",
+      "value": "http://www.saintlukeshealthsystem.org/locations/saint-lukes-hospital-kansas-city"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "udi-1",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "resourceType": "Provenance",
+   "id": "prov-prac-obo",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ],
+   "recorded": "2020-01-01T10:00:00-05:00",
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     },
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     }
+    }
+   ]
+  },
+  "expect": "accept",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "4401 WORNALL RD"
+      ],
+      "postalCode": "64111",
+      "state": "MA",
+      "text": "4401 WORNALL RD AMHERST MA 01002"
+     }
+    ],
+    "contained": [
+     {
+      "address": "mailto:Interoperability@DirectAddress.com",
+      "connectionType": {
+       "code": "direct-project",
+       "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
+      },
+      "id": "75",
+      "managingOrganization": {
+       "reference": "Organization/example-organization-2"
+      },
+      "name": "Dr. Ronald Bone Direct Address",
+      "payloadMimeType": [
+       "text/xml"
+      ],
+      "payloadType": [
+       {
+        "coding": [
+         {
+          "code": "urn:hl7-org:sdwg:ccda-structuredBody:1.1",
+          "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+         }
+        ]
+       }
+      ],
+      "resourceType": "Endpoint",
+      "status": "active"
+     }
+    ],
+    "endpoint": [
+     {
+      "reference": "#75"
+     }
+    ],
+    "id": "saint-luke-w-endpoint",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1063494177"
+     },
+     {
+      "system": "http://example.org/fhir/us/argo/sid/us-ein",
+      "value": "00-0000000"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Saint Luke's Hospital of Kansas City",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "work",
+      "value": "(816)932-2000"
+     },
+     {
+      "system": "other",
+      "use": "work",
+      "value": "http://www.saintlukeshealthsystem.org/locations/saint-lukes-hospital-kansas-city"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "udi-1",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "resourceType": "Provenance",
+   "id": "prov-dev-obo",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ],
+   "recorded": "2020-01-01T10:00:00-05:00",
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Device/udi-1"
+     },
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     }
+    }
+   ]
+  },
+  "expect": "accept",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "4401 WORNALL RD"
+      ],
+      "postalCode": "64111",
+      "state": "MA",
+      "text": "4401 WORNALL RD AMHERST MA 01002"
+     }
+    ],
+    "contained": [
+     {
+      "address": "mailto:Interoperability@DirectAddress.com",
+      "connectionType": {
+       "code": "direct-project",
+       "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
+      },
+      "id": "75",
+      "managingOrganization": {
+       "reference": "Organization/example-organization-2"
+      },
+      "name": "Dr. Ronald Bone Direct Address",
+      "payloadMimeType": [
+       "text/xml"
+      ],
+      "payloadType": [
+       {
+        "coding": [
+         {
+          "code": "urn:hl7-org:sdwg:ccda-structuredBody:1.1",
+          "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+         }
+        ]
+       }
+      ],
+      "resourceType": "Endpoint",
+      "status": "active"
+     }
+    ],
+    "endpoint": [
+     {
+      "reference": "#75"
+     }
+    ],
+    "id": "saint-luke-w-endpoint",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1063494177"
+     },
+     {
+      "system": "http://example.org/fhir/us/argo/sid/us-ein",
+      "value": "00-0000000"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Saint Luke's Hospital of Kansas City",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "work",
+      "value": "(816)932-2000"
+     },
+     {
+      "system": "other",
+      "use": "work",
+      "value": "http://www.saintlukeshealthsystem.org/locations/saint-lukes-hospital-kansas-city"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "udi-1",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "resourceType": "Provenance",
+   "id": "prov-org",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ],
+   "recorded": "2020-01-01T10:00:00-05:00",
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     }
+    }
+   ]
+  },
+  "expect": "accept",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "4401 WORNALL RD"
+      ],
+      "postalCode": "64111",
+      "state": "MA",
+      "text": "4401 WORNALL RD AMHERST MA 01002"
+     }
+    ],
+    "contained": [
+     {
+      "address": "mailto:Interoperability@DirectAddress.com",
+      "connectionType": {
+       "code": "direct-project",
+       "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
+      },
+      "id": "75",
+      "managingOrganization": {
+       "reference": "Organization/example-organization-2"
+      },
+      "name": "Dr. Ronald Bone Direct Address",
+      "payloadMimeType": [
+       "text/xml"
+      ],
+      "payloadType": [
+       {
+        "coding": [
+         {
+          "code": "urn:hl7-org:sdwg:ccda-structuredBody:1.1",
+          "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+         }
+        ]
+       }
+      ],
+      "resourceType": "Endpoint",
+      "status": "active"
+     }
+    ],
+    "endpoint": [
+     {
+      "reference": "#75"
+     }
+    ],
+    "id": "saint-luke-w-endpoint",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1063494177"
+     },
+     {
+      "system": "http://example.org/fhir/us/argo/sid/us-ein",
+      "value": "00-0000000"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Saint Luke's Hospital of Kansas City",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "work",
+      "value": "(816)932-2000"
+     },
+     {
+      "system": "other",
+      "use": "work",
+      "value": "http://www.saintlukeshealthsystem.org/locations/saint-lukes-hospital-kansas-city"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "udi-1",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "resourceType": "Provenance",
+   "id": "prov-pat",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "target": [
+    {
+     "reference": "AllergyIntolerance/example"
+    }
+   ],
+   "recorded": "2020-01-01T10:00:00-05:00",
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "author"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Patient/example"
+     }
+    }
+   ]
+  },
+  "expect": "accept",
+  "data": [
+   {
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "1003 HEALTHCARE DR"
+      ],
+      "postalCode": "01002",
+      "state": "MA",
+      "use": "work"
+     }
+    ],
+    "id": "practitioner-1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "9941339100"
+     },
+     {
+      "extension": [
+       {
+        "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-jurisdiction",
+        "valueCodeableConcept": {
+         "coding": [
+          {
+           "code": "MA",
+           "system": "https://www.usps.com/"
+          }
+         ],
+         "text": "Massachusetts"
+        }
+       }
+      ],
+      "system": "http://www.acme.org/practitioners",
+      "value": "25456"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner|8.0.0"
+     ]
+    },
+    "name": [
+     {
+      "family": "Bone",
+      "given": [
+       "Ronald"
+      ],
+      "prefix": [
+       "Dr"
+      ]
+     }
+    ],
+    "resourceType": "Practitioner"
+   },
+   {
+    "active": true,
+    "address": [
+     {
+      "city": "AMHERST",
+      "line": [
+       "4401 WORNALL RD"
+      ],
+      "postalCode": "64111",
+      "state": "MA",
+      "text": "4401 WORNALL RD AMHERST MA 01002"
+     }
+    ],
+    "contained": [
+     {
+      "address": "mailto:Interoperability@DirectAddress.com",
+      "connectionType": {
+       "code": "direct-project",
+       "system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"
+      },
+      "id": "75",
+      "managingOrganization": {
+       "reference": "Organization/example-organization-2"
+      },
+      "name": "Dr. Ronald Bone Direct Address",
+      "payloadMimeType": [
+       "text/xml"
+      ],
+      "payloadType": [
+       {
+        "coding": [
+         {
+          "code": "urn:hl7-org:sdwg:ccda-structuredBody:1.1",
+          "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+         }
+        ]
+       }
+      ],
+      "resourceType": "Endpoint",
+      "status": "active"
+     }
+    ],
+    "endpoint": [
+     {
+      "reference": "#75"
+     }
+    ],
+    "id": "saint-luke-w-endpoint",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1063494177"
+     },
+     {
+      "system": "http://example.org/fhir/us/argo/sid/us-ein",
+      "value": "00-0000000"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|8.0.0"
+     ]
+    },
+    "name": "Saint Luke's Hospital of Kansas City",
+    "resourceType": "Organization",
+    "telecom": [
+     {
+      "system": "phone",
+      "use": "work",
+      "value": "(816)932-2000"
+     },
+     {
+      "system": "other",
+      "use": "work",
+      "value": "http://www.saintlukeshealthsystem.org/locations/saint-lukes-hospital-kansas-city"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "udi-1",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ]
+ }
+]

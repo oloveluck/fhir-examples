@@ -1,0 +1,78 @@
+{
+  "s2baf3172": {
+    "declined": "It asks that the several DocumentReference.content repetitions be renditions of one and the same document. Whether two attachments (a URL to a PDF, inline text, a C-CDA) carry the same clinical document is a matter of their content. Nothing in the record states it: no element links the repetitions or names their document. So no rule over the written JSON can tell a conforming record from a non-conforming one without fetching and comparing the documents' content.",
+    "verdict": "agree"
+  },
+  "s2fa21294": {
+    "declined": "It forbids content repetitions that are different versions of the same document. The record has no element that marks an attachment's version or its relation to another attachment (versions are modelled by separate DocumentReferences with relatesTo). Two attachments with different URLs, hashes or dates may be two formats of one version or two versions. Only their content tells, and a rule cannot see it, so no write distinguishes the two cases.",
+    "verdict": "agree"
+  },
+  "s32391f59": {
+    "declined": "It asks that the several DocumentReference.content repetitions be renditions of one and the same document. Whether two attachments (a URL to a PDF, inline text, a C-CDA) carry the same clinical document is a matter of their content. Nothing in the record states it: no element links the repetitions or names their document. So no rule over the written JSON can tell a conforming record from a non-conforming one without fetching and comparing the documents' content.",
+    "verdict": "agree"
+  },
+  "s3451e5fd": {
+    "declined": "It asks for documentation: the server's published account of which kinds of change move meta.lastUpdated. That is prose for implementers, not something a write, search or operation can do or fail to do. Searching by _lastUpdated itself is shown by the tests/DiagnosticReport.json tests of the companion statement (precise to the second + offset).",
+    "verdict": "agree"
+  },
+  "s3aa25300": {
+    "declined": "It asks for documentation: the server's published account of which kinds of change move meta.lastUpdated. That is prose for implementers, not something a write, search or operation can do or fail to do. Searching by _lastUpdated itself is shown by the tests/Encounter.json tests of the companion statement (precise to the second + offset).",
+    "verdict": "agree"
+  },
+  "s570e1c36": {
+    "declined": "It is about authorization (SMART on FHIR scopes and tokens), which sits in front of the server, not in it. The generated server has no authorization layer and no notion of an unauthorized request: every request it receives is one it is authorized to answer. The code this directory may hold is a rule asked of writes or an operation, and neither can see a request's credentials or answer 401/403. Unknown resources do get 404 and bad parameters 400 (tests/server.json, s8af12c2a).",
+    "verdict": "agree"
+  },
+  "s59fe8cce": {
+    "declined": "'Capable of sending the local code if one exists' turns on whether the sender's own system has a local code for the concept. Nothing in the record or the server's store says that. A record with only a standard code is conformant when no local code exists, and the server cannot tell that case from the other. A record that does send a local coding is already accepted (CodeableConcept.coding repeats).",
+    "verdict": "agree"
+  },
+  "s5a032612": {
+    "declined": "'Capable of sending the local code if one exists' turns on whether the sender's own system has a local code for the concept. Nothing in the record or the server's store says that. A record with only a standard code is conformant when no local code exists, and the server cannot tell that case from the other. A record that does send a local coding is already accepted (CodeableConcept.coding repeats).",
+    "verdict": "agree"
+  },
+  "s645f67a6": {
+    "declined": "'Capable of sending the local code if one exists' turns on whether the sender's own system has a local code for the concept. Nothing in the record or the server's store says that. A record with only a standard code is conformant when no local code exists, and the server cannot tell that case from the other. A record that does send a local coding is already accepted (CodeableConcept.coding repeats).",
+    "verdict": "agree"
+  },
+  "s878a7df9": {
+    "declined": "It applies only to a server that supports US Core Practitioner but not US Core PractitionerRole. This server's CapabilityStatement serves PractitionerRole (read and search by specialty and practitioner, shown by tests/PractitionerRole.json). The condition does not hold, and what it would ask for is implementation-specific guidance (documentation), which no write, request or operation shows.",
+    "verdict": "agree"
+  },
+  "sb2fced18": {
+    "declined": "It asks for documentation: the server's published account of which kinds of change move meta.lastUpdated. That is prose for implementers, not something a write, search or operation can do or fail to do. Searching by _lastUpdated itself is shown by the tests/Condition.json tests of the companion statement (precise to the second + offset).",
+    "verdict": "agree"
+  },
+  "sc7284abd": {
+    "declined": "It forbids content repetitions that are different versions of the same document. The record has no element that marks an attachment's version or its relation to another attachment (versions are modelled by separate DocumentReferences with relatesTo). Two attachments with different URLs, hashes or dates may be two formats of one version or two versions. Only their content tells, and a rule cannot see it, so no write distinguishes the two cases.",
+    "verdict": "agree"
+  },
+  "sc78a6bed": {
+    "declined": "The Project US@ Technical Specification for Patient Addresses is an external style guide. It sets USPS standard abbreviations for street suffixes and directionals, secondary unit designators and their placement, permitted punctuation, and what goes in line versus city. The guide does not include its rules or reference tables. Deciding whether '49 MEADOW ST' or 'Apt 4B' follows it needs those USPS tables (which suffix and unit abbreviations are standard), and the guide does not include them. A rule limited to what is checkable without them (e.g. upper case) would make up requirements the guide does not state. No rule here can decide conformance from the record.",
+    "verdict": "agree"
+  },
+  "sc78c3705": {
+    "declined": "It applies only to a server that supports US Core Practitioner but not US Core PractitionerRole. This server's CapabilityStatement serves PractitionerRole (read and search by specialty and practitioner, shown by tests/PractitionerRole.json). The condition does not hold, and what it would ask for is implementation-specific guidance (documentation), which no write, request or operation shows.",
+    "verdict": "agree"
+  },
+  "sdf6ce935": {
+    "declined": "It asks for documentation: the server's published account of which kinds of change move meta.lastUpdated. That is prose for implementers, not something a write, search or operation can do or fail to do. Searching by _lastUpdated itself is shown by the tests/Observation.json tests of the companion statement (precise to the second + offset).",
+    "verdict": "agree"
+  },
+  "se43e0495": {
+    "declined": "The organization may be given in custodian OR in a Provenance targeting the DocumentReference. A Provenance names its target, so it is written after the DocumentReference it targets. When the DocumentReference is created without a custodian, the Provenance that would satisfy the statement cannot yet exist, so a rule on the DocumentReference write would refuse conformant creates. A rule on the Provenance write cannot help: the record at fault is not the one being written. Every DocumentReference example in the guide (adi-dnr, discharge-summary, episode-summary, living-will, polst) has neither custodian nor a Provenance, and rules may not refuse the guide's examples. Access to a Provenance by its target is shown by _revinclude=Provenance:target tests (tests/Provenance.json).",
+    "verdict": "agree"
+  },
+  "seb8ae21b": {
+    "declined": "'A LOINC SHALL be used if the concept is present in LOINC' needs to know, for a code from another system or a local code, whether LOINC has an equivalent concept. That is a concept-mapping judgement. Neither the guide nor the server's terminology has a map from arbitrary codes to LOINC. Observation.code's binding is extensible, so non-LOINC codes are legitimate when LOINC lacks the concept. A rule that refused every non-LOINC code would refuse conformant records, and no narrower rule can be decided from the record.",
+    "verdict": "agree"
+  },
+  "see93b750": {
+    "declined": "It forbids content repetitions that are different versions of the same document. The record has no element that marks an attachment's version or its relation to another attachment (versions are modelled by separate DocumentReferences with relatesTo). Two attachments with different URLs, hashes or dates may be two formats of one version or two versions. Only their content tells, and a rule cannot see it, so no write distinguishes the two cases.",
+    "verdict": "agree"
+  },
+  "sf1c4374f": {
+    "declined": "It asks that the several DocumentReference.content repetitions be renditions of one and the same document. Whether two attachments (a URL to a PDF, inline text, a C-CDA) carry the same clinical document is a matter of their content. Nothing in the record states it: no element links the repetitions or names their document. So no rule over the written JSON can tell a conforming record from a non-conforming one without fetching and comparing the documents' content.",
+    "verdict": "agree"
+  }
+}

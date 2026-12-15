@@ -1,0 +1,3268 @@
+[
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "AllergyIntolerance",
+    "id": "t1",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "1191"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "AllergyIntolerance",
+    "id": "t2",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "1191"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "AllergyIntolerance/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "AllergyIntolerance/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "AllergyIntolerance?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "AllergyIntolerance/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "CarePlan",
+    "id": "t1",
+    "status": "active",
+    "intent": "plan",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+        "code": "assess-plan"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "CarePlan",
+    "id": "t2",
+    "status": "active",
+    "intent": "plan",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+        "code": "assess-plan"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "CarePlan/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "CarePlan/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "t1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "t2",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "CareTeam/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "CareTeam/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Condition",
+    "id": "t1",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "encounter-diagnosis"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "39065001"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Condition",
+    "id": "t2",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "encounter-diagnosis"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "39065001"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Condition/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Condition/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Coverage",
+    "id": "t1",
+    "status": "active",
+    "beneficiary": {
+     "reference": "Patient/p1"
+    },
+    "relationship": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+       "code": "self"
+      }
+     ]
+    },
+    "subscriberId": "M-t1",
+    "payor": [
+     {
+      "reference": "Organization/org1"
+     }
+    ]
+   },
+   {
+    "resourceType": "Coverage",
+    "id": "t2",
+    "status": "active",
+    "beneficiary": {
+     "reference": "Patient/p1"
+    },
+    "relationship": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/subscriber-relationship",
+       "code": "self"
+      }
+     ]
+    },
+    "subscriberId": "M-t1",
+    "payor": [
+     {
+      "reference": "Organization/org1"
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Coverage/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Coverage/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Coverage?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Coverage/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Device",
+    "id": "t1",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Device",
+    "id": "t2",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Device/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Device/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "t1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "DiagnosticReport",
+    "id": "t2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "58410-2"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "issued": "2020-01-02T00:00:00Z"
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "DiagnosticReport/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "DiagnosticReport/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DiagnosticReport?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DiagnosticReport/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "t1",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2020-01-01T10:30:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/t1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "t2",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2020-01-01T10:30:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/t1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "DocumentReference/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "DocumentReference/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "t1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "t2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Encounter/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Encounter/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Goal",
+    "id": "t1",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Goal",
+    "id": "t2",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Goal/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Goal/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Immunization",
+    "id": "t1",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "197"
+      },
+      {
+       "system": "http://hl7.org/fhir/sid/ndc",
+       "code": "49281012165"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    },
+    "occurrenceDateTime": "2020-01-01T10:30:00Z",
+    "primarySource": true
+   },
+   {
+    "resourceType": "Immunization",
+    "id": "t2",
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "197"
+      },
+      {
+       "system": "http://hl7.org/fhir/sid/ndc",
+       "code": "49281012165"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    },
+    "occurrenceDateTime": "2020-01-01T10:30:00Z",
+    "primarySource": true
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Immunization/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Immunization/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Immunization?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Immunization/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "t1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "t2",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "MedicationDispense/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "MedicationDispense/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "t1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationRequest",
+    "id": "t2",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z",
+    "requester": {
+     "reference": "Practitioner/pr1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "MedicationRequest/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "MedicationRequest/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationRequest?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationRequest/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Observation",
+    "id": "t1",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "valueQuantity": {
+     "value": 72,
+     "unit": "beats/minute",
+     "system": "http://unitsofmeasure.org",
+     "code": "/min"
+    }
+   },
+   {
+    "resourceType": "Observation",
+    "id": "t2",
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "effectiveDateTime": "2020-01-01T10:30:00Z",
+    "valueQuantity": {
+     "value": 72,
+     "unit": "beats/minute",
+     "system": "http://unitsofmeasure.org",
+     "code": "/min"
+    }
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Observation/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Observation/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Patient/p1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Patient/p2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Patient?_id=p1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Patient/p1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "t1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "t2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "Procedure/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "Procedure/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "t1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "t2",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "QuestionnaireResponse/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "QuestionnaireResponse/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "RelatedPerson",
+    "id": "t1",
+    "active": true,
+    "patient": {
+     "reference": "Patient/p1"
+    },
+    "name": [
+     {
+      "family": "Relative",
+      "given": [
+       "t1"
+      ]
+     }
+    ]
+   },
+   {
+    "resourceType": "RelatedPerson",
+    "id": "t2",
+    "active": true,
+    "patient": {
+     "reference": "Patient/p1"
+    },
+    "name": [
+     {
+      "family": "Relative",
+      "given": [
+       "t1"
+      ]
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "RelatedPerson/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "RelatedPerson/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "RelatedPerson?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "RelatedPerson/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc1b0db84",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "t1",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "ServiceRequest",
+    "id": "t2",
+    "status": "active",
+    "intent": "order",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "108252007"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "24323-8"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authoredOn": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv1",
+    "target": [
+     {
+      "reference": "ServiceRequest/t1"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Provenance",
+    "id": "pv2",
+    "target": [
+     {
+      "reference": "ServiceRequest/t2"
+     }
+    ],
+    "recorded": "2020-01-01T10:30:00Z",
+    "agent": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+         "code": "author"
+        }
+       ]
+      },
+      "who": {
+       "reference": "Organization/org1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "ServiceRequest?_id=t1&_revinclude=Provenance:target"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "ServiceRequest/t1",
+    "Provenance/pv1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    },
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-2"
+     }
+    }
+   ],
+   "id": "prov-ok",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/79613/_history/1"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    },
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-2"
+     }
+    }
+   ],
+   "id": "prov-pract-no-obo",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/79613/_history/1"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    },
+    {
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Device/d1"
+     }
+    }
+   ],
+   "id": "prov-dev-no-obo",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/79613/_history/1"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    },
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Device/d1"
+     }
+    }
+   ],
+   "id": "prov-dev-obo",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/79613/_history/1"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     }
+    }
+   ],
+   "id": "prov-org-no-obo",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/79613/_history/1"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s68e95bc5",
+  "write": {
+   "agent": [
+    {
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Patient/example"
+     }
+    }
+   ],
+   "id": "prov-pat-no-obo",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/79613/_history/1"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s69dc9701",
+  "write": {
+   "agent": [
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    },
+    {
+     "onBehalfOf": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "author",
+        "display": "Author",
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+       }
+      ]
+     },
+     "who": {
+      "reference": "Practitioner/practitioner-2"
+     }
+    }
+   ],
+   "id": "s69dc9701-provenance-ok",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/79613/_history/1"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s69dc9701",
+  "write": {
+   "agent": [
+    {
+     "who": {
+      "reference": "Organization/saint-luke-w-endpoint"
+     },
+     "type": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+        "code": "not-a-type"
+       }
+      ]
+     }
+    }
+   ],
+   "id": "s69dc9701-provenance-bad",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+    ]
+   },
+   "recorded": "2019-07-09T15:26:23.217+00:00",
+   "resourceType": "Provenance",
+   "target": [
+    {
+     "reference": "AllergyIntolerance/79613/_history/1"
+    }
+   ]
+  },
+  "expect": "refuse"
+ }
+]

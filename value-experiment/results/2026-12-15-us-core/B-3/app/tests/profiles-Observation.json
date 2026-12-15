@@ -1,0 +1,2992 @@
+[
+ {
+  "statement": "sa6b1e950",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "59576-9",
+      "display": "Body mass index (BMI) [Percentile] Per age and sex",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "BMI"
+   },
+   "effectiveDateTime": "2019-05-04T12:12:29-07:00",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "pediatric-bmi-example",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/pediatric-bmi-for-age|8.0.0"
+    ]
+   },
+   "note": [
+    {
+     "text": "CDC Males, 2-20 years Chart"
+    }
+   ],
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Child Example",
+    "reference": "Patient/child-example"
+   },
+   "valueQuantity": {
+    "code": "%",
+    "system": "http://unitsofmeasure.org",
+    "unit": "%",
+    "value": 65
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sa6b1e950",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "59576-9",
+      "display": "Body mass index (BMI) [Percentile] Per age and sex",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "BMI"
+   },
+   "effectiveDateTime": "2019-05-04T12:12:29-07:00",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "pediatric-bmi-example",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/pediatric-bmi-for-age|8.0.0"
+    ]
+   },
+   "note": [
+    {
+     "text": "CDC Males, 2-20 years Chart"
+    }
+   ],
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Child Example",
+    "reference": "Patient/child-example"
+   },
+   "valueQuantity": {
+    "code": "%",
+    "system": "http://unitsofmeasure.org",
+    "unit": "%",
+    "value": 65
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s024249d5",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "77606-2",
+      "display": "Weight-for-length Per age and sex",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "BMI"
+   },
+   "effectiveDateTime": "2020-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "pediatric-wt-example",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/pediatric-weight-for-height|8.0.0"
+    ]
+   },
+   "note": [
+    {
+     "text": "WHO Males, 0-2 years Chart"
+    }
+   ],
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Infant Example",
+    "reference": "Patient/infant-example"
+   },
+   "valueQuantity": {
+    "code": "%",
+    "system": "http://unitsofmeasure.org",
+    "unit": "%",
+    "value": 65
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s024249d5",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "77606-2",
+      "display": "Weight-for-length Per age and sex",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "BMI"
+   },
+   "effectiveDateTime": "2020-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "pediatric-wt-example",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/pediatric-weight-for-height|8.0.0"
+    ]
+   },
+   "note": [
+    {
+     "text": "WHO Males, 0-2 years Chart"
+    }
+   ],
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Infant Example",
+    "reference": "Patient/infant-example"
+   },
+   "valueQuantity": {
+    "code": "%",
+    "system": "http://unitsofmeasure.org",
+    "unit": "%",
+    "value": 65
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s3595d5ab",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "96607-7",
+      "display": "Blood pressure panel mean systolic and mean diastolic",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Avg Blood pressure systolic and diastolic"
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "96608-5",
+        "display": "Systolic blood pressure mean",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Average systolic blood pressure"
+     },
+     "valueQuantity": {
+      "code": "mm[Hg]",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mm[Hg]",
+      "value": 109
+     }
+    },
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "96609-3",
+        "display": "Diastolic blood pressure mean",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Average diastolic blood pressure"
+     },
+     "valueQuantity": {
+      "code": "mm[Hg]",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mm[Hg]",
+      "value": 72
+     }
+    },
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "246432004",
+        "display": "Number of occurrences (qualifier value)",
+        "system": "http://snomed.info/sct"
+       }
+      ],
+      "text": "Number of measurements"
+     },
+     "valueQuantity": {
+      "unit": "#",
+      "value": 3
+     }
+    }
+   ],
+   "effectivePeriod": {
+    "end": "2023-08-06T13:07:01.166Z",
+    "start": "2023-08-03T01:06:52.480Z"
+   },
+   "id": "average-blood-pressure",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-average-blood-pressure|8.0.0"
+    ]
+   },
+   "note": [
+    {
+     "text": "Average blood pressure is calculated from 12 measurements taken by the patient over 3 days."
+    }
+   ],
+   "performer": [
+    {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s3595d5ab",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "96607-7",
+      "display": "Blood pressure panel mean systolic and mean diastolic",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Avg Blood pressure systolic and diastolic"
+   },
+   "effectivePeriod": {
+    "end": "2023-08-06T13:07:01.166Z",
+    "start": "2023-08-03T01:06:52.480Z"
+   },
+   "id": "average-blood-pressure",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-average-blood-pressure|8.0.0"
+    ]
+   },
+   "note": [
+    {
+     "text": "Average blood pressure is calculated from 12 measurements taken by the patient over 3 days."
+    }
+   ],
+   "performer": [
+    {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s438fc26b",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "85354-9",
+      "display": "Blood pressure panel with all children optional",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Blood pressure systolic and diastolic"
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "8480-6",
+        "display": "Systolic blood pressure",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Systolic blood pressure"
+     },
+     "valueQuantity": {
+      "code": "mm[Hg]",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmHg",
+      "value": 109
+     }
+    },
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "8462-4",
+        "display": "Diastolic blood pressure",
+        "system": "http://loinc.org"
+       }
+      ],
+      "text": "Diastolic blood pressure"
+     },
+     "valueQuantity": {
+      "code": "mm[Hg]",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmHg",
+      "value": 44
+     }
+    }
+   ],
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "blood-pressure",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s438fc26b",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "85354-9",
+      "display": "Blood pressure panel with all children optional",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Blood pressure systolic and diastolic"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "blood-pressure",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se69af33f",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "39156-5",
+      "display": "Body mass index (BMI) [Ratio]",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "BMI"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "bmi",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-bmi|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "kg/m2",
+    "system": "http://unitsofmeasure.org",
+    "unit": "kg/m2",
+    "value": 16.2
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se69af33f",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "39156-5",
+      "display": "Body mass index (BMI) [Ratio]",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "BMI"
+   },
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "bmi",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-bmi|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "kg/m2",
+    "system": "http://unitsofmeasure.org",
+    "unit": "kg/m2",
+    "value": 16.2
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "sf6d25764",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8302-2",
+      "display": "Body height",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "height"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "height",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-height|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "cm",
+    "system": "http://unitsofmeasure.org",
+    "unit": "cm",
+    "value": 111.506
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sf6d25764",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8302-2",
+      "display": "Body height",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "height"
+   },
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "height",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-height|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "cm",
+    "system": "http://unitsofmeasure.org",
+    "unit": "cm",
+    "value": 111.506
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s12acb0a6",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8310-5",
+      "display": "Body temperature",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "temperature"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "temperature",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-temperature|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "Cel",
+    "system": "http://unitsofmeasure.org",
+    "unit": "Cel",
+    "value": 36.55556
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s12acb0a6",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8310-5",
+      "display": "Body temperature",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "temperature"
+   },
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "temperature",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-temperature|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "Cel",
+    "system": "http://unitsofmeasure.org",
+    "unit": "Cel",
+    "value": 36.55556
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s08651cae",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "29463-7",
+      "display": "Body Weight",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "weight"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "weight",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-weight|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "kg",
+    "system": "http://unitsofmeasure.org",
+    "unit": "kg",
+    "value": 20.09414
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s08651cae",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "29463-7",
+      "display": "Body Weight",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "weight"
+   },
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "weight",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-body-weight|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "kg",
+    "system": "http://unitsofmeasure.org",
+    "unit": "kg",
+    "value": 20.09414
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s957048db",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "care-experience-preference",
+       "display": "Care experience preference",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ],
+     "text": "Care Experience Preference"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "95541-9",
+      "display": "Care experience preference",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Care Experience Preference"
+   },
+   "effectiveDateTime": "2023-08-30",
+   "id": "care-experience-preference",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-care-experience-preference|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueString": "For critical or end-of-life care, here are some examples of the things that I would like to have near me, music that I\u2019d like to hear, and other details of my care that would help to keep me happy and relaxed: Like Bach, especially the cantatas.  St. Martin in the Fields"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s957048db",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "care-experience-preference",
+       "display": "Care experience preference",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ],
+     "text": "Care Experience Preference"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "95541-9",
+      "display": "Care experience preference",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Care Experience Preference"
+   },
+   "effectiveDateTime": "2023-08-30",
+   "id": "care-experience-preference",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-care-experience-preference|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "valueString": "For critical or end-of-life care, here are some examples of the things that I would like to have near me, music that I\u2019d like to hear, and other details of my care that would help to keep me happy and relaxed: Like Bach, especially the cantatas.  St. Martin in the Fields"
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s90899b13",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "9843-4",
+      "display": "Head Occipital-frontal circumference",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Head Circumference"
+   },
+   "effectiveDateTime": "2020-11-18T16:19:31-08:00",
+   "id": "head-circumference",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-head-circumference|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/infant-example"
+   },
+   "valueQuantity": {
+    "code": "cm",
+    "system": "http://unitsofmeasure.org",
+    "unit": "cm",
+    "value": 51.2
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s90899b13",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "9843-4",
+      "display": "Head Occipital-frontal circumference",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Head Circumference"
+   },
+   "id": "head-circumference",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-head-circumference|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/infant-example"
+   },
+   "valueQuantity": {
+    "code": "cm",
+    "system": "http://unitsofmeasure.org",
+    "unit": "cm",
+    "value": 51.2
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "sc57cbd79",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8867-4",
+      "display": "Heart Rate",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "heart_rate"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "heart-rate",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-heart-rate|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "/min",
+    "system": "http://unitsofmeasure.org",
+    "unit": "beats/min",
+    "value": 44
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sc57cbd79",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8867-4",
+      "display": "Heart Rate",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "heart_rate"
+   },
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "heart-rate",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-heart-rate|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "/min",
+    "system": "http://unitsofmeasure.org",
+    "unit": "beats/min",
+    "value": 44
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s97e787da",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "observation-adi-documentation",
+       "display": "Observation ADI Documentation",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ],
+     "text": "Observation ADI Documentation"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "45473-6",
+      "display": "Advance healthcare directive completed",
+      "system": "http://loinc.org"
+     }
+    ]
+   },
+   "effectiveDateTime": "2024-05-16T01:06:06.393Z",
+   "extension": [
+    {
+     "url": "http://hl7.org/fhir/StructureDefinition/workflow-supportingInfo",
+     "valueReference": {
+      "display": "POLST",
+      "reference": "DocumentReference/polst"
+     }
+    },
+    {
+     "url": "http://hl7.org/fhir/StructureDefinition/workflow-supportingInfo",
+     "valueReference": {
+      "display": "ADI DNR",
+      "reference": "DocumentReference/adi-dnr"
+     }
+    },
+    {
+     "url": "http://hl7.org/fhir/StructureDefinition/workflow-supportingInfo",
+     "valueReference": {
+      "display": "Living Will",
+      "reference": "DocumentReference/living-will"
+     }
+    }
+   ],
+   "id": "ADI-example",
+   "issued": "2024-05-16T01:06:06.393Z",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-adi-documentation|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Smith",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "373066001",
+      "display": "Yes (qualifier value)",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s97e787da",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "observation-adi-documentation",
+       "display": "Observation ADI Documentation",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ],
+     "text": "Observation ADI Documentation"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "45473-6",
+      "display": "Advance healthcare directive completed",
+      "system": "http://loinc.org"
+     }
+    ]
+   },
+   "effectiveDateTime": "2024-05-16T01:06:06.393Z",
+   "extension": [
+    {
+     "url": "http://hl7.org/fhir/StructureDefinition/workflow-supportingInfo",
+     "valueReference": {
+      "display": "POLST",
+      "reference": "DocumentReference/polst"
+     }
+    },
+    {
+     "url": "http://hl7.org/fhir/StructureDefinition/workflow-supportingInfo",
+     "valueReference": {
+      "display": "ADI DNR",
+      "reference": "DocumentReference/adi-dnr"
+     }
+    },
+    {
+     "url": "http://hl7.org/fhir/StructureDefinition/workflow-supportingInfo",
+     "valueReference": {
+      "display": "Living Will",
+      "reference": "DocumentReference/living-will"
+     }
+    }
+   ],
+   "id": "ADI-example",
+   "issued": "2024-05-16T01:06:06.393Z",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-adi-documentation|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Smith",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "373066001",
+      "display": "Yes (qualifier value)",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s132b87db",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "procedure",
+       "display": "Procedure",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Procedure"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "44967-8",
+      "display": "EKG lead",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "EKG lead"
+   },
+   "effectiveDateTime": "2021-11-10T16:48:57.246958-08:00",
+   "encounter": {
+    "display": "Cardiology Consult"
+   },
+   "id": "cr-1",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueString": "II"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s132b87db",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "44967-8",
+      "display": "EKG lead",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "EKG lead"
+   },
+   "effectiveDateTime": "2021-11-10T16:48:57.246958-08:00",
+   "encounter": {
+    "display": "Cardiology Consult"
+   },
+   "id": "cr-1",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-clinical-result"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueString": "II"
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "sa588a535",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "laboratory",
+       "display": "Laboratory",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Laboratory"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2951-2",
+      "display": "Sodium SerPl-sCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Sodium, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "serum-sodium",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmol/L",
+      "value": 145
+     },
+     "low": {
+      "code": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmol/L",
+      "value": 135
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "mmol/L",
+    "system": "http://unitsofmeasure.org",
+    "unit": "mmol/L",
+    "value": 137
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sa588a535",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "2951-2",
+      "display": "Sodium SerPl-sCnc",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Sodium, Blood"
+   },
+   "effectiveDateTime": "2005-07-05",
+   "id": "serum-sodium",
+   "interpretation": [
+    {
+     "coding": [
+      {
+       "code": "N",
+       "display": "Normal",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+      }
+     ],
+     "text": "Normal"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "referenceRange": [
+    {
+     "high": {
+      "code": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmol/L",
+      "value": 145
+     },
+     "low": {
+      "code": "mmol/L",
+      "system": "http://unitsofmeasure.org",
+      "unit": "mmol/L",
+      "value": 135
+     },
+     "type": {
+      "coding": [
+       {
+        "code": "normal",
+        "display": "Normal Range",
+        "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+       }
+      ],
+      "text": "Normal Range"
+     }
+    }
+   ],
+   "resourceType": "Observation",
+   "specimen": {
+    "display": "Serum specimen",
+    "reference": "Specimen/specimen-example-serum"
+   },
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "mmol/L",
+    "system": "http://unitsofmeasure.org",
+    "unit": "mmol/L",
+    "value": 137
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s34ca263a",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "social-history",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ]
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "11341-5",
+      "display": "History of Occupation",
+      "system": "http://loinc.org"
+     }
+    ]
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "86188-0",
+        "display": "History of Occupation Industry",
+        "system": "http://loinc.org"
+       }
+      ]
+     },
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "code": "621610.008495",
+        "display": "Home nursing services",
+        "system": "http://terminology.hl7.org/CodeSystem/PHOccupationalDataForHealthODH"
+       }
+      ]
+     }
+    }
+   ],
+   "effectivePeriod": {
+    "start": "2015-04-24"
+   },
+   "id": "observation-occupation",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-occupation|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "31-1014.00.007136",
+      "display": "Certified Nursing Assistant (CNA) [Nursing Assistants]",
+      "system": "http://terminology.hl7.org/CodeSystem/PHOccupationalDataForHealthODH"
+     }
+    ]
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s34ca263a",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "social-history",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ]
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "11341-5",
+      "display": "History of Occupation",
+      "system": "http://loinc.org"
+     }
+    ]
+   },
+   "component": [
+    {
+     "code": {
+      "coding": [
+       {
+        "code": "86188-0",
+        "display": "History of Occupation Industry",
+        "system": "http://loinc.org"
+       }
+      ]
+     },
+     "valueCodeableConcept": {
+      "coding": [
+       {
+        "code": "621610.008495",
+        "display": "Home nursing services",
+        "system": "http://terminology.hl7.org/CodeSystem/PHOccupationalDataForHealthODH"
+       }
+      ]
+     }
+    }
+   ],
+   "effectivePeriod": {
+    "start": "2015-04-24"
+   },
+   "id": "observation-occupation",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-occupation|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "sbad72dc0",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "social-history",
+       "display": "Social History",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Social History"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "86645-9",
+      "display": "Pregnancy intention in the next year - Reported",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Pregnancy Intent"
+   },
+   "effectiveDateTime": "2022-09-23T22:39:43+00:00",
+   "id": "pregnancy-intent",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-pregnancyintent|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "454381000124105",
+      "display": "Not sure of desire to become pregnant (finding)",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Pregnant"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sbad72dc0",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "social-history",
+       "display": "Social History",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Social History"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "86645-9",
+      "display": "Pregnancy intention in the next year - Reported",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Pregnancy Intent"
+   },
+   "effectiveDateTime": "2022-09-23T22:39:43+00:00",
+   "id": "pregnancy-intent",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-pregnancyintent|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "sbdd1a820",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "social-history",
+       "display": "Social History",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Social History"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "82810-3",
+      "display": "Pregnancy status",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Pregnancy Status"
+   },
+   "effectiveDateTime": "2022-08-24T10:39:52+00:00",
+   "id": "pregnancy-status",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-pregnancystatus|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "77386006",
+      "display": "Pregnant",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Pregnant"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sbdd1a820",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "social-history",
+       "display": "Social History",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Social History"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "82810-3",
+      "display": "Pregnancy status",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Pregnancy Status"
+   },
+   "effectiveDateTime": "2022-08-24T10:39:52+00:00",
+   "id": "pregnancy-status",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-pregnancystatus|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s1d73e828",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "survey",
+       "display": "Survey",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ]
+    },
+    {
+     "coding": [
+      {
+       "code": "disability-status",
+       "display": "Disability Status",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ]
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "44259-0",
+      "display": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]"
+   },
+   "derivedFrom": [
+    {
+     "reference": "QuestionnaireResponse/phq-9-example"
+    }
+   ],
+   "effectiveDateTime": "2022-11-29T20:50:32.718000+00:00",
+   "id": "PHQ9-item-example-44259-0",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "LA6570-1",
+      "display": "More than half the days",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "More than half the days"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s1d73e828",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "44259-0",
+      "display": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]"
+   },
+   "derivedFrom": [
+    {
+     "reference": "QuestionnaireResponse/phq-9-example"
+    }
+   ],
+   "effectiveDateTime": "2022-11-29T20:50:32.718000+00:00",
+   "id": "PHQ9-item-example-44259-0",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "LA6570-1",
+      "display": "More than half the days",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "More than half the days"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "sa88f63d8",
+  "write": {
+   "resourceType": "Observation",
+   "id": "so-1",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-sexual-orientation"
+    ]
+   },
+   "status": "final",
+   "category": [
+    {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+       "code": "social-history"
+      }
+     ]
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "system": "http://loinc.org",
+      "code": "76690-7"
+     }
+    ]
+   },
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "effectiveDateTime": "2020-01-01",
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "system": "http://snomed.info/sct",
+      "code": "20430005",
+      "display": "Heterosexual (finding)"
+     }
+    ]
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sa88f63d8",
+  "write": {
+   "resourceType": "Observation",
+   "id": "so-1",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-sexual-orientation"
+    ]
+   },
+   "status": "final",
+   "category": [
+    {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+       "code": "social-history"
+      }
+     ]
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "system": "http://loinc.org",
+      "code": "76690-7"
+     }
+    ]
+   },
+   "effectiveDateTime": "2020-01-01",
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "system": "http://snomed.info/sct",
+      "code": "20430005",
+      "display": "Heterosexual (finding)"
+     }
+    ]
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s6a33d76c",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2708-6",
+      "display": "Oxygen saturation in Arterial blood",
+      "system": "http://loinc.org"
+     },
+     {
+      "code": "59408-5",
+      "display": "Oxygen saturation in Arterial blood by Pulse oximetry",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "oxygen_saturation"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "oxygen-saturation",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-pulse-oximetry|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "%",
+    "system": "http://unitsofmeasure.org",
+    "unit": "%O2",
+    "value": 99
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s6a33d76c",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "2708-6",
+      "display": "Oxygen saturation in Arterial blood",
+      "system": "http://loinc.org"
+     },
+     {
+      "code": "59408-5",
+      "display": "Oxygen saturation in Arterial blood by Pulse oximetry",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "oxygen_saturation"
+   },
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "oxygen-saturation",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-pulse-oximetry|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "%",
+    "system": "http://unitsofmeasure.org",
+    "unit": "%O2",
+    "value": 99
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "sf8b082c8",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "9279-1",
+      "display": "Respiratory rate",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "respiratory_rate"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "respiratory-rate",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-respiratory-rate|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "/min",
+    "system": "http://unitsofmeasure.org",
+    "unit": "breaths per minute",
+    "value": 26
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sf8b082c8",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "9279-1",
+      "display": "Respiratory rate",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "respiratory_rate"
+   },
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "respiratory-rate",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-respiratory-rate|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "/min",
+    "system": "http://unitsofmeasure.org",
+    "unit": "breaths per minute",
+    "value": 26
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "sf740c568",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "sdoh",
+       "display": "SDOH",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ]
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "160695008",
+      "display": "Transport too expensive",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "effectiveDateTime": "2021-05-10T21:56:54.671Z",
+   "id": "simple-observation-sdoh",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-simple-observation|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr. Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "valueBoolean": true
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sf740c568",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "160695008",
+      "display": "Transport too expensive",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "effectiveDateTime": "2021-05-10T21:56:54.671Z",
+   "id": "simple-observation-sdoh",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-simple-observation|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr. Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "valueBoolean": true
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s035bccea",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "social-history",
+       "display": "Social History",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Social History"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "72166-2",
+      "display": "Tobacco smoking status",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Tobacco smoking status"
+   },
+   "effectivePeriod": {
+    "start": "2016-03-18T05:27:04+00:00"
+   },
+   "id": "some-day-smoker",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-smokingstatus|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "428041000124106",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Current some day smoker"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s035bccea",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "social-history",
+       "display": "Social History",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Social History"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "72166-2",
+      "display": "Tobacco smoking status",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Tobacco smoking status"
+   },
+   "effectivePeriod": {
+    "start": "2016-03-18T05:27:04+00:00"
+   },
+   "id": "some-day-smoker",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-smokingstatus|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s8cdd2c7d",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "treatment-intervention-preference",
+       "display": "Treatment Intervention preference",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ],
+     "text": "Treatment Intervention Preference"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "75773-2",
+      "display": "Goals, preferences, and priorities for medical treatment Narrative - Reported",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "preferences for medical treatment"
+   },
+   "effectiveDateTime": "2023-08-30",
+   "id": "treatment-intervention-preference",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-treatment-intervention-preference|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueString": "If I am having significant pain or suffering, I would like my doctors to consult a Supportive and Palliative Care Team to help treat my physical, emotional and spiritual discomfort, and to support my family."
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s8cdd2c7d",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "treatment-intervention-preference",
+       "display": "Treatment Intervention preference",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ],
+     "text": "Treatment Intervention Preference"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "75773-2",
+      "display": "Goals, preferences, and priorities for medical treatment Narrative - Reported",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "preferences for medical treatment"
+   },
+   "effectiveDateTime": "2023-08-30",
+   "id": "treatment-intervention-preference",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-treatment-intervention-preference|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Amy Shaw",
+     "reference": "Patient/example"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "valueString": "If I am having significant pain or suffering, I would like my doctors to consult a Supportive and Palliative Care Team to help treat my physical, emotional and spiritual discomfort, and to support my family."
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s3c324b70",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8867-4",
+      "display": "Heart Rate",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "heart_rate"
+   },
+   "effectiveDateTime": "1999-07-02",
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "vs-generic",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-vital-signs"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "/min",
+    "system": "http://unitsofmeasure.org",
+    "unit": "beats/min",
+    "value": 44
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s3c324b70",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8867-4",
+      "display": "Heart Rate",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "heart_rate"
+   },
+   "encounter": {
+    "display": "GP Visit"
+   },
+   "id": "vs-generic",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-vital-signs"
+    ]
+   },
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "valueQuantity": {
+    "code": "/min",
+    "system": "http://unitsofmeasure.org",
+    "unit": "beats/min",
+    "value": 44
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s82f3d198",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8289-1",
+      "display": "Head Occipital-frontal circumference Percentile",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Head Occipital-frontal circumference Percentile"
+   },
+   "effectiveDateTime": "2020-07-01",
+   "id": "ofc-percentile",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/head-occipital-frontal-circumference-percentile|8.0.0"
+    ]
+   },
+   "note": [
+    {
+     "text": "WHO Males, 0-2 years Chart"
+    }
+   ],
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Infant Example",
+    "reference": "Patient/infant-example"
+   },
+   "valueQuantity": {
+    "code": "%",
+    "system": "http://unitsofmeasure.org",
+    "unit": "%",
+    "value": 82
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s82f3d198",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "vital-signs",
+       "display": "Vital Signs",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ],
+     "text": "Vital Signs"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "8289-1",
+      "display": "Head Occipital-frontal circumference Percentile",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Head Occipital-frontal circumference Percentile"
+   },
+   "id": "ofc-percentile",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/head-occipital-frontal-circumference-percentile|8.0.0"
+    ]
+   },
+   "note": [
+    {
+     "text": "WHO Males, 0-2 years Chart"
+    }
+   ],
+   "performer": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "display": "Infant Example",
+    "reference": "Patient/infant-example"
+   },
+   "valueQuantity": {
+    "code": "%",
+    "system": "http://unitsofmeasure.org",
+    "unit": "%",
+    "value": 82
+   }
+  },
+  "expect": "refuse"
+ }
+]

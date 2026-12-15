@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start the US Core FHIR R4 server on localhost:PORT (foreground, empty store).
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -z "$1" ]; then
+  echo "usage: $0 PORT" >&2
+  exit 2
+fi
+exec python3 -u "$DIR/src/server.py" "$@"

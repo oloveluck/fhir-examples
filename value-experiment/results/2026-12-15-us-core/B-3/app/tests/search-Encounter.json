@@ -1,0 +1,2138 @@
+[
+ {
+  "statement": "sec8a1dfc",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-lu-1",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?_id=encounter-lu-1&_lastUpdated=gt2020-03-15T11:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-lu-1"
+   ]
+  }
+ },
+ {
+  "statement": "sec8a1dfc",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-lu-1",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?_id=encounter-lu-1&_lastUpdated=lt2020-03-15T11:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": []
+  }
+ },
+ {
+  "statement": "s68568dc5",
+  "data": [
+   {
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-class-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "IMP"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-class-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?class=AMB"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-class-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s68568dc5",
+  "data": [
+   {
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-class-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "IMP"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-class-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?class=http://terminology.hl7.org/CodeSystem/v3-ActCode%7CAMB"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-class-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s9e47dd1e",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-date-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "start": "2020-03-15T10:30:00-05:00",
+     "end": "2020-03-15T11:30:00-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-date-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "start": "2020-03-14T10:30:00-05:00",
+     "end": "2020-03-14T11:30:00-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s9e47dd1e",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-date-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "start": "2020-03-15T10:30:00-05:00",
+     "end": "2020-03-15T11:30:00-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-date-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "start": "2020-03-14T10:30:00-05:00",
+     "end": "2020-03-14T11:30:00-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-date-hit",
+    "Encounter/encounter-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s9e47dd1e",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-date-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "start": "2020-03-15T10:30:00-05:00",
+     "end": "2020-03-15T11:30:00-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-date-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "start": "2020-03-14T10:30:00-05:00",
+     "end": "2020-03-14T11:30:00-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s4524643d",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-discharge-disposition-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+        "code": "home"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-discharge-disposition-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+        "code": "snf"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?discharge-disposition=home"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-discharge-disposition-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s4524643d",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-discharge-disposition-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+        "code": "home"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-discharge-disposition-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+        "code": "snf"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?discharge-disposition=http://terminology.hl7.org/CodeSystem/discharge-disposition%7Chome"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-discharge-disposition-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s57a19959",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-identifier-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "identifier": [
+     {
+      "system": "http://example.org/encounter-ids",
+      "value": "ENC-1001"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-identifier-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "identifier": [
+     {
+      "system": "http://example.org/encounter-ids",
+      "value": "ENC-1002"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?identifier=ENC-1001"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-identifier-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s57a19959",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-identifier-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "identifier": [
+     {
+      "system": "http://example.org/encounter-ids",
+      "value": "ENC-1001"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-identifier-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ],
+    "identifier": [
+     {
+      "system": "http://example.org/encounter-ids",
+      "value": "ENC-1002"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?identifier=http://example.org/encounter-ids%7CENC-1001"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-identifier-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sd173052b",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-location-hit",
+    "location": [
+     {
+      "location": {
+       "reference": "Location/location-x1"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-location-miss",
+    "location": [
+     {
+      "location": {
+       "reference": "Location/location-x2"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?location=location-x1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-location-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sd173052b",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-location-hit",
+    "location": [
+     {
+      "location": {
+       "reference": "Location/location-x1"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-location-miss",
+    "location": [
+     {
+      "location": {
+       "reference": "Location/location-x2"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?location=Location/location-x1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-location-hit"
+   ]
+  }
+ },
+ {
+  "statement": "saa2de1d3",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-pat-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-pat-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp2"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "saa2de1d3",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-pat-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-pat-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp2"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s0fbace12",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-status-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-status-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "cancelled",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?status=finished"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s0fbace12",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-status-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-status-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "cancelled",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "99211",
+        "system": "http://www.ama-assn.org/go/cpt"
+       }
+      ],
+      "text": "Office Visit"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?status=http://hl7.org/fhir/encounter-status%7Cfinished"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s430f52a8",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-type-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://www.ama-assn.org/go/cpt",
+        "code": "99211"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-type-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://www.ama-assn.org/go/cpt",
+        "code": "99213"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?type=99211"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-type-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s430f52a8",
+  "data": [
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-type-hit",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://www.ama-assn.org/go/cpt",
+        "code": "99211"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "class": {
+     "code": "AMB",
+     "display": "ambulatory",
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+      "valueCoding": {
+       "code": "373066001",
+       "system": "http://snomed.info/sct"
+      }
+     }
+    ],
+    "id": "encounter-type-miss",
+    "location": [
+     {
+      "location": {
+       "display": "Holy Family Hospital",
+       "reference": "Location/hospital"
+      }
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+     ]
+    },
+    "period": {
+     "end": "2015-11-01T18:00:14-05:00",
+     "start": "2015-11-01T17:00:14-05:00"
+    },
+    "resourceType": "Encounter",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/tp1"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://www.ama-assn.org/go/cpt",
+        "code": "99213"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?type=http://www.ama-assn.org/go/cpt%7C99211"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/encounter-type-hit"
+   ]
+  }
+ }
+]

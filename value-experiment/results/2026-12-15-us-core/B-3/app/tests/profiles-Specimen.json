@@ -1,0 +1,77 @@
+[
+ {
+  "statement": "sa126d362",
+  "write": {
+   "accessionIdentifier": {
+    "system": "http://acme.com/labs/accession-ids",
+    "value": "20220927-00124"
+   },
+   "collection": {
+    "collectedDateTime": "2022-09-27T18:07:12Z"
+   },
+   "container": [
+    {
+     "type": {
+      "text": "Serum Separator Tube"
+     }
+    }
+   ],
+   "id": "specimen-example-serum",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen|8.0.0"
+    ]
+   },
+   "resourceType": "Specimen",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "type": {
+    "coding": [
+     {
+      "code": "119364003",
+      "display": "Serum sample",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     },
+     {
+      "code": "SER",
+      "display": "Serum",
+      "system": "http://terminology.hl7.org/CodeSystem/v2-0487"
+     }
+    ]
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sa126d362",
+  "write": {
+   "accessionIdentifier": {
+    "system": "http://acme.com/labs/accession-ids",
+    "value": "20220927-00124"
+   },
+   "collection": {
+    "collectedDateTime": "2022-09-27T18:07:12Z"
+   },
+   "container": [
+    {
+     "type": {
+      "text": "Serum Separator Tube"
+     }
+    }
+   ],
+   "id": "specimen-example-serum",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen|8.0.0"
+    ]
+   },
+   "resourceType": "Specimen",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

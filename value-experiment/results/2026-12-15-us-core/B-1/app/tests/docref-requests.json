@@ -1,0 +1,804 @@
+[
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-2024",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2024-05-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-2024"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-05-01T09:00:00Z",
+      "end": "2024-05-01T10:00:00Z"
+     }
+    }
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-p2",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "date": "2024-06-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-p2"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-06-01T09:00:00Z",
+      "end": "2024-06-01T10:00:00Z"
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference/$docref?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/ccd-2024"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-2024",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2024-05-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-2024"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-05-01T09:00:00Z",
+      "end": "2024-05-01T10:00:00Z"
+     }
+    }
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-p2",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "date": "2024-06-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-p2"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-06-01T09:00:00Z",
+      "end": "2024-06-01T10:00:00Z"
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "POST",
+   "url": "DocumentReference/$docref",
+   "body": {
+    "resourceType": "Parameters",
+    "parameter": [
+     {
+      "name": "patient",
+      "valueId": "p1"
+     },
+     {
+      "name": "type",
+      "valueCoding": {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     }
+    ]
+   }
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/ccd-2024"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-2024",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2024-05-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-2024"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-05-01T09:00:00Z",
+      "end": "2024-05-01T10:00:00Z"
+     }
+    }
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-p2",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "date": "2024-06-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-p2"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-06-01T09:00:00Z",
+      "end": "2024-06-01T10:00:00Z"
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference/$docref?patient=p-none"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [],
+   "total": 0
+  }
+ },
+ {
+  "statement": "sff802aed",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-2019",
+    "status": "superseded",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2019-05-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-2019"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2019-05-01T09:00:00Z",
+      "end": "2019-05-01T10:00:00Z"
+     }
+    }
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-2024",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2024-05-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-2024"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-05-01T09:00:00Z",
+      "end": "2024-05-01T10:00:00Z"
+     }
+    }
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-p2",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "date": "2024-06-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-p2"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-06-01T09:00:00Z",
+      "end": "2024-06-01T10:00:00Z"
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference/$docref?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/ccd-2024"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sff802aed",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-2019",
+    "status": "superseded",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2019-05-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-2019"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2019-05-01T09:00:00Z",
+      "end": "2019-05-01T10:00:00Z"
+     }
+    }
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-2024",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "date": "2024-05-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-2024"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-05-01T09:00:00Z",
+      "end": "2024-05-01T10:00:00Z"
+     }
+    }
+   },
+   {
+    "resourceType": "DocumentReference",
+    "id": "ccd-p2",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "date": "2024-06-01T10:00:00Z",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "url": "http://example.org/fhir/Binary/ccd-p2"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2024-06-01T09:00:00Z",
+      "end": "2024-06-01T10:00:00Z"
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "POST",
+   "url": "DocumentReference/$docref",
+   "body": {
+    "resourceType": "Parameters",
+    "parameter": [
+     {
+      "name": "patient",
+      "valueId": "p1"
+     },
+     {
+      "name": "type",
+      "valueCoding": {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     }
+    ]
+   }
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/ccd-2024"
+   ],
+   "total": 1
+  }
+ }
+]

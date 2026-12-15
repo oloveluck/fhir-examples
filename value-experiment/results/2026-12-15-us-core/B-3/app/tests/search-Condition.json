@@ -1,0 +1,4191 @@
+[
+ {
+  "statement": "s7d39da23",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "encounter-diagnosis",
+        "display": "Encounter Diagnosis",
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "39065001",
+       "display": "Burn of ear",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "T20.21",
+       "display": "Burn of second degree of ear [any part, except ear drum]",
+       "system": "http://hl7.org/fhir/sid/icd-10-cm"
+      }
+     ],
+     "text": "Burnt Ear"
+    },
+    "encounter": {
+     "reference": "Encounter/example-1"
+    },
+    "id": "condition-category-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis|8.0.0"
+     ]
+    },
+    "recordedDate": "2015-11-01",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-category-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?category=encounter-diagnosis"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-category-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s7d39da23",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "encounter-diagnosis",
+        "display": "Encounter Diagnosis",
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "39065001",
+       "display": "Burn of ear",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "T20.21",
+       "display": "Burn of second degree of ear [any part, except ear drum]",
+       "system": "http://hl7.org/fhir/sid/icd-10-cm"
+      }
+     ],
+     "text": "Burnt Ear"
+    },
+    "encounter": {
+     "reference": "Encounter/example-1"
+    },
+    "id": "condition-category-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-encounter-diagnosis|8.0.0"
+     ]
+    },
+    "recordedDate": "2015-11-01",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-category-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?category=http://terminology.hl7.org/CodeSystem/condition-category%7Cencounter-diagnosis"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-category-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s364b6793",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-clinical-status-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "inactive"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-clinical-status-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?clinical-status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-clinical-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s364b6793",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-clinical-status-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "inactive"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-clinical-status-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?clinical-status=http://terminology.hl7.org/CodeSystem/condition-clinical%7Cactive"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-clinical-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "scd88d5e3",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "247824007"
+      }
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-code-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "44054006"
+      }
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-code-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?code=247824007"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-code-hit"
+   ]
+  }
+ },
+ {
+  "statement": "scd88d5e3",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "247824007"
+      }
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-code-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "44054006"
+      }
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-code-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?code=http://snomed.info/sct%7C247824007"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-code-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s4d5c2844",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-encounter-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "encounter": {
+     "reference": "Encounter/encounter-x1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-encounter-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "encounter": {
+     "reference": "Encounter/encounter-x2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?encounter=encounter-x1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-encounter-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s4d5c2844",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-encounter-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "encounter": {
+     "reference": "Encounter/encounter-x1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-encounter-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "encounter": {
+     "reference": "Encounter/encounter-x2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?encounter=Encounter/encounter-x1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-encounter-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s66e84250",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-pat-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-pat-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s66e84250",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-pat-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-pat-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s99013a3e",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-onset-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2020-03-15T10:30:00-05:00",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-onset-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2020-03-14T10:30:00-05:00",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?onset-date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-onset-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s99013a3e",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-onset-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2020-03-15T10:30:00-05:00",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-onset-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2020-03-14T10:30:00-05:00",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?onset-date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-onset-date-hit",
+    "Condition/condition-onset-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s99013a3e",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-onset-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2020-03-15T10:30:00-05:00",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-onset-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2020-03-14T10:30:00-05:00",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?onset-date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-onset-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s99013a3e",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-onset-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2020-03-15T10:30:00-05:00",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-onset-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2020-03-14T10:30:00-05:00",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?onset-date=2020-03-15T15:30:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-onset-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sa5141ad6",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2020-03-15T10:30:00-05:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2020-03-14T10:30:00-05:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?recorded-date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-recorded-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sa5141ad6",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2020-03-15T10:30:00-05:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2020-03-14T10:30:00-05:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?recorded-date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-recorded-date-hit",
+    "Condition/condition-recorded-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "sa5141ad6",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2020-03-15T10:30:00-05:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2020-03-14T10:30:00-05:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?recorded-date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-recorded-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "sa5141ad6",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2020-03-15T10:30:00-05:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2020-03-14T10:30:00-05:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?recorded-date=2020-03-15T15:30:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-recorded-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s6ccdcfdb",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-abatement-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "abatementDateTime": "2020-03-15T10:30:00-05:00"
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-abatement-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "abatementDateTime": "2020-03-14T10:30:00-05:00"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?abatement-date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-abatement-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s6ccdcfdb",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-abatement-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "abatementDateTime": "2020-03-15T10:30:00-05:00"
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-abatement-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "abatementDateTime": "2020-03-14T10:30:00-05:00"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?abatement-date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-abatement-date-hit",
+    "Condition/condition-abatement-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s6ccdcfdb",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-abatement-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "abatementDateTime": "2020-03-15T10:30:00-05:00"
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-abatement-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "abatementDateTime": "2020-03-14T10:30:00-05:00"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?abatement-date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-abatement-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s6ccdcfdb",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-abatement-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "abatementDateTime": "2020-03-15T10:30:00-05:00"
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-abatement-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    },
+    "abatementDateTime": "2020-03-14T10:30:00-05:00"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?abatement-date=2020-03-15T15:30:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-abatement-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sff6fef6d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2020-03-15T10:30:00-05:00"
+     }
+    ],
+    "id": "condition-asserted-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2020-03-14T10:30:00-05:00"
+     }
+    ],
+    "id": "condition-asserted-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?asserted-date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-asserted-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sff6fef6d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2020-03-15T10:30:00-05:00"
+     }
+    ],
+    "id": "condition-asserted-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2020-03-14T10:30:00-05:00"
+     }
+    ],
+    "id": "condition-asserted-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?asserted-date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-asserted-date-hit",
+    "Condition/condition-asserted-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "sff6fef6d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2020-03-15T10:30:00-05:00"
+     }
+    ],
+    "id": "condition-asserted-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2020-03-14T10:30:00-05:00"
+     }
+    ],
+    "id": "condition-asserted-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?asserted-date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-asserted-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "sff6fef6d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2020-03-15T10:30:00-05:00"
+     }
+    ],
+    "id": "condition-asserted-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2020-03-14T10:30:00-05:00"
+     }
+    ],
+    "id": "condition-asserted-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?asserted-date=2020-03-15T15:30:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-asserted-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s981455c4",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-lu-1",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?_id=condition-lu-1&_lastUpdated=gt2020-03-15T11:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-lu-1"
+   ]
+  }
+ },
+ {
+  "statement": "s981455c4",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-lu-1",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2007-12-14T07:15:07-08:00",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?_id=condition-lu-1&_lastUpdated=lt2020-03-15T11:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": []
+  }
+ },
+ {
+  "statement": "s922acd28",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2021-05-02",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "health-concern",
+        "display": "Health Concern",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/condition-category"
+       }
+      ],
+      "text": "Health Concern"
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active",
+       "display": "Active",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+      }
+     ],
+     "text": "Active"
+    },
+    "code": {
+     "coding": [
+      {
+       "code": "247824007",
+       "display": "Fear of becoming fat",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Fear of becoming fat"
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/StructureDefinition/condition-assertedDate",
+      "valueDateTime": "2007-12-14"
+     }
+    ],
+    "id": "condition-recorded-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition-problems-health-concerns|8.0.0"
+     ]
+    },
+    "onsetDateTime": "2007-12-14",
+    "recordedDate": "2021-05-03",
+    "recorder": {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    },
+    "resourceType": "Condition",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "code": "confirmed",
+       "display": "Confirmed",
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+      }
+     ],
+     "text": "Confirmed"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Condition?recorded-date=2021-05-02"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Condition/condition-recorded-hit"
+   ]
+  }
+ }
+]

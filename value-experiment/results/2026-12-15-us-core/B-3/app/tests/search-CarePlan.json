@@ -1,0 +1,736 @@
+[
+ {
+  "statement": "s13b7a56e",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "736271009"
+       }
+      ]
+     },
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+        "code": "assess-plan"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-category-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+        "code": "assess-plan"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-category-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?category=736271009"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-category-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s13b7a56e",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "736271009"
+       }
+      ]
+     },
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+        "code": "assess-plan"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-category-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category",
+        "code": "assess-plan"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-category-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?category=http://snomed.info/sct%7C736271009"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-category-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s920d3f34",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-date-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "period": {
+     "start": "2020-03-15T10:30:00-05:00",
+     "end": "2020-03-15T11:30:00-05:00"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-date-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "period": {
+     "start": "2020-03-14T10:30:00-05:00",
+     "end": "2020-03-14T11:30:00-05:00"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s920d3f34",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-date-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "period": {
+     "start": "2020-03-15T10:30:00-05:00",
+     "end": "2020-03-15T11:30:00-05:00"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-date-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "period": {
+     "start": "2020-03-14T10:30:00-05:00",
+     "end": "2020-03-14T11:30:00-05:00"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-date-hit",
+    "CarePlan/careplan-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s920d3f34",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-date-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "period": {
+     "start": "2020-03-15T10:30:00-05:00",
+     "end": "2020-03-15T11:30:00-05:00"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-date-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "period": {
+     "start": "2020-03-14T10:30:00-05:00",
+     "end": "2020-03-14T11:30:00-05:00"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "se7b83a18",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-pat-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-pat-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "se7b83a18",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-pat-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-pat-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sc27f69f4",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-status-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-status-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sc27f69f4",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-status-hit",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "active",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "assess-plan",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+       }
+      ]
+     }
+    ],
+    "contributor": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "id": "careplan-status-miss",
+    "intent": "order",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+     ]
+    },
+    "resourceType": "CarePlan",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CarePlan?status=http://hl7.org/fhir/request-status%7Cactive"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CarePlan/careplan-status-hit"
+   ]
+  }
+ }
+]

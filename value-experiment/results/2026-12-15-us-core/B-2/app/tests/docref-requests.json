@@ -1,0 +1,1004 @@
+[
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sfe90444c-ccd",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sfe90444c-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sfe90444c-other-patient",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sfe90444c-pat2"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   }
+  ],
+  "request": {
+   "method": "POST",
+   "url": "DocumentReference/$docref",
+   "body": {
+    "resourceType": "Parameters",
+    "parameter": [
+     {
+      "name": "patient",
+      "valueId": "sfe90444c-pat"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/sfe90444c-ccd"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sfe90444c-ccd",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sfe90444c-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sfe90444c-other-patient",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sfe90444c-pat2"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   }
+  ],
+  "request": {
+   "method": "POST",
+   "url": "DocumentReference/$docref",
+   "body": {
+    "resourceType": "Parameters",
+    "parameter": [
+     {
+      "name": "patient",
+      "valueId": "sfe90444c-pat"
+     },
+     {
+      "name": "type",
+      "valueCoding": {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     }
+    ]
+   }
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/sfe90444c-ccd"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sfe90444c-ccd",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sfe90444c-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sfe90444c-other-patient",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sfe90444c-pat2"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   }
+  ],
+  "request": {
+   "method": "POST",
+   "url": "DocumentReference/$docref",
+   "body": {
+    "resourceType": "Parameters",
+    "parameter": [
+     {
+      "name": "patient",
+      "valueId": "sfe90444c-nobody"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "status": 200,
+   "ids": [],
+   "total": 0
+  }
+ },
+ {
+  "statement": "sff802aed",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2019-01-09T09:00:00Z",
+      "end": "2019-01-09T10:00:00Z"
+     }
+    },
+    "date": "2019-01-10T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sff802aed-old",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "superseded",
+    "subject": {
+     "reference": "Patient/sff802aed-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sff802aed-current",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sff802aed-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    },
+    "relatesTo": [
+     {
+      "code": "replaces",
+      "target": {
+       "reference": "DocumentReference/sff802aed-old"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "POST",
+   "url": "DocumentReference/$docref",
+   "body": {
+    "resourceType": "Parameters",
+    "parameter": [
+     {
+      "name": "patient",
+      "valueId": "sff802aed-pat"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/sff802aed-current"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sff802aed",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2019-01-09T09:00:00Z",
+      "end": "2019-01-09T10:00:00Z"
+     }
+    },
+    "date": "2019-01-10T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sff802aed-2019",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sff802aed-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sff802aed-2023",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sff802aed-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   }
+  ],
+  "request": {
+   "method": "POST",
+   "url": "DocumentReference/$docref",
+   "body": {
+    "resourceType": "Parameters",
+    "parameter": [
+     {
+      "name": "patient",
+      "valueId": "sff802aed-pat"
+     },
+     {
+      "name": "start",
+      "valueDateTime": "2019-01-01T00:00:00Z"
+     },
+     {
+      "name": "end",
+      "valueDateTime": "2019-02-01T00:00:00Z"
+     }
+    ]
+   }
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/sff802aed-2019"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sfe90444c",
+  "data": [
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sfe90444c-ccd",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sfe90444c-pat"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   },
+   {
+    "author": [
+     {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "clinical-note",
+        "display": "Clinical Note",
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category"
+       }
+      ],
+      "text": "Clinical Note"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "title": "URI where the data can be found: http://example.org/fhir/Binary/1-note",
+       "url": "http://example.org/fhir/Binary/1-note"
+      },
+      "format": {
+       "code": "urn:hl7-org:sdwg:ccda-structuredBody:2.1",
+       "display": "For documents following C-CDA 2.1 constraints using a structured body.",
+       "system": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode"
+      }
+     }
+    ],
+    "context": {
+     "period": {
+      "start": "2023-04-30T09:00:00Z",
+      "end": "2023-04-30T10:00:00Z"
+     }
+    },
+    "date": "2023-05-01T10:00:00Z",
+    "description": "Pulmonology clinic acute visit",
+    "id": "sfe90444c-other-patient",
+    "identifier": [
+     {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:oid:2.16.840.1.113883.19.5.99999.1"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|8.0.0"
+     ]
+    },
+    "resourceType": "DocumentReference",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/sfe90444c-pat2"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34133-9"
+      }
+     ]
+    },
+    "custodian": {
+     "reference": "Organization/acme-lab"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "DocumentReference/$docref?patient=sfe90444c-pat"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "DocumentReference/sfe90444c-ccd"
+   ],
+   "total": 1
+  }
+ }
+]

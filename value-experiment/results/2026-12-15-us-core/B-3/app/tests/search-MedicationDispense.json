@@ -1,0 +1,1082 @@
+[
+ {
+  "statement": "s1e9d921e",
+  "data": [
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-pat-hit",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   },
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-pat-miss",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/medicationdispense-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s1e9d921e",
+  "data": [
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-pat-hit",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   },
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-pat-miss",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/medicationdispense-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s51641e3d",
+  "data": [
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-status-hit",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   },
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-status-miss",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "in-progress",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?status=completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/medicationdispense-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s51641e3d",
+  "data": [
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-status-hit",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   },
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-status-miss",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "in-progress",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "code": "FFC",
+       "display": "First Fill - Complete",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?status=http://terminology.hl7.org/CodeSystem/medicationdispense-status%7Ccompleted"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/medicationdispense-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s462e67ae",
+  "data": [
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-type-hit",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FFC"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   },
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-type-miss",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "RFC"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?type=FFC"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/medicationdispense-type-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s462e67ae",
+  "data": [
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-type-hit",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FFC"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   },
+   {
+    "authorizingPrescription": [
+     {
+      "display": "MedicationRequest Coded Oral Axid Example",
+      "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+     }
+    ],
+    "context": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "dosageInstruction": [
+     {
+      "doseAndRate": [
+       {
+        "doseQuantity": {
+         "code": "mL",
+         "system": "http://unitsofmeasure.org",
+         "unit": "ml",
+         "value": 10
+        }
+       }
+      ],
+      "text": "10 mL bid",
+      "timing": {
+       "repeat": {
+        "boundsPeriod": {
+         "start": "2008-04-05"
+        },
+        "frequency": 2,
+        "period": 1,
+        "periodUnit": "d"
+       }
+      }
+     }
+    ],
+    "id": "medicationdispense-type-miss",
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "code": "476872",
+       "display": "Nizatidine 15 MG/ML Oral Solution",
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+     ],
+     "text": "Nizatidine 15 MG/ML Oral Solution"
+    },
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "actor": {
+       "display": "Holy Healthcare Pharmacy",
+       "reference": "Organization/holy-healthcare"
+      }
+     }
+    ],
+    "quantity": {
+     "code": "mL",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mL",
+     "value": 480
+    },
+    "resourceType": "MedicationDispense",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "RFC"
+      }
+     ]
+    },
+    "whenHandedOver": "2016-12-08T06:38:52Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?type=http://terminology.hl7.org/CodeSystem/v3-ActCode%7CFFC"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/medicationdispense-type-hit"
+   ]
+  }
+ }
+]

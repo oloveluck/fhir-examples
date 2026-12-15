@@ -1,0 +1,2487 @@
+[
+ {
+  "statement": "sec8a1dfc",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?_lastUpdated=gt2020-01-01T00:00:00%2B05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sec8a1dfc",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?_lastUpdated=lt2020-01-01T00:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [],
+   "total": 0
+  }
+ },
+ {
+  "statement": "s68568dc5",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "IMP"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?class=AMB"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s68568dc5",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "IMP"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e3",
+    "status": "finished",
+    "class": {
+     "system": "http://example.org/fhir/CodeSystem/other",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s9e47dd1e",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T09:00:00Z",
+     "end": "2020-01-01T09:30:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?date=ge2020-01-01T15:00:00%2B05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s9e47dd1e",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T09:00:00Z",
+     "end": "2020-01-01T09:30:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?date=lt2020-01-01T05:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e2"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s4524643d",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+        "code": "home"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+        "code": "hosp"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?discharge-disposition=home"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s4524643d",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+        "code": "home"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+        "code": "hosp"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e3",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "hospitalization": {
+     "dischargeDisposition": {
+      "coding": [
+       {
+        "system": "http://example.org/fhir/CodeSystem/other",
+        "code": "home"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?discharge-disposition=http://terminology.hl7.org/CodeSystem/discharge-disposition|home"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s57a19959",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/sid/encounter-id",
+      "value": "V-1001"
+     }
+    ]
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/sid/encounter-id",
+      "value": "V-1002"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?identifier=V-1001"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s57a19959",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/sid/encounter-id",
+      "value": "V-1001"
+     }
+    ]
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/sid/encounter-id",
+      "value": "V-1002"
+     }
+    ]
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e3",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/CodeSystem/other",
+      "value": "V-1001"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?identifier=http://example.org/fhir/sid/encounter-id|V-1001"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sd173052b",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Location",
+    "id": "l1",
+    "status": "active",
+    "name": "Clinic l1"
+   },
+   {
+    "resourceType": "Location",
+    "id": "l2",
+    "status": "active",
+    "name": "Clinic l2"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "location": [
+     {
+      "location": {
+       "reference": "Location/l1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "location": [
+     {
+      "location": {
+       "reference": "Location/l2"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?location=l1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sd173052b",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Location",
+    "id": "l1",
+    "status": "active",
+    "name": "Clinic l1"
+   },
+   {
+    "resourceType": "Location",
+    "id": "l2",
+    "status": "active",
+    "name": "Clinic l2"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "location": [
+     {
+      "location": {
+       "reference": "Location/l1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "location": [
+     {
+      "location": {
+       "reference": "Location/l2"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?location=Location/l1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "saa2de1d3",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "saa2de1d3",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s0fbace12",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "in-progress",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?status=finished"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s0fbace12",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "in-progress",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?status=http://hl7.org/fhir/encounter-status|finished"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s430f52a8",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "270427003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?type=185349003"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s430f52a8",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "270427003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e3",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://example.org/fhir/CodeSystem/other",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?type=http://snomed.info/sct|185349003"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s30bac10a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "29857009"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "386661006"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?patient=p1&reason-code=http://snomed.info/sct|29857009"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s3d45efd2",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Location",
+    "id": "l1",
+    "status": "active",
+    "name": "Clinic l1"
+   },
+   {
+    "resourceType": "Location",
+    "id": "l2",
+    "status": "active",
+    "name": "Clinic l2"
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e1",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "location": [
+     {
+      "location": {
+       "reference": "Location/l1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "Encounter",
+    "id": "e2",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "period": {
+     "start": "2020-01-01T10:30:00Z",
+     "end": "2020-01-01T10:45:00Z"
+    },
+    "location": [
+     {
+      "location": {
+       "reference": "Location/l2"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Encounter?patient=p1&location=Location/l1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Encounter/e1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sb22cf447",
+  "write": {
+   "class": {
+    "code": "AMB",
+    "display": "ambulatory",
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+   },
+   "extension": [
+    {
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+     "valueCoding": {
+      "code": "373066001",
+      "system": "http://snomed.info/sct"
+     }
+    }
+   ],
+   "id": "sb22cf447-encounter-ok",
+   "location": [
+    {
+     "location": {
+      "display": "Holy Family Hospital",
+      "reference": "Location/hospital"
+     }
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+    ]
+   },
+   "period": {
+    "end": "2015-11-01T18:00:14-05:00",
+    "start": "2015-11-01T17:00:14-05:00"
+   },
+   "resourceType": "Encounter",
+   "status": "finished",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "type": [
+    {
+     "coding": [
+      {
+       "code": "99211",
+       "system": "http://www.ama-assn.org/go/cpt"
+      }
+     ],
+     "text": "Office Visit"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sb22cf447",
+  "write": {
+   "class": {
+    "code": "AMB",
+    "display": "ambulatory",
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+   },
+   "extension": [
+    {
+     "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-interpreter-needed",
+     "valueCoding": {
+      "code": "373066001",
+      "system": "http://snomed.info/sct"
+     }
+    }
+   ],
+   "id": "sb22cf447-encounter-bad",
+   "location": [
+    {
+     "location": {
+      "display": "Holy Family Hospital",
+      "reference": "Location/hospital"
+     }
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter|8.0.0"
+    ]
+   },
+   "period": {
+    "end": "2015-11-01T18:00:14-05:00",
+    "start": "2015-11-01T17:00:14-05:00"
+   },
+   "resourceType": "Encounter",
+   "status": "finished",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

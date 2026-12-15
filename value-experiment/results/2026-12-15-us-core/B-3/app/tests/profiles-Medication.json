@@ -1,0 +1,38 @@
+[
+ {
+  "statement": "s5acccf9d",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "206765",
+      "display": "lisinopril 10 MG Oral Tablet [Prinivil]",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ],
+    "text": "Prinivil (lisinopril) oral 10 mg"
+   },
+   "id": "uscore-med1",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication|8.0.0"
+    ]
+   },
+   "resourceType": "Medication"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s5acccf9d",
+  "write": {
+   "id": "uscore-med1",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medication|8.0.0"
+    ]
+   },
+   "resourceType": "Medication"
+  },
+  "expect": "refuse"
+ }
+]

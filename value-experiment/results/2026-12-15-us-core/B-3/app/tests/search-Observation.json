@@ -1,0 +1,2491 @@
+[
+ {
+  "statement": "s4873bd82",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-lu-1",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?_id=observation-lu-1&_lastUpdated=gt2020-03-15T11:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-lu-1"
+   ]
+  }
+ },
+ {
+  "statement": "s4873bd82",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-lu-1",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?_id=observation-lu-1&_lastUpdated=lt2020-03-15T11:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": []
+  }
+ },
+ {
+  "statement": "s5714a030",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-category-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "vital-signs",
+        "display": "Vital Signs",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Vital Signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "8867-4",
+       "display": "Heart Rate",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "heart_rate"
+    },
+    "effectiveDateTime": "1999-07-02",
+    "encounter": {
+     "display": "GP Visit"
+    },
+    "id": "observation-category-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-heart-rate|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "resourceType": "Observation",
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "/min",
+     "system": "http://unitsofmeasure.org",
+     "unit": "beats/min",
+     "value": 44
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?category=laboratory"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-category-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s5714a030",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-category-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "vital-signs",
+        "display": "Vital Signs",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Vital Signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "8867-4",
+       "display": "Heart Rate",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "heart_rate"
+    },
+    "effectiveDateTime": "1999-07-02",
+    "encounter": {
+     "display": "GP Visit"
+    },
+    "id": "observation-category-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-heart-rate|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "resourceType": "Observation",
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "/min",
+     "system": "http://unitsofmeasure.org",
+     "unit": "beats/min",
+     "value": 44
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?category=http://terminology.hl7.org/CodeSystem/observation-category%7Claboratory"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-category-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s787b9b71",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2951-2"
+      }
+     ]
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-code-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3"
+      }
+     ]
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-code-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?code=2951-2"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-code-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s787b9b71",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2951-2"
+      }
+     ]
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-code-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3"
+      }
+     ]
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-code-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?code=http://loinc.org%7C2951-2"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-code-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s3f59af3d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2020-03-15T10:30:00-05:00",
+    "id": "observation-date-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2020-03-14T10:30:00-05:00",
+    "id": "observation-date-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s3f59af3d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2020-03-15T10:30:00-05:00",
+    "id": "observation-date-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2020-03-14T10:30:00-05:00",
+    "id": "observation-date-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-date-hit",
+    "Observation/observation-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s3f59af3d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2020-03-15T10:30:00-05:00",
+    "id": "observation-date-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2020-03-14T10:30:00-05:00",
+    "id": "observation-date-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "s3f59af3d",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2020-03-15T10:30:00-05:00",
+    "id": "observation-date-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2020-03-14T10:30:00-05:00",
+    "id": "observation-date-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?date=2020-03-15T15:30:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sdbe7e4d1",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-pat-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-pat-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sdbe7e4d1",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-pat-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-pat-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sf0e88d34",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-status-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-status-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "amended",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?status=final"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sf0e88d34",
+  "data": [
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-status-hit",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "final",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   },
+   {
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "laboratory",
+        "display": "Laboratory",
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "2951-2",
+       "display": "Sodium SerPl-sCnc",
+       "system": "http://loinc.org"
+      }
+     ],
+     "text": "Sodium, Blood"
+    },
+    "effectiveDateTime": "2005-07-05",
+    "id": "observation-status-miss",
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "code": "N",
+        "display": "Normal",
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+       }
+      ],
+      "text": "Normal"
+     }
+    ],
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab|8.0.0"
+     ]
+    },
+    "performer": [
+     {
+      "display": "Dr Ronald Bone",
+      "reference": "Practitioner/practitioner-1"
+     }
+    ],
+    "referenceRange": [
+     {
+      "high": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 145
+      },
+      "low": {
+       "code": "mmol/L",
+       "system": "http://unitsofmeasure.org",
+       "unit": "mmol/L",
+       "value": 135
+      },
+      "type": {
+       "coding": [
+        {
+         "code": "normal",
+         "display": "Normal Range",
+         "system": "http://terminology.hl7.org/CodeSystem/referencerange-meaning"
+        }
+       ],
+       "text": "Normal Range"
+      }
+     }
+    ],
+    "resourceType": "Observation",
+    "specimen": {
+     "display": "Serum specimen",
+     "reference": "Specimen/specimen-example-serum"
+    },
+    "status": "amended",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "valueQuantity": {
+     "code": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "unit": "mmol/L",
+     "value": 137
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Observation?status=http://hl7.org/fhir/observation-status%7Cfinal"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Observation/observation-status-hit"
+   ]
+  }
+ }
+]

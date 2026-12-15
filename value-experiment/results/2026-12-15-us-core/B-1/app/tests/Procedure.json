@@ -1,0 +1,1154 @@
+[
+ {
+  "statement": "s690bc19f",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "73761001"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?code=80146002"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s690bc19f",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "73761001"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc3",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/CodeSystem/other",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?code=http://snomed.info/sct|80146002"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa88071e8",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T09:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?date=ge2020-01-01T15:00:00%2B05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa88071e8",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T09:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?date=lt2020-01-01T05:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc2"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s50d42683",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s50d42683",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sf6446608",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "in-progress",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?status=completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sf6446608",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "in-progress",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?status=http://hl7.org/fhir/event-status|completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s3902884a",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z",
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "74400008"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z",
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "44054006"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?patient=p1&reason-code=http://snomed.info/sct|74400008"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc979deab",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Condition",
+    "id": "c1",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "encounter-diagnosis"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "39065001"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Condition",
+    "id": "c2",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "encounter-diagnosis"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "39065001"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc1",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z",
+    "reasonReference": [
+     {
+      "reference": "Condition/c1"
+     }
+    ]
+   },
+   {
+    "resourceType": "Procedure",
+    "id": "pc2",
+    "status": "completed",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "performedDateTime": "2020-01-01T10:30:00Z",
+    "reasonReference": [
+     {
+      "reference": "Condition/c2"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?patient=p1&reason-reference=Condition/c1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/pc1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sb4921435",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "33249",
+      "system": "http://www.ama-assn.org/go/cpt"
+     }
+    ],
+    "text": "Insertion or replacement of permanent implantable defibrillator system with transvenous lead(s), single or dual chamber"
+   },
+   "encounter": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "focalDevice": [
+    {
+     "manipulated": {
+      "reference": "Device/udi-2"
+     }
+    }
+   ],
+   "id": "sb4921435-procedure-ok",
+   "identifier": [
+    {
+     "system": "urn:ietf:rfc:3986",
+     "value": "urn:uuid:b2a737f2-2fdb-49c1-b097-dac173d07aff"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+    ]
+   },
+   "performedPeriod": {
+    "end": "2019-03-26T13:25:26-07:00",
+    "start": "2019-03-26T12:55:26-07:00"
+   },
+   "performer": [
+    {
+     "actor": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    }
+   ],
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "I49.01",
+       "display": "Ventricular fibrillation",
+       "system": "http://hl7.org/fhir/sid/icd-10-cm"
+      }
+     ],
+     "text": "Ventricular fibrillation"
+    }
+   ],
+   "resourceType": "Procedure",
+   "status": "completed",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sb4921435",
+  "write": {
+   "encounter": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "focalDevice": [
+    {
+     "manipulated": {
+      "reference": "Device/udi-2"
+     }
+    }
+   ],
+   "id": "sb4921435-procedure-bad",
+   "identifier": [
+    {
+     "system": "urn:ietf:rfc:3986",
+     "value": "urn:uuid:b2a737f2-2fdb-49c1-b097-dac173d07aff"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+    ]
+   },
+   "performedPeriod": {
+    "end": "2019-03-26T13:25:26-07:00",
+    "start": "2019-03-26T12:55:26-07:00"
+   },
+   "performer": [
+    {
+     "actor": {
+      "reference": "Practitioner/practitioner-1"
+     }
+    }
+   ],
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "I49.01",
+       "display": "Ventricular fibrillation",
+       "system": "http://hl7.org/fhir/sid/icd-10-cm"
+      }
+     ],
+     "text": "Ventricular fibrillation"
+    }
+   ],
+   "resourceType": "Procedure",
+   "status": "completed",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

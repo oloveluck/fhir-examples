@@ -1,0 +1,667 @@
+[
+ {
+  "statement": "s4772060c",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr1"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "ANN ARBOR",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr2",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1497758544"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr2"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "DETROIT",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr1",
+    "practitioner": {
+     "reference": "Practitioner/pr1"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr2",
+    "practitioner": {
+     "reference": "Practitioner/pr2"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "PractitionerRole?practitioner=pr1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "PractitionerRole/prr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s4772060c",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr1"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "ANN ARBOR",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr2",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1497758544"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr2"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "DETROIT",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr1",
+    "practitioner": {
+     "reference": "Practitioner/pr1"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr2",
+    "practitioner": {
+     "reference": "Practitioner/pr2"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "PractitionerRole?practitioner=Practitioner/pr1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "PractitionerRole/prr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sca99e531",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr1",
+    "practitioner": {
+     "reference": "Practitioner/pr1"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr2",
+    "practitioner": {
+     "reference": "Practitioner/pr2"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207Q00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "PractitionerRole?specialty=208D00000X"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "PractitionerRole/prr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sca99e531",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr1",
+    "practitioner": {
+     "reference": "Practitioner/pr1"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr2",
+    "practitioner": {
+     "reference": "Practitioner/pr2"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://nucc.org/provider-taxonomy",
+        "code": "207Q00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   },
+   {
+    "resourceType": "PractitionerRole",
+    "id": "prr3",
+    "practitioner": {
+     "reference": "Practitioner/pr2"
+    },
+    "specialty": [
+     {
+      "coding": [
+       {
+        "system": "http://example.org/fhir/CodeSystem/other",
+        "code": "208D00000X"
+       }
+      ]
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-555-0100"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "PractitionerRole?specialty=http://nucc.org/provider-taxonomy|208D00000X"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "PractitionerRole/prr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s3dce0c09",
+  "write": {
+   "code": [
+    {
+     "coding": [
+      {
+       "code": "PCP",
+       "display": "primary care physician",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationFunction"
+      },
+      {
+       "code": "261QP2300X",
+       "display": "Primary Care Clinic/Center",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ],
+   "endpoint": [
+    {
+     "display": "Westwood Physicians Organization ADT",
+     "reference": "http://52.90.126.238:8080/fhir/baseDstu3/Endpoint/71"
+    },
+    {
+     "display": "Brenda.Jennings.Richard.MD@direct.example.org",
+     "reference": "http://52.90.126.238:8080/fhir/baseDstu3/Endpoint/71"
+    }
+   ],
+   "id": "s3dce0c09-practitionerrole-ok",
+   "location": [
+    {
+     "display": "Health Level Seven International",
+     "reference": "Location/hl7east"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "organization": {
+    "display": "Acme Lab",
+    "reference": "Organization/acme-lab"
+   },
+   "practitioner": {
+    "display": "Brenda Jennings Richard MD",
+    "reference": "Practitioner/Practitioner-1011"
+   },
+   "resourceType": "PractitionerRole",
+   "specialty": [
+    {
+     "coding": [
+      {
+       "code": "208D00000X",
+       "display": "General Practice Physician",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s3dce0c09",
+  "write": {
+   "code": [
+    {
+     "coding": [
+      {
+       "code": "PCP",
+       "display": "primary care physician",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationFunction"
+      },
+      {
+       "code": "261QP2300X",
+       "display": "Primary Care Clinic/Center",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ],
+   "id": "s3dce0c09-practitionerrole-bad",
+   "location": [
+    {
+     "display": "Health Level Seven International",
+     "reference": "Location/hl7east"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "organization": {
+    "display": "Acme Lab",
+    "reference": "Organization/acme-lab"
+   },
+   "practitioner": {
+    "display": "Brenda Jennings Richard MD",
+    "reference": "Practitioner/Practitioner-1011"
+   },
+   "resourceType": "PractitionerRole",
+   "specialty": [
+    {
+     "coding": [
+      {
+       "code": "208D00000X",
+       "display": "General Practice Physician",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "refuse"
+ }
+]

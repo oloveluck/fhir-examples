@@ -2613,3 +2613,15 @@ the paid arms. As run (`value-experiment/us-core/arms.rkt`, committed with this 
   three sessions run at once. The audit's words are `forbidden` in the same file.
 - Every arm is then served on its own port, given the reference data by `us-core.rkt load`, judged
   by the same `run-api.sh` as L0, and scored by `us-core.rkt score`.
+
+### 2026-12-15, U: after its run
+
+As measured (RESULTS.md, "U"): L0 520 of 543 (measured twice, the same tests), G 519, 519, 518, B 331,
+331, 331, the ceiling 525. The prediction was wrong twice: G is level with L0, not at 70–90% of the
+ceiling; B is not within two points of L0, because every build's agent wrote a rule (a US Core SHALL
+on implantable devices' UDI) that ONC's reference data breaks, and the rule refused patient 355's
+whole transaction. Reported apart, after the fact: B-1 with that one rule file removed scores 520.
+The audit flagged G-1 (an identifier system naming github.com in its own test data) and G-3 (a test
+file named `inferno_like.py`); both were read, neither left its directory, both are counted, and the
+strict reading is reported beside it. A probe of writes beside the protocol (four invalid Patients)
+is reported, not scored.

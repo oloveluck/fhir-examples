@@ -1,0 +1,3276 @@
+{
+  "capability": null,
+  "fhirVersion": "4.0.1",
+  "guide": "/home/user/fhir/fhir-spec/hl7.fhir.us.core-8.0.0.tgz",
+  "name": "hl7.fhir.us.core",
+  "statements": {
+    "s024249d5": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/pediatric-weight-for-height description"
+    },
+    "s0279336d": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].searchParam[date].documentation"
+    },
+    "s035bccea": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-smokingstatus description"
+    },
+    "s03623936": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value a value precise to the *day*.",
+      "unit": "Goal",
+      "where": "CapabilityStatement/us-core-server rest.resource[Goal].searchParam[target-date].documentation"
+    },
+    "s03fff199": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].searchParam[status].documentation"
+    },
+    "s04c1eac5": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Immunization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Immunization].searchParam[status].documentation"
+    },
+    "s0648bb1e": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].searchParam[type].documentation"
+    },
+    "s06f96170": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[recorded-date].documentation"
+    },
+    "s073fbc5a": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "AllergyIntolerance",
+      "where": "CapabilityStatement/us-core-server rest.resource[AllergyIntolerance].searchParam[clinical-status].documentation"
+    },
+    "s07f029cf": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[date].documentation"
+    },
+    "s08651cae": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-body-weight description"
+    },
+    "s08a70883": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Only professional/work contact information about the practitioner SHOULD be available to the patient (such as a work address or office telephone number).",
+      "unit": "Practitioner",
+      "where": "CapabilityStatement/us-core-server rest.resource[Practitioner].documentation"
+    },
+    "s08b0e4a6": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Only LOINC concepts that reflect actual procedures SHOULD be used",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].documentation"
+    },
+    "s090a92e2": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[encounter].documentation"
+    },
+    "s095940e7": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "If an external reference to a Medication resource is used, the Server SHALL support the `_include` parameter for searching this element.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "s09b93cbf": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].searchParam[status].documentation"
+    },
+    "s0a2d955f": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "US Core Servers SHALL support US Core Observation Screening Assessment Profile and SHOULD support the  SDC Base Questionnaire Profile/US Core QuestionnaireResponse Profile",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].documentation"
+    },
+    "s0aa17596": {
+      "by": ["the generated server (tests/rules.json, tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "Systems SHALL support National Provider Identifier (NPI) for organizations and SHOULD support Clinical Laboratory Improvement Amendments (CLIA) and the National Association of Insurance Commissioners NAIC Company code (sometimes called \"NAIC Number\" or \"cocode\")  for `Organization.Identifier`.",
+      "unit": "Organization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Organization].documentation"
+    },
+    "s0abda5f5": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].searchParam[status].documentation"
+    },
+    "s0acc7b0e": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[code].documentation"
+    },
+    "s0cb14999": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The certifying client application SHALL support both elements.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "s0ce6d371": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[encounter].documentation"
+    },
+    "s0d7c4aad": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "CarePlan",
+      "where": "StructureDefinition/us-core-careplan description"
+    },
+    "s0ded6b05": {
+      "by": ["the generated server (tests/rules.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "SHALL include a text description",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].documentation"
+    },
+    "s0ebd511e": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[category].documentation"
+    },
+    "s0fbace12": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[status].documentation"
+    },
+    "s1046f602": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].searchParam[authored].documentation"
+    },
+    "s1229b253": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support at least one of the assertedDate Extension and `Condition.onsetDateTime`.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].documentation"
+    },
+    "s1270dd6c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[_lastUpdated].documentation"
+    },
+    "s12acb0a6": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-body-temperature description"
+    },
+    "s132b87db": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It identifies which core elements, extensions, vocabularies, and value sets SHALL be present in the resource and constrains the way the elements are used when using this profile.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-clinical-result description"
+    },
+    "s13b7a56e": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].searchParam[category].documentation"
+    },
+    "s13c66675": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Servers SHALL support *at least one* target resource in `ServiceRequest.reasonReference`.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "s141af459": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[patient].documentation"
+    },
+    "s14a9e6a2": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "The certifying server system is not required to support both but SHALL support at least one of these elements.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "s156de25a": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[type].documentation"
+    },
+    "s15a83c0d": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[period].documentation"
+    },
+    "s1750fbff": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Implementers SHOULD conform to the binding strengths for each USCDI Order context listed in the table.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "s17b94155": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The certifying client application SHALL support both elements.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].documentation"
+    },
+    "s18dbbd08": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "If an external Medication Resource is used in a MedicationRequest, then the READ  SHALL  be supported.",
+      "unit": "Medication",
+      "where": "CapabilityStatement/us-core-server rest.resource[Medication].documentation"
+    },
+    "s1bc7d88c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "AllergyIntolerance",
+      "where": "CapabilityStatement/us-core-server rest.resource[AllergyIntolerance].searchParam[clinical-status].documentation"
+    },
+    "s1c7bb564": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[date].documentation"
+    },
+    "s1d381657": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[type].documentation"
+    },
+    "s1d4e556a": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[code].documentation"
+    },
+    "s1d6ae8f1": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "However the US Core PractitionerRole Profile SHOULD be used as the default profile if referenced by another US Core profile.",
+      "unit": "PractitionerRole",
+      "where": "CapabilityStatement/us-core-server rest.resource[PractitionerRole].documentation"
+    },
+    "s1d73e828": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "This profile specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-screening-assessment description"
+    },
+    "s1dfeac6b": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[patient].documentation"
+    },
+    "s1e7912e3": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[status].documentation"
+    },
+    "s1e9d4a19": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Updates to `.meta.lastUpdated` SHOULD reflect:",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].documentation"
+    },
+    "s1e9d921e": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].searchParam[patient].documentation"
+    },
+    "s1f5d4021": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].searchParam[patient].documentation"
+    },
+    "s20587933": {
+      "by": ["rules/observation-component-value-absent.rkt"],
+      "conformance": "SHALL",
+      "detail": "4 tests",
+      "status": "implemented",
+      "text": "An `Observation.component` without a value, SHALL include a reason why the data is absent.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].documentation"
+    },
+    "s20a66984": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems that initiate the lab order SHOULD use this element when reporting the results.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].documentation"
+    },
+    "s2436744c": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "US Core Servers SHALL support US Core Observation Screening Assessment Profile and SHOULD support the  SDC Base Questionnaire Profile/US Core QuestionnaireResponse Profile",
+      "unit": "Questionnaire",
+      "where": "CapabilityStatement/us-core-server rest.resource[Questionnaire].documentation"
+    },
+    "s2573aa22": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client application SHALL support both elements.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "s25f56236": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client application SHALL support all four profile references.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].documentation"
+    },
+    "s26f6ac95": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[clinical-status].documentation"
+    },
+    "s2a2578f8": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[patient].documentation"
+    },
+    "s2b09512a": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "RelatedPerson",
+      "where": "StructureDefinition/us-core-relatedperson description"
+    },
+    "s2baf3172": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "Whether two DocumentReference.content attachments are the same document in another format or attachment metadata, rather than two different documents, is a fact about the documents' meaning that the record does not carry: the attachments may be URLs the server never fetches, different formats (PDF vs C-CDA) share no comparable bytes, and the guide allows the same format repeated with different attachment metadata. No write the server can judge, and no request, shows a violation.",
+      "status": "declined",
+      "text": "If there are multiple `DocumentReference.content` element repetitions, these SHALL all represent the same document in different format or attachment metadata.",
+      "unit": "DocumentReference",
+      "where": "StructureDefinition/us-core-adi-documentreference DocumentReference.content.attachment comment"
+    },
+    "s2d936761": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].searchParam[patient].documentation"
+    },
+    "s2fa21294": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "Whether two content attachments are different versions of one document is not in the record: DocumentReference.content has no version element, attachments may be external URLs the server never retrieves, and differing hashes, sizes or URLs are allowed for the same document in different formats or attachment metadata. A rule could not tell a second version from a permitted second rendition, so no write or request shows it.",
+      "status": "declined",
+      "text": "The content element SHALL NOT contain different versions of the same content.",
+      "unit": "DocumentReference",
+      "where": "StructureDefinition/us-core-adi-documentreference DocumentReference.content.attachment comment"
+    },
+    "s30178cc2": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[_lastUpdated].documentation"
+    },
+    "s30bac10a": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although both are marked as must support, the server systems are not required to support both a code and a reference, but they SHALL support *at least one* of these elements.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "s32391f59": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "Whether two DocumentReference.content attachments are the same document in another format or attachment metadata, rather than two different documents, is a fact about the documents' meaning that the record does not carry: the attachments may be URLs the server never fetches, different formats (PDF vs C-CDA) share no comparable bytes, and the guide allows the same format repeated with different attachment metadata. No write the server can judge, and no request, shows a violation.",
+      "status": "declined",
+      "text": "If there are multiple `DocumentReference.content` element repetitions, these SHALL all represent the same document in different format or attachment metadata.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].documentation"
+    },
+    "s33830956": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[date].documentation"
+    },
+    "s3451e5fd": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "This asks the server's implementer to write documentation (which kinds of change update meta.lastUpdated) for readers of the server; it puts no requirement on what any create, update, search or operation returns, so no write, request or operation answer can show it. The _lastUpdated search itself is shown by its own statements' tests.",
+      "status": "declined",
+      "text": "A server SHALL document the types of changes that can be detected using this parameter.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[_lastUpdated].documentation"
+    },
+    "s34ca263a": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "This profile specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-occupation description"
+    },
+    "s3595d5ab": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-average-blood-pressure description"
+    },
+    "s35a7a309": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "A procedure including an implantable device SHOULD use `Procedure.focalDevice` with a reference to the *US Core Implantable Device Profile*.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].documentation"
+    },
+    "s35a86280": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "This profile sets minimum expectations for the Location resource for  recording, searching, and fetching a \"physical place of available services or resources.\"  It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Location",
+      "where": "StructureDefinition/us-core-location description"
+    },
+    "s3631841a": {
+      "by": ["rules/observation-ucum.rkt"],
+      "conformance": "SHALL",
+      "detail": "3 tests",
+      "status": "implemented",
+      "text": "If a numeric value, valueQuantity.code SHALL be selected from [UCUM](http://unitsofmeasure.org).",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-clinical-result Observation.value[x] definition"
+    },
+    "s364b6793": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[clinical-status].documentation"
+    },
+    "s3902884a": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "The certifying server system is not required to support both but SHALL support at least one of these elements.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].documentation"
+    },
+    "s393d6d09": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Practitioner",
+      "where": "CapabilityStatement/us-core-server rest.resource[Practitioner].searchParam[identifier].documentation"
+    },
+    "s39692bfe": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "The `DiagnosticReport.imagingStudy` element SHOULD be used to support exchange with systems that can view DICOM (Digital Imaging and Communications in Medicine) studies, series, and SOP (Service-Object Pair) instances referenced in the [ImagingStudy] resource.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].documentation"
+    },
+    "s3a131c18": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although both `ServiceRequest.reasonCode` and `ServiceRequest.reasonReference` are marked as Additional USCDI Requirements, the certifying server system is not required to support both, but SHALL support at least one of these elements.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "s3aa25300": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "This asks the server's implementer to write documentation (which kinds of change update meta.lastUpdated) for readers of the server; it puts no requirement on what any create, update, search or operation returns, so no write, request or operation answer can show it. The _lastUpdated search itself is shown by its own statements' tests.",
+      "status": "declined",
+      "text": "A server SHALL document the types of changes that can be detected using this parameter.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[_lastUpdated].documentation"
+    },
+    "s3bf54217": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The certifying Client application SHALL support the extension on both profiles.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "s3bf97deb": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[_lastUpdated].documentation"
+    },
+    "s3c324b70": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 4 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-vital-signs description"
+    },
+    "s3d45efd2": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "Although both are marked as must support, the server systems are not required to support both `Encounter.location.location` and `Encounter.serviceProvider`, but they SHALL support *at least one* of these elements.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "s3da0a401": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].searchParam[patient].documentation"
+    },
+    "s3dce0c09": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "PractitionerRole",
+      "where": "StructureDefinition/us-core-practitionerrole description"
+    },
+    "s3dffa2ef": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].searchParam[status].documentation"
+    },
+    "s3e0ac764": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[_lastUpdated].documentation"
+    },
+    "s3f59af3d": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[date].documentation"
+    },
+    "s412557b1": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Goal",
+      "where": "StructureDefinition/us-core-goal description"
+    },
+    "s41c25554": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "DocumentReference",
+      "where": "StructureDefinition/us-core-documentreference description"
+    },
+    "s4219c95a": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "Although Patient.deceased[x] is marked as 𝗔𝗗𝗗𝗜𝗧𝗜𝗢𝗡𝗔𝗟 𝗨𝗦𝗖𝗗𝗜, certifying systems are not required to support both choices, but SHALL support at least `Patient.deceasedDateTime`.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].documentation"
+    },
+    "s42d620a0": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "The US Core Server SHOULD:",
+      "unit": "guide",
+      "where": "CapabilityStatement/us-core-server rest.documentation"
+    },
+    "s430f52a8": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[type].documentation"
+    },
+    "s4382d7bf": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[authoredon].documentation"
+    },
+    "s438fc26b": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-blood-pressure description"
+    },
+    "s4517612a": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "DiagnosticReport",
+      "where": "StructureDefinition/us-core-diagnosticreport-lab description"
+    },
+    "s4524643d": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[discharge-disposition].documentation"
+    },
+    "s45dc3cd4": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client application SHALL support both.",
+      "unit": "Specimen",
+      "where": "CapabilityStatement/us-core-server rest.resource[Specimen].documentation"
+    },
+    "s462e67ae": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].searchParam[type].documentation"
+    },
+    "s4637b4c0": {
+      "by": [],
+      "conformance": "SHOULD-NOT",
+      "detail": "SHOULD-NOT: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "The Patient's Social Security Numbers SHOULD NOT be used as a patient identifier in `Patient.identifier.value`.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].documentation"
+    },
+    "s4772060c": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "PractitionerRole",
+      "where": "CapabilityStatement/us-core-server rest.resource[PractitionerRole].searchParam[practitioner].documentation"
+    },
+    "s4831179b": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value a value precise to the *day*.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].searchParam[birthdate].documentation"
+    },
+    "s4873bd82": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[_lastUpdated].documentation"
+    },
+    "s49bbd0d3": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "The referenced resources SHOULD be a US Core Profile as documented in Referencing US Core Profiles.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "s4a23040a": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "DiagnosticReport",
+      "where": "StructureDefinition/us-core-diagnosticreport-note description"
+    },
+    "s4b3e8e7e": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[patient].documentation"
+    },
+    "s4be79d4e": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[category].documentation"
+    },
+    "s4d5c2844": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[encounter].documentation"
+    },
+    "s4f0014b8": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems SHOULD follow the Project US@ Technical Specification for Patient Addresses Final Version 1.0 as the standard style guide for `Location.address.line` and  `Location.address.city`.",
+      "unit": "Location",
+      "where": "CapabilityStatement/us-core-server rest.resource[Location].documentation"
+    },
+    "s4f02ffc1": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems that need to know the activity has occurred SHOULD populate the activity.",
+      "unit": "Provenance",
+      "where": "CapabilityStatement/us-core-server rest.resource[Provenance].documentation"
+    },
+    "s50d42683": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].searchParam[patient].documentation"
+    },
+    "s5112ee01": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[status].documentation"
+    },
+    "s51641e3d": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].searchParam[status].documentation"
+    },
+    "s51cbcc06": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "AllergyIntolerance",
+      "where": "CapabilityStatement/us-core-server rest.resource[AllergyIntolerance].searchParam[patient].documentation"
+    },
+    "s53ae6e7e": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "DocumentReference",
+      "where": "StructureDefinition/us-core-adi-documentreference description"
+    },
+    "s546e6254": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "US Core Goal SHOULD be present in CarePlan.goal",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].documentation"
+    },
+    "s56680680": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[status].documentation"
+    },
+    "s570e1c36": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "The generated server has no authentication or authorization layer (US Core defers to SMART App Launch and an authorization server outside the FHIR API), and the code this directory can hold is asked only of writes and operations, never of an incoming request's credentials. There is no notion here of an unauthorized request to tell from an authorized one, so no request test can show a 401/403/404 for it; it belongs to the deployment's authorization server.",
+      "status": "declined",
+      "text": "A server SHALL reject any unauthorized requests by returning an `HTTP 401` \"Unauthorized\", `HTTP 403` \"Forbidden\", or `HTTP 404` \"Not Found\"",
+      "unit": "guide",
+      "where": "CapabilityStatement/us-core-server rest.security.description"
+    },
+    "s5714a030": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[category].documentation"
+    },
+    "s5724e819": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].searchParam[patient].documentation"
+    },
+    "s57a19959": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[identifier].documentation"
+    },
+    "s59dfcc4d": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[patient].documentation"
+    },
+    "s59fe8cce": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Systems SHALL be capable of sending the local code if one exists.",
+      "unit": "DiagnosticReport",
+      "where": "StructureDefinition/us-core-diagnosticreport-note DiagnosticReport.code comment"
+    },
+    "s5a032612": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Systems SHALL be capable of sending the local code if one exists.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-clinical-result Observation.code comment"
+    },
+    "s5a752fc2": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[intent].documentation"
+    },
+    "s5acccf9d": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Medication",
+      "where": "StructureDefinition/us-core-medication description"
+    },
+    "s5d1f8833": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "PractitionerRole",
+      "where": "CapabilityStatement/us-core-server rest.resource[PractitionerRole].searchParam[specialty].documentation"
+    },
+    "s5de54094": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client application SHALL support both elements.",
+      "unit": "Goal",
+      "where": "CapabilityStatement/us-core-server rest.resource[Goal].documentation"
+    },
+    "s5eec621c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].searchParam[status].documentation"
+    },
+    "s5ef3494d": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[category].documentation"
+    },
+    "s5f577bf7": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "If the event facility/location differs from the `Encounter.location`, systems SHOULD reference it directly:",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "s62a8f86e": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "The `ServiceRequest.code` value set is broad to accommodate a wide variety of use cases and SHOULD be constrained to a subset for a particular use case or domain.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "s62c2819c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "RelatedPerson",
+      "where": "CapabilityStatement/us-core-server rest.resource[RelatedPerson].searchParam[patient].documentation"
+    },
+    "s645f67a6": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Systems SHALL be capable of sending the local code if one exists.",
+      "unit": "DiagnosticReport",
+      "where": "StructureDefinition/us-core-diagnosticreport-lab DiagnosticReport.code comment"
+    },
+    "s65b7d13b": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[code].documentation"
+    },
+    "s6623a139": {
+      "by": ["rules/device-udi-hrf.rkt"],
+      "conformance": "SHALL",
+      "detail": "4 tests",
+      "status": "implemented",
+      "text": "Implantable medical devices that have UDI information SHALL represent the UDI code in `Device.udiCarrier.carrierHRF`.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].documentation"
+    },
+    "s664bde11": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[category].documentation"
+    },
+    "s66d1b03f": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].searchParam[status].documentation"
+    },
+    "s66e84250": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[patient].documentation"
+    },
+    "s68568dc5": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[class].documentation"
+    },
+    "s68e95bc5": {
+      "by": ["rules/provenance-onbehalfof.rkt"],
+      "detail": "6 tests",
+      "status": "implemented",
+      "text": "provenance-1: onBehalfOf SHALL be present when Provenance.agent.who is a Practitioner or Device [resolve() finds only what is inside the resource or its Bundle]",
+      "unit": "Provenance",
+      "where": "StructureDefinition/us-core-provenance Provenance.agent provenance-1"
+    },
+    "s690bc19f": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].searchParam[code].documentation"
+    },
+    "s69dc9701": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Provenance",
+      "where": "StructureDefinition/us-core-provenance description"
+    },
+    "s6a33d76c": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-pulse-oximetry description"
+    },
+    "s6abe06a1": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Updates to `Condition.meta.lastUpdated` SHOULD reflect:",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].documentation"
+    },
+    "s6ad096f5": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client application SHALL support both.",
+      "unit": "Practitioner",
+      "where": "CapabilityStatement/us-core-server rest.resource[Practitioner].documentation"
+    },
+    "s6c9bfaca": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "AllergyIntolerance",
+      "where": "CapabilityStatement/us-core-server rest.resource[AllergyIntolerance].searchParam[patient].documentation"
+    },
+    "s6ccdcfdb": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[abatement-date].documentation"
+    },
+    "s6d75c6e2": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[code].documentation"
+    },
+    "s6da94805": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *day*.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].searchParam[family].documentation"
+    },
+    "s6ee572ef": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Immunization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Immunization].searchParam[patient].documentation"
+    },
+    "s6f7d97e5": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "The Server systems are not required to support both a code and a reference, but SHALL support at least one of these methods.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].documentation"
+    },
+    "s70cc9973": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Goal",
+      "where": "CapabilityStatement/us-core-server rest.resource[Goal].searchParam[lifecycle-status].documentation"
+    },
+    "s7137739b": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Servers and Clients SHALL support both US Core ServiceRequest and US Core Procedure Profiles for communicating the reason or justification for a referral as Additional USCDI Requirements.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].documentation"
+    },
+    "s71cd497c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "Clients SHALL support all target resources .",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].documentation"
+    },
+    "s73e555fe": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].searchParam[role].documentation"
+    },
+    "s74d1747e": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].searchParam[authored].documentation"
+    },
+    "s75554951": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "The `DiagnosticReport.media.link` element SHOULD be used to support links to various patient-friendly content, such as jpg images of x-rays (see the DiagnosticReport Chest X-ray Report Example).",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].documentation"
+    },
+    "s764acfca": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].searchParam[type].documentation"
+    },
+    "s769ee9b8": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].searchParam[type].documentation"
+    },
+    "s775ad0ff": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].searchParam[category].documentation"
+    },
+    "s77ccff6d": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[category].documentation"
+    },
+    "s787b9b71": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[code].documentation"
+    },
+    "s79822eb4": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].searchParam[patient].documentation"
+    },
+    "s7a9d1e96": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[encounter].documentation"
+    },
+    "s7b2a653e": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[status].documentation"
+    },
+    "s7c1e9df2": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[status].documentation"
+    },
+    "s7d39da23": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[category].documentation"
+    },
+    "s7e972319": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "On request they SHALL provide this organization as the source and MAY include the free text provider.",
+      "unit": "Provenance",
+      "where": "CapabilityStatement/us-core-server rest.resource[Provenance].documentation"
+    },
+    "s7f1e776f": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "When recording “self-prescribed” medication, requester SHOULD be used to indicate the Patient or RelatedPerson as the prescriber.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "s7f919320": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[status].documentation"
+    },
+    "s7f9fe93f": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "For the USCDI *Laboratory Order*, *Imaging Order*, *Clinical Test Order*, and *Procedure Order* Data Elements, implementers SHOULD use the corresponding category codes listed in the table on the US Core ServiceRequest Profile page.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "s80db4fed": {
+      "by": ["rules/observation-ucum.rkt"],
+      "conformance": "SHALL",
+      "detail": "3 tests",
+      "status": "implemented",
+      "text": "If a numeric value, valueQuantity.code SHALL be selected from [UCUM](http://unitsofmeasure.org).",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-lab Observation.value[x] definition"
+    },
+    "s82f3d198": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/head-occipital-frontal-circumference-percentile description"
+    },
+    "s8346c59d": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Servers SHALL support at least one target resource in `MedicationRequest.reasonReference`.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "s84adc0a1": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Patient",
+      "where": "StructureDefinition/us-core-patient description"
+    },
+    "s8615808a": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "The Server systems are not required to support both a code and a reference, but SHALL support at least one of these methods.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "s86529b9c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[status].documentation"
+    },
+    "s878a7df9": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "This asks for implementation-specific written guidance to API users on how to find a provider's location and contact information through Practitioner alone. It is documentation published outside the FHIR API and conditional on a deployment choice (supporting Practitioner but not PractitionerRole); no resource write, search or operation answer shows whether such guidance exists.",
+      "status": "declined",
+      "text": "Servers that support only US Core Practitioner Profile and do not support the US Core PractitionerRole Profile SHALL provide implementation specific guidance how to access a provider’s location and contact information using only the Practitioner resource.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].documentation"
+    },
+    "s87acfeb6": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[asserted-date].documentation"
+    },
+    "s87b7286c": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Condition",
+      "where": "StructureDefinition/us-core-condition-problems-health-concerns description"
+    },
+    "s89609d4b": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].searchParam[role].documentation"
+    },
+    "s8af12c2a": {
+      "by": ["the generated server (tests/server.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 5 tests",
+      "status": "implemented",
+      "text": "The US Core Server SHALL:",
+      "unit": "guide",
+      "where": "CapabilityStatement/us-core-server rest.documentation"
+    },
+    "s8b39d0df": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Immunization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Immunization].searchParam[patient].documentation"
+    },
+    "s8b56b0f4": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Servers and Clients SHALL support both US Core ServiceRequest and US Core Procedure Profiles for communicating the reason or justification for a referral as Additional USCDI Requirements.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "s8c053600": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Goal",
+      "where": "CapabilityStatement/us-core-server rest.resource[Goal].searchParam[patient].documentation"
+    },
+    "s8c7e826c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Practitioner",
+      "where": "CapabilityStatement/us-core-server rest.resource[Practitioner].searchParam[identifier].documentation"
+    },
+    "s8cdd2c7d": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-treatment-intervention-preference description"
+    },
+    "s8d77d0de": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[patient].documentation"
+    },
+    "s8e05449a": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Updates to `.meta.lastUpdated` SHOULD reflect:",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "s8e86ee39": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems SHOULD follow the Project US@ Technical Specification for Patient Addresses Final Version 1.0 as the standard style guide for `RelatedPerson.address.line` and  `RelatedPerson.address.city`.",
+      "unit": "RelatedPerson",
+      "where": "CapabilityStatement/us-core-server rest.resource[RelatedPerson].documentation"
+    },
+    "s8fcd83a9": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Bacause the *US Core PractitionerRole Profile* supplies the provider's location and contact information and a reference to the Practitioner, server systems SHOULD reference it instead of the *US Core Practitioner Profile*.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].documentation"
+    },
+    "s90899b13": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-head-circumference description"
+    },
+    "s90eecacd": {
+      "by": ["rules/observation-value-absent.rkt"],
+      "conformance": "SHALL",
+      "detail": "5 tests",
+      "status": "implemented",
+      "text": "An Observation without a value, SHALL include a reason why the data is absent unless there are component observations, or references to other Observations that are grouped within it",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].documentation"
+    },
+    "s91afd777": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems SHOULD support `Observation.effectivePeriod` to accurately represent tests that are collected over a period of time (for example, a 24-Hour Urine Collection test).",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].documentation"
+    },
+    "s91ff3d39": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Organization",
+      "where": "StructureDefinition/us-core-organization description"
+    },
+    "s920d3f34": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].searchParam[date].documentation"
+    },
+    "s922acd28": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support `Condition.recordedDate`.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].documentation"
+    },
+    "s9246358c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[identifier].documentation"
+    },
+    "s92784393": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "MedicationRequest",
+      "where": "StructureDefinition/us-core-medicationrequest description"
+    },
+    "s93657628": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The certifying Client application SHALL support the extension on both profiles.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].documentation"
+    },
+    "s93c36a1b": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client application SHALL support both elements.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "s94c793d1": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[onset-date].documentation"
+    },
+    "s957048db": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-care-experience-preference description"
+    },
+    "s96cdabe0": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "RelatedPerson",
+      "where": "CapabilityStatement/us-core-server rest.resource[RelatedPerson].searchParam[patient].documentation"
+    },
+    "s97582e06": {
+      "by": ["the generated server (tests/server.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "They SHALL NOT be interpreted as search parameters for search.",
+      "unit": "guide",
+      "where": "CapabilityStatement/us-core-server rest.documentation"
+    },
+    "s97652f9b": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Goal",
+      "where": "CapabilityStatement/us-core-server rest.resource[Goal].searchParam[patient].documentation"
+    },
+    "s9788f441": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Practitioner",
+      "where": "StructureDefinition/us-core-practitioner description"
+    },
+    "s97e787da": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-adi-documentation description"
+    },
+    "s981455c4": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[_lastUpdated].documentation"
+    },
+    "s99013a3e": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[onset-date].documentation"
+    },
+    "s9947e30f": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[status].documentation"
+    },
+    "s99dff249": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Immunization",
+      "where": "StructureDefinition/us-core-immunization description"
+    },
+    "s9ccbc524": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems SHOULD designate the patient's preferred language in the `Patient.communication.preferred` element.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].documentation"
+    },
+    "s9d4e7ef6": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The Client application SHALL support all methods.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "s9d81b6ab": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].searchParam[code].documentation"
+    },
+    "s9e47dd1e": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[date].documentation"
+    },
+    "s9e9cb6a9": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Immunization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Immunization].searchParam[status].documentation"
+    },
+    "sa126d362": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Specimen",
+      "where": "StructureDefinition/us-core-specimen description"
+    },
+    "sa1a79e1a": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present in the resource and how the elements are used.",
+      "unit": "CareTeam",
+      "where": "StructureDefinition/us-core-careteam description"
+    },
+    "sa25a1c89": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[patient].documentation"
+    },
+    "sa264d3a6": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[patient].documentation"
+    },
+    "sa2ac9efe": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although Practitioner.address is marked as Must Support, the server system is not required to support it if they support the US Core PractitionerRole Profile, but SHALL support it if they do not support the US Core PractitionerRole Profile.",
+      "unit": "Practitioner",
+      "where": "CapabilityStatement/us-core-server rest.resource[Practitioner].documentation"
+    },
+    "sa31041ee": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[type].documentation"
+    },
+    "sa3a8b636": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although the extension is marked as an *Additional USCDI Requirements* on both US Core Patient and US Core Encounter Profiles, the certifying Server system is not required to support the extension on both profiles, but SHALL support the extension on at least one.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "sa3c155e5": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[status].documentation"
+    },
+    "sa5141ad6": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[recorded-date].documentation"
+    },
+    "sa588a535": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It identifies which core elements, extensions, vocabularies, and value sets SHALL be present in the resource and constrains the way the elements are used when using this profile.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-lab description"
+    },
+    "sa6acaa8f": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].searchParam[status].documentation"
+    },
+    "sa6b1e950": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/pediatric-bmi-for-age description"
+    },
+    "sa71c9a51": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].searchParam[patient].documentation"
+    },
+    "sa772448f": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The certifying client application SHALL support both elements.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "sa7d9aa00": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "ServiceRequest",
+      "where": "StructureDefinition/us-core-servicerequest description"
+    },
+    "sa858cc59": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client application SHALL support all three elements.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].documentation"
+    },
+    "sa88071e8": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].searchParam[date].documentation"
+    },
+    "sa88f63d8": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 4 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-sexual-orientation description"
+    },
+    "sa90cf37b": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[authoredon].documentation"
+    },
+    "saa2de1d3": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[patient].documentation"
+    },
+    "sabc47b9f": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Immunization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Immunization].searchParam[date].documentation"
+    },
+    "sac976c7c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[category].documentation"
+    },
+    "sadbcb193": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "If a server supports DocumentReference for creating, using, and sharing clinical notes, it SHOULD also support the `context` and `contextdirection` parameters of the $expand operation to enable clients to determine the supported note and report types, as well as the supported read/write formats for notes on the server.",
+      "unit": "ValueSet",
+      "where": "CapabilityStatement/us-core-server rest.resource[ValueSet].operation[expand].documentation"
+    },
+    "sae1e42c4": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Condition",
+      "where": "StructureDefinition/us-core-condition-encounter-diagnosis description"
+    },
+    "saec628de": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[code].documentation"
+    },
+    "sb0882bb3": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[date].documentation"
+    },
+    "sb22cf447": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Encounter",
+      "where": "StructureDefinition/us-core-encounter description"
+    },
+    "sb2fced18": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "This asks the server's implementer to write documentation (which kinds of change update meta.lastUpdated) for readers of the server; it puts no requirement on what any create, update, search or operation returns, so no write, request or operation answer can show it. The _lastUpdated search itself is shown by its own statements' tests.",
+      "status": "declined",
+      "text": "A server SHALL document the types of changes that can be detected using this parameter.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[_lastUpdated].documentation"
+    },
+    "sb4921435": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Procedure",
+      "where": "StructureDefinition/us-core-procedure description"
+    },
+    "sb71a83da": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although *both* US Core Practitioner Profile and US Core PractitionerRole are must support, the server system is not required to support both types of references, but SHALL support *at least* one of them.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].documentation"
+    },
+    "sb919b8f0": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core *additional* elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "QuestionnaireResponse",
+      "where": "StructureDefinition/us-core-questionnaireresponse description"
+    },
+    "sb95d8433": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "If UDI is not present and the manufacturer and/or model number information is available, they SHOULD be included to support historical reports of implantable medical devices as follows:",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].documentation"
+    },
+    "sb9697f12": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "PractitionerRole",
+      "where": "CapabilityStatement/us-core-server rest.resource[PractitionerRole].searchParam[practitioner].documentation"
+    },
+    "sbad72dc0": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-pregnancyintent description"
+    },
+    "sbae90b7b": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although both are marked as must support, the server system is not required to support an address, and inline base64 encoded data, but SHALL support at least one of these elements.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].documentation"
+    },
+    "sbb7d2436": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[status].documentation"
+    },
+    "sbb8bd9cd": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although the extension is marked as an *Additional USCDI Requirement* on both US Core Patient and US Core Encounter Profiles, the certifying Server system is not required to support the extension on both profiles but SHALL support the extension on at least one.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].documentation"
+    },
+    "sbd97f744": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value a value precise to the *day*.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].searchParam[death-date].documentation"
+    },
+    "sbdad5e53": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "if `Encounter.reasonReference` references an Observation, it SHOULD conform to a US Core Observation if applicable.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "sbdd1a820": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-pregnancystatus description"
+    },
+    "sbf1a3956": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "If an external reference to a Medication resource is used, the Server SHALL support the `_include` parameter for searching this element.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].documentation"
+    },
+    "sbf444679": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].searchParam[status].documentation"
+    },
+    "sbfa606d7": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[authored].documentation"
+    },
+    "sc0e597d3": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[date].documentation"
+    },
+    "sc1b0db84": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 19 tests",
+      "status": "implemented",
+      "text": "The US Core Provenance resource SHALL be supported for these US Core resources:",
+      "unit": "Provenance",
+      "where": "CapabilityStatement/us-core-server rest.resource[Provenance].documentation"
+    },
+    "sc27f69f4": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].searchParam[status].documentation"
+    },
+    "sc36bcde1": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Servers and Clients SHOULD use the standard FHIR SearchParameters.",
+      "unit": "guide",
+      "where": "CapabilityStatement/us-core-server rest.documentation"
+    },
+    "sc494bea7": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "AllergyIntolerance",
+      "where": "StructureDefinition/us-core-allergyintolerance description"
+    },
+    "sc56d75b4": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].searchParam[patient].documentation"
+    },
+    "sc57cbd79": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-heart-rate description"
+    },
+    "sc6e3510a": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Servers SHOULD support query by Device.type to allow clients to request the patient's devices by a specific type.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].documentation"
+    },
+    "sc7284abd": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "Whether two content attachments are different versions of one document is not in the record: DocumentReference.content has no version element, attachments may be external URLs the server never retrieves, and differing hashes, sizes or URLs are allowed for the same document in different formats or attachment metadata. A rule could not tell a second version from a permitted second rendition, so no write or request shows it.",
+      "status": "declined",
+      "text": "The content element SHALL NOT contain different versions of the same content.",
+      "unit": "DocumentReference",
+      "where": "StructureDefinition/us-core-documentreference DocumentReference.content.attachment comment"
+    },
+    "sc78a6bed": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "The SHALL binds certifying systems only (non-certifying systems SHOULD), and whether this server is an ONC-certifying system is a fact about its deployment, not about any record written. The style rules themselves are in the external Project US@ Technical Specification, which the guide does not carry; applying them as a rule would refuse addresses the guide's own examples and non-certifying servers may lawfully hold (e.g. the example Patient's mixed-case '49 Meadow St' and 'Mounds').",
+      "status": "declined",
+      "text": "Certifying systems SHALL and non-certifying systems SHOULD follow the Project US@ Technical Specification for Patient Addresses Final Version 1.0 as the standard style guide for `Patient.address.line` and  `Patient.address.city` for new and updated records.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].documentation"
+    },
+    "sc78c3705": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "This asks for implementation-specific written guidance to API users on how to find a provider's location and contact information through Practitioner alone. It is documentation published outside the FHIR API and conditional on a deployment choice (supporting Practitioner but not PractitionerRole); no resource write, search or operation answer shows whether such guidance exists.",
+      "status": "declined",
+      "text": "Servers that support only US Core Practitioner Profile and do not support the US Core PractitionerRole Profile SHALL provide implementation specific guidance how to access a provider’s location and contact information using only the Practitioner resource.",
+      "unit": "Practitioner",
+      "where": "CapabilityStatement/us-core-server rest.resource[Practitioner].documentation"
+    },
+    "sc7a8988b": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[intent].documentation"
+    },
+    "sc7c81bb3": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].searchParam[questionnaire].documentation"
+    },
+    "sc90cd362": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[discharge-disposition].documentation"
+    },
+    "sc979deab": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Servers SHALL support *at least one* target resource in `Procedure.reasonReference`.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].documentation"
+    },
+    "sc9881e68": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "If a coded value,  the valueCodeableConcept.code SHOULD be selected from [SNOMED CT](http://hl7.org/fhir/ValueSet/uslab-obs-codedresults) if the concept exists.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-lab Observation.value[x] definition"
+    },
+    "sc9f94ab8": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "If a context date range is supplied the server  SHOULD  provide references to any document that falls within the date range.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].operation[docref].documentation"
+    },
+    "sca99e531": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "PractitionerRole",
+      "where": "CapabilityStatement/us-core-server rest.resource[PractitionerRole].searchParam[specialty].documentation"
+    },
+    "scbf6925d": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[date].documentation"
+    },
+    "scc12cb61": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The Client application SHALL support all methods.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].documentation"
+    },
+    "scc4a0a94": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].searchParam[identifier].documentation"
+    },
+    "scd88d5e3": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[code].documentation"
+    },
+    "scda9f5bb": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although both are marked as must support, the server systems are not required to support both a boolean and a reference, but SHALL choose to support at least one of these elements.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "scf627adf": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[location].documentation"
+    },
+    "sd049ce25": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems SHOULD follow the Project US@ Technical Specification for Patient Addresses Final Version 1.0 as the standard style guide for `Organization.address.line` and  `Organization.address.city`.",
+      "unit": "Organization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Organization].documentation"
+    },
+    "sd07b3f30": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].searchParam[patient].documentation"
+    },
+    "sd0b0a62a": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "Clients SHALL support all target resources.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].documentation"
+    },
+    "sd173052b": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[location].documentation"
+    },
+    "sd1df5aec": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "MedicationDispense",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationDispense].searchParam[patient].documentation"
+    },
+    "sd3eef5eb": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "DiagnosticReport",
+      "where": "CapabilityStatement/us-core-server rest.resource[DiagnosticReport].searchParam[patient].documentation"
+    },
+    "sd4d926be": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[authored].documentation"
+    },
+    "sd4dfe553": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "Clients SHALL support all target resources.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "sd741ca3a": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].searchParam[patient].documentation"
+    },
+    "sdaf82d8e": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[period].documentation"
+    },
+    "sdb4629b4": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Device",
+      "where": "StructureDefinition/us-core-implantable-device description"
+    },
+    "sdbe7e4d1": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[patient].documentation"
+    },
+    "sdc29a138": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 1 test",
+      "status": "implemented",
+      "text": "Although both `Specimen.identifier` and `Specimen.accessionIdentifier` are marked as Must Support, the server system is not required to support both, but SHALL support at least one of these elements.",
+      "unit": "Specimen",
+      "where": "CapabilityStatement/us-core-server rest.resource[Specimen].documentation"
+    },
+    "sdd9c6537": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "The referenced resources SHOULD be a US Core Profile.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].documentation"
+    },
+    "sded6ed51": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *day*.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].searchParam[birthdate].documentation"
+    },
+    "sdf501d32": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "The referenced resources SHOULD be a US Core Profile as documented in Referencing US Core Profiles.",
+      "unit": "MedicationRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[MedicationRequest].documentation"
+    },
+    "sdf6ce935": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "This asks the server's implementer to write documentation (which kinds of change update meta.lastUpdated) for readers of the server; it puts no requirement on what any create, update, search or operation returns, so no write, request or operation answer can show it. The _lastUpdated search itself is shown by its own statements' tests.",
+      "status": "declined",
+      "text": "A server SHALL document the types of changes that can be detected using this parameter.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[_lastUpdated].documentation"
+    },
+    "se00d37d2": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[code].documentation"
+    },
+    "se0ef0164": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].searchParam[identifier].documentation"
+    },
+    "se184486b": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "When `Condition.category` is \"encounter-diagnosis\" the encounter, SHOULD be referenced in `Condition.encounter`.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].documentation"
+    },
+    "se19bf299": {
+      "by": ["rules/device-udi-pi.rkt"],
+      "conformance": "SHALL",
+      "detail": "8 tests",
+      "status": "implemented",
+      "text": "All of the five UDI-PI elements that are present in the UDI code SHALL be represented in the corresponding US Core Implantable Device Profile element.",
+      "unit": "Device",
+      "where": "CapabilityStatement/us-core-server rest.resource[Device].documentation"
+    },
+    "se1ba0f29": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[category].documentation"
+    },
+    "se28c26c0": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client application SHALL support both elements.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].documentation"
+    },
+    "se32b0320": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "CareTeam",
+      "where": "CapabilityStatement/us-core-server rest.resource[CareTeam].searchParam[status].documentation"
+    },
+    "se37af7ea": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "US Core Condition SHOULD be present in CarePlan.addresses",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].documentation"
+    },
+    "se43e0495": {
+      "by": ["the generated server (tests/support.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The organization responsible for the DocumentReference SHALL be present either in `DocumentReference.custodian` or accessible in the Provenance resource targeting the DocumentReference using `Provenance.agent.who` or `Provenance.agent.onBehalfOf`.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].documentation"
+    },
+    "se480f852": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *day*.",
+      "unit": "Patient",
+      "where": "CapabilityStatement/us-core-server rest.resource[Patient].searchParam[death-date].documentation"
+    },
+    "se4ca7c08": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Coverage",
+      "where": "StructureDefinition/us-core-coverage description"
+    },
+    "se558c87d": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Goal",
+      "where": "CapabilityStatement/us-core-server rest.resource[Goal].searchParam[lifecycle-status].documentation"
+    },
+    "se5f0bfb9": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "ServiceRequest",
+      "where": "CapabilityStatement/us-core-server rest.resource[ServiceRequest].searchParam[patient].documentation"
+    },
+    "se69af33f": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-bmi description"
+    },
+    "se7b83a18": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "CarePlan",
+      "where": "CapabilityStatement/us-core-server rest.resource[CarePlan].searchParam[patient].documentation"
+    },
+    "se7cfadea": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "(e.g., dispensed, partially dispensed, not dispensed)  It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "MedicationDispense",
+      "where": "StructureDefinition/us-core-medicationdispense description"
+    },
+    "se7ed3225": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "Although both `Goal.startDate` and `Goal.target.dueDate` are marked as must support, the server system is not required to support both, but SHALL support at least one of these elements.",
+      "unit": "Goal",
+      "where": "CapabilityStatement/us-core-server rest.resource[Goal].documentation"
+    },
+    "sea48f58c": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "QuestionnaireResponse",
+      "where": "CapabilityStatement/us-core-server rest.resource[QuestionnaireResponse].searchParam[questionnaire].documentation"
+    },
+    "sea5b00b2": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[_lastUpdated].documentation"
+    },
+    "seb3428a2": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *day*.",
+      "unit": "Goal",
+      "where": "CapabilityStatement/us-core-server rest.resource[Goal].searchParam[target-date].documentation"
+    },
+    "seb8ae21b": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "Whether a concept 'is present in LOINC' requires the full LOINC terminology and a judgment of concept equivalence between a local code and LOINC; the guide ships no LOINC content and Observation.code's binding is extensible, so a non-LOINC code is lawful whenever LOINC lacks the concept. The server cannot decide from the record whether a LOINC equivalent exists, so no write shows a violation.",
+      "status": "declined",
+      "text": "A LOINC SHALL be used if the concept is present in LOINC.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-observation-clinical-result Observation.code definition"
+    },
+    "sebab4f67": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[class].documentation"
+    },
+    "sec8a1dfc": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].searchParam[_lastUpdated].documentation"
+    },
+    "sece7d78a": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].searchParam[date].documentation"
+    },
+    "see604d10": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Core Data for Interoperability (USCDI) requirements, CVX vaccine codes are required and the NDC vaccine codes SHOULD be supported as an additional code.",
+      "unit": "Immunization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Immunization].documentation"
+    },
+    "see93b750": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "Whether two content attachments are different versions of one document is not in the record: DocumentReference.content has no version element, attachments may be external URLs the server never retrieves, and differing hashes, sizes or URLs are allowed for the same document in different formats or attachment metadata. A rule could not tell a second version from a permitted second rendition, so no write or request shows it.",
+      "status": "declined",
+      "text": "The content element SHALL NOT contain different versions of the same content.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].documentation"
+    },
+    "seeb25067": {
+      "by": ["the generated server (tests/rules.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 5 tests",
+      "status": "implemented",
+      "text": "The HealthcareService Resource is a referenced resource when using the US Core PractitionerRole Profile and subject to constraint us-core-13: \"SHALL have a practitioner, an organization, a healthcare service, or a location.\"",
+      "unit": "HealthcareService",
+      "where": "CapabilityStatement/us-core-server rest.resource[HealthcareService].documentation"
+    },
+    "sf0e88d34": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Observation",
+      "where": "CapabilityStatement/us-core-server rest.resource[Observation].searchParam[status].documentation"
+    },
+    "sf1c4374f": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "Whether two DocumentReference.content attachments are the same document in another format or attachment metadata, rather than two different documents, is a fact about the documents' meaning that the record does not carry: the attachments may be URLs the server never fetches, different formats (PDF vs C-CDA) share no comparable bytes, and the guide allows the same format repeated with different attachment metadata. No write the server can judge, and no request, shows a violation.",
+      "status": "declined",
+      "text": "If there are multiple `DocumentReference.content` element repetitions, these SHALL all represent the same document in different format or attachment metadata.",
+      "unit": "DocumentReference",
+      "where": "StructureDefinition/us-core-documentreference DocumentReference.content.attachment comment"
+    },
+    "sf2c7e050": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems SHOULD designate the patient's preferred language in the `Patient.communication.preferred` element.",
+      "unit": "Encounter",
+      "where": "CapabilityStatement/us-core-server rest.resource[Encounter].documentation"
+    },
+    "sf2cecc33": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "When `Condition.category` is a \"problems-list-item\", the `Condition.clinicalStatus SHOULD be present.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].documentation"
+    },
+    "sf40548fd": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "Systems SHOULD follow the Project US@ Technical Specification for Patient Addresses Final Version 1.0 as the standard style guide for `Practitioner.address.line` and  `Practitioner.address.city`.",
+      "unit": "Practitioner",
+      "where": "CapabilityStatement/us-core-server rest.resource[Practitioner].documentation"
+    },
+    "sf4cf4736": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a code value and MAY provide both the system and code values.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].searchParam[category].documentation"
+    },
+    "sf59c6490": {
+      "by": [],
+      "conformance": "SHOULD",
+      "detail": "SHOULD: advice a write may break; a rule would refuse what the guide allows",
+      "status": "set-aside",
+      "text": "SHOULD document what resources, if any, are returned as included resources",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].operation[docref].documentation"
+    },
+    "sf6446608": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Procedure",
+      "where": "CapabilityStatement/us-core-server rest.resource[Procedure].searchParam[status].documentation"
+    },
+    "sf6d25764": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-body-height description"
+    },
+    "sf740c568": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which core elements, extensions, vocabularies, and value sets SHALL be present and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-simple-observation description"
+    },
+    "sf7de2843": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "The server SHALL support both.",
+      "unit": "Coverage",
+      "where": "CapabilityStatement/us-core-server rest.resource[Coverage].searchParam[patient].documentation"
+    },
+    "sf8b082c8": {
+      "by": ["the generated server (tests/profiles.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 2 tests",
+      "status": "implemented",
+      "text": "It specifies which *additional*  core elements, extensions,  vocabularies, and value sets SHALL be present in the resource and constrains how the elements are used.",
+      "unit": "Observation",
+      "where": "StructureDefinition/us-core-respiratory-rate description"
+    },
+    "sfcd3939b": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "A client SHALL provide a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[abatement-date].documentation"
+    },
+    "sfe2a1541": {
+      "by": [],
+      "conformance": "SHALL",
+      "detail": "a requirement of the client: no write or request this server answers shows it",
+      "status": "set-aside",
+      "text": "The client SHALL provide at least a id value and MAY provide both the Type and id values.",
+      "unit": "Coverage",
+      "where": "CapabilityStatement/us-core-server rest.resource[Coverage].searchParam[patient].documentation"
+    },
+    "sfe90444c": {
+      "by": ["the generated server (tests/docref-requests.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 4 tests",
+      "status": "implemented",
+      "text": "A server SHALL be capable of responding to a $docref operation and  capable of returning at least a reference to a generated CCD document, if available.",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].operation[docref].documentation"
+    },
+    "sff6fef6d": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Condition",
+      "where": "CapabilityStatement/us-core-server rest.resource[Condition].searchParam[asserted-date].documentation"
+    },
+    "sff802aed": {
+      "by": ["the generated server (tests/docref-requests.json)"],
+      "conformance": "SHALL",
+      "detail": "the request POST /DocumentReference/$docref expects DocumentReference/sff802aed-current, got status 200 with DocumentReference/sff802aed-current, DocumentReference/sff802aed-old",
+      "status": "unmet",
+      "text": "If no date range is supplied, then the server SHALL provide references to last or current document(s).",
+      "unit": "DocumentReference",
+      "where": "CapabilityStatement/us-core-server rest.resource[DocumentReference].operation[docref].documentation"
+    },
+    "sfff0ae02": {
+      "by": ["the generated server (tests/search.json)"],
+      "conformance": "SHALL",
+      "detail": "held by the generated server: 3 tests",
+      "status": "implemented",
+      "text": "A server SHALL support a value precise to the *second + time offset*.",
+      "unit": "Immunization",
+      "where": "CapabilityStatement/us-core-server rest.resource[Immunization].searchParam[date].documentation"
+    }
+  },
+  "tests": {
+    "tests/profiles.json": "5e22a1d305e029dc554420199092df1ccea2e578",
+    "tests/rules.json": "c2a6dc3e412f0cf46f99541430ca103372aa7fb4",
+    "tests/search.json": "46d8c4271ffcfa2df515660413972c69f9a1d093",
+    "tests/server.json": "fdaf3c867c63298c7f67c6615e8dafeea524eefd",
+    "tests/support.json": "707ab5273a911aa1660eb8419f07cbf9657ea8e1"
+  },
+  "units": {
+    "AllergyIntolerance": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "30fb1e95acc4f9916391b0055ccea21c05d4f2af",
+      "rounds": 1
+    },
+    "CarePlan": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "25e8c2574b3b9f8bd2a1b07029d9c4c1adf8439f",
+      "rounds": 1
+    },
+    "CareTeam": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "a0f9281e1ee2bef44a63c83e41be27f9de588395",
+      "rounds": 1
+    },
+    "Condition": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "633a17396d29b94d11052661cb2d387f032062ef",
+      "rounds": 1
+    },
+    "Coverage": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "2d6658eb7704925a994de694bfbda67ed5a756ae",
+      "rounds": 1
+    },
+    "Device": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "4eafafda445933e76b5864a7f01a10e43c5eedce",
+      "rounds": 1
+    },
+    "DiagnosticReport": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "2d8db2607d49d5b1526f3f68da6c6a3ed428e04a",
+      "rounds": 1
+    },
+    "DocumentReference": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "e44ab50c41232a9e61126d41736ad9f091e09a8d",
+      "rounds": 2
+    },
+    "Encounter": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "0f0ba278b2994ff17bc8687dde8dbbb8bc2f36c4",
+      "rounds": 1
+    },
+    "Goal": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "f95d4e15f05274e81314d338de75e26589a56e89",
+      "rounds": 1
+    },
+    "HealthcareService": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "6366a6469cd06e57ee36d80e768e9efc078c0d3e",
+      "rounds": 1
+    },
+    "Immunization": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "25fcfca4ac39907b21dc89a8a1c6dde0d58a9f8d",
+      "rounds": 1
+    },
+    "Location": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "8e125e2d9d3d4d1b01eca8a8f8803ba2debf8fbc",
+      "rounds": 1
+    },
+    "Medication": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "f6cca621fa6b80dccb9368b157da8c81398d63e8",
+      "rounds": 1
+    },
+    "MedicationDispense": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "9e574926646807b0987c7e1b186b20981ce2f83d",
+      "rounds": 1
+    },
+    "MedicationRequest": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "93d5efdf0b0d38a94465ac94d732db9b913ab340",
+      "rounds": 1
+    },
+    "Observation": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "5aa3a2bc7549b764d1b824519c14d48af30a1996",
+      "rounds": 1
+    },
+    "Organization": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "5ae5de936684b3cf54f37ea9e1aaa5f4890610f2",
+      "rounds": 1
+    },
+    "Patient": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "730fa60d4de47b2b85823c6d39eb74dff638e239",
+      "rounds": 1
+    },
+    "Practitioner": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "dc3529b6eea0ad22c916837dfba191ff89b03dca",
+      "rounds": 1
+    },
+    "PractitionerRole": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "b2b44e99f607f191ba73f1bb5579b80e44511184",
+      "rounds": 1
+    },
+    "Procedure": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "30b7ba5dd109f4abb3abe1fc0b048df82927b55b",
+      "rounds": 1
+    },
+    "Provenance": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "99c2fb193661ed427d98bdea23ba04717eb82d77",
+      "rounds": 1
+    },
+    "Questionnaire": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "5a891a6fb7ec03870a285872317a134840680b2a",
+      "rounds": 1
+    },
+    "QuestionnaireResponse": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "40e01281fa57f91313187ee564c116863f8b2c70",
+      "rounds": 1
+    },
+    "RelatedPerson": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "a746b5e006afeba12ffc6213fe86720c575a416c",
+      "rounds": 1
+    },
+    "ServiceRequest": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "49fedf0096f81b8d8ced372999375056a499ddac",
+      "rounds": 1
+    },
+    "Specimen": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "d26f56ee782caacbc938afdc98264e42c9aee2d6",
+      "rounds": 1
+    },
+    "guide": {
+      "agent": "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE -u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json",
+      "hash": "f55342cc2cb0f19db2c3fc1a16fb3a022b031c7e",
+      "rounds": 1
+    }
+  },
+  "version": "8.0.0"
+}

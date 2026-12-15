@@ -1,0 +1,1155 @@
+[
+ {
+  "statement": "s1046f602",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Questionnaire",
+    "id": "q1",
+    "url": "http://example.org/fhir/Questionnaire/q1",
+    "status": "active",
+    "item": [
+     {
+      "linkId": "1",
+      "text": "How are you?",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr2",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T09:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?authored=ge2020-01-01T15:00:00%2B05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/qr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s1046f602",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Questionnaire",
+    "id": "q1",
+    "url": "http://example.org/fhir/Questionnaire/q1",
+    "status": "active",
+    "item": [
+     {
+      "linkId": "1",
+      "text": "How are you?",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr2",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T09:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?authored=lt2020-01-01T05:00:00-05:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/qr2"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sd07b3f30",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Questionnaire",
+    "id": "q1",
+    "url": "http://example.org/fhir/Questionnaire/q1",
+    "status": "active",
+    "item": [
+     {
+      "linkId": "1",
+      "text": "How are you?",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr2",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/qr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sd07b3f30",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Questionnaire",
+    "id": "q1",
+    "url": "http://example.org/fhir/Questionnaire/q1",
+    "status": "active",
+    "item": [
+     {
+      "linkId": "1",
+      "text": "How are you?",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr2",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/qr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc7c81bb3",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Questionnaire",
+    "id": "q1",
+    "url": "http://example.org/fhir/Questionnaire/q1",
+    "status": "active",
+    "item": [
+     {
+      "linkId": "1",
+      "text": "How are you?",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "resourceType": "Questionnaire",
+    "id": "q2",
+    "url": "http://example.org/fhir/Questionnaire/q2",
+    "status": "active",
+    "item": [
+     {
+      "linkId": "1",
+      "text": "How are you?",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr2",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q2",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?questionnaire=q1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/qr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc7c81bb3",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Questionnaire",
+    "id": "q1",
+    "url": "http://example.org/fhir/Questionnaire/q1",
+    "status": "active",
+    "item": [
+     {
+      "linkId": "1",
+      "text": "How are you?",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "resourceType": "Questionnaire",
+    "id": "q2",
+    "url": "http://example.org/fhir/Questionnaire/q2",
+    "status": "active",
+    "item": [
+     {
+      "linkId": "1",
+      "text": "How are you?",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr2",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q2",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?questionnaire=Questionnaire/q1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/qr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s09b93cbf",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr2",
+    "status": "in-progress",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?status=completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/qr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s09b93cbf",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr1",
+    "status": "completed",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   },
+   {
+    "resourceType": "QuestionnaireResponse",
+    "id": "qr2",
+    "status": "in-progress",
+    "questionnaire": "http://example.org/fhir/Questionnaire/q1",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "authored": "2020-01-01T10:30:00Z"
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "QuestionnaireResponse?status=http://hl7.org/fhir/questionnaire-answers-status|completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "QuestionnaireResponse/qr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sb919b8f0",
+  "write": {
+   "author": {
+    "reference": "Practitioner/practitioner-1"
+   },
+   "authored": "2022-11-29T20:50:32.718Z",
+   "id": "sb919b8f0-questionnaireresponse-ok",
+   "item": [
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44250-9",
+     "text": "Little interest or pleasure in doing things?"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44255-8",
+     "text": "Feeling down, depressed, or hopeless?"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44259-0",
+     "text": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44254-1",
+     "text": "Feeling tired or having little energy in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6569-3",
+        "display": "Several days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44251-7",
+     "text": "Poor appetite or overeating in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6569-3",
+        "display": "Several days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44258-2",
+     "text": "Feeling bad about yourself - or that you are a failure or have let yourself or your family down in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44252-5",
+     "text": "Trouble concentrating on things, such as reading the newspaper or watching television in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6568-5",
+        "display": "Not at all",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44253-3",
+     "text": "Moving or speaking so slowly that other people could have noticed. Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6568-5",
+        "display": "Not at all",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44260-8",
+     "text": "Thoughts that you would be better off dead, or of hurting yourself in some way in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueDecimal": 12
+      }
+     ],
+     "linkId": "/44261-6",
+     "text": "Patient health questionnaire 9 item total score"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6573-5",
+        "display": "Somewhat difficult",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/69722-7",
+     "text": "How difficult have these made it for you to do your work, take care of things at home, or get along with other people [Reported.PHQ]"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+    ]
+   },
+   "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/phq-9-example",
+   "resourceType": "QuestionnaireResponse",
+   "status": "completed",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sb919b8f0",
+  "write": {
+   "author": {
+    "reference": "Practitioner/practitioner-1"
+   },
+   "id": "sb919b8f0-questionnaireresponse-bad",
+   "item": [
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44250-9",
+     "text": "Little interest or pleasure in doing things?"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44255-8",
+     "text": "Feeling down, depressed, or hopeless?"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44259-0",
+     "text": "Trouble falling or staying asleep, or sleeping too much in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44254-1",
+     "text": "Feeling tired or having little energy in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6569-3",
+        "display": "Several days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44251-7",
+     "text": "Poor appetite or overeating in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6569-3",
+        "display": "Several days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44258-2",
+     "text": "Feeling bad about yourself - or that you are a failure or have let yourself or your family down in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6570-1",
+        "display": "More than half the days",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44252-5",
+     "text": "Trouble concentrating on things, such as reading the newspaper or watching television in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6568-5",
+        "display": "Not at all",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44253-3",
+     "text": "Moving or speaking so slowly that other people could have noticed. Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6568-5",
+        "display": "Not at all",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/44260-8",
+     "text": "Thoughts that you would be better off dead, or of hurting yourself in some way in last 2 weeks [Reported.PHQ]"
+    },
+    {
+     "answer": [
+      {
+       "valueDecimal": 12
+      }
+     ],
+     "linkId": "/44261-6",
+     "text": "Patient health questionnaire 9 item total score"
+    },
+    {
+     "answer": [
+      {
+       "valueCoding": {
+        "code": "LA6573-5",
+        "display": "Somewhat difficult",
+        "system": "http://loinc.org"
+       }
+      }
+     ],
+     "linkId": "/69722-7",
+     "text": "How difficult have these made it for you to do your work, take care of things at home, or get along with other people [Reported.PHQ]"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-questionnaireresponse|8.0.0"
+    ]
+   },
+   "questionnaire": "http://hl7.org/fhir/us/core/Questionnaire/phq-9-example",
+   "resourceType": "QuestionnaireResponse",
+   "status": "completed",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s0a2d955f",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "survey",
+       "display": "Survey",
+       "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+      }
+     ]
+    },
+    {
+     "coding": [
+      {
+       "code": "disability-status",
+       "display": "Disability Status",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-category"
+      }
+     ]
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "44250-9",
+      "display": "Little interest or pleasure in doing things in last 2 weeks",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Little interest or pleasure in doing things in last 2 weeks"
+   },
+   "derivedFrom": [
+    {
+     "reference": "QuestionnaireResponse/phq-9-example"
+    }
+   ],
+   "effectiveDateTime": "2022-11-29T20:50:32.718000+00:00",
+   "id": "s0a2d955f-observation-ok",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "LA6570-1",
+      "display": "More than half the days",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "More than half the days"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s0a2d955f",
+  "write": {
+   "code": {
+    "coding": [
+     {
+      "code": "44250-9",
+      "display": "Little interest or pleasure in doing things in last 2 weeks",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "Little interest or pleasure in doing things in last 2 weeks"
+   },
+   "derivedFrom": [
+    {
+     "reference": "QuestionnaireResponse/phq-9-example"
+    }
+   ],
+   "effectiveDateTime": "2022-11-29T20:50:32.718000+00:00",
+   "id": "s0a2d955f-observation-bad",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "resourceType": "Observation",
+   "status": "final",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "valueCodeableConcept": {
+    "coding": [
+     {
+      "code": "LA6570-1",
+      "display": "More than half the days",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "More than half the days"
+   }
+  },
+  "expect": "refuse"
+ }
+]

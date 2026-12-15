@@ -1,0 +1,678 @@
+[
+ {
+  "statement": "se558c87d",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g1",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g2",
+    "lifecycleStatus": "completed",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?lifecycle-status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/g1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "se558c87d",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g1",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g2",
+    "lifecycleStatus": "completed",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?lifecycle-status=http://hl7.org/fhir/goal-status|active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/g1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s8c053600",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g1",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g2",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/g1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s8c053600",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g1",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g2",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/g1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s03623936",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g1",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g2",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-02"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?target-date=2020-06-01"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/g1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s03623936",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g1",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g2",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-02"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?target-date=ge2020-06-02"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/g2"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "se7ed3225",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g1",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2020-06-01"
+     }
+    ]
+   },
+   {
+    "resourceType": "Goal",
+    "id": "g2",
+    "lifecycleStatus": "active",
+    "description": {
+     "text": "Walk 30 minutes a day"
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "target": [
+     {
+      "dueDate": "2021-01-15"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Goal?patient=p1&target-date=2020-06-01"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Goal/g1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s412557b1",
+  "write": {
+   "description": {
+    "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+   },
+   "expressedBy": {
+    "display": "Dr Ronald Bone",
+    "reference": "Practitioner/practitioner-1"
+   },
+   "id": "s412557b1-goal-ok",
+   "lifecycleStatus": "active",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+    ]
+   },
+   "resourceType": "Goal",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "target": [
+    {
+     "dueDate": "2016-04-05"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s412557b1",
+  "write": {
+   "description": {
+    "text": "Patient is targeting a pulse oximetry of 92% and a weight of 195 lbs"
+   },
+   "expressedBy": {
+    "display": "Dr Ronald Bone",
+    "reference": "Practitioner/practitioner-1"
+   },
+   "id": "s412557b1-goal-bad",
+   "lifecycleStatus": "not-a-status",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal|8.0.0"
+    ]
+   },
+   "resourceType": "Goal",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "target": [
+    {
+     "dueDate": "2016-04-05"
+    }
+   ]
+  },
+  "expect": "refuse"
+ }
+]

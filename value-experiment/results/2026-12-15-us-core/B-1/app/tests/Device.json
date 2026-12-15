@@ -1,0 +1,1044 @@
+[
+ {
+  "statement": "s3da0a401",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Device",
+    "id": "d1",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Device",
+    "id": "d2",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/d1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s3da0a401",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Device",
+    "id": "d1",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Device",
+    "id": "d2",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/d1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa6acaa8f",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Device",
+    "id": "d1",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Device",
+    "id": "d2",
+    "status": "inactive",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/d1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa6acaa8f",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Device",
+    "id": "d1",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Device",
+    "id": "d2",
+    "status": "inactive",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?status=http://hl7.org/fhir/device-status|active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/d1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s764acfca",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Device",
+    "id": "d1",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Device",
+    "id": "d2",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "19257004"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?type=468063009"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/d1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s764acfca",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Device",
+    "id": "d1",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Device",
+    "id": "d2",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "19257004"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Device",
+    "id": "d3",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/CodeSystem/other",
+       "code": "468063009"
+      }
+     ]
+    },
+    "patient": {
+     "reference": "Patient/p1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?type=http://snomed.info/sct|468063009"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/d1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-hrf",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-aidc-only",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "deviceIdentifier": "09504000059118",
+     "carrierAIDC": "KDAxKTA5NTA0MDAwMDU5MTE4KDE3KTE0MTEyMCgxMCk3NjU0MzIxRCgyMSkxMDk4NzY1NGQzMjE=",
+     "entryType": "barcode"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-di-only",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "id": "udi-none",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-pi-all",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Knee Replacement Device",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "udi-pi-all-mfg",
+   "lotNumber": "M320",
+   "manufactureDate": "2015-10-15",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy V. Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "109228008",
+      "display": "Knee joint prosthesis",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Knee joint prosthesis"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)987979879879(11)191015(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "987979879879",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-no-serial",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-no-lot",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "id": "udi-no-expiry",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Knee Replacement Device",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "udi-no-mfg",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy V. Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "109228008",
+      "display": "Knee joint prosthesis",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Knee joint prosthesis"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)987979879879(11)191015(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "987979879879",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-no-serial-in-hrf",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "deviceIdentifier": "09504000059118",
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sdb4629b4",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "sdb4629b4-device-ok",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "19257004",
+      "display": "Defibrillator, device",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Implant"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)99863313444316(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sdb4629b4",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Defibrillator Analyzer, with Transcutaneous Pacemaker Input",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "sdb4629b4-device-bad",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)99863313444316(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "99863313444316",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "refuse"
+ }
+]

@@ -1,0 +1,921 @@
+[
+ {
+  "statement": "s690bc19f",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "24165007"
+      }
+     ]
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-code-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-code-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?code=24165007"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-code-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s690bc19f",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "24165007"
+      }
+     ]
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-code-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "80146002"
+      }
+     ]
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-code-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?code=http://snomed.info/sct%7C24165007"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-code-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sa88071e8",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2020-03-15T10:30:00-05:00",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2020-03-14T10:30:00-05:00",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?date=gt2020-03-15T11:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sa88071e8",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2020-03-15T10:30:00-05:00",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2020-03-14T10:30:00-05:00",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?date=lt2020-03-15T08:00:00-09:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-date-hit",
+    "Procedure/procedure-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "sa88071e8",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2020-03-15T10:30:00-05:00",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2020-03-14T10:30:00-05:00",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?date=lt2020-03-15T15:00:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-date-miss"
+   ]
+  }
+ },
+ {
+  "statement": "sa88071e8",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-date-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2020-03-15T10:30:00-05:00",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-date-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2020-03-14T10:30:00-05:00",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?date=2020-03-15T15:30:00%2B00:00"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-date-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s50d42683",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-pat-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-pat-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s50d42683",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-pat-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-pat-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sf6446608",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-status-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-status-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "entered-in-error",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?status=completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sf6446608",
+  "data": [
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-status-hit",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "completed",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   },
+   {
+    "basedOn": [
+     {
+      "reference": "ServiceRequest/rehab"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "24165007",
+       "display": "Alcoholism counseling",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      },
+      {
+       "code": "HZ30ZZZ",
+       "display": "Individual Counseling for Substance Abuse Treatment, Cognitive",
+       "system": "http://www.cms.gov/Medicare/Coding/ICD10"
+      }
+     ],
+     "text": "Alcohol rehabilitation"
+    },
+    "encounter": {
+     "display": "Office Visit",
+     "reference": "Encounter/example-1"
+    },
+    "id": "procedure-status-miss",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure|8.0.0"
+     ]
+    },
+    "performedDateTime": "2002-05-23",
+    "resourceType": "Procedure",
+    "status": "entered-in-error",
+    "subject": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Procedure?status=http://hl7.org/fhir/event-status%7Ccompleted"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Procedure/procedure-status-hit"
+   ]
+  }
+ }
+]

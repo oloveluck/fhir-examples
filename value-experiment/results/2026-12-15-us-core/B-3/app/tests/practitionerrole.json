@@ -1,0 +1,131 @@
+[
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "id": "prole-none",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "555-555-5555"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "id": "prole-prac",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "555-555-5555"
+    }
+   ],
+   "practitioner": {
+    "reference": "Practitioner/practitioner-1"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "id": "prole-hcs",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "555-555-5555"
+    }
+   ],
+   "healthcareService": [
+    {
+     "reference": "HealthcareService/hcs-1"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "resourceType": "PractitionerRole",
+   "id": "prole-loc",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://nucc.org/provider-taxonomy",
+       "code": "208D00000X"
+      }
+     ]
+    }
+   ],
+   "telecom": [
+    {
+     "system": "phone",
+     "value": "555-555-5555"
+    }
+   ],
+   "location": [
+    {
+     "reference": "Location/hospital"
+    }
+   ]
+  },
+  "expect": "accept"
+ }
+]

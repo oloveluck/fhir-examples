@@ -1,0 +1,886 @@
+[
+ {
+  "statement": "sc56d75b4",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct2",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/ct1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sc56d75b4",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct2",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/ct1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s89609d4b",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct2",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "208D00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?role=207Q00000X"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/ct1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s89609d4b",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct2",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "208D00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct3",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://example.org/fhir/CodeSystem/other",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?role=http://nucc.org/provider-taxonomy|207Q00000X"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/ct1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "se32b0320",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct2",
+    "status": "inactive",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/ct1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "se32b0320",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct2",
+    "status": "inactive",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?status=http://hl7.org/fhir/care-team-status|active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/ct1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sb71a83da",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Practitioner",
+    "id": "pr1",
+    "identifier": [
+     {
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567893"
+     }
+    ],
+    "name": [
+     {
+      "family": "Doc",
+      "given": [
+       "pr1"
+      ]
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "100 MAIN ST"
+      ],
+      "city": "ANN ARBOR",
+      "state": "MI",
+      "postalCode": "48104",
+      "country": "US"
+     }
+    ]
+   },
+   {
+    "resourceType": "CareTeam",
+    "id": "ct1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "participant": [
+     {
+      "role": [
+       {
+        "coding": [
+         {
+          "system": "http://nucc.org/provider-taxonomy",
+          "code": "207Q00000X"
+         }
+        ]
+       }
+      ],
+      "member": {
+       "reference": "Practitioner/pr1"
+      }
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "CareTeam?patient=p1&_include=CareTeam:participant:Practitioner"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "CareTeam/ct1",
+    "Practitioner/pr1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa1a79e1a",
+  "write": {
+   "id": "sa1a79e1a-careteam-ok",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam|8.0.0"
+    ]
+   },
+   "name": "US-Core example CareTeam",
+   "participant": [
+    {
+     "member": {
+      "display": "Ronald Bone, MD",
+      "reference": "Practitioner/practitioner-1"
+     },
+     "role": [
+      {
+       "coding": [
+        {
+         "code": "17561000",
+         "display": "Cardiologist",
+         "system": "http://snomed.info/sct",
+         "version": "http://snomed.info/sct/731000124108"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "member": {
+      "display": "Kathy Fielding, MD",
+      "reference": "Practitioner/practitioner-2"
+     },
+     "role": [
+      {
+       "coding": [
+        {
+         "code": "453231000124104",
+         "display": "Primary care provider",
+         "system": "http://snomed.info/sct",
+         "version": "http://snomed.info/sct/731000124108"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "member": {
+      "display": "Amy V. Shaw",
+      "reference": "Patient/example"
+     },
+     "role": [
+      {
+       "coding": [
+        {
+         "code": "116154003",
+         "display": "Patient (person)",
+         "system": "http://snomed.info/sct",
+         "version": "http://snomed.info/sct/731000124108"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "member": {
+      "display": "Sarah van Putten",
+      "reference": "RelatedPerson/shaw-niece"
+     },
+     "role": [
+      {
+       "coding": [
+        {
+         "code": "133932002",
+         "display": "Caregiver (person)",
+         "system": "http://snomed.info/sct",
+         "version": "http://snomed.info/sct/731000124108"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "resourceType": "CareTeam",
+   "status": "active",
+   "subject": {
+    "display": "Amy V. Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sa1a79e1a",
+  "write": {
+   "id": "sa1a79e1a-careteam-bad",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam|8.0.0"
+    ]
+   },
+   "name": "US-Core example CareTeam",
+   "resourceType": "CareTeam",
+   "status": "active",
+   "subject": {
+    "display": "Amy V. Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

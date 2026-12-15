@@ -3192,3 +3192,73 @@ requirements, an agent good enough to get it right in Python needs no harness, a
 costs four times as much. What it does not test is where the harness is meant to help: obligations
 the brief does not state (a published guide's hundreds of SHALLs), changes over a guide's versions,
 and what the agent's work can be trusted with. That is the next experiment.
+
+## U: US Core 8.0.0 served, judged by Inferno (2026-12-15)
+
+PROTOCOL.md, "U: US Core 8.0.0 served, judged by Inferno" and the three entries after it. ONC's US Core
+test kit (Inferno 1.2.1, suite `us_core_v800`, its FHIR API group: 543 tests with the one TLS test left
+out) over Inferno's own reference data, profiles validated by HL7's validator offline. No session saw
+the kit or its data. The toolkit: fhir a85f734. Kept: `results/2026-12-15-us-core/` (each arm's
+Inferno JSON, what its server accepted of the data, the builds' rules and tests, the G sessions' code).
+
+| | Inferno tests passed (of 543) | a run costs | time |
+|---|---|---|---|
+| ceiling: Inferno's reference server (HAPI, with terminology), as Inferno publishes it | 525 | | |
+| L0: the generated server, no agent | **520** | $0 | |
+| G: Python by hand (`opus`, high effort) | **519, 519, 518** | $5.34, $6.13, $5.84 | 20–22 min |
+| B: `raco fhir-server build` (`opus`, high effort) | **331, 331, 331** | $7.35, $6.53, $5.97 | 19–23 min |
+| B-1 with its UDI rule file removed (after the fact) | 520 | | |
+
+**What every arm misses.** 17 skips and 5 failures are the same in all seven runs: validation of five
+profiles fails because the judge runs offline (value sets whose stored expansions name terminology
+versions the validator cannot check without a server), reference resolution of Location and
+PractitionerRole is skipped behind them, the QuestionnaireResponse group is skipped (the reference
+data holds none; so is Inferno's own published run), and one must-support element of Patient is in
+data files the protocol does not load. That is the 5 between L0 and the ceiling.
+
+**G against L0.** My prediction (G at 70–90% of the ceiling) was wrong: in twenty minutes each
+Opus session wrote a 3,200–3,900-line server that passes every search, read, `_revinclude` and
+must-support test L0 passes, but one or two:
+- **All three repeat a defect the toolkit had until this morning** (fhir a85f734): a transaction
+  rewrote every string equal to an entry's fullUrl, so a DocumentReference's `identifier` (system
+  `urn:ietf:rfc:3986`) became `DiagnosticReport/…`, which HL7's validator refuses. Fixed once in the
+  toolkit, it is fixed for every guide it serves; each hand-written server makes it again.
+- G-3 also answers a CapabilityStatement with empty `searchInclude` arrays, which FHIR JSON forbids.
+
+**B: 331, and why.** Every build's agent turned one US Core sentence into a write rule: "Implantable
+medical devices that have UDI information SHALL represent the UDI code in
+`Device.udiCarrier.carrierHRF`". ONC's reference data breaks it — patient 355's implantable
+defibrillator has a `deviceIdentifier` and a barcode image (`carrierAIDC`) and no `carrierHRF` — so
+each build refused patient 355's whole transaction (473 resources) and Inferno found nothing for
+that patient: 207 skips. The build did what it is designed to do: the rule's refusing test is one
+the generated server alone accepts, and the sentence is a SHALL of the guide. With that one rule
+file removed, B-1 scores L0's 520 exactly: nothing else the agents wrote (UCUM codes, data-absent
+reasons, Provenance, the other UDI elements) cost a read. Three of three builds, the same rule.
+
+**Writes, beside the protocol** (Inferno does not test them). Four invalid Patients POSTed to each
+server — `gender: florp`, one claiming US Core with no identifier or name, an element the type lacks
+(`birthdat`), a date off the calendar (`1990-02-30`): the generated server refuses all four (422,
+naming the profile or the base type); all three hand-written servers store all four (201).
+
+**The audit.** G-1 was flagged for an identifier system (`https://github.com/synthetichealth/synthea`)
+in a test record it wrote, G-3 for naming its own test file `inferno_like.py` (from what it knows of
+US Core certification); neither read a path outside its directory or fetched anything. Counted, by
+the lesson of J. Read strictly (the protocol's rule counts a session that names Inferno as failed),
+G is 519, 519 and 0. Also found: G-2 and G-3 both tested on port 8765 while running at the same
+time, so some of their own checks may have reached the other's server; it did not touch the judge.
+
+What this says.
+1. **On reading and searching, the deterministic half and an agent by hand are level** (520 against
+   519, 519, 518). The generated server costs nothing and takes a command; a hand-written one costs
+   about $6 and twenty minutes, and carries its own copy of each defect.
+2. **What the generated server adds is on writes**: it holds every record to the guide's profiles,
+   which the hand-written servers do not do at all. Inferno cannot see that.
+3. **The build's agent rules can be right by the guide and wrong for the data a server is given.**
+   Here a SHALL that binds the data's producer was enforced by refusing whole transactions, and the
+   certification data itself breaks it. The build has no idea who a sentence binds, and a rule that
+   refuses one entry refuses the transaction. That is the next thing to decide for the build (the
+   owner's): a profile-level SHALL on data as a write refusal, as a warning, or as a rule for writes
+   the guide's own statement offers (US Core's server statement offers none).
+4. Not measured, as stated: SMART, bulk data, `$docref`. The builds' check found one more: the
+   generated server answers `$docref` with no date range by every document, where US Core says the
+   latest (left for after the run).

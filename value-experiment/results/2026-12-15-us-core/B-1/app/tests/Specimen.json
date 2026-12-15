@@ -1,0 +1,175 @@
+[
+ {
+  "statement": "sdc29a138",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Specimen",
+    "id": "sp1",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/sid/specimen-id",
+      "value": "S-100"
+     }
+    ],
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "119364003"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    }
+   },
+   {
+    "resourceType": "Specimen",
+    "id": "sp2",
+    "identifier": [
+     {
+      "system": "http://example.org/fhir/sid/specimen-id",
+      "value": "S-200"
+     }
+    ],
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "119364003"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Specimen?identifier=http://example.org/fhir/sid/specimen-id|S-100"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Specimen/sp1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sa126d362",
+  "write": {
+   "accessionIdentifier": {
+    "system": "http://acme.com/labs/accession-ids",
+    "value": "20220927-00124"
+   },
+   "collection": {
+    "collectedDateTime": "2022-09-27T18:07:12Z"
+   },
+   "container": [
+    {
+     "type": {
+      "text": "Serum Separator Tube"
+     }
+    }
+   ],
+   "id": "sa126d362-specimen-ok",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen|8.0.0"
+    ]
+   },
+   "resourceType": "Specimen",
+   "subject": {
+    "reference": "Patient/example"
+   },
+   "type": {
+    "coding": [
+     {
+      "code": "119364003",
+      "display": "Serum sample",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     },
+     {
+      "code": "SER",
+      "display": "Serum",
+      "system": "http://terminology.hl7.org/CodeSystem/v2-0487"
+     }
+    ]
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sa126d362",
+  "write": {
+   "accessionIdentifier": {
+    "system": "http://acme.com/labs/accession-ids",
+    "value": "20220927-00124"
+   },
+   "collection": {
+    "collectedDateTime": "2022-09-27T18:07:12Z"
+   },
+   "container": [
+    {
+     "type": {
+      "text": "Serum Separator Tube"
+     }
+    }
+   ],
+   "id": "sa126d362-specimen-bad",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen|8.0.0"
+    ]
+   },
+   "resourceType": "Specimen",
+   "subject": {
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

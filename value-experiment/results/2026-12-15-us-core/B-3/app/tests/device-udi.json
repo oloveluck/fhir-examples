@@ -1,0 +1,415 @@
+[
+ {
+  "statement": "s6623a139",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-1",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-1",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "s6623a139",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-1",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-1",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Knee Replacement Device",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "udi-3",
+   "lotNumber": "M320",
+   "manufactureDate": "2015-10-15",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy V. Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "109228008",
+      "display": "Knee joint prosthesis",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Knee joint prosthesis"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)987979879879(11)191015(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "987979879879",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "id": "udi-1",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(10)7654321D",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-1",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "expirationDate": "2014-11-20",
+   "id": "udi-1",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "id": "udi-1",
+   "lotNumber": "7654321D",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "10987654d321",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "deviceName": [
+    {
+     "name": "ACME Knee Replacement Device",
+     "type": "udi-label-name"
+    }
+   ],
+   "expirationDate": "2022-01-01",
+   "id": "udi-3",
+   "lotNumber": "M320",
+   "manufacturer": "ACME Biomedical",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "modelNumber": "1.0",
+   "patient": {
+    "display": "Amy V. Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "serialNumber": "AC221",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "109228008",
+      "display": "Knee joint prosthesis",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ],
+    "text": "Knee joint prosthesis"
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)987979879879(11)191015(17)220101(10)M320(21)AC221",
+     "deviceIdentifier": "987979879879",
+     "entryType": "rfid"
+    }
+   ]
+  },
+  "expect": "refuse"
+ },
+ {
+  "statement": "se19bf299",
+  "write": {
+   "id": "udi-1",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+    ]
+   },
+   "patient": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "resourceType": "Device",
+   "status": "active",
+   "type": {
+    "coding": [
+     {
+      "code": "468063009",
+      "display": "Coated femoral stem prosthesis, modular",
+      "system": "http://snomed.info/sct",
+      "version": "http://snomed.info/sct/731000124108"
+     }
+    ]
+   },
+   "udiCarrier": [
+    {
+     "carrierHRF": "(01)09504000059118(10)7654321D",
+     "deviceIdentifier": "09504000059118"
+    }
+   ]
+  },
+  "expect": "refuse"
+ }
+]

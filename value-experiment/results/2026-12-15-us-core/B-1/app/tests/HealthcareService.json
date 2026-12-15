@@ -1,0 +1,171 @@
+[
+ {
+  "statement": "seeb25067",
+  "write": {
+   "code": [
+    {
+     "coding": [
+      {
+       "code": "PCP",
+       "display": "primary care physician",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationFunction"
+      },
+      {
+       "code": "261QP2300X",
+       "display": "Primary Care Clinic/Center",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ],
+   "endpoint": [
+    {
+     "display": "Westwood Physicians Organization ADT",
+     "reference": "http://52.90.126.238:8080/fhir/baseDstu3/Endpoint/71"
+    },
+    {
+     "display": "Brenda.Jennings.Richard.MD@direct.example.org",
+     "reference": "http://52.90.126.238:8080/fhir/baseDstu3/Endpoint/71"
+    }
+   ],
+   "id": "prr-ok",
+   "location": [
+    {
+     "display": "Health Level Seven International",
+     "reference": "Location/hl7east"
+    }
+   ],
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "organization": {
+    "display": "Acme Lab",
+    "reference": "Organization/acme-lab"
+   },
+   "practitioner": {
+    "display": "Brenda Jennings Richard MD",
+    "reference": "Practitioner/Practitioner-1011"
+   },
+   "resourceType": "PractitionerRole",
+   "specialty": [
+    {
+     "coding": [
+      {
+       "code": "208D00000X",
+       "display": "General Practice Physician",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "code": [
+    {
+     "coding": [
+      {
+       "code": "PCP",
+       "display": "primary care physician",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationFunction"
+      },
+      {
+       "code": "261QP2300X",
+       "display": "Primary Care Clinic/Center",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ],
+   "endpoint": [
+    {
+     "display": "Westwood Physicians Organization ADT",
+     "reference": "http://52.90.126.238:8080/fhir/baseDstu3/Endpoint/71"
+    },
+    {
+     "display": "Brenda.Jennings.Richard.MD@direct.example.org",
+     "reference": "http://52.90.126.238:8080/fhir/baseDstu3/Endpoint/71"
+    }
+   ],
+   "id": "prr-hcs",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "resourceType": "PractitionerRole",
+   "specialty": [
+    {
+     "coding": [
+      {
+       "code": "208D00000X",
+       "display": "General Practice Physician",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ],
+   "healthcareService": [
+    {
+     "reference": "HealthcareService/hs1"
+    }
+   ]
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "seeb25067",
+  "write": {
+   "code": [
+    {
+     "coding": [
+      {
+       "code": "PCP",
+       "display": "primary care physician",
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationFunction"
+      },
+      {
+       "code": "261QP2300X",
+       "display": "Primary Care Clinic/Center",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ],
+   "endpoint": [
+    {
+     "display": "Westwood Physicians Organization ADT",
+     "reference": "http://52.90.126.238:8080/fhir/baseDstu3/Endpoint/71"
+    },
+    {
+     "display": "Brenda.Jennings.Richard.MD@direct.example.org",
+     "reference": "http://52.90.126.238:8080/fhir/baseDstu3/Endpoint/71"
+    }
+   ],
+   "id": "prr-none",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole"
+    ]
+   },
+   "resourceType": "PractitionerRole",
+   "specialty": [
+    {
+     "coding": [
+      {
+       "code": "208D00000X",
+       "display": "General Practice Physician",
+       "system": "http://nucc.org/provider-taxonomy"
+      }
+     ]
+    }
+   ]
+  },
+  "expect": "refuse"
+ }
+]

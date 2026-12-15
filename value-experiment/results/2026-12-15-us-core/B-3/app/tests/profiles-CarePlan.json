@@ -1,0 +1,62 @@
+[
+ {
+  "statement": "s0d7c4aad",
+  "write": {
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "assess-plan",
+       "system": "http://hl7.org/fhir/us/core/CodeSystem/careplan-category"
+      }
+     ]
+    }
+   ],
+   "contributor": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "id": "colonoscopy",
+   "intent": "order",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+    ]
+   },
+   "resourceType": "CarePlan",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "s0d7c4aad",
+  "write": {
+   "contributor": [
+    {
+     "display": "Dr Ronald Bone",
+     "reference": "Practitioner/practitioner-1"
+    }
+   ],
+   "id": "colonoscopy",
+   "intent": "order",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan|8.0.0"
+    ]
+   },
+   "resourceType": "CarePlan",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

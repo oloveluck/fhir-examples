@@ -1,0 +1,480 @@
+[
+ {
+  "statement": "s3da0a401",
+  "data": [
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-pat-hit",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-pat-miss",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?patient=tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/device-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s3da0a401",
+  "data": [
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-pat-hit",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-pat-miss",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp2"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?patient=Patient/tp1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/device-pat-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sa6acaa8f",
+  "data": [
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-status-hit",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-status-miss",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "inactive",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?status=active"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/device-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "sa6acaa8f",
+  "data": [
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-status-hit",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-status-miss",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "inactive",
+    "type": {
+     "coding": [
+      {
+       "code": "468063009",
+       "display": "Coated femoral stem prosthesis, modular",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?status=http://hl7.org/fhir/device-status%7Cactive"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/device-status-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s764acfca",
+  "data": [
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-type-hit",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-type-miss",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "19257004"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?type=468063009"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/device-type-hit"
+   ]
+  }
+ },
+ {
+  "statement": "s764acfca",
+  "data": [
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-type-hit",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "468063009"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   },
+   {
+    "expirationDate": "2014-11-20",
+    "id": "device-type-miss",
+    "lotNumber": "7654321D",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device|8.0.0"
+     ]
+    },
+    "patient": {
+     "display": "Amy Shaw",
+     "reference": "Patient/tp1"
+    },
+    "resourceType": "Device",
+    "serialNumber": "10987654d321",
+    "status": "active",
+    "type": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "19257004"
+      }
+     ]
+    },
+    "udiCarrier": [
+     {
+      "carrierHRF": "(01)09504000059118(17)141120(10)7654321D(21)10987654d321",
+      "deviceIdentifier": "09504000059118"
+     }
+    ]
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "Device?type=http://snomed.info/sct%7C468063009"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "Device/device-type-hit"
+   ]
+  }
+ }
+]

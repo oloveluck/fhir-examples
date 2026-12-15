@@ -1,0 +1,118 @@
+[
+ {
+  "statement": "sa7d9aa00",
+  "write": {
+   "authoredOn": "2024-10-13T10:59:38-08:00",
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "108252007",
+       "display": "Laboratory procedure (procedure)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Laboratory Order"
+    }
+   ],
+   "code": {
+    "coding": [
+     {
+      "code": "58410-2",
+      "display": "CBC panel - Blood by Automated count",
+      "system": "http://loinc.org"
+     }
+    ],
+    "text": "CBC"
+   },
+   "encounter": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "id": "cbc",
+   "intent": "order",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+    ]
+   },
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "234360003",
+       "display": "Vegan's anemia (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Vegan's anemia"
+    }
+   ],
+   "requester": {
+    "reference": "Practitioner/practitioner-1"
+   },
+   "resourceType": "ServiceRequest",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "sa7d9aa00",
+  "write": {
+   "authoredOn": "2024-10-13T10:59:38-08:00",
+   "category": [
+    {
+     "coding": [
+      {
+       "code": "108252007",
+       "display": "Laboratory procedure (procedure)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Laboratory Order"
+    }
+   ],
+   "encounter": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "id": "cbc",
+   "intent": "order",
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest|8.0.0"
+    ]
+   },
+   "reasonCode": [
+    {
+     "coding": [
+      {
+       "code": "234360003",
+       "display": "Vegan's anemia (disorder)",
+       "system": "http://snomed.info/sct",
+       "version": "http://snomed.info/sct/731000124108"
+      }
+     ],
+     "text": "Vegan's anemia"
+    }
+   ],
+   "requester": {
+    "reference": "Practitioner/practitioner-1"
+   },
+   "resourceType": "ServiceRequest",
+   "status": "active",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   }
+  },
+  "expect": "refuse"
+ }
+]

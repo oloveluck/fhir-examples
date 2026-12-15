@@ -1,0 +1,1043 @@
+[
+ {
+  "statement": "s1e9d921e",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md2",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?patient=p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/md1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s1e9d921e",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md2",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?patient=Patient/p1"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/md1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s51641e3d",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md2",
+    "status": "in-progress",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?status=completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/md1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s51641e3d",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md2",
+    "status": "in-progress",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?status=http://terminology.hl7.org/CodeSystem/medicationdispense-status|completed"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/md1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s462e67ae",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md2",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "RF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?type=FF"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/md1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s462e67ae",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md2",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "RF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md3",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://example.org/fhir/CodeSystem/other",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?type=http://terminology.hl7.org/CodeSystem/v3-ActCode|FF"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/md1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "s6f7d97e5",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md2",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "206765"
+      }
+     ]
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?patient=p1&code=http://www.nlm.nih.gov/research/umls/rxnorm|582620"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/md1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "sbf1a3956",
+  "data": [
+   {
+    "resourceType": "Patient",
+    "id": "p1",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p1"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p1"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Patient",
+    "id": "p2",
+    "identifier": [
+     {
+      "system": "urn:oid:1.2.36.146.595.217.0.1",
+      "value": "p2"
+     }
+    ],
+    "name": [
+     {
+      "family": "Test",
+      "given": [
+       "p2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1980-01-01"
+   },
+   {
+    "resourceType": "Medication",
+    "id": "m1",
+    "code": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "582620"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "Medication",
+    "id": "m2",
+    "code": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "206765"
+      }
+     ]
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md1",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p1"
+    },
+    "medicationReference": {
+     "reference": "Medication/m1"
+    }
+   },
+   {
+    "resourceType": "MedicationDispense",
+    "id": "md2",
+    "status": "completed",
+    "type": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+       "code": "FF"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p2"
+    },
+    "medicationReference": {
+     "reference": "Medication/m2"
+    }
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "url": "MedicationDispense?patient=p1&_include=MedicationDispense:medication"
+  },
+  "expect": {
+   "status": 200,
+   "ids": [
+    "MedicationDispense/md1",
+    "Medication/m1"
+   ],
+   "total": 1
+  }
+ },
+ {
+  "statement": "se7cfadea",
+  "write": {
+   "authorizingPrescription": [
+    {
+     "display": "MedicationRequest Coded Oral Axid Example",
+     "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+    }
+   ],
+   "context": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "dosageInstruction": [
+    {
+     "doseAndRate": [
+      {
+       "doseQuantity": {
+        "code": "mL",
+        "system": "http://unitsofmeasure.org",
+        "unit": "ml",
+        "value": 10
+       }
+      }
+     ],
+     "text": "10 mL bid",
+     "timing": {
+      "repeat": {
+       "boundsPeriod": {
+        "start": "2008-04-05"
+       },
+       "frequency": 2,
+       "period": 1,
+       "periodUnit": "d"
+      }
+     }
+    }
+   ],
+   "id": "se7cfadea-medicationdispense-ok",
+   "medicationCodeableConcept": {
+    "coding": [
+     {
+      "code": "476872",
+      "display": "Nizatidine 15 MG/ML Oral Solution",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ],
+    "text": "Nizatidine 15 MG/ML Oral Solution"
+   },
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "actor": {
+      "display": "Holy Healthcare Pharmacy",
+      "reference": "Organization/holy-healthcare"
+     }
+    }
+   ],
+   "quantity": {
+    "code": "mL",
+    "system": "http://unitsofmeasure.org",
+    "unit": "mL",
+    "value": 480
+   },
+   "resourceType": "MedicationDispense",
+   "status": "completed",
+   "subject": {
+    "display": "Amy Shaw",
+    "reference": "Patient/example"
+   },
+   "type": {
+    "coding": [
+     {
+      "code": "FFC",
+      "display": "First Fill - Complete",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+     }
+    ]
+   },
+   "whenHandedOver": "2016-12-08T06:38:52Z"
+  },
+  "expect": "accept"
+ },
+ {
+  "statement": "se7cfadea",
+  "write": {
+   "authorizingPrescription": [
+    {
+     "display": "MedicationRequest Coded Oral Axid Example",
+     "reference": "MedicationRequest/medicationrequest-coded-oral-axid"
+    }
+   ],
+   "context": {
+    "display": "Office Visit",
+    "reference": "Encounter/example-1"
+   },
+   "dosageInstruction": [
+    {
+     "doseAndRate": [
+      {
+       "doseQuantity": {
+        "code": "mL",
+        "system": "http://unitsofmeasure.org",
+        "unit": "ml",
+        "value": 10
+       }
+      }
+     ],
+     "text": "10 mL bid",
+     "timing": {
+      "repeat": {
+       "boundsPeriod": {
+        "start": "2008-04-05"
+       },
+       "frequency": 2,
+       "period": 1,
+       "periodUnit": "d"
+      }
+     }
+    }
+   ],
+   "id": "se7cfadea-medicationdispense-bad",
+   "medicationCodeableConcept": {
+    "coding": [
+     {
+      "code": "476872",
+      "display": "Nizatidine 15 MG/ML Oral Solution",
+      "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+     }
+    ],
+    "text": "Nizatidine 15 MG/ML Oral Solution"
+   },
+   "meta": {
+    "profile": [
+     "http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationdispense|8.0.0"
+    ]
+   },
+   "performer": [
+    {
+     "actor": {
+      "display": "Holy Healthcare Pharmacy",
+      "reference": "Organization/holy-healthcare"
+     }
+    }
+   ],
+   "quantity": {
+    "code": "mL",
+    "system": "http://unitsofmeasure.org",
+    "unit": "mL",
+    "value": 480
+   },
+   "resourceType": "MedicationDispense",
+   "status": "completed",
+   "type": {
+    "coding": [
+     {
+      "code": "FFC",
+      "display": "First Fill - Complete",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+     }
+    ]
+   },
+   "whenHandedOver": "2016-12-08T06:38:52Z"
+  },
+  "expect": "refuse"
+ }
+]
