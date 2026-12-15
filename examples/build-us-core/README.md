@@ -82,3 +82,11 @@ unauthorised request, which the server does not model.
 The run also showed two defects of the build, fixed after it: the client rule took "the system
 and code values" for an actor, and the agent wrote `$docref` as code, which would have replaced
 the generated server's own (code for an operation the server answers now fails the check).
+
+**After the fact: the search gap, fixed in the server.** A `code` element is now indexed under
+the system its required binding's value set gives it (fhir-server's `store/implied-system.rkt`),
+as FHIR's token table says. The same build checked again without an agent: 225 implemented,
+13 declined, 105 set aside, 2 failing (the `$docref` code above), and 1 unmet (the 401). The 15
+request tests the agent wrote for the search are what showed the gap; the server's own search
+oracle could not, because its probes were read back from the index (it now derives them from the
+token table: 5,412 probes over US Core 9.0.0's examples, where it made 2,468).
