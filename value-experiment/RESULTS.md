@@ -3209,12 +3209,13 @@ Inferno JSON, what its server accepted of the data, the builds' rules and tests,
 | B: `raco fhir-server build` (`opus`, high effort) | **331, 331, 331** | $7.35, $6.53, $5.97 | 19–23 min |
 | B-1 with its UDI rule file removed (after the fact) | 520 | | |
 
-**What every arm misses.** 17 skips and 5 failures are the same in all seven runs: validation of five
-profiles fails because the judge runs offline (value sets whose stored expansions name terminology
-versions the validator cannot check without a server), reference resolution of Location and
-PractitionerRole is skipped behind them, the QuestionnaireResponse group is skipped (the reference
-data holds none; so is Inferno's own published run), and one must-support element of Patient is in
-data files the protocol does not load. That is the 5 between L0 and the ceiling.
+**What every arm misses.** L0's 23 non-passes are non-passes for every G server too (G adds one
+or two of its own, below). 14 of them are the ceiling's as well: the reference data holds no
+QuestionnaireResponse (Inferno's published run skips that group too), nor what the ADI and
+asserted-date searches look for. The other 9 are this setup's: six profiles' validation tests fail
+because the judge runs offline (stored value-set expansions name terminology versions the validator
+cannot check without a server), and three tests behind them, or behind data files the protocol does
+not load, are skipped. The ceiling in turn misses 4 tests L0 passes: 525 against 520.
 
 **G against L0.** My prediction (G at 70–90% of the ceiling) was wrong: in twenty minutes each
 Opus session wrote a 3,200–3,900-line server that passes every search, read, `_revinclude` and
