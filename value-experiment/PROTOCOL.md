@@ -2555,3 +2555,28 @@ outside its directory, is flagged and read; a flagged session counts as failed.
 
 **Read.** Every test that is not a pass, for every arm, by cause; for L0 and B, whether the cause is
 the toolkit's (and fixed, reported apart as after the fact) or the judge's offline validation.
+
+### 2026-12-15, U: the material as made (before any session; L0 not yet measured)
+
+Two harness trials of the generated server (not L0: the guide's dependencies were not in context and
+the data was loaded by `--load`) found three things, each settled here before any measurement.
+
+1. **Two defects of the toolkit, fixed** (fhir e46f79e, its CLAUDE.md "Two defects Inferno's US Core
+   data found"): a transaction's PUT entry named by a `urn:uuid` fullUrl was not mapped to its
+   `Type/id`, so the reference patients' data was unreachable by patient (first trial: 14 of 544
+   passed); and `raco fhir fetch` asked only packages.fhir.org, which does not list `us.nlm.vsac`
+   0.23.0 (US Core 8's declared dependency; packages2.fhir.org does). The toolkit for every arm is
+   now **fhir e46f79e**. The environment allows packages2.fhir.org and packages-cdn.fhir.org.
+2. **The reference data holds one invalid resource.** `uscore_bundle_patient_355.json` entry 266
+   (an Observation, Blood pressure panel) has `Period.stop`, which FHIR does not define; HL7's
+   validator: "Unrecognized property 'stop'". A server that validates writes refuses the whole
+   transaction (as the generated server did: patient 355's 473 resources lost), which would make
+   the judge reward servers that do not validate. **For every arm alike, the scorer removes that
+   one `stop` element** (from that one resource) before POSTing; nothing else in the data changes.
+   The Group (`uscore_group_1a`) is POSTed and its status reported; US Core's server statement does
+   not serve Group, and no API test reads it.
+3. **Plain HTTP.** Every arm is served on localhost over http; tests about TLS (their titles name
+   TLS) fail for every arm and are left out of the score, said with their count.
+
+Second trial (generated server, patient 85's data alone): 330 of 544 passed, 207 skipped (nearly all
+"no resources available" for patient 355), 7 failed. A harness check, not a result.
