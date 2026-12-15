@@ -20,6 +20,7 @@ Runs 1 and 2 used Sonnet, run 3 Opus at high effort.
 | 1 | 5 turns, 37 s, $0.25 | 3 Racket rules | 4 implemented, 343 declined (347 statements) |
 | 2 | 5 turns, 31 s, $0.23 | 1 Racket rule | 2 implemented, 344 declined (346 statements) |
 | 3 (Opus, high effort) | 19 turns, 3.9 min, $1.69 | 6 Racket rules, 37 tests | 9 implemented, 337 declined (346 statements) |
+| 4 (Opus, the new check) | 52 turns, 15 min, $4.86 | 8 Racket rules, 44 test files | 212 implemented (202 by tests of the generated server), 13 declined, 105 set aside, 16 unmet |
 
 Run 1 showed two defects of the build, both fixed before run 2:
 
@@ -64,3 +65,20 @@ Its 19 refusing tests, each validated against US Core alone (`raco fhir-validate
 - 1 (us-core-13) claims no profile, so the profile's invariant does not reach it.
 
 The check does not see either kind: it runs a test only with the rules in place.
+
+## Run 4: Opus under the new check
+
+The check now asks each rule for a test the generated server alone accepts, holds a statement
+shown by tests alone to the generated server (a write it refuses, a search it answers), and sets
+aside SHOULD, MAY and requirements of clients itself. From nothing, Opus held 202 statements by
+tests of the generated server (most of them its searches), wrote 8 rules, and declined 13 (it
+declined 337 before).
+
+The 16 unmet statements are what the generated server does not do. 15 are one gap: a token search
+written `system|code` on an element of type `code` (`Observation?status=http://hl7.org/fhir/observation-status|final`)
+finds nothing, where US Core says the server SHALL support both forms. The 16th is a 401 for an
+unauthorised request, which the server does not model.
+
+The run also showed two defects of the build, fixed after it: the client rule took "the system
+and code values" for an actor, and the agent wrote `$docref` as code, which would have replaced
+the generated server's own (code for an operation the server answers now fails the check).
