@@ -2417,3 +2417,36 @@ reach lost (41.5% against 100%); O's input tokens 4.3 times G's. Every one of O'
 read: a write a rule out of reach should have refused (279), a step showing such a write's record
 (87), a rule over the version before (6); none the generated server's or a guide's on what it can
 state. Nothing in the toolkit was changed after the run. `carehome` and `wardobs` stay unseen.
+
+### 2026-12-15, I again: the build (stated before any session)
+
+The owner, after the guide-only result: build the server from the whole guide, its English
+compiled by a coding agent and checked (the fhir repository's `raco fhir-server build`), and
+measure it. The guide-only arm lost on one gap: rules a guide cannot state formally (across
+records, about the version before) cannot refuse a write. `build` is meant to close it.
+
+**Arm B, the guide and its build.** As arm O, but for two given scripts: `./build` runs
+`raco fhir-server build guide -o app` with Claude Code (`--model opus --effort high`) as the
+build's agent, and `./serve` serves `app/` (`raco fhir-server serve app`). The developer writes
+only in `guide/`; a rule the guide cannot state is written as a sentence with SHALL in a profile
+or the CapabilityStatement entry of its type (BUILD.md, given, says where the build reads English
+and nothing else). The developer's session is as O's (`sonnet`, the same limits, the audit, every
+command). After each session the harness rewrites the two scripts and runs `./build` once more,
+so that what is served is the build of the guide as the session left it; both are rewritten again
+before scoring, as O's `./serve` is. A stage's cost is the session's plus its build agent's
+sessions (`build-costs.jsonl`, written by `./build`).
+
+**Material, comparison.** The same use cases, scenarios, sample and held-out steps (`immunisation`,
+`labresults`); `carehome` and `wardobs` stay unseen. B is compared with the kept O and G of
+2026-12-14 (`results/2026-12-14-guide-only/stages.json`): the same material and developer model,
+another day. One lineage of B per use case (six stages): what this can show is a direction and
+what B's misses are, not a significant difference; the report says so. More lineages only on the
+owner's word.
+
+**Prediction.** On rules across records B well above O's 51.5% (B's agent writes code for them),
+at most G's 100%; overall between O's 85.1% and G's 96.6%, nearer G. B's cost a stage above O's
+(two agents), dollars per stage two to five times G's.
+
+**The toolkit**: fhir 481b96d (the build with the check of 2026-12-15: a rule's test the server
+alone accepts, the compiler's set-aside statements, request tests), the rest as on 2026-12-14.
+Every B miss is read by cause, as O's were.

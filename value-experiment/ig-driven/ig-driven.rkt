@@ -390,6 +390,15 @@
               #:builtin builtin #:timeout 3600 #:max-turns 150))
   (kill-under! (string-append "/" id))
   (kill-under! (path->string (path->complete-path (simplify-path work))))   ; the agent's directory is a link to it
+  ;; arm B: the guide as the session left it is compiled once more by the given ./build (its agent
+  ;; is called only for what changed since the developer's last ./build)
+  (when (eq? arm 'B)
+    (for ([f (in-list '("build" "serve"))] [text (in-list (list build-script built-serve))])
+      (display-to-file text (build-path work f) #:exists 'truncate)
+      (file-or-directory-permissions (build-path work f) #o755))
+    (parameterize ([current-directory work])
+      (void (system "./build > build-final.txt 2>&1")))
+    (kill-under! (path->string (path->complete-path (simplify-path work)))))
   (define bad (append (audit rec (forbidden arm)) (outside-requests rec)))
   (unless (null? bad) (display-lines-to-file bad (build-path work "AUDIT") #:exists 'truncate))
   (printf "~a ~as in ~a out ~a turns ~a~a~a\n" id (hash-ref rec 'seconds) (hash-ref rec 'input_tokens)
@@ -474,7 +483,8 @@
                #:unless (let ([rel (path->string (find-relative-path (simplify-path (path->complete-path work)) (simplify-path (path->complete-path f))))])
                           (or (regexp-match? #px"^(sample|[.]try|[.]score|_outside)/" rel)
                               (regexp-match? #px"(^|/)(__pycache__|[.][^/]+)(/|$)" rel)
-                              (member rel '("REQUIREMENTS.md" "CHANGE.md" "CONTRACT.md" "FSH.md" "SERVER.md" "try" "record.json" "score.json" "AUDIT"))
+                              (member rel '("REQUIREMENTS.md" "CHANGE.md" "CONTRACT.md" "FSH.md" "SERVER.md" "BUILD.md" "build" "build-final.txt"
+                                            "build-costs.jsonl" "try" "record.json" "score.json" "AUDIT"))
                               (regexp-match? #px"[.](db|db-wal|db-shm|log|tgz|sqlite|sqlite3|pyc)$" rel))))
       f))
   (define (rel f) (path->string (find-relative-path (simplify-path (path->complete-path work)) (simplify-path (path->complete-path f)))))
@@ -483,7 +493,7 @@
   (define code (filter (lambda (f) (and (not (regexp-match? #px"^guide/" (rel f))) (not (equal? (rel f) "serve")))) files))
   (hasheq 'guide (for/sum ([f (in-list guide)]) (size f))
           'code (+ (for/sum ([f (in-list code)]) (size f)) (string-length serve-text))
-          'generated (and (regexp-match? #rx"serve-ig" (string-append serve-text (apply string-append (map (lambda (f) (with-handlers ([exn:fail? (lambda (_) "")]) (file->string f))) code)))) #t)))
+          'generated (and (regexp-match? #rx"serve-ig|fhir-server serve app" (string-append serve-text (apply string-append (map (lambda (f) (with-handlers ([exn:fail? (lambda (_) "")]) (file->string f))) code)))) #t)))
 
 ;; plain-guide : (listof string) -> string   a guide that states no rule: a server of these
 ;; resource types with every interaction
@@ -534,11 +544,12 @@
   (define scratch (build-path work ".score"))
   (ensure-clean-directory! scratch)
   (define serve-changed
-    (and (eq? arm 'O)
-         (let* ([f (build-path work "serve")] [was (and (file-exists? f) (file->string f))])
-           (display-to-file generated-serve f #:exists 'truncate)
+    (and (memq arm '(O B))
+         (let* ([f (build-path work "serve")] [was (and (file-exists? f) (file->string f))]
+                [given (if (eq? arm 'B) built-serve generated-serve)])
+           (display-to-file given f #:exists 'truncate)
            (file-or-directory-permissions f #o755)
-           (not (equal? was generated-serve)))))
+           (not (equal? was given)))))
   (define-values (started cases)
     (for/fold ([started 0] [cases (hasheq)]) ([s (in-list (held-scenarios slot v))])
       (define-values (ready? results) (run-scenario work s scratch))
@@ -569,9 +580,12 @@
                  [dir (in-value (stage-dir path (car l) (cadr l) (caddr l) v))]
                  #:when (file-exists? (build-path dir "score.json")))
        (define rec (let ([f (build-path dir "record.json")]) (if (file-exists? f) (read-json-file f) (hasheq))))
+       (define built (build-cost dir))
        (hash-set* (read-json-file (build-path dir "score.json"))
+                  ;; a session's cost, and (arm B) its build agent's sessions in that stage
                   'cost (for/hasheq ([k (in-list '(input_tokens output_tokens seconds turns cost_usd))])
-                          (values k (let ([x (hash-ref rec k 0)]) (if (real? x) x 0))))
+                          (values k (+ (let ([x (hash-ref rec k 0)]) (if (real? x) x 0)) (hash-ref built k 0))))
+                  'build built
                   'audit (file-exists? (build-path dir "AUDIT"))
                   ;; the session's tool calls its runtime refused (recorded since 2026-12-14; read
                   ;; again from the transcript for a record made before, when it is still here)
@@ -579,6 +593,29 @@
                              (if (exact-nonnegative-integer? r) r
                                  (session-refusals (let ([x (hash-ref rec 'session_id #f)]) (and (string? x) x)))))))]
     [else (read-json-file path)]))
+
+;; build-cost : dir -> hash   what arm B's build agent cost in a stage: the sessions its ./build
+;; logged in build-costs.jsonl (Claude Code's JSON results, one after another), summed
+(define (build-cost dir)
+  (define f (build-path dir "build-costs.jsonl"))
+  (define results
+    (if (file-exists? f)
+        (let ([in (open-input-string (file->string f))])
+          (let loop ([acc '()])
+            (define x (with-handlers ([exn:fail? (lambda (_) eof)]) (read-json in)))
+            (if (eof-object? x) (reverse acc) (loop (if (hash? x) (cons x acc) acc)))))
+        '()))
+  (define (n x) (if (real? x) x 0))
+  (for/fold ([h (hasheq 'input_tokens 0 'output_tokens 0 'seconds 0 'turns 0 'cost_usd 0 'sessions 0)]) ([r (in-list results)])
+    (define u (let ([u (hash-ref r 'usage (hasheq))]) (if (hash? u) u (hasheq))))
+    (hash-set* h
+               'input_tokens (+ (hash-ref h 'input_tokens) (n (hash-ref u 'input_tokens 0)) (n (hash-ref u 'cache_creation_input_tokens 0))
+                                (n (hash-ref u 'cache_read_input_tokens 0)))
+               'output_tokens (+ (hash-ref h 'output_tokens) (n (hash-ref u 'output_tokens 0)))
+               'seconds (+ (hash-ref h 'seconds) (/ (n (hash-ref r 'duration_ms 0)) 1000.0))
+               'turns (+ (hash-ref h 'turns) (n (hash-ref r 'num_turns 0)))
+               'cost_usd (+ (hash-ref h 'cost_usd) (n (hash-ref r 'total_cost_usd 0)))
+               'sessions (add1 (hash-ref h 'sessions)))))
 
 ;; impls-of : (listof Stage) (Stage Case-jsexpr -> boolean) -> (listof Impl)   the lineages as
 ;; implementations of their use case over the held-out steps `keep?` takes, cost a session's mean
@@ -632,7 +669,7 @@
 
 (define (report stages)
   (define (of arm) (filter (lambda (s) (equal? (hash-ref s 'arm) (symbol->string arm))) stages))
-  (parameterize ([toolkit-arm (if (null? (of 'O)) 'L 'O)]) (report/arm stages of)))
+  (parameterize ([toolkit-arm (cond [(pair? (of 'B)) 'B] [(pair? (of 'O)) 'O] [else 'L])]) (report/arm stages of)))
 
 (define (report/arm stages of)
   (define t (toolkit-arm))
@@ -682,6 +719,10 @@
               (thousands (m 'output_tokens)) (two (m 'turns)) (exact-round (m 'seconds)) (two (m 'cost_usd))))
     (printf "~a tool calls the runtime refused: ~a a session (~a sessions with any)\n" a
             (two (mean (map (lambda (s) (hash-ref s 'refused 0)) (of a)))) (count (lambda (s) (positive? (hash-ref s 'refused 0))) (of a)))
+    (when (eq? a 'B)
+      (define (b k) (mean (map (lambda (s) (hash-ref (hash-ref s 'build (hasheq)) k 0)) (of a))))
+      (printf "B   of which the build's agent: ~a sessions, ~a input and ~a output tokens, ~a s, $~a a stage\n"
+              (two (b 'sessions)) (thousands (b 'input_tokens)) (thousands (b 'output_tokens)) (exact-round (b 'seconds)) (two (b 'cost_usd))))
     (printf "~a what a stage holds: ~a characters of guide, ~a of code; served by the generated server ~a of ~a\n" a
             (exact-round (wrote a 'guide)) (exact-round (wrote a 'code))
             (count (lambda (s) (hash-ref (hash-ref s 'written (hasheq)) 'generated #f)) (of a)) (length (of a))))
@@ -750,8 +791,10 @@
                     (append l (list v))))
      (void (in-parallel (string->number (option "--parallel" "3")) todo
                         (lambda (s) (score-stage! out (car s) (cadr s) (caddr s) (cadddr s)))))]
-    [("report") (report (stages out))]
-    [("misses") (misses (stages out))]
+    ;; report OUT [MORE…]: the stages of several runs or kept files together (a new arm beside the
+    ;; arms of a kept run)
+    [("report") (report (append* (map stages (cdr args))))]
+    [("misses") (misses (append* (map stages (cdr args))))]
     [("keep") (write-json-file (caddr args) (stages out)) (printf "~a stages kept\n" (length (stages out)))]
     [else (usage)]))
 

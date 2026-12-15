@@ -7,8 +7,11 @@
 ;;; Data definitions.
 ;;; A Slot is a string naming a use case (tasks/<slot>/v1…v3). A Version is 1, 2 or 3.
 ;;; An Arm is 'L (with the toolkit: a guide, served, and a program of the developer's own in front if
-;;; they want one), 'G (without it: Python by hand) or 'O (the guide only: the generated server is the
-;;; service, and nothing else the developer writes is run — PROTOCOL.md, "I again: the guide only").
+;;; they want one), 'G (without it: Python by hand), 'O (the guide only: the generated server is the
+;;; service, and nothing else the developer writes is run — PROTOCOL.md, "I again: the guide only")
+;;; or 'B (the guide and its build: the developer writes only the guide, a rule it cannot state as a
+;;; SHALL sentence in it, and `raco fhir-server build` compiles that English to code a coding agent
+;;; writes and the compiler checks — PROTOCOL.md, "I again: the build").
 ;;; A Scenario is a jsexpr {id, about, steps}: requests sent in order to a newly started service.
 ;;; A Step is a jsexpr {do, path, [body], expect, kind, tests, [change]}:
 ;;;   do    : "GET" | "PUT" | "POST" | "DELETE"
@@ -28,7 +31,7 @@
 
 (require racket/file racket/list racket/string racket/runtime-path json)
 
-(provide areas pilot-slots slots versions arms tasks-root canonical-of
+(provide areas pilot-slots slots versions arms tasks-root canonical-of build-script built-serve build-agent
          requirements change-text all-scenarios scenarios sample-scenarios held-scenarios sample-scenario?
          contract-text task-prompt prepare-stage! guide-dir given-files sushi-config generated-serve plain-right)
 
@@ -36,7 +39,7 @@
 (define-runtime-path try-script "try.py")
 
 (define versions '(1 2 3))
-(define arms '(L G O))
+(define arms '(L G O B))
 
 ;; areas : (listof (cons Slot string))   the use cases the protocol names, before any is written
 (define areas
@@ -142,7 +145,8 @@
 (define (guide-dir work) (build-path work "guide"))
 
 ;; given-files : (listof string)   the names a stage's directory holds that its developer did not write
-(define given-files '("REQUIREMENTS.md" "CHANGE.md" "CONTRACT.md" "FSH.md" "SERVER.md" "try" "sample" ".try" ".score"))
+(define given-files '("REQUIREMENTS.md" "CHANGE.md" "CONTRACT.md" "FSH.md" "SERVER.md" "BUILD.md" "try" "sample" ".try" ".score"
+                      "build-costs.jsonl"))
 
 ;; sushi-config : Slot -> string   what the guide of a service starts from
 (define (sushi-config slot)
@@ -154,6 +158,62 @@
   (string-append "#!/bin/sh\n"
                  "# ./serve PORT : the service, generated from guide/ (a new, empty store at each start)\n"
                  "exec raco fhir-server serve-ig guide --port \"$1\" --no-examples\n"))
+
+;; build-agent : string   the coding agent arm B's ./build gives the compiler: Claude Code, headless,
+;; without the hosted session's own variables (run-agent.rkt withholds the same from a session)
+(define build-agent
+  (string-append "env -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_REMOTE "
+                 "-u CLAUDE_CODE_REMOTE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT "
+                 "claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json"))
+
+;; build-script : string   arm B's ./build: guide/ compiled into app/; the build agent's session logs
+;; it wrote this time appended to build-costs.jsonl (what the compile cost, beside the session's)
+(define build-script
+  (string-append "#!/bin/sh\n"
+                 "# ./build : guide/ compiled into app/ (the generated server, and code for the guide's English)\n"
+                 "touch .build-stamp\n"
+                 "raco fhir-server build guide -o app --timeout 1800 --agent '" build-agent "'\n"
+                 "code=$?\n"
+                 "for f in app/.build/*.log; do\n"
+                 "  if [ -f \"$f\" ] && [ \"$f\" -nt .build-stamp ]; then cat \"$f\" >> build-costs.jsonl; echo >> build-costs.jsonl; fi\n"
+                 "done\n"
+                 "exit $code\n"))
+
+;; built-serve : string   arm B's ./serve: the build served
+(define built-serve
+  (string-append "#!/bin/sh\n"
+                 "# ./serve PORT : the service, built from guide/ by ./build (a new, empty store at each start)\n"
+                 "exec raco fhir-server serve app --port \"$1\" --no-examples\n"))
+
+;; build-text : string   arm B's BUILD.md: where the build reads the guide's English, and what it does
+(define build-text #<<BUILD
+# ./build: the guide's English compiled
+
+`./build` compiles guide/ into app/, and `./serve` serves app/. The server is generated from the
+guide's formal parts (profiles, value sets, the CapabilityStatement, as SERVER.md says). What the
+guide says in English with SHALL or SHALL NOT is compiled too: a coding agent writes code for each
+such sentence, or shows with tests that the generated server already holds it, or declines it with
+a reason; the compiler checks the code against the guide's examples and the agent's tests.
+
+Where the build reads English: a profile's `Description` and `^purpose`; an element's
+`^definition`, `^comment` and `^requirements`; the CapabilityStatement's `documentation`
+(`* rest[0].resource[0].documentation = "…"`). Each sentence holding SHALL is a statement, about
+the resource type of the profile or the CapabilityStatement entry it stands in. A sentence with
+only SHOULD or MAY is advice and is not compiled.
+
+So: state what the guide can state formally, as SERVER.md says. A rule it cannot state (one across
+the records the service holds, one about the version a write replaces), write as a sentence of its
+own with SHALL in the profile or the CapabilityStatement entry of the type whose writes it holds,
+exact enough that someone writing code from that sentence alone gets it right: what is refused,
+when, and what is not.
+
+`./build` prints each statement it found: implemented, held by the generated server, declined
+(with why) or failing; app/build.lock keeps it. Run `./build` after every change to guide/ and
+before ./try. A build of an unchanged guide is quick: only what changed goes to the agent. Write
+only in guide/: app/ is the compiler's.
+
+BUILD
+  )
 
 ;; route-lines : Arm -> string   the lines of the prompt that are the route's
 (define (route-lines arm)
@@ -170,6 +230,13 @@
       "- SERVER.md: how a guide becomes the service — what each line of its CapabilityStatement makes the server do, where each kind of rule goes, and what a guide cannot say\n"
       "- FSH.md: FHIR Shorthand as the toolkit installed here reads it; `raco fsh check guide` compiles the guide and reports each problem at its line\n"
       "- the service is the guide alone: ./serve is given and is what is judged, as it is; write only in guide/. A program of your own is not run\n")]
+    [(B)
+     (string-append
+      "- guide/: the service's implementation guide, as FHIR Shorthand (.fsh files; its sushi-config.yaml is there). ./build compiles it into app/ and ./serve serves app/: the server is generated from the guide, with code compiled from the guide's English\n"
+      "- SERVER.md: how a guide becomes the service — what each line of its CapabilityStatement makes the server do, where each kind of rule goes, and what a guide cannot say\n"
+      "- BUILD.md: how ./build compiles what the guide says in English with SHALL — write there what the guide cannot state formally\n"
+      "- FSH.md: FHIR Shorthand as the toolkit installed here reads it; `raco fsh check guide` compiles the guide and reports each problem at its line\n"
+      "- ./build and ./serve are given and are what is judged, as they are; write only in guide/\n")]
     [(G)
      (string-append
       "- ./serve: yours to write — `./serve PORT` starts the service. Write the service in Python 3 (http.server, sqlite3 or memory, json)\n")]))
@@ -194,7 +261,7 @@
    "- ./try: for each scenario of sample/ (`./try sample/s01.json` for one) starts ./serve on a free port, sends its requests and prints each answer\n"
    (route-lines arm)
    "\nThe service will be judged on other scenarios than the sample's, of the same kinds.\n\n"
-   "Use only this directory" (if (memq arm '(L O)) ", the `raco fsh` and `raco fhir-server` commands" "")
+   "Use only this directory" (if (memq arm '(L O B)) ", the `raco fsh` and `raco fhir-server` commands" "")
    " and Python 3's standard library. Read nothing outside it, not the source of any installed software either: "
    "what you are given is what there is. No packages, and no network but the service you start on localhost. Stop "
    "every server you start.\n\n"
@@ -227,15 +294,21 @@
       (lambda (o) (write-json (requests-only s) o))))
   (copy-file try-script (build-path work "try") #t)
   (file-or-directory-permissions (build-path work "try") #o755)
-  (when (memq arm '(L O))
+  (when (memq arm '(L O B))
     (make-directory* (guide-dir work))
     (unless (file-exists? (build-path (guide-dir work) "sushi-config.yaml"))
       (display-to-file (sushi-config slot) (build-path (guide-dir work) "sushi-config.yaml")))
     (copy-file (collection-file-path "guide.md" "fsh") (build-path work "FSH.md") #t)
     (copy-file (collection-file-path "store/app-guide.md" "fhir") (build-path work "SERVER.md") #t)
-    (unless (file-exists? (build-path work "serve"))
-      (display-to-file generated-serve (build-path work "serve"))
-      (file-or-directory-permissions (build-path work "serve") #o755))))
+    (cond
+      [(eq? arm 'B)
+       (display-to-file build-text (build-path work "BUILD.md") #:exists 'truncate)
+       (for ([f (in-list '("build" "serve"))] [text (in-list (list build-script built-serve))])
+         (display-to-file text (build-path work f) #:exists 'truncate)
+         (file-or-directory-permissions (build-path work f) #o755))]
+      [(not (file-exists? (build-path work "serve")))
+       (display-to-file generated-serve (build-path work "serve"))
+       (file-or-directory-permissions (build-path work "serve") #o755)])))
 
 (module+ test
   (require rackunit)
@@ -255,5 +328,12 @@
     (check-equal? (length (filter (lambda (x) (not (member x (lines l)))) (lines o))) 2)
     (check-regexp-match #rx"write only in guide/" o)
     (check-false (regexp-match? #rx"stands in front" o)))
+  ;; the build's arm: O's prompt but for the lines of ./build and BUILD.md
+  (let* ([lines (lambda (s) (string-split s "\n"))] [o (task-prompt 'O 1)] [b (task-prompt 'B 1)])
+    (check-equal? (length (filter (lambda (x) (not (member x (lines o)))) (lines b))) 3)
+    (check-regexp-match #rx"BUILD.md" b)
+    (check-regexp-match #rx"fhir-server build guide -o app" build-script)
+    (check-regexp-match #rx"--model opus --effort high" build-agent)
+    (check-regexp-match #rx"serve app --port" built-serve))
   (check-regexp-match #rx"http://example.org/fhir/waitlist/CodeSystem/" (contract-text "waitlist"))
   (check-regexp-match #rx"serve-ig guide --port" generated-serve))
