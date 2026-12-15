@@ -1311,3 +1311,14 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   `run-agent.rkt` `session-refusals` counts what a runtime refused into each record (`refused`),
   printed by arm in the report: look at it before reading any score. Lesson: an agent's own account
   of what it did is no evidence; diff what it left.
+
+- **I again with one model** (2026-12-15; PROTOCOL.md entry of that name, stated first; RESULTS.md;
+  `results/2026-12-15-one-model/`). G (Python by hand) and B (the guide and `raco fhir-server build`,
+  now in three passes: tests, code, review), both developers `opus`, three lineages each per use
+  case: both right on all 2,493 held-out steps of all 36 stages; B at 3.9 times G's dollars and 7.5
+  times its input tokens. B's earlier +3.4 points was the model's. The build's passes as used: one
+  test disputed and corrected, none put back, no decline (so no review). On a complete brief judged
+  by its own scenarios the harness adds nothing a good model lacks; what it is for (a published
+  guide's unstated obligations, version changes, trust in what the agent wrote) this experiment does
+  not test. The audit's url rule flags a made-up identifier system in a developer's test record:
+  read a flag before counting it.
