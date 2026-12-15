@@ -3255,11 +3255,14 @@ What this says.
 2. **What the generated server adds is on writes**: it holds every record to the guide's profiles,
    which the hand-written servers do not do at all. Inferno cannot see that.
 3. **The build's agent rules can be right by the guide and wrong for the data a server is given.**
-   Here a SHALL that binds the data's producer was enforced by refusing whole transactions, and the
-   certification data itself breaks it. The build has no idea who a sentence binds, and a rule that
-   refuses one entry refuses the transaction. That is the next thing to decide for the build (the
-   owner's): a profile-level SHALL on data as a write refusal, as a warning, or as a rule for writes
-   the guide's own statement offers (US Core's server statement offers none).
-4. Not measured, as stated: SMART, bulk data, `$docref`. The builds' check found one more: the
-   generated server answers `$docref` with no date range by every document, where US Core says the
-   latest (left for after the run).
+   Here a SHALL on the data itself (an implantable device's UDI in `carrierHRF`) was held on every
+   write, and ONC's certification data breaks it; FHIR's transaction rule (all or nothing) made one
+   refused entry cost a patient. US Core 8's server statement does offer that write (Device:
+   create, update and patch at MAY), so the build applied the guide as written. Where the fault
+   lies is the data's: it is not US Core-conformant, and HL7's validator cannot say so because the
+   requirement is prose. (An earlier version of this paragraph said US Core's server offers no
+   writes; it offers them at MAY.)
+4. Not measured, as stated: SMART, bulk data, `$docref`. The builds' check found one more gap of
+   the generated server: `$docref` with no date range answered every document where US Core says
+   the most recent of each type. Fixed after the run (fhir 30d992d); B-1's build checked again
+   with no agent: 183 statements implemented, none unmet (it was 182 and 1).
