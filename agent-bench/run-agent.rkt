@@ -30,7 +30,7 @@
                  (#:prepare (or/c #f (-> any)) #:timeout real? #:max-turns exact-positive-integer?
                   #:env (listof (cons/c string? string?))
                   #:builtin (or/c #f (listof string?)) #:mcp (or/c #f string?) #:settings (or/c #f string?)
-                  #:system (or/c #f string?))
+                  #:system (or/c #f string?) #:effort (or/c #f string?))
                  hash?)]
   ;; claude-turn : dir text model [session] -> (values reply session cost)   one turn of a conversation
   ;; with no tools (the model only writes text), resumed when a session is given
