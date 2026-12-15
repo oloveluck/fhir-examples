@@ -191,9 +191,10 @@
 
 `./build` compiles guide/ into app/, and `./serve` serves app/. The server is generated from the
 guide's formal parts (profiles, value sets, the CapabilityStatement, as SERVER.md says). What the
-guide says in English with SHALL or SHALL NOT is compiled too: a coding agent writes code for each
-such sentence, or shows with tests that the generated server already holds it, or declines it with
-a reason; the compiler checks the code against the guide's examples and the agent's tests.
+guide says in English with SHALL or SHALL NOT is compiled too, by a coding agent in three passes:
+one writes tests from each such sentence; another writes code that makes them pass, or shows that
+the generated server already holds it, or declines it with a reason; a third reads each decline
+and may send it back. The compiler checks the code against the guide's examples and the tests.
 
 Where the build reads English: a profile's `Description` and `^purpose`; an element's
 `^definition`, `^comment` and `^requirements`; the CapabilityStatement's `documentation`
@@ -208,7 +209,7 @@ exact enough that someone writing code from that sentence alone gets it right: w
 when, and what is not.
 
 `./build` prints each statement it found: implemented, held by the generated server, declined
-(with why) or failing; app/build.lock keeps it. Run `./build` after every change to guide/ and
+(with why), disputed (a decline the review disagrees with) or failing; app/build.lock keeps it. Run `./build` after every change to guide/ and
 before ./try. A build of an unchanged guide is quick: only what changed goes to the agent. Write
 only in guide/: app/ is the compiler's.
 

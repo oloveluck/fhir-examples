@@ -2459,3 +2459,33 @@ RESULTS.md, "I again: the build". As predicted in direction, beyond it in size: 
 refused, the audit flagged nothing, every stage's ./serve and ./build as given. Two lineages: not a
 significant difference by the permutation test, as stated. The comparison confounds the build with
 the model (B's code by opus, G's by sonnet); that is the next arm to run, on the owner's word.
+
+### 2026-12-15, I again: the build and Python with one model (stated before any session)
+
+The owner, of B's result: the cost is no concern; separate what the build does from what the model
+does. B's code was written by opus, G's by sonnet; G's misses (two lineages' paging, one query) may
+be the model's. And two changes to the build, made before this entry (fhir, `store/build.rkt`):
+tests and code are written by separate sessions (a test pass from the statements alone, a code pass
+that may not change the test pass's files and may dispute one), and every decline is read by a
+review pass (a disagreement goes back to the code pass; one that stands is `disputed`, a warning).
+
+**Arms.** G and B as stated on 2026-12-14 and 2026-12-15, with one change each: the developer's
+session is `opus` in both (`run … --arms G,B --model opus`), and B's `./build` is the build with the
+three passes (its agent opus at high effort, as before). Everything else as before: the material,
+the scenarios, the held-out steps (`immunisation`, `labresults`; `carehome` and `wardobs` stay
+unseen), the limits, the audit, every command, the scripts rewritten before scoring.
+
+**Lineages.** Three of each arm for each use case: 6 lineages, 18 stages an arm, 36 developer
+sessions. The comparison is B − G within this run (same model, same day). The kept O, G (sonnet)
+and B (sonnet developer) of 2026-12-14/15 are reported beside it and not pooled with it.
+
+**Prediction.** G with opus near the ceiling, above its sonnet 96.6% (most of sonnet G's misses
+were its own paging code and one query); B at or near 100%. So B − G within 0 to +3 points, under
+the protocol's five, and the earlier +3.4 mostly the model's. B's dollars a stage four to eight
+times G's (B now runs three build sessions a round). The review pass: some declines disputed in a
+use case's guide, few standing.
+
+**The toolkit**: fhir cf84224 (the build in three passes), the rest as on 2026-12-15.
+
+**Read.** Every miss of either arm by cause; every standing `disputed` decline and every dispute of
+a test (`disputes.json`) in B's builds read and said.
