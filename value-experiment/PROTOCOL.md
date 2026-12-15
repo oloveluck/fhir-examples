@@ -2597,3 +2597,19 @@ L0 was measured once as stated (fhir e46f79e): 519 of 543 tests passed (TLS left
 
 The toolkit for every arm is now **fhir a85f734**. L0 is measured again on it; the run of e46f79e is
 reported beside it as a run of the defect, not as L0.
+
+### 2026-12-15, U: B and G as they are run (before any session)
+
+L0 on fhir a85f734 is measured (the number is reported with the arms, after them). The owner approved
+the paid arms. As run (`value-experiment/us-core/arms.rkt`, committed with this entry):
+- **B**: `raco fhir-server build <US Core 8.0.0 from fhir-spec> -o app --timeout 3600 --rounds 3`,
+  its agent as in experiment I's arm B (`opus`, high effort, the session's own variables withheld);
+  served as L0 is (`raco fhir-server serve app`, the guide's examples loaded, a store of its own).
+  The three builds run one after another.
+- **G**: one session each (`opus`, `--effort high`; agent-bench's runner gained an `#:effort` for it),
+  the tools Bash, Read, Write, Edit, Glob, Grep, 3,600 s and 150 turns (experiment I's limits), the
+  package unpacked into `us-core/`, the prompt in `arms.rkt` (`g-prompt`): the server
+  CapabilityStatement to implement, Python with the standard library and sqlite3, the contract. The
+  three sessions run at once. The audit's words are `forbidden` in the same file.
+- Every arm is then served on its own port, given the reference data by `us-core.rkt load`, judged
+  by the same `run-api.sh` as L0, and scored by `us-core.rkt score`.

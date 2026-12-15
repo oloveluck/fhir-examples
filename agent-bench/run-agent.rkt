@@ -150,15 +150,16 @@
 
 (define (run-item id prompt workdir model tools
                   #:prepare [prepare #f] #:timeout [timeout 1200] #:max-turns [max-turns 60] #:env [env-extra '()]
-                  #:builtin [builtin #f] #:mcp [mcp #f] #:settings [settings #f] #:system [system #f])
+                  #:builtin [builtin #f] #:mcp [mcp #f] #:settings [settings #f] #:system [system #f]
+                  #:effort [effort #f])
   (define work (path->complete-path workdir))
   (define kept (build-path work "record.json"))
   (if (and (current-resume?) (not (link-exists? work)) (file-exists? kept))
       (read-json-file kept)
-      (run-item/fresh id prompt work model tools prepare timeout max-turns env-extra builtin mcp settings system)))
+      (run-item/fresh id prompt work model tools prepare timeout max-turns env-extra builtin mcp settings system effort)))
 
 ;; run-item/fresh : … -> Record   the item run by a new agent
-(define (run-item/fresh id prompt work model tools prepare timeout max-turns env-extra builtin mcp settings system)
+(define (run-item/fresh id prompt work model tools prepare timeout max-turns env-extra builtin mcp settings system [effort #f])
   (when (or (link-exists? work) (file-exists? work)) (delete-file work))
   (when (directory-exists? work) (delete-directory/files work))
   (make-directory* (let-values ([(parent _n _d) (split-path work)]) parent))
@@ -167,7 +168,7 @@
   (when prepare (prepare))
   (define-values (status seconds out err)
     (dynamic-wind void
-                  (lambda () (run-claude real (if (procedure? prompt) (prompt real) prompt) model tools timeout max-turns env-extra builtin mcp settings system))
+                  (lambda () (run-claude real (if (procedure? prompt) (prompt real) prompt) model tools timeout max-turns env-extra builtin mcp settings system effort))
                   ;; the workspace's warm process, if a call started one, ends with the item
                   (lambda () (void (system* (find-executable-path "pkill") "-f" (format "mcp-daemon.*~a" real))))))
   (settle! real work)
@@ -206,9 +207,10 @@
 ;; run-claude : dir prompt model tools timeout max-turns env -> (values status seconds stdout stderr)
 ;; `settings` is Claude Code settings as JSON text (hooks, for one), given beside the user's own;
 ;; `system` a system prompt in place of the runtime's
-(define (run-claude work prompt model tools timeout max-turns env-extra [builtin #f] [mcp #f] [settings #f] [system #f])
+(define (run-claude work prompt model tools timeout max-turns env-extra [builtin #f] [mcp #f] [settings #f] [system #f] [effort #f])
   (claude work prompt (append (list "-p" "--model" model "--output-format" "json"
                                     "--max-turns" (number->string max-turns))
+                              (if effort (list "--effort" effort) '())
                               (if builtin (list "--tools" (string-join builtin ",")) '())
                               (if mcp (list "--mcp-config" mcp "--strict-mcp-config") '())
                               (if settings (list "--settings" settings) '())
