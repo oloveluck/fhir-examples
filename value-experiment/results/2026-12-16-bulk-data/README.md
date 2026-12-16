@@ -16,3 +16,17 @@ keys, its key set's url as `jwks_uri`), scope `system/*.read`, group `bulk-group
 TLS, and the three kick-offs refused without a token (401). Every kick-off with a token is 404 (no
 `$export` route), each statement check finds no export operation, and everything after a kick-off
 is skipped for want of a status url.
+
+## After `$export` (`after.json.gz`)
+
+The same server started with `--bulk-export` (fhir-server's http/bulk-export.rkt on the
+definitions generated from hl7.fhir.uv.bulkdata 2.0.0). 48 tests: **45 pass, 3 fail, 0 skip.**
+Every kick-off is 202 with a status url; each status is polled to its manifest; the files are
+read and the resources in them checked; a deleted job's status is 404 with an OperationOutcome;
+`_outputFormat` in its three spellings and `_since` are accepted; the statement instantiates the
+guide's and names the three exports. The three failures are one cause, the data's own: 21 of the
+reference data's 40 Immunizations carry CVX 140 with a display the code system no longer gives
+it ("Influenza, seasonal, injectable, preservative free"), which Inferno's validator refuses — the
+same refusal the US Core runs of `../2026-12-16-smart-step2` meet on the same data. Inferno warns
+(not fails) that the guide's statement names the Patient and Group exports `patient-export` and
+`group-export`, not `export`: the statement is the guide's own, imported as it is published.
