@@ -1,0 +1,35 @@
+sessions:
+  - suite: smart_stu2_2
+
+steps:
+  - state_description: Session created
+    status: created
+    start_run:
+      runnable: "2"
+      inputs:
+        url: https://localhost:8443
+        ehr_smart_auth_info:
+          auth_type: public
+          client_id: inferno-public
+          requested_scopes: launch openid fhirUser offline_access user/*.rs patient/*.rs
+          pkce_support: enabled
+          pkce_code_challenge_method: S256
+          use_discovery: "true"
+    action_description: Run group 2, EHR Launch
+
+  - state_description: Waiting for the EHR to launch the app
+    status: waiting
+    last_completed: "2.2.01"
+    command: $SCRATCH/smart-u2/ehr.sh '{wait_outputs.launch_uri}'
+    action_description: Open a launch on the EHR stand-in
+
+  - state_description: Waiting for the browser at the authorization endpoint
+    status: waiting
+    last_completed: "2.2.04"
+    command: $SCRATCH/smart-u2/authorize.sh '{wait_outputs.authorization_url}' 85
+    action_description: Allow
+
+  - state_description: Finished group 2
+    status: done
+    last_completed: "2"
+    action: END_SCRIPT

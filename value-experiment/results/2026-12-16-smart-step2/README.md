@@ -82,3 +82,20 @@ registered with its keys inline. The asymmetric client page: a `jku` must be the
 client registered. `clients.json` now registers it (`jwks_uri`).
 
 Files: `tls-granular-scopes.json.gz`, `uscore-system-token-both-patients.json.gz`.
+
+## The EHR launch (the same day)
+
+The owner: "yes, start on EHR launch". The server now takes a `launch` at `/authorize` and has an
+EHR stand-in, `/ehr-launch`, that opens one (the fhir repository's `docs/smart-plan.md`, "Step 3,
+its first half"). At Inferno's wait for the launch, `ehr.sh` posts `/ehr-launch` for a
+Practitioner, Patient/85 and one of 85's Encounters, and follows the redirect to Inferno's launch
+url; at the wait for the browser, `authorize.sh` allows as before. `clients.json`'s public client
+gained the scopes `launch` and `launch/encounter`. `ehr-run.sh <yaml without .yaml>` runs a script.
+
+| run | over https |
+|---|---|
+| SMART STU2.2, group 2, EHR Launch (`ehr.yaml`) | **28 of 28** |
+| US Core v8, 3.6 EHR Launch (`uscore-ehr.yaml`, with `launch` added to its requested scopes: as published it asks none, which makes it a standalone launch) | **25 of 26**: the `introspection_endpoint` alone |
+| US Core v8, group 4 for patient 85 with that token | 338 pass, 204 skip, 2 fail: the standalone token's numbers for the same patient; the two are the reference data's |
+
+Files: `tls-smart-ehr-launch.json.gz`, `tls-uscore-ehr-launch.json.gz`.

@@ -42,7 +42,7 @@
     "http://localhost:4567/custom/us_core_v800/redirect",
     "http://localhost:4567/custom/smart/redirect"
    ],
-   "scope": "launch/patient openid fhirUser offline_access online_access patient/*.rs patient/*.read user/*.rs"
+   "scope": "launch/encounter launch launch/patient openid fhirUser offline_access online_access patient/*.rs patient/*.read user/*.rs"
   }
  ]
 }

@@ -1,0 +1,47 @@
+sessions:
+  - suite: us_core_v800
+    suite_options:
+      smart_app_launch_version: smart_app_launch_2_2
+
+steps:
+  - state_description: Session created
+    status: created
+    start_run:
+      runnable: "3.6"
+      inputs:
+        url: https://localhost:8443
+        smart_auth_info:
+          auth_type: public
+          client_id: inferno-public
+          requested_scopes: launch launch/patient openid fhirUser offline_access patient/Patient.rs patient/AllergyIntolerance.rs patient/CarePlan.rs patient/CareTeam.rs patient/Condition.rs patient/Coverage.rs patient/Device.rs patient/DiagnosticReport.rs patient/DocumentReference.rs patient/Encounter.rs patient/Endpoint.rs patient/Goal.rs patient/Immunization.rs patient/Location.rs patient/Media.rs patient/Medication.rs patient/MedicationDispense.rs patient/MedicationRequest.rs patient/Observation.rs patient/Organization.rs patient/Practitioner.rs patient/PractitionerRole.rs patient/Procedure.rs patient/Provenance.rs patient/QuestionnaireResponse.rs patient/RelatedPerson.rs patient/ServiceRequest.rs patient/Specimen.rs
+          pkce_support: enabled
+          pkce_code_challenge_method: S256
+          use_discovery: "true"
+    action_description: Run 3.6, the EHR Practitioner App launch
+
+  - state_description: Waiting for the EHR to launch the app
+    status: waiting
+    last_completed: "3.6.2.01"
+    command: $SCRATCH/smart-u2/ehr.sh '{wait_outputs.launch_uri}'
+    action_description: Open a launch on the EHR stand-in
+
+  - state_description: Waiting for the browser at the authorization endpoint
+    status: waiting
+    last_completed: "3.6.2.04"
+    command: $SCRATCH/smart-u2/authorize.sh '{wait_outputs.authorization_url}' 85
+    action_description: Allow
+
+  - state_description: Finished the launch
+    status: done
+    last_completed: "3.6"
+    start_run:
+      runnable: "4"
+      inputs:
+        patient_ids: "85"
+    timeout: 3600
+    action_description: Run 4, the US Core FHIR API, with the EHR-launched token
+
+  - state_description: Finished the API
+    status: done
+    last_completed: "4"
+    action: END_SCRIPT
