@@ -1,0 +1,29 @@
+sessions:
+  - suite: smart_stu2_2
+
+steps:
+  - state_description: Session created
+    status: created
+    start_run:
+      runnable: "1"
+      inputs:
+        url: http://localhost:8094
+        standalone_smart_auth_info:
+          auth_type: public
+          client_id: inferno-public
+          requested_scopes: launch/patient openid fhirUser offline_access patient/*.rs
+          pkce_support: enabled
+          pkce_code_challenge_method: S256
+          use_discovery: "true"
+    action_description: Run group 1, Standalone Launch
+
+  - state_description: Waiting for the browser at the authorization endpoint
+    status: waiting
+    last_completed: "1.2.02"
+    command: $SCRATCH/smart-u2/authorize.sh '{wait_outputs.authorization_url}' 85
+    action_description: Sign in as Patient/85 and allow
+
+  - state_description: Finished group 1
+    status: done
+    last_completed: "1"
+    action: END_SCRIPT
