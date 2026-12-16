@@ -1,0 +1,2 @@
+{"resourceType":"Group","id":"bulk-group","type":"person","actual":true,"name":"The reference data's two patients",
+ "member":[{"entity":{"reference":"Patient/85"}},{"entity":{"reference":"Patient/355"}}]}
