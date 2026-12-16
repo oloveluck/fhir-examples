@@ -2,6 +2,7 @@
  "clients": [
   {
    "client_id": "inferno",
+   "jwks_uri": "http://localhost:4567/jwks.json",
    "jwks": {
     "keys": [
      {

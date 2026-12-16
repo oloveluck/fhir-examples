@@ -45,3 +45,40 @@ input `url` `https://localhost:8443`.
 
 Files: `tls-smart-standalone.json.gz`, `tls-smart-backend-services.json.gz`,
 `tls-uscore-patient-app.json.gz`.
+
+## Granular scopes, and both patients, with the validator asking tx.fhir.org (the same day)
+
+The validator wrapper had been run offline (no terminology server), which is why four of
+experiment U's validation tests failed. With `tx.fhir.org` allowed in this environment, Inferno
+was given the wrapper directly (`FHIR_RESOURCE_VALIDATOR_URL=http://localhost:8082`).
+
+**US Core v8 group 6, SMART granular scopes** (`granular.yaml`, `granular-run.sh`, one session over
+https: the standalone launch 3.5, the API group 4 for patient 85, then the two granular groups,
+each a launch whose token holds `patient/Condition.rs?category=…` and
+`patient/Observation.rs?category=…` scopes and nothing of Patient):
+
+| run | result |
+|---|---|
+| 3.5 Standalone Launch | 23 of 24 (`introspection_endpoint`, not built) |
+| group 4, patient 85 | 338 pass, 204 skip, 2 fail (the immunization data, below; no data-absent-reason for patient 85 alone) |
+| group 6, granular scopes | **82 pass, 4 skip, 0 fail** |
+
+The first run of group 6 was 78 pass and 4 fail: the app's read of its own `fhirUser` resource
+(Patient/85) was refused, because the granular token grants nothing of Patient. SMART's scopes
+page: `openid fhirUser` is "Permission to retrieve information about the current logged-in user".
+The server now lets a token granted both read (`GET /Type/id`, nothing else) the resource its
+fhirUser names (fhir-server `auth/enforce.rkt`). The 4 skips are searches the data cannot fill
+(no health-concern or problem-list-item Conditions for patient 85).
+
+**US Core v8 group 4 over patients 85 and 355 with a system token** (`both.sh`, over http, so the
+TLS test fails here; it passes behind the proxy, above): **528 pass, 14 skip, 2 fail**, where
+experiment U had 520, 17, 7. The five validation failures U had are gone; the one left is the
+reference data's own: its Immunizations write CVX 140 with the display "Influenza, seasonal,
+injectable, preservative free", which CVX no longer gives (tx.fhir.org: "Influenza, split virus,
+trivalent, PF"). The skips are all data (no QuestionnaireResponse, no Provenance, search values the
+patients do not hold). The first try of this run lost 70 tests to 401s: a token lives five
+minutes, Inferno's refresh carries `jku: http://localhost:4567/jwks.json`, and the client had been
+registered with its keys inline. The asymmetric client page: a `jku` must be the JWK Set url the
+client registered. `clients.json` now registers it (`jwks_uri`).
+
+Files: `tls-granular-scopes.json.gz`, `uscore-system-token-both-patients.json.gz`.
