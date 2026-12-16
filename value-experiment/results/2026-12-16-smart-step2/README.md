@@ -24,3 +24,24 @@ token (`token.rkt` signs it with the ES384 key Inferno's SMART kit publishes in 
 Files: `smart-standalone.json.gz` (group 1), `smart-backend-services.json.gz` (group 3),
 `uscore-patient-app.json.gz` (3.5 and 4 with the launched token), `uscore-system-token-patient85.json.gz`
 (4 with the system token): Inferno's JSON results. The scripts and `clients.json` as run.
+
+## Behind a proxy that ends TLS (the same day)
+
+The server speaks plain HTTP. The TLS tests were run with `tls-proxy.rkt` in front (Racket's
+`openssl`: TLS on 8443, with a certificate for `localhost` signed by a test CA made for the run; it
+adds `Forwarded: proto=https` to each request and passes it to 8094). The server reads that header
+(RFC 7239; `X-Forwarded-Proto` too), so the urls it hands out are `https://localhost:8443/…`.
+Checked first with `openssl s_client`: TLS 1.2 and 1.3 accepted, 1.0 and 1.1 refused with
+`protocol version`. Inferno (Puma and the command line) was given the test CA through
+`SSL_CERT_FILE`, `authorize.sh` through `CURL_CA_BUNDLE`; `tls-run.sh` is the three runs, each
+input `url` `https://localhost:8443`.
+
+| run | over https |
+|---|---|
+| SMART STU2.2, group 1, Standalone Launch | **26 of 26** |
+| SMART STU2.2, group 3, Backend Services | **10 of 10** |
+| US Core v8, 3.5 Standalone Launch | **23 of 24**: the `introspection_endpoint` alone (not built, by the owner's decision) |
+| US Core v8, group 4, with the launched token | 332 pass, 207 skip, 5 fail: the capability statement's TLS test passes now; the three results that changed from the http run are the three TLS tests |
+
+Files: `tls-smart-standalone.json.gz`, `tls-smart-backend-services.json.gz`,
+`tls-uscore-patient-app.json.gz`.
