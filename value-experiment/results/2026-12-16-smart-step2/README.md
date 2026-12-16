@@ -99,3 +99,28 @@ gained the scopes `launch` and `launch/encounter`. `ehr-run.sh <yaml without .ya
 | US Core v8, group 4 for patient 85 with that token | 338 pass, 204 skip, 2 fail: the standalone token's numbers for the same patient; the two are the reference data's |
 
 Files: `tls-smart-ehr-launch.json.gz`, `tls-uscore-ehr-launch.json.gz`.
+
+## After the quality pass (the same day)
+
+The owner: "I now want to iterate on improving what was built. Code quality, correctness, safety,
+elegance, and api". The server's SMART code was reviewed for security and changed (the fhir
+repository's `docs/smart-plan.md`, "The quality pass"). Every run above was made again on the
+changed server, started with `--base-url https://localhost:8443` (the option the pass added), the
+validator asking tx.fhir.org. The page's hidden field is `pending` now (it was `request`, which is
+the name of an OpenID Connect parameter), so `authorize.sh` reads and posts `pending`.
+
+| run | over https |
+|---|---|
+| SMART STU2.2, group 1, Standalone Launch | **26 of 26** |
+| SMART STU2.2, group 2, EHR Launch | **28 of 28** |
+| SMART STU2.2, group 3, Backend Services | **10 of 10** (the assertion's header now held to `kid` and `typ`) |
+| US Core v8, 3.5 Standalone Launch, then group 4 for patient 85 | 361 pass, 204 skip, 3 fail |
+| US Core v8, 3.6 EHR Launch, then group 4 for patient 85 | 363 pass, 204 skip, 3 fail |
+
+The three failures of each US Core run are the ones named above: the `introspection_endpoint`
+(not built) and the reference data's two (the Immunization's CVX display, no data-absent-reason
+for patient 85). Nothing changed from the runs before the pass.
+
+Files: `quality-smart-standalone.json.gz`, `quality-smart-ehr-launch.json.gz`,
+`quality-smart-backend-services.json.gz`, `quality-uscore-patient-app.json.gz`,
+`quality-uscore-ehr-launch.json.gz`.
