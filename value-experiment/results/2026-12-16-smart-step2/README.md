@@ -124,3 +124,28 @@ for patient 85). Nothing changed from the runs before the pass.
 Files: `quality-smart-standalone.json.gz`, `quality-smart-ehr-launch.json.gz`,
 `quality-smart-backend-services.json.gz`, `quality-uscore-patient-app.json.gz`,
 `quality-uscore-ehr-launch.json.gz`.
+
+## After refresh tokens rotate (the same day)
+
+The owner: "Make refresh tokens expire and rotate" (the fhir repository's `docs/smart-plan.md`,
+"Refresh tokens that expire and rotate"): each refresh answers a new refresh token, a token used
+twice revokes its grant, and a grant ends after 90 days (an `online_access`-only one also after an
+idle hour). The five runs were made again the same way, the store loaded with the reference data
+first (`us-core/us-core.rkt load` on the server without `--auth`, then the server started again
+with it). SMART's own launch groups refresh a token: they pass with rotation, and nothing else
+moved.
+
+| run | over https |
+|---|---|
+| SMART STU2.2, group 1, Standalone Launch | **26 of 26** |
+| SMART STU2.2, group 2, EHR Launch | **28 of 28** |
+| SMART STU2.2, group 3, Backend Services | **10 of 10** |
+| US Core v8, 3.5 Standalone Launch, then group 4 for patient 85 | 361 pass, 204 skip, 3 fail |
+| US Core v8, 3.6 EHR Launch, then group 4 for patient 85 | 363 pass, 204 skip, 3 fail |
+
+The same three failures as above. A first try of this run started with an empty store, and the
+`fhirUser` read and group 4 then found nothing: load the reference data before the run.
+
+Files: `rotation-smart-standalone.json.gz`, `rotation-smart-ehr-launch.json.gz`,
+`rotation-smart-backend-services.json.gz`, `rotation-uscore-patient-app.json.gz`,
+`rotation-uscore-ehr-launch.json.gz`.
