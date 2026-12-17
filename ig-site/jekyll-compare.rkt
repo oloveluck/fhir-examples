@@ -14,7 +14,7 @@
 (require racket/file racket/path racket/string racket/list racket/match
          fhir/site/build fhir/site/markdown)
 
-(provide normal-form first-difference class-of)
+(provide normal-form first-difference class-of after-jekyll?)
 
 ;; normal-form : string -> string
 (define (normal-form html)
@@ -29,6 +29,11 @@
   (define i (or (for/first ([k (in-range n)] #:unless (char=? (string-ref a k) (string-ref b k))) k) n))
   (define (around s) (substring s (max 0 (- i 30)) (min (string-length s) (+ i 80))))
   (values i (around a) (around b)))
+
+;; after-jekyll? : path -> boolean   a page the IG Publisher writes into output/ after Jekyll ran:
+;; its QA report (qa.html, qa-tx.html, qa-dep.html …), which no site source holds
+(define (after-jekyll? rel)
+  (regexp-match? #rx"^qa([.-][^/]*)?[.]html$" (path->string rel)))
 
 ;; class-of : string string -> symbol   ours, theirs at the first difference
 (define (class-of ours theirs)
@@ -55,7 +60,8 @@
     (for/list ([rel (in-list pages)])
       (define ours-f (build-path out rel))
       (cond
-        [(not (file-exists? ours-f)) (list rel 'missing #f #f)]
+        [(not (file-exists? ours-f))
+         (list rel (if (after-jekyll? rel) 'written-after-jekyll 'missing) #f #f)]
         [else
          (define a (normal-form (file->string ours-f)))
          (define b (normal-form (file->string (build-path official rel))))
