@@ -44,8 +44,15 @@
 (define (kind-of name prefixes)
   (define p (for/first ([p (in-list prefixes)] #:when (string-prefix? name (string-append p "-"))) p))
   (cond
-    [p (values p (regexp-replace #rx"(-[a-z][a-z])?\\.xhtml$" (substring name (add1 (string-length p))) ""))]
+    [p (values p (pattern-kind (regexp-replace #rx"(-[a-z][a-z])?\\.xhtml$" (substring name (add1 (string-length p))) "")))]
     [else (values #f #f)]))
+
+;; pattern-kind : string -> string   a kind of a computed part named by its pattern
+;; (`obligations-actor-Consumer` is `obligations-actor-<actor>`)
+(define (pattern-kind k)
+  (cond [(regexp-match #rx"^obligations-actor-[A-Za-z0-9.-]+?(-all)?$" k)
+         => (lambda (m) (string-append "obligations-actor-<actor>" (or (cadr m) "")))]
+        [else k]))
 
 (module+ main
   (define args (vector->list (current-command-line-arguments)))
