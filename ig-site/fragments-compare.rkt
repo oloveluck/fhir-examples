@@ -155,6 +155,6 @@
     ;; every kind the official run wrote has a row in the coverage table
     (define patterns
       (for/list ([r (in-list fragment-rows)] #:when (eq? (row-group r) 'resource))
-        (pregexp (string-append "^" (string-replace (regexp-quote (row-name r)) "<actor>" "[A-Za-z0-9.-]+") "$"))))
+        (pregexp (string-append "^" (string-replace (regexp-quote (row-name r)) "<actor>" "(?:<actor>|[A-Za-z0-9.-]+)") "$"))))
     (define unrowed (for/list ([(k v) (in-hash stats)] #:unless (for/or ([p (in-list patterns)]) (regexp-match? p k))) k))
     (printf "official kinds with no row in the coverage table: ~a\n" (if (null? unrowed) "none" (sort unrowed string<?)))))
