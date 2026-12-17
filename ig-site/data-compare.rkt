@@ -8,7 +8,7 @@
 ;;; paths at which they differ (the first few shown). So far the template's own scripts, given the
 ;;; ImplementationGuide the publisher hands them (template/onGenerate-ig-working.json).
 
-(require racket/file racket/list racket/string json fhir/site/template)
+(require racket/file racket/list racket/string json fhir/site/template fhir/site/pages)
 
 (provide json-differences)
 
@@ -38,7 +38,14 @@
           (cons "artifactsTable.json" (artifacts-table grouped))
           (cons "stringsArtifacts.json"
                 (strings-artifacts ig (template-groupings template)
-                                   (call-with-input-file (build-path template "translations" "stringsArtifacts.json") read-json)))))
+                                   (call-with-input-file (build-path template "translations" "stringsArtifacts.json") read-json)))
+          (cons "pages.json"
+                (let ([intros (for/list ([f (in-list (directory-list (build-path run "input" "pagecontent")))]
+                                         #:when (regexp-match? #rx"-intro[.]" (path->string f)))
+                                (path->string f))]
+                      [defaults (hash-ref (call-with-input-file (build-path template "config.json") read-json) 'defaults)])
+                  (for/hasheq ([p (in-list (pages-json (finished-ig grouped) defaults #:intros intros))])
+                    (values (string->symbol (car p)) (cdr p)))))))
   (for ([o (in-list ours)])
     (define ds (json-differences (cdr o) (official (car o))))
     (printf "~a: ~a\n" (car o) (if (null? ds) "the same" (format "~a differences" (length ds))))
