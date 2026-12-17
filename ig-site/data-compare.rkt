@@ -33,13 +33,22 @@
              #:when (regexp-match? #rx"[.]json$" (path->string f)))
     (call-with-input-file f read-json)))
 
+;; fhir.json's values that only the IG Publisher's run knows: when, which tool, how many errors, the
+;; git remote, its terminology server, and the dependencies its package cache resolved (their web
+;; addresses, by package)
+(define run-facts '(errorCount toolingVersion toolingRevision toolingVersionFull genDate genDay totalFiles
+                    processedFiles repoSource tx-server ver))
+
 ;; run-specific : path ours theirs -> boolean   a value the IG Publisher takes from the moment it
 ;; ran: the date it gives a definition that states none
 (define (run-specific? path ours theirs)
-  (or (and (pair? path) (eq? (last path) 'date) (equal? ours "<generated>"))
+  (or (and (pair? path) (memq (car path) run-facts) #t)
+      (and (equal? path '(ig tx-server)))
+      (and (equal? path '(ig date)) (eq? ours 'absent))
+      (and (= (length path) 1) (eq? ours 'absent) (string? theirs) (regexp-match? #rx"^https?://" theirs))
+      (and (pair? path) (eq? (last path) 'date) (equal? ours "<generated>"))
       ;; the IG Publisher names the guide's own file by its absolute path
       (and (pair? path) (eq? (last path) 'source) (string? theirs) (string-prefix? theirs "/"))))
-
 ;; json-differences : jsexpr jsexpr -> (listof (list path ours theirs))
 (define (json-differences a b [path '()])
   (cond
@@ -102,6 +111,15 @@
                                                            #:run-date "<generated>"
                                                            #:languages (ig-languages ig)))])
                     (values (string->symbol (car e)) (cdr e)))))
+          (cons "fhir.json"
+                (let* ([core (spec-package-path "hl7.fhir.r4.core.tgz")]
+                       [sds (let-values ([(m rs ex) (read-package core #:select (lambda (f) (regexp-match? #rx"^StructureDefinition-" f)))])
+                              (map cdr rs))])
+                  (fhir-json ig (package-file-json core "package/package.json") (package-file-json core "other/spec.internals") sds
+                             #:languages (ig-languages ig))))
+          (cons "questionnaires.json"
+                (questionnaires-json resources ig #:run-date "<generated>" #:languages (ig-languages ig)
+                                     #:start (for/sum ([r (in-list resources)]) (if (equal? (hash-ref r 'resourceType) "StructureDefinition") 1 0))))
           (cons "pages.json"
                 (let ([intros (for/list ([f (in-list (directory-list (build-path run "input" "pagecontent")))]
                                          #:when (regexp-match? #rx"-intro[.]" (path->string f)))
@@ -119,7 +137,7 @@
     (define ds (filter (lambda (d) (not (apply run-specific? d))) all))
     (define run (- (length all) (length ds)))
     (printf "~a: ~a~a\n" (car o) (if (null? ds) "the same" (format "~a differences" (length ds)))
-            (if (zero? run) "" (format " (~a values of the run: the date a definition that states none is given)" run)))
+            (if (zero? run) "" (format " (and ~a values only the IG Publisher's run knows)" run)))
     (unless (null? ds)
       (define by (for/fold ([h (hash)]) ([d (in-list ds)])
                    (hash-update h (let ([p (filter symbol? (first d))]) (if (null? p) 'top (last p))) add1 0)))
