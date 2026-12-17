@@ -12,7 +12,7 @@
 ;;; With kinds named, only those are reported, and every difference of them is shown.
 
 (require racket/file racket/list racket/string json file/gunzip file/untar
-         fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package
+         fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/expansions fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package
          (only-in fhir/site/data package-paths))
 
 ;; package-file-json : path string -> jsexpr|#f
@@ -126,7 +126,9 @@
                     (define f (build-path run "output" (format "StructureDefinition-~a.json" (hash-ref r 'id))))
                     (and (file-exists? f) (call-with-input-file f read-json)))
                   (txcache-displays txcache) (txcache-value-sets txcache)
-                  (lambda () search-parameters)))
+                  (lambda () search-parameters)
+                  ;; a value set's codes: the server's answer the run kept, else expanded here
+                  (make-expander (txcache-expansions txcache) definitions)))
   (define started (current-inexact-milliseconds))
   (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
   (define took (- (current-inexact-milliseconds) started))
