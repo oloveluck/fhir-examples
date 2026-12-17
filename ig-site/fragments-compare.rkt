@@ -128,7 +128,9 @@
                   (txcache-displays txcache) (txcache-value-sets txcache)
                   (lambda () search-parameters)
                   ;; a value set's codes: the server's answer the run kept, else expanded here
-                  (make-expander (txcache-expansions txcache) definitions)))
+                  (make-expander (txcache-expansions txcache) definitions)
+                  ;; a value set as expanded for its page: the server's answer the run kept
+                  (make-page-expander (txcache-expanded-value-sets txcache) definitions)))
   (define started (current-inexact-milliseconds))
   (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
   (define took (- (current-inexact-milliseconds) started))
