@@ -39,7 +39,8 @@ jobs:
             "https://github.com/oloveluck/fml.git" \
             "https://github.com/oloveluck/fsh.git" \
             "https://github.com/oloveluck/fhir.git?path=fhir-server" \
-            "https://github.com/oloveluck/sql-on-fhir.git"
+            "https://github.com/oloveluck/sql-on-fhir.git" \
+            "https://github.com/oloveluck/fhir.git?path=fhir-site"
       - name: Test the worked project of structures and maps, and the screening program
         run: raco test tests/intake-maps-test.rkt screening/main.rkt examples/pipeline.rkt
       - name: Build the documentation
