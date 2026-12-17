@@ -12,7 +12,7 @@
 ;;; With kinds named, only those are reported, and every difference of them is shown.
 
 (require racket/file racket/list racket/string json file/gunzip file/untar
-         fhir/site/fragments fhir/site/fragment-features fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package)
+         fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package)
 
 ;; package-file-json : path string -> jsexpr|#f
 (define (package-file-json tgz name)
@@ -66,32 +66,39 @@
         (values (hash-ref (cdr e) 'type) #t))))
   (define config (call-with-input-file (build-path template "config.json") read-json))
   (define (example? r) (hash-ref examples (format "~a/~a" (hash-ref r 'resourceType) (hash-ref r 'id)) #f))
-  ;; the terminology package the official run's cache resolved (the newest it had: run-specific)
-  (define tho-dir (let ([d (build-path (find-system-path 'home-dir) ".fhir" "packages" "hl7.terminology.r4#7.5.0" "package")])
-                    (and (directory-exists? d) d)))
-  (define tho
-    (if (not tho-dir) '()
-        (list (list (call-with-input-file (build-path tho-dir "package.json") read-json)
-                    (call-with-input-file (build-path tho-dir "other" "spec.internals") read-json)
-                    (for/hash ([f (in-list (directory-list tho-dir #:build? #t))]
-                               #:when (regexp-match? #rx"/CodeSystem-[^/]*[.]json$" (path->string f)))
-                      (define j (call-with-input-file f read-json))
-                      (values (hash-ref j 'url) j))))))
+;; a package read from a directory the official run's cache holds (the versions it resolved:
+  ;; run-specific): its manifest, its spec.internals and its definitions by url
+  (define (cached-package name)
+    (define d (build-path (find-system-path 'home-dir) ".fhir" "packages" name "package"))
+    (and (directory-exists? d)
+         (list (call-with-input-file (build-path d "package.json") read-json)
+               (call-with-input-file (build-path d "other" "spec.internals") read-json)
+               (for/hash ([f (in-list (directory-list d #:build? #t))]
+                          #:when (regexp-match? #rx"/(StructureDefinition|ValueSet|CodeSystem)-[^/]*[.]json$" (path->string f)))
+                 (define j (call-with-input-file f read-json))
+                 (values (hash-ref j 'url) j)))))
+  (define cached (filter values (map cached-package '("hl7.fhir.uv.extensions.r4#5.3.0" "hl7.terminology.r4#7.5.0"))))
   (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
   (define core-manifest (package-file-json core "package/package.json"))
   (define core-sds
-    (let-values ([(m rs ex) (read-package core #:select (lambda (f) (regexp-match? #rx"^StructureDefinition-" f)))])
+    (let-values ([(m rs ex) (read-package core #:select (lambda (f) (regexp-match? #rx"^(StructureDefinition|ValueSet|CodeSystem)-" f)))])
       (for/hash ([e (in-list rs)]) (values (hash-ref (cdr e) 'url) (cdr e)))))
   (define definitions
     (definition-index resources ig
-      #:packages (cons (list core-manifest (package-file-json core "other/spec.internals") core-sds) tho)))
+      #:packages (cons (list core-manifest (package-file-json core "other/spec.internals") core-sds) cached)))
+  (define txcache (build-path run "input-cache" "txcache"))
   (define s (site ig (hash-ref ig 'packageId) (hash-ref core-manifest 'url) "dev"
                   example?
                   (lambda (r) (for/and ([t (in-list (types-in r))]) (hash-ref r5-types t #f)))
                   (ig-languages ig) definitions (hash-ref ig 'date "") resources
                   ;; the official run writes every view; this toolkit's builds write JSON alone
                   '("xml" "json" "ttl")
-                  (lambda (r name) (property (hash-ref config 'defaults) r (example? r) name))))
+                  (lambda (r name) (property (hash-ref config 'defaults) r (example? r) name))
+                  ;; the snapshot drawn: the one the official run published (its output)
+                  (lambda (r)
+                    (define f (build-path run "output" (format "StructureDefinition-~a.json" (hash-ref r 'id))))
+                    (and (file-exists? f) (call-with-input-file f read-json)))
+                  (txcache-displays txcache) (txcache-value-sets txcache)))
   (define started (current-inexact-milliseconds))
   (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
   (define took (- (current-inexact-milliseconds) started))
