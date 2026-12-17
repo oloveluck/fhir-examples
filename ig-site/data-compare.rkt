@@ -36,7 +36,9 @@
 ;; run-specific : path ours theirs -> boolean   a value the IG Publisher takes from the moment it
 ;; ran: the date it gives a definition that states none
 (define (run-specific? path ours theirs)
-  (and (pair? path) (eq? (last path) 'date) (equal? ours "<generated>")))
+  (or (and (pair? path) (eq? (last path) 'date) (equal? ours "<generated>"))
+      ;; the IG Publisher names the guide's own file by its absolute path
+      (and (pair? path) (eq? (last path) 'source) (string? theirs) (string-prefix? theirs "/"))))
 
 ;; json-differences : jsexpr jsexpr -> (listof (list path ours theirs))
 (define (json-differences a b [path '()])
@@ -77,6 +79,29 @@
                                                                         (package-file-json core "other/spec.internals")))
                                                  #:definition (lambda (u) (hash-ref sds u #f)))])
                   (structure-definitions resources guide known #:languages (ig-languages ig) #:generated "<generated>")))
+          (cons "languages.json"
+                (languages-json ig (package-file-json (spec-package-path "hl7.fhir.r4.core.tgz") "package/ValueSet-languages.json")))
+          (cons "stringsBase.json" (call-with-input-file (build-path template "translations" "stringsBase.json") read-json))
+          (cons "resources.json"
+                (let* ([files (sort (for/list ([r (in-list resources)])
+                                      (cons (format "fsh-generated/resources/~a-~a.json" (hash-ref r 'resourceType) (hash-ref r 'id)) r))
+                                    (lambda (a b) (or (equal? (hash-ref (cdr a) 'resourceType) "ImplementationGuide")
+                                                      (and (not (equal? (hash-ref (cdr b) 'resourceType) "ImplementationGuide"))
+                                                           (string<? (car a) (car b))))))]
+                       [examples (for/hash ([e (in-list (hash-ref (hash-ref guide 'definition) 'resource '()))]
+                                            #:when (or (eq? (hash-ref e 'exampleBoolean #f) #t) (hash-ref e 'exampleCanonical #f)))
+                                   (values (hash-ref (hash-ref e 'reference) 'reference) #t))])
+                  (define r5-types
+                    (let-values ([(m rs ex) (read-package (spec-package-path "hl7.fhir.r5.core.tgz")
+                                                          #:select (lambda (f) (regexp-match? #rx"^StructureDefinition-" f)))])
+                      (for/hash ([e (in-list rs)] #:when (equal? (hash-ref (cdr e) 'kind #f) "resource"))
+                        (values (hash-ref (cdr e) 'type) #t))))
+                  (for/hasheq ([e (in-list (resources-json files ig
+                                                           #:modelled? (lambda (t) (hash-ref r5-types t #f))
+                                                           #:example? (lambda (r) (hash-ref examples (format "~a/~a" (hash-ref r 'resourceType) (hash-ref r 'id)) #f))
+                                                           #:run-date "<generated>"
+                                                           #:languages (ig-languages ig)))])
+                    (values (string->symbol (car e)) (cdr e)))))
           (cons "pages.json"
                 (let ([intros (for/list ([f (in-list (directory-list (build-path run "input" "pagecontent")))]
                                          #:when (regexp-match? #rx"-intro[.]" (path->string f)))
@@ -84,11 +109,22 @@
                       [defaults (hash-ref (call-with-input-file (build-path template "config.json") read-json) 'defaults)])
                   (for/hasheq ([p (in-list (pages-json (finished-ig grouped) defaults #:intros intros))])
                     (values (string->symbol (car p)) (cdr p)))))))
+  (define out (getenv "DATA_COMPARE_OUT"))
+  (when out
+    (make-directory* out)
+    (for ([o (in-list ours)])
+      (call-with-output-file (build-path out (car o)) #:exists 'replace (lambda (p) (write-json (cdr o) p)))))
   (for ([o (in-list ours)])
     (define all (json-differences (cdr o) (official (car o))))
     (define ds (filter (lambda (d) (not (apply run-specific? d))) all))
     (define run (- (length all) (length ds)))
     (printf "~a: ~a~a\n" (car o) (if (null? ds) "the same" (format "~a differences" (length ds)))
             (if (zero? run) "" (format " (~a values of the run: the date a definition that states none is given)" run)))
-    (for ([d (in-list (take ds (min 5 (length ds))))])
+    (unless (null? ds)
+      (define by (for/fold ([h (hash)]) ([d (in-list ds)])
+                   (hash-update h (let ([p (filter symbol? (first d))]) (if (null? p) 'top (last p))) add1 0)))
+      (printf "  by field: ~a\n" (sort (hash->list by) > #:key cdr)))
+    (define shown (let ([skip (getenv "DATA_COMPARE_SKIP")])
+                    (if skip (filter (lambda (d) (not (memq (string->symbol skip) (first d)))) ds) ds)))
+    (for ([d (in-list (take shown (min (string->number (or (getenv "DATA_COMPARE_SHOW") "5")) (length shown))))])
       (printf "  ~s: ours ~s, theirs ~s\n" (first d) (second d) (third d)))))
