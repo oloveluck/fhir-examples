@@ -84,7 +84,9 @@
                           #:when (regexp-match? #rx"/(StructureDefinition|ValueSet|CodeSystem)-[^/]*[.]json$" (path->string f)))
                  (define j (call-with-input-file f read-json))
                  (values (hash-ref j 'url) j)))))
-  (define cached (filter values (map cached-package '("hl7.fhir.uv.extensions.r4#5.3.0" "hl7.terminology.r4#7.5.0"))))
+  (define cached (filter values (map cached-package '("hl7.fhir.uv.extensions.r4#5.3.0" "hl7.terminology.r4#7.5.0"
+                                                     ;; IPA 1.1.0's (a dependency of IPS)
+                                                     "hl7.terminology.r4#6.2.0"))))
   (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
   (define core-manifest (package-file-json core "package/package.json"))
   (define core-sds
