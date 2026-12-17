@@ -33,6 +33,16 @@
              #:when (regexp-match? #rx"[.]json$" (path->string f)))
     (call-with-input-file f read-json)))
 
+;; official-bytes : path path -> bytes   an official fragment as compared: a table drawn with its
+;; images inline names each tree image as `url(<the run's temp/pages>data:…)` (the generator puts
+;; its image path, the language's folder for a translated page, before the data: the publisher's
+;; slip), which is written here as `url(data:…)`
+(define (official-bytes run f)
+  (define bs (file->bytes f))
+  (define leaked (byte-regexp (bytes-append #"url\\(" (regexp-quote (path->bytes (path->complete-path (build-path run "temp" "pages"))))
+                                            #"(/[a-z][a-z])?data:")))
+  (regexp-replace* leaked bs #"url(data:"))
+
 ;; types-in : json -> (listof string)   every resourceType in a resource, its contained and entries
 (define (types-in j)
   (cond [(hash? j) (append (let ([t (hash-ref j 'resourceType #f)]) (if (string? t) (list t) '()))
@@ -151,7 +161,7 @@
       (define o (hash-ref ours-by n #f))
       (cond
         [(not o) (void)]
-        [(equal? (string->bytes/utf-8 o) (file->bytes (build-path includes n))) (bump! k 'same n)]
+        [(equal? (string->bytes/utf-8 o) (official-bytes run (build-path includes n))) (bump! k 'same n)]
         [else (bump! k 'differ n)])))
   (define official-set (for/hash ([n (in-list official)]) (values n #t)))
   (for ([o (in-list ours)] #:unless (hash-ref official-set (car o) #f))
