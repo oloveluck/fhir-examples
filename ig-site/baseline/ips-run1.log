@@ -1,0 +1,284 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=39001 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+FHIR IG Publisher Version 3.0.11 (Git# faaea65c941a). Built 2026-12-09T22:18:56.871Z (7 days old)   
+Detected Java version: 21.0.13.1 from /usr/lib/jvm/java-21-openjdk-amd64 on Linux/amd64 (64bit). 6144MB available
+dir = $SCRATCH/ips, path = ~/.claude/rm-guard/8905e955e3690415acd165cf42b5e13a/refuse:/nix/var/nix/profiles/default/bin:~/.local/bin:~/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:~/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Parameters: -ig .                                                                                   
+Character encoding = UTF-8 / UTF-8                                                                  
+Start Clock @ Thursday, December 17, 2026, 11:30:46 AM Coordinated Universal Time (2026-12-17T11:30:46Z)
+                                                                                                    
+Build FHIR IG from $SCRATCH/ips/.                               (00:00.030 / 00:00.031, 25Mb)
+No FHIR settings file at ~/.fhir/fhir-settings.json; using defaults (no API keys or npm path)    (00:00.002 / 00:00.033, 25Mb)
+Package Cache: ~/.fhir/packages                                                                  (00:00.004 / 00:00.037, 25Mb)
+Error: The IG's repository has 8 scripts or programs in its root folder ($SCRATCH/ips): _build.bat, _build.sh, _gencontinuous.bat, _gencontinuous.sh, _genonce.bat, _genonce.sh, _updatePublisher.bat, _updatePublisher.sh. Scripts and programs don't belong in an IG's repository: they arrive with every pull, and people run them out of habit, so anyone who can change the repository can run code on the computer of everyone who builds the IG. Remove them from the repository (people who want them can get them from their source, and keep them out of the IG's repository). IMPORTANT: in a future version of the IG Publisher, the build will stop here, and the ci-build will refuse to build the IG. If you accept these as they are, you can say so now by running the IG Publisher with '-allow-committed-scripts' (recorded in ~/.fhir/fhir-settings.json, for this IG), and local builds will go on then (but not the ci-build). The IG Publisher doesn't check what they do: accepting them is your decision (00:00.050 / 00:00.088, 26Mb)
+File access limited to the folders: /tmp, ~/.fhir                                                (00:00.003 / 00:00.091, 27Mb)
+Run Sushi on $SCRATCH/ips                                       (00:00.009 / 00:00.101, 27Mb)
+Sushi: info  Running SUSHI v3.21.1 (implements FHIR Shorthand specification v3.0.0)                  (00:00.664 / 00:00.765, 29Mb)
+Sushi: info  Arguments:                                                                              (00:00.000 / 00:00.765, 29Mb)
+Sushi: info    --out $SCRATCH/ips                               (00:00.000 / 00:00.766, 29Mb)
+Sushi: info    $SCRATCH/ips                                     (00:00.000 / 00:00.766, 29Mb)
+Sushi: info  Using configuration file: $SCRATCH/ips/sushi-config.yaml (00:00.369 / 00:01.135, 29Mb)
+Sushi: info  Importing FSH text...                                                                   (00:00.094 / 00:01.230, 29Mb)
+Sushi: info  Preprocessed 123 documents with 45 aliases.                                             (00:00.793 / 00:02.023, 29Mb)
+Sushi: info  Imported 68 definitions and 148 instances.                                              (00:00.078 / 00:02.102, 29Mb)
+Sushi: info  Loaded virtual package sushi-r5forR4#1.0.0 with 7 resources                             (00:00.104 / 00:02.207, 29Mb)
+Sushi: info  Resolved hl7.fhir.uv.tools.r4#latest to concrete version 1.3.1                          (00:01.360 / 00:03.567, 29Mb)
+Sushi: info  Loaded hl7.fhir.uv.tools.r4#1.3.1 with 124 resources                                    (00:00.080 / 00:03.647, 29Mb)
+Sushi: info  Resolved hl7.terminology.r4#latest to concrete version 7.5.0                            (00:00.651 / 00:04.298, 29Mb)
+Sushi: info  Loaded hl7.terminology.r4#7.5.0 with 4220 resources                                     (00:01.355 / 00:05.653, 29Mb)
+Sushi: info  Loaded hl7.fhir.uv.ipa#1.1.0 with 18 resources                                          (00:00.014 / 00:05.668, 29Mb)
+Sushi: info  Loaded hl7.fhir.r4.core#4.0.1 with 4581 resources                                       (00:01.307 / 00:06.975, 29Mb)
+Sushi: info  Loaded hl7.fhir.uv.extensions.r4#5.3.0 with 885 resources                               (00:00.277 / 00:07.253, 29Mb)
+Sushi: info  Loaded virtual package sushi-local#LOCAL with 0 resources                               (00:00.012 / 00:07.265, 29Mb)
+Sushi: info  Converting FSH to FHIR resources...                                                     (00:00.015 / 00:07.281, 29Mb)
+Sushi: info  Converted 32 FHIR StructureDefinitions.                                                 (00:25.309 / 00:32.590, 29Mb)
+Sushi: info  Converted 36 FHIR ValueSets.                                                            (00:00.772 / 00:33.362, 29Mb)
+Sushi: info  Converted 148 FHIR instances.                                                           (00:04.326 / 00:37.689, 29Mb)
+Sushi: info  Exporting FHIR resources as JSON...                                                     (00:00.001 / 00:37.690, 29Mb)
+Sushi: info  Exported 117 FHIR resources as JSON.                                                    (00:00.137 / 00:37.827, 29Mb)
+Sushi: info  Assembling Implementation Guide sources...                                              (00:00.002 / 00:37.830, 29Mb)
+Sushi: info  Generated ImplementationGuide-hl7.fhir.uv.ips.json                                      (00:00.034 / 00:37.865, 29Mb)
+Sushi: info  Assembled Implementation Guide sources; ready for IG Publisher.                         (00:00.000 / 00:37.866, 29Mb)
+Sushi: ========================= SUSHI RESULTS ===========================                           (00:00.000 / 00:37.867, 29Mb)
+Sushi: |  -------------------------------------------------------------  |                           (00:00.000 / 00:37.867, 29Mb)
+Sushi: | |    Profiles   |  Extensions  |   Logicals   |   Resources   | |                           (00:00.000 / 00:37.867, 29Mb)
+Sushi: | |-------------------------------------------------------------| |                           (00:00.000 / 00:37.868, 29Mb)
+Sushi: | |      29       |      0       |      3       |       0       | |                           (00:00.000 / 00:37.868, 29Mb)
+Sushi: |  -------------------------------------------------------------  |                           (00:00.000 / 00:37.868, 29Mb)
+Sushi: |  -------------------------------------------------------------  |                           (00:00.000 / 00:37.868, 29Mb)
+Sushi: | |      ValueSets     |    CodeSystems    |     Instances      | |                           (00:00.000 / 00:37.869, 29Mb)
+Sushi: | |-------------------------------------------------------------| |                           (00:00.000 / 00:37.869, 29Mb)
+Sushi: | |         36         |         0         |        148         | |                           (00:00.000 / 00:37.869, 29Mb)
+Sushi: |  -------------------------------------------------------------  |                           (00:00.000 / 00:37.869, 29Mb)
+Sushi: |                                                                 |                           (00:00.000 / 00:37.870, 29Mb)
+Sushi: ===================================================================                           (00:00.000 / 00:37.870, 29Mb)
+Sushi: | You've found your sea legs.            0 Errors      0 Warnings |                           (00:00.000 / 00:37.870, 29Mb)
+Sushi: ===================================================================                           (00:00.000 / 00:37.870, 29Mb)
+Root directory: $SCRATCH/ips                                    (00:00.032 / 00:37.903, 29Mb)
+Unable to load IG as an r5 IG - try R4 (property code is a class com.google.gson.JsonPrimitive looking for an object) (00:00.588 / 00:38.492, 31Mb)
+Load Template from hl7.fhir.template#current                                                         (00:00.715 / 00:39.208, 29Mb)
+[39mInstalling hl7.fhir.template#current to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.template#current
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.template#current
+[0;39m Load Template from hl7.base.template#current                                                        (00:02.419 / 00:41.627, 81Mb)
+[39mInstalling hl7.base.template#current to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.base.template#current
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.base.template#current
+[0;39m  Load Template from fhir2.base.template#current                                                     (00:00.154 / 00:41.781, 83Mb)
+[39mInstalling fhir2.base.template#current to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling fhir2.base.template#current
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/fhir2.base.template#current
+[0;39mScanning directory: $SCRATCH/ips/template
+======================================================================
+Terminology Cache is at $SCRATCH/ips/input-cache/txcache. 38 files in cache (00:02.548 / 00:44.330, 168Mb)
+Core Package hl7.fhir.r4.core#4.0.1                                                                  (00:00.000 / 00:44.330, 168Mb)
+[1;31mProfile DocumentStructure (http://hl7.org/fhir/StructureDefinition/example-composition), element StructureDefinition.snapshot.element[40]. Error generating snapshot: The slice definition for Composition.section has a minimum of 0 but the slices add up to a minimum of 2
+[0;39mRunning Terminology Log: /tmp/ohfu-fhir-ig-16918011418443986608.html
+Connect to Terminology Server at https://tx.fhir.org (ecosystem: https://ecosystem.hl7.org/tx-reg)   (00:03.860 / 00:48.191, 648Mb)
+[39mLoad Package hl7.fhir.pubpack#0.2.14
+[0;39m[39mLoad Package hl7.fhir.xver-extensions#0.1.0
+[0;39m[39mLoad Package hl7.terminology.r4#7.5.0
+[0;39m[39mLoad Package hl7.terminology.r4#6.2.0
+[0;39m[39mLoad Package hl7.fhir.uv.extensions.r4#5.2.0
+[0;39m[39mLoad Package hl7.fhir.uv.smart-app-launch#2.0.0
+[0;39m[39mLoad Package hl7.fhir.uv.ipa#1.1.0
+[0;39m[39mLoad Package hl7.terminology.r4#7.1.0
+[0;39m[39mLoad Package hl7.fhir.uv.extensions.r4#5.3.0
+[0;39m[39mLoad Package hl7.fhir.uv.tools.r4#1.3.1
+[0;39mLoad R5 Specials
+Initialization complete                                                                              (00:05.112 / 00:53.303, 786Mb)
+Load IG                                                                                              (00:00.000 / 00:53.303, 786Mb)
+Load Translations                                                                                    (00:00.006 / 00:53.310, 786Mb)
+Load Content                                                                                         (00:00.000 / 00:53.310, 786Mb)
+Using en as the default narrative language. (Implementation Guide param i18n-default-lang)           (00:00.044 / 00:53.355, 794Mb)
+Process Loaded Resources                                                                             (00:00.588 / 00:53.943, 1Gb)
+Generating Snapshots                                                                                 (00:01.002 / 00:54.946, 943Mb)
+
+Signing Certificate: EC key for Subject: OU=IG Publisher, L=Ann Arbor, CN=hl7.org, O=HL7, ST=Michigan, C=us from: OU=IG Publisher, L=Ann Arbor, CN=hl7.org, O=HL7, ST=Michigan, C=us
+Fetch https://hl7.org/fhir/uv/ips/package-list.json for version check                                (00:01.264 / 00:56.211, 604Mb)
+Checking Language                                                                                    (00:00.498 / 00:56.709, 618Mb)
+Load Dependency Info                                                                                 (00:00.004 / 00:56.713, 618Mb)
+Load Info                                                                                            (00:00.002 / 00:56.716, 618Mb)
+Load Paths                                                                                           (00:00.000 / 00:56.717, 620Mb)
+Check R4 / R4B                                                                                       (00:00.000 / 00:56.717, 620Mb)
+Assign Comparison Ids                                                                                (00:00.055 / 00:56.772, 638Mb)
+Propagating status                                                                                   (00:00.000 / 00:56.773, 638Mb)
+Generating Narratives                                                                                (00:00.147 / 00:56.920, 764Mb)
+[39mInstalling hl7.fhir.uv.radiation-dose-summary#1.0.0 to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.uv.radiation-dose-summary#1.0.0
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.uv.radiation-dose-summary#1.0.0
+[0;39m[39mInstalling hl7.fhir.uv.radiation-dose-summary#current to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.uv.radiation-dose-summary#current
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.uv.radiation-dose-summary#current
+[0;39mValidating Conformance Resources                                                                     (00:03.031 / 00:59.952, 1Gb)
+Check profiles & code systems                                                                        (00:10.867 / 01:10.819, 1Gb)
+Check realm rules                                                                                    (00:00.008 / 01:10.827, 1Gb)
+Previous Version Comparison                                                                          (00:00.000 / 01:10.828, 1Gb)
+.. loaded. Process                                                                                   (00:00.000 / 01:10.828, 1Gb)
+finish previous version comparison                                                                   (00:00.000 / 01:10.828, 1Gb)
+finish ipa version                                                                                   (00:00.000 / 01:10.828, 1Gb)
+finish ips version                                                                                   (00:00.000 / 01:10.828, 1Gb)
+comparisons done                                                                                     (00:00.000 / 01:10.828, 1Gb)
+Checking for Bundles to sign                                                                         (00:00.042 / 01:10.871, 1Gb)
+Validating Resources                                                                                 (00:00.000 / 01:10.872, 1Gb)
+[39mInstalling hl7.fhir.us.insurance-card#2.0.0-ballot to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.us.insurance-card#2.0.0-ballot
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.us.insurance-card#2.0.0-ballot
+[0;39m[39mInstalling hl7.fhir.us.insurance-card#1.1.0 to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.us.insurance-card#1.1.0
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.us.insurance-card#1.1.0
+[0;39m[39mInstalling hl7.fhir.us.insurance-card#current to the package cache
+[0;39m[39m  Fetching:
+[0;39mProcessing Provenance Records                                                                        (00:03.013 / 01:13.886, 1Gb)
+Generating Translation artifacts                                                                     (00:00.000 / 01:13.886, 1Gb)
+Generating Outputs in $SCRATCH/ips/output                       (00:00.001 / 01:13.888, 1Gb)
+[39m
+[0;39m[39mInstalling hl7.fhir.us.insurance-card#current
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.us.insurance-card#current
+[0;39mGenerate Native Outputs                                                                              (00:00.465 / 01:14.353, 1Gb)
+Render Image Sources                                                                                 (00:03.593 / 01:17.947, 986Mb)
+Run Template                                                                                         (00:00.000 / 01:17.947, 986Mb)
+Generate HTML Outputs                                                                                (00:01.638 / 01:19.586, 1Gb)
+[39mInstalling hl7.fhir.uv.lab-report#1.0.0-ballot to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.uv.lab-report#1.0.0-ballot
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.uv.lab-report#1.0.0-ballot
+[0;39m[39mInstalling hl7.fhir.uv.lab-report#current to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.uv.lab-report#current
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.uv.lab-report#current
+[0;39m[39mInstalling hl7.fhir.us.pcs#1.0.0 to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.us.pcs#1.0.0
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.us.pcs#1.0.0
+[0;39m[39mInstalling hl7.fhir.us.pcs#current to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.us.pcs#current
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.us.pcs#current
+[0;39mGenerate Spreadsheets                                                                                (00:24.656 / 01:44.243, 2Gb)
+Generate Summaries                                                                                   (00:04.608 / 01:48.851, 2Gb)
+Generating Summary Outputs (en)                                                                      (00:00.000 / 01:48.852, 2Gb)
+DB Cumulative Time invested: 00:00:00.47
+Sending Usage Stats to Server                                                                        (00:02.943 / 01:51.795, 1Gb)
+## Memory (MB): Use = 1516, Free = 1152, Total = 2668, Max = 6144                                    (00:00.011 / 01:51.807, 1Gb)
+Reclaiming memory...                                                                                 (00:00.000 / 01:51.807, 1Gb)
+## Memory (MB): Use = 864, Free = 1803, Total = 2668, Max = 6144                                     (00:00.536 / 01:52.344, 866Mb)
+Run jekyll: jekyll build --safe --source "$SCRATCH/ips/temp/pages" --config "/tmp/jekyll-publisher-2551483781620086243.yml" --destination "$SCRATCH/ips/output" (in folder $SCRATCH/ips/temp/pages) (00:00.004 / 01:52.348, 868Mb)
+Troubleshooting Note: usual cases for Jekyll to fail are:                                            (00:00.000 / 01:52.348, 868Mb)
+* A failure to produce a fragment that is already logged in the output above                         (00:00.000 / 01:52.348, 868Mb)
+* A reference to a manually edited file that hasn't been provided                                    (00:00.000 / 01:52.348, 868Mb)
+[39mInstalling hl7.fhir.us.pacio-toc#1.0.0 to the package cache
+[0;39m[39m  Fetching:
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.us.pacio-toc#1.0.0
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.us.pacio-toc#1.0.0
+[0;39m[39mInstalling hl7.fhir.us.pacio-toc#current to the package cache
+[0;39m[39m  Fetching:
+[0;39mJekyll: Source: $SCRATCH/ips/temp/pages                         (00:00.953 / 01:53.302, 913Mb)
+Jekyll: Generating...                                                                                (00:00.000 / 01:53.303, 913Mb)
+[39m
+[0;39m[39mInstalling hl7.fhir.us.pacio-toc#current
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.us.pacio-toc#current
+[0;39mJekyll: done in 9.301 seconds.                                                                       (00:09.300 / 02:02.603, 962Mb)
+Generating combined package                                                                          (00:01.964 / 02:04.568, 1Gb)
+[39mUnable to resolve value set CanonicalType[http://www.rsna.org/RadLex_Playbook.aspx]
+[0;39m[39mProducing Output Package in $SCRATCH/ips/output/package-combined.tgz
+[0;39m[39mDone
+[0;39m[39m
+[0;39m[39mInstalling hl7.fhir.uv.ips#dev
+[0;39m[39m done.
+[0;39m[39m loaded @ ~/.fhir/packages/hl7.fhir.uv.ips#dev
+[0;39mChecking Output HTML                                                                                 (00:09.203 / 02:13.771, 1Gb)
+AI format for $SCRATCH/ips/output/en - % reduction = 100
+found 3832 files                                                                                     (00:01.767 / 02:15.538, 1006Mb)
+........................................
+........................................
+  ... 3832 html files, 1 page invalid xhtml (0%)                                                     (00:19.672 / 02:35.211, 2Gb)
+  ... 735688 links, 0 broken links (0%)                                                              (00:00.000 / 02:35.211, 2Gb)
+Generate fragment-usage-analysis.csv                                                                 (00:00.000 / 02:35.212, 2Gb)
+Build final .zip                                                                                     (00:00.010 / 02:35.222, 2Gb)
+Final .zip built                                                                                     (00:07.329 / 02:42.551, 2Gb)
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Waiting for dependency analysis to complete
+Built. Times: loading: 00:03.400, generate: 02:33.844, propagating status: 00:00.146, narrative generation: 00:03.027, realm-rules: 00:00.000, previous-version: 00:00.000, jekyll: 00:10.292, validation: 00:13.854 (#118), template: 00:01.652 (#3) (00:48.003 / 03:30.555, 1000Mb)
+Generating QA                                                                                        (00:00.000 / 03:30.555, 1000Mb)
+Validation output in $SCRATCH/ips/output/qa.html
+Errors: 43, Warnings: 23, Info: 64, Broken Links: 0 (00:00.606 / 03:31.162, 1Gb)
+Finished @ 12/17/26, 11:34 AM. Max Memory Used = 2Gb. Log file saved in /tmp/fhir-ig-publisher-tmp.log (00:00.040 / 03:31.202, 1Gb)
+exit 0 seconds 212.619422735
