@@ -12,7 +12,8 @@
 ;;; With kinds named, only those are reported, and every difference of them is shown.
 
 (require racket/file racket/list racket/string json file/gunzip file/untar
-         fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package)
+         fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package
+         (only-in fhir/site/data package-paths))
 
 ;; package-file-json : path string -> jsexpr|#f
 (define (package-file-json tgz name)
@@ -95,6 +96,23 @@
   (define definitions
     (definition-index resources ig
       #:packages (cons (list core-manifest (package-file-json core "other/spec.internals") core-sds) cached)))
+  ;; every search parameter in the official run's context: the core's (no page), the extensions
+  ;; packages' (both versions it loaded: IPS's own and IPA's), the guide's own
+  (define (cached-search-parameters name)
+    (define d (build-path (find-system-path 'home-dir) ".fhir" "packages" name "package"))
+    (define manifest (call-with-input-file (build-path d "package.json") read-json))
+    (define paths (package-paths manifest (call-with-input-file (build-path d "other" "spec.internals") read-json)))
+    (for/list ([f (in-list (directory-list d #:build? #t))]
+               #:when (regexp-match? #rx"/SearchParameter-[^/]*[.]json$" (path->string f)))
+      (define j (call-with-input-file f read-json))
+      (list j (hash-ref paths (hash-ref j 'url) #f) (hash-ref manifest 'name))))
+  (define search-parameters
+    (append
+     (for/list ([j (in-list resources)] #:when (equal? (hash-ref j 'resourceType) "SearchParameter"))
+       (list j (format "SearchParameter-~a.html" (hash-ref j 'id)) (hash-ref ig 'packageId)))
+     (let-values ([(m rs ex) (read-package core #:select (lambda (f) (regexp-match? #rx"^SearchParameter-" f)))])
+       (for/list ([e (in-list rs)]) (list (cdr e) #f (hash-ref core-manifest 'name))))
+     (append-map cached-search-parameters '("hl7.fhir.uv.extensions.r4#5.3.0" "hl7.fhir.uv.extensions.r4#5.2.0"))))
   (define txcache (build-path run "input-cache" "txcache"))
   (define s (site ig (hash-ref ig 'packageId) (hash-ref core-manifest 'url) "dev"
                   example?
@@ -107,7 +125,8 @@
                   (lambda (r)
                     (define f (build-path run "output" (format "StructureDefinition-~a.json" (hash-ref r 'id))))
                     (and (file-exists? f) (call-with-input-file f read-json)))
-                  (txcache-displays txcache) (txcache-value-sets txcache)))
+                  (txcache-displays txcache) (txcache-value-sets txcache)
+                  (lambda () search-parameters)))
   (define started (current-inexact-milliseconds))
   (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
   (define took (- (current-inexact-milliseconds) started))
