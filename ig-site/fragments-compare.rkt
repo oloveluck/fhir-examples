@@ -13,7 +13,7 @@
 
 (require racket/file racket/list racket/string json file/gunzip file/untar
          fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/expansions fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package
-         (only-in fhir/site/data package-paths))
+         (only-in fhir/site/data package-paths) (only-in fhir/serialize/read-json read-fhir-json))
 
 ;; package-file-json : path string -> jsexpr|#f
 (define (package-file-json tgz name)
@@ -92,12 +92,14 @@
          (list (call-with-input-file (build-path d "package.json") read-json)
                (call-with-input-file (build-path d "other" "spec.internals") read-json)
                (for/hash ([f (in-list (directory-list d #:build? #t))]
-                          #:when (regexp-match? #rx"/(StructureDefinition|ValueSet|CodeSystem)-[^/]*[.]json$" (path->string f)))
+                          #:when (regexp-match? #rx"/(StructureDefinition|ValueSet|CodeSystem|OperationDefinition)-[^/]*[.]json$" (path->string f)))
                  (define j (call-with-input-file f read-json))
                  (values (hash-ref j 'url) j)))))
   (define cached (filter values (map cached-package '("hl7.fhir.uv.extensions.r4#5.3.0" "hl7.terminology.r4#7.5.0"
                                                      ;; IPA 1.1.0's (a dependency of IPS)
-                                                     "hl7.terminology.r4#6.2.0"))))
+                                                     "hl7.terminology.r4#6.2.0"
+                                                     ;; IPS's own dependency
+                                                     "hl7.fhir.uv.ipa#1.1.0"))))
   (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
   (define core-manifest (package-file-json core "package/package.json"))
   (define core-sds
@@ -140,7 +142,13 @@
                   ;; a value set's codes: the server's answer the run kept, else expanded here
                   (make-expander (txcache-expansions txcache) definitions)
                   ;; a value set as expanded for its page: the server's answer the run kept
-                  (make-page-expander (txcache-expanded-value-sets txcache) definitions)))
+                  (make-page-expander (txcache-expanded-value-sets txcache) definitions)
+                  ;; the narrative written into a resource: the one the official run published (this
+                  ;; toolkit does not generate narratives yet)
+                  (lambda (r)
+                    (define f (build-path run "output" (format "~a-~a.json" (hash-ref r 'resourceType) (hash-ref r 'id))))
+                    (and (file-exists? f)
+                         (hash-ref (read-fhir-json (open-input-string (regexp-replace #rx"^\uFEFF" (file->string f) ""))) 'text #f)))))
   (define started (current-inexact-milliseconds))
   (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
   (define took (- (current-inexact-milliseconds) started))
