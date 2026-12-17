@@ -12,7 +12,7 @@
 ;;; With kinds named, only those are reported, and every difference of them is shown.
 
 (require racket/file racket/list racket/string json file/gunzip file/untar
-         fhir/site/fragments fhir/site/template fhir/spec-package fhir/package)
+         fhir/site/fragments fhir/site/fragment-features fhir/site/template fhir/site/definitions fhir/spec-package fhir/package)
 
 ;; package-file-json : path string -> jsexpr|#f
 (define (package-file-json tgz name)
@@ -64,11 +64,18 @@
                                           #:select (lambda (f) (regexp-match? #rx"^StructureDefinition-" f)))])
       (for/hash ([e (in-list rs)] #:when (equal? (hash-ref (cdr e) 'kind #f) "resource"))
         (values (hash-ref (cdr e) 'type) #t))))
-  (define core-url (hash-ref (package-file-json (spec-package-path "hl7.fhir.r4.core.tgz") "package/package.json") 'url))
-  (define s (site ig (hash-ref ig 'packageId) core-url "dev"
+  (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
+  (define core-manifest (package-file-json core "package/package.json"))
+  (define core-sds
+    (let-values ([(m rs ex) (read-package core #:select (lambda (f) (regexp-match? #rx"^StructureDefinition-" f)))])
+      (for/hash ([e (in-list rs)]) (values (hash-ref (cdr e) 'url) (cdr e)))))
+  (define definitions
+    (definition-index resources ig
+      #:packages (list (list core-manifest (package-file-json core "other/spec.internals") core-sds))))
+  (define s (site ig (hash-ref ig 'packageId) (hash-ref core-manifest 'url) "dev"
                   (lambda (r) (hash-ref examples (format "~a/~a" (hash-ref r 'resourceType) (hash-ref r 'id)) #f))
                   (lambda (r) (for/and ([t (in-list (types-in r))]) (hash-ref r5-types t #f)))
-                  (ig-languages ig)))
+                  (ig-languages ig) definitions (hash-ref ig 'date "") resources))
   (define started (current-inexact-milliseconds))
   (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
   (define took (- (current-inexact-milliseconds) started))
@@ -107,4 +114,11 @@
       (printf "    here only: ~a\n" d)))
   (when (null? only)
     (define left (for/list ([(k v) (in-hash stats)] #:unless (member k made-kinds)) (cons k (length (hash-ref v 'official '())))))
-    (printf "kinds not made here: ~a, ~a files\n" (length left) (apply + (map cdr left)))))
+    (printf "kinds not made here: ~a, ~a files\n" (length left) (apply + (map cdr left)))
+    (for ([k (in-list (sort left > #:key cdr))]) (printf "  ~a ~a\n" (car k) (cdr k)))
+    ;; every kind the official run wrote has a row in the coverage table
+    (define patterns
+      (for/list ([r (in-list fragment-rows)] #:when (eq? (row-group r) 'resource))
+        (pregexp (string-append "^" (string-replace (regexp-quote (row-name r)) "<actor>" "[A-Za-z0-9.-]+") "$"))))
+    (define unrowed (for/list ([(k v) (in-hash stats)] #:unless (for/or ([p (in-list patterns)]) (regexp-match? p k))) k))
+    (printf "official kinds with no row in the coverage table: ~a\n" (if (null? unrowed) "none" (sort unrowed string<?)))))
