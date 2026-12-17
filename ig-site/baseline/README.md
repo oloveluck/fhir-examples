@@ -65,8 +65,9 @@ Two things this run found here:
 - **A defect, fixed** (fsh 288ed1c): a required choice given only by its extensions
   (`_performedDateTime` with a data-absent-reason) was taken for missing, and three of IPS's
   instances were refused; SUSHI counts it as present.
-- **To fix before a guide's folder can be built as authors keep it**: the FSH project reads every
-  `.map` file under the folder as a mapping-language map, and the official tool's own output
-  folders hold JavaScript source maps (`jquery-3.7.0.min.map`).
+- **A second, fixed** (fsh, the commit after 288ed1c): the FSH project read every `.map` file
+  under the folder as a mapping-language map, and the official tool's own output folders hold
+  JavaScript source maps (`jquery-3.7.0.min.map`); a `.map` that is a JSON object is left out now,
+  and the whole IPS folder compiles (117 resources).
 - Known: IPS's three ActorDefinitions (an R5 resource in an R4 guide) are refused by this
   toolkit's validator; the official tool turns them into Basic resources.
