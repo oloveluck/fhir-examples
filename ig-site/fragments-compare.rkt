@@ -12,7 +12,7 @@
 ;;; With kinds named, only those are reported, and every difference of them is shown.
 
 (require racket/file racket/list racket/string json file/gunzip file/untar
-         fhir/site/fragments fhir/site/fragment-features fhir/site/template fhir/site/definitions fhir/spec-package fhir/package)
+         fhir/site/fragments fhir/site/fragment-features fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package)
 
 ;; package-file-json : path string -> jsexpr|#f
 (define (package-file-json tgz name)
@@ -64,6 +64,19 @@
                                           #:select (lambda (f) (regexp-match? #rx"^StructureDefinition-" f)))])
       (for/hash ([e (in-list rs)] #:when (equal? (hash-ref (cdr e) 'kind #f) "resource"))
         (values (hash-ref (cdr e) 'type) #t))))
+  (define config (call-with-input-file (build-path template "config.json") read-json))
+  (define (example? r) (hash-ref examples (format "~a/~a" (hash-ref r 'resourceType) (hash-ref r 'id)) #f))
+  ;; the terminology package the official run's cache resolved (the newest it had: run-specific)
+  (define tho-dir (let ([d (build-path (find-system-path 'home-dir) ".fhir" "packages" "hl7.terminology.r4#7.5.0" "package")])
+                    (and (directory-exists? d) d)))
+  (define tho
+    (if (not tho-dir) '()
+        (list (list (call-with-input-file (build-path tho-dir "package.json") read-json)
+                    (call-with-input-file (build-path tho-dir "other" "spec.internals") read-json)
+                    (for/hash ([f (in-list (directory-list tho-dir #:build? #t))]
+                               #:when (regexp-match? #rx"/CodeSystem-[^/]*[.]json$" (path->string f)))
+                      (define j (call-with-input-file f read-json))
+                      (values (hash-ref j 'url) j))))))
   (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
   (define core-manifest (package-file-json core "package/package.json"))
   (define core-sds
@@ -71,11 +84,14 @@
       (for/hash ([e (in-list rs)]) (values (hash-ref (cdr e) 'url) (cdr e)))))
   (define definitions
     (definition-index resources ig
-      #:packages (list (list core-manifest (package-file-json core "other/spec.internals") core-sds))))
+      #:packages (cons (list core-manifest (package-file-json core "other/spec.internals") core-sds) tho)))
   (define s (site ig (hash-ref ig 'packageId) (hash-ref core-manifest 'url) "dev"
-                  (lambda (r) (hash-ref examples (format "~a/~a" (hash-ref r 'resourceType) (hash-ref r 'id)) #f))
+                  example?
                   (lambda (r) (for/and ([t (in-list (types-in r))]) (hash-ref r5-types t #f)))
-                  (ig-languages ig) definitions (hash-ref ig 'date "") resources))
+                  (ig-languages ig) definitions (hash-ref ig 'date "") resources
+                  ;; the official run writes every view; this toolkit's builds write JSON alone
+                  '("xml" "json" "ttl")
+                  (lambda (r name) (property (hash-ref config 'defaults) r (example? r) name))))
   (define started (current-inexact-milliseconds))
   (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
   (define took (- (current-inexact-milliseconds) started))
@@ -102,6 +118,12 @@
   (for ([o (in-list ours)] #:unless (hash-ref official-set (car o) #f))
     (define-values (p k) (kind-of (car o) prefixes))
     (bump! (or k (car o)) 'ours-only (car o)))
+  ;; FRAGMENTS_DUMP=dir: every differing fragment of ours written there, to diff with the official
+  (let ([dump (getenv "FRAGMENTS_DUMP")])
+    (when dump
+      (make-directory* dump)
+      (for* ([(k v) (in-hash stats)] [d (in-list (hash-ref v 'differ '()))])
+        (call-with-output-file (build-path dump d) (lambda (o) (write-string (hash-ref ours-by d) o)) #:exists 'replace))))
   (define (n k f) (length (hash-ref (hash-ref stats k (hash)) f '())))
   (printf "~a fragments written here in ~a ms; ~a files in the official _includes\n" (length ours) (round took) (length official))
   (printf "kinds made here:\n")
