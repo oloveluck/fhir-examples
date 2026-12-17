@@ -1,0 +1,110 @@
+#lang racket/base
+;;; fragments-compare.rkt — this toolkit's `_includes` fragments held to the IG Publisher's, kind by
+;;; kind.
+;;;
+;;;   racket ig-site/fragments-compare.rkt <run> [kind …]
+;;;
+;;; <run> is a directory the IG Publisher built a guide in. Every fragment this toolkit writes
+;;; (fhir/site/fragments) is set beside the official file of that name, byte for byte, and each
+;;; kind is reported: how many the official run wrote, how many are the same here, how many
+;;; differ (the first few named), how many this toolkit writes that the official run did not.
+;;; The official files of kinds not made here are counted by kind (the census of what is left).
+;;; With kinds named, only those are reported, and every difference of them is shown.
+
+(require racket/file racket/list racket/string json file/gunzip file/untar
+         fhir/site/fragments fhir/site/template fhir/spec-package fhir/package)
+
+;; package-file-json : path string -> jsexpr|#f
+(define (package-file-json tgz name)
+  (define found #f)
+  (define-values (pin pout) (make-pipe (* 1024 1024)))
+  (thread (lambda () (call-with-input-file tgz (lambda (gz) (gunzip-through-ports gz pout))) (close-output-port pout)))
+  (untar pin #:handle-entry
+         (lambda (kind n content size attribs)
+           (define bs (if (eq? kind 'file) (read-bytes size content) #""))
+           (when (and (eq? kind 'file) (equal? (path->string n) name))
+             (set! found (bytes->jsexpr (regexp-replace #rx#"^\357\273\277" bs #""))))
+           '()))
+  found)
+
+(define (guide-resources run)
+  (for/list ([f (in-list (sort (directory-list (build-path run "fsh-generated" "resources") #:build? #t) path<?))]
+             #:when (regexp-match? #rx"[.]json$" (path->string f)))
+    (call-with-input-file f read-json)))
+
+;; types-in : json -> (listof string)   every resourceType in a resource, its contained and entries
+(define (types-in j)
+  (cond [(hash? j) (append (let ([t (hash-ref j 'resourceType #f)]) (if (string? t) (list t) '()))
+                           (append* (map types-in (hash-values j))))]
+        [(list? j) (append* (map types-in j))]
+        [else '()]))
+
+;; kind-of : string (listof string) -> (values string|#f string|#f)   an official fragment's
+;; resource prefix ("Type-id") and kind, by the guide's resources (longest prefix first)
+(define (kind-of name prefixes)
+  (define p (for/first ([p (in-list prefixes)] #:when (string-prefix? name (string-append p "-"))) p))
+  (cond
+    [p (values p (regexp-replace #rx"(-[a-z][a-z])?\\.xhtml$" (substring name (add1 (string-length p))) ""))]
+    [else (values #f #f)]))
+
+(module+ main
+  (define args (vector->list (current-command-line-arguments)))
+  (define run (car args))
+  (define only (cdr args))
+  (define template (build-path run "template"))
+  (define ig (call-with-input-file (build-path template "onGenerate-ig-working.json") read-json))
+  (define resources (guide-resources run))
+  (define guide (for/first ([r (in-list resources)] #:when (equal? (hash-ref r 'resourceType) "ImplementationGuide")) r))
+  (define examples
+    (for/hash ([e (in-list (hash-ref (hash-ref guide 'definition) 'resource '()))]
+               #:when (or (eq? (hash-ref e 'exampleBoolean #f) #t) (hash-ref e 'exampleCanonical #f)))
+      (values (hash-ref (hash-ref e 'reference) 'reference) #t)))
+  (define r5-types
+    (let-values ([(m rs ex) (read-package (spec-package-path "hl7.fhir.r5.core.tgz")
+                                          #:select (lambda (f) (regexp-match? #rx"^StructureDefinition-" f)))])
+      (for/hash ([e (in-list rs)] #:when (equal? (hash-ref (cdr e) 'kind #f) "resource"))
+        (values (hash-ref (cdr e) 'type) #t))))
+  (define core-url (hash-ref (package-file-json (spec-package-path "hl7.fhir.r4.core.tgz") "package/package.json") 'url))
+  (define s (site ig (hash-ref ig 'packageId) core-url "dev"
+                  (lambda (r) (hash-ref examples (format "~a/~a" (hash-ref r 'resourceType) (hash-ref r 'id)) #f))
+                  (lambda (r) (for/and ([t (in-list (types-in r))]) (hash-ref r5-types t #f)))
+                  (ig-languages ig)))
+  (define started (current-inexact-milliseconds))
+  (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
+  (define took (- (current-inexact-milliseconds) started))
+  (define includes (build-path run "temp" "pages" "_includes"))
+  (define prefixes (sort (for/list ([r (in-list resources)]) (format "~a-~a" (hash-ref r 'resourceType) (hash-ref r 'id)))
+                         > #:key string-length))
+  (define official
+    (for/list ([f (in-list (directory-list includes))] #:when (file-exists? (build-path includes f))) (path->string f)))
+  (define made-kinds (map car kinds))
+  ;; per kind: official count, same, differ (names), ours only
+  (define stats (make-hash))
+  (define (bump! k field v) (hash-update! stats k (lambda (h) (hash-update h field (lambda (x) (cons v x)) '())) (hash)))
+  (define ours-by (for/hash ([o (in-list ours)]) (values (car o) (cdr o))))
+  (for ([n (in-list official)])
+    (define-values (p k) (kind-of n prefixes))
+    (when k
+      (bump! k 'official n)
+      (define o (hash-ref ours-by n #f))
+      (cond
+        [(not o) (void)]
+        [(equal? (string->bytes/utf-8 o) (file->bytes (build-path includes n))) (bump! k 'same n)]
+        [else (bump! k 'differ n)])))
+  (define official-set (for/hash ([n (in-list official)]) (values n #t)))
+  (for ([o (in-list ours)] #:unless (hash-ref official-set (car o) #f))
+    (define-values (p k) (kind-of (car o) prefixes))
+    (bump! (or k (car o)) 'ours-only (car o)))
+  (define (n k f) (length (hash-ref (hash-ref stats k (hash)) f '())))
+  (printf "~a fragments written here in ~a ms; ~a files in the official _includes\n" (length ours) (round took) (length official))
+  (printf "kinds made here:\n")
+  (for ([k (in-list made-kinds)] #:when (or (null? only) (member k only)))
+    (printf "  ~a: official ~a, the same ~a, differ ~a, here only ~a\n" k (n k 'official) (n k 'same) (n k 'differ) (n k 'ours-only))
+    (define ds (reverse (hash-ref (hash-ref stats k (hash)) 'differ '())))
+    (for ([d (in-list (take ds (min (if (null? only) 3 (length ds)) (length ds))))])
+      (printf "    differs: ~a\n" d))
+    (for ([d (in-list (take (hash-ref (hash-ref stats k (hash)) 'ours-only '()) (min 3 (n k 'ours-only))))])
+      (printf "    here only: ~a\n" d)))
+  (when (null? only)
+    (define left (for/list ([(k v) (in-hash stats)] #:unless (member k made-kinds)) (cons k (length (hash-ref v 'official '())))))
+    (printf "kinds not made here: ~a, ~a files\n" (length left) (apply + (map cdr left)))))
