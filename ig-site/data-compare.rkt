@@ -9,7 +9,8 @@
 ;;; ImplementationGuide the publisher hands them (template/onGenerate-ig-working.json).
 
 (require racket/file racket/list racket/string racket/port json file/gunzip file/untar
-         fhir/site/template fhir/site/pages fhir/site/data fhir/package fhir/spec-package)
+         fhir/site/template fhir/site/pages fhir/site/data fhir/package fhir/spec-package
+         (only-in fhir/package-set package-file package-manifest))
 
 (provide json-differences)
 
@@ -121,6 +122,10 @@
           (cons "questionnaires.json"
                 (questionnaires-json resources ig #:run-date "<generated>" #:languages (ig-languages ig)
                                      #:start (for/sum ([r (in-list resources)]) (if (equal? (hash-ref r 'resourceType) "StructureDefinition") 1 0))))
+          (cons "related.json"
+                ;; the guides it names as related, by their packages here (the IG Publisher loads
+                ;; each one's current build)
+                (related-json ig (lambda (id) (let ([f (package-file id)]) (and f (package-manifest f))))))
           (cons "pages.json"
                 (let ([intros (for/list ([f (in-list (directory-list (build-path run "input" "pagecontent")))]
                                          #:when (regexp-match? #rx"-intro[.]" (path->string f)))
