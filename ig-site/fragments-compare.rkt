@@ -11,7 +11,9 @@
 ;;; The official files of kinds not made here are counted by kind (the census of what is left).
 ;;; With kinds named, only those are reported, and every difference of them is shown.
 
-(require racket/file racket/list racket/string json file/gunzip file/untar
+(require racket/file racket/list racket/string json file/gunzip file/untar file/tar
+         (only-in fhir/site/snapshot published-snapshot snapshot-extensions) (only-in fhir/sd/sd-index current-sd-packages)
+         (only-in fhir/package-set find-package)
          fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/expansions fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package
          (only-in fhir/site/data package-paths) (only-in fhir/serialize/read-json read-fhir-json))
 
@@ -57,6 +59,43 @@
   (cond
     [p (values p (pattern-kind (regexp-replace #rx"(-[a-z][a-z])?\\.xhtml$" (substring name (add1 (string-length p))) "")))]
     [else (values #f #f)]))
+
+;; own-snapshots : (listof Resource) string -> (SD SD -> SD)   the snapshot this toolkit generates for a
+;; profile of the guide (from SUSHI's differential, in the context the official run used: the
+;; guide's own definitions at the guide's version, as the publisher stamps it, the extensions
+;; package, the core), put in place of the published one
+(define (own-snapshots resources version)
+  (define dir (make-temporary-file "ips-own~a" 'directory))
+  (make-directory* (build-path dir "package"))
+  (call-with-output-file (build-path dir "package" "package.json")
+    (lambda (o) (write-json (hasheq 'name "guide.own" 'version "0.0.0" 'fhirVersions '("4.0.1")) o)))
+  (for ([r (in-list resources)] #:when (equal? (hash-ref r 'resourceType) "StructureDefinition"))
+    (call-with-output-file (build-path dir "package" (format "StructureDefinition-~a.json" (hash-ref r 'id)))
+      (lambda (o) (write-json (hash-set r 'version version) o))))
+  (define tgz (build-path dir "own.tgz"))
+  (parameterize ([current-directory dir]) (tar-gzip tgz "package"))
+  (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
+  (define context (list tgz (find-package "hl7.fhir.uv.extensions.r4" "5.3.0") core))
+  ;; the core specification's pages (its spec.internals' targets) and web root (its manifest's url)
+  (define root (hash-ref (package-file-json core "package/package.json") 'url))
+  (define pages (for/hash ([t (in-list (hash-ref (package-file-json core "other/spec.internals") 'targets '()))])
+                  (values (car (string-split t "#" #:trim? #f)) #t)))
+  (define (base-link u)
+    (and (not (regexp-match? #rx"^[A-Za-z][A-Za-z0-9+.-]*:" u))
+         (hash-ref pages (car (string-split u "#" #:trim? #f)) #f)
+         (string-append root "/" u)))
+  (define made (make-hash))
+  (lambda (published r)
+    (if (equal? (hash-ref r 'derivation #f) "constraint")
+        (hash-set published 'snapshot
+                  (hash-ref! made (hash-ref r 'id)
+                             (lambda ()
+                               (parameterize ([current-sd-packages context])
+                                 (define sd (hash-set r 'version version))
+                                 (define exts (snapshot-extensions sd))
+                                 (define els (published-snapshot sd #:base-link base-link))
+                                 (if (null? exts) (hasheq 'element els) (hasheq 'extension exts 'element els))))))
+        published)))
 
 ;; pattern-kind : string -> string   a kind of a computed part named by its pattern
 ;; (`obligations-actor-Consumer` is `obligations-actor-<actor>`)
@@ -133,10 +172,14 @@
                   ;; the official run writes every view; this toolkit's builds write JSON alone
                   '("xml" "json" "ttl")
                   (lambda (r name) (property (hash-ref config 'defaults) r (example? r) name))
-                  ;; the snapshot drawn: the one the official run published (its output)
-                  (lambda (r)
-                    (define f (build-path run "output" (format "StructureDefinition-~a.json" (hash-ref r 'id))))
-                    (and (file-exists? f) (call-with-input-file f read-json)))
+                  ;; the snapshot drawn: the one the official run published (its output); with
+                  ;; FRAGMENTS_SNAPSHOT=own, its snapshot is the one this toolkit generates
+                  (let ([own (and (equal? (getenv "FRAGMENTS_SNAPSHOT") "own") (own-snapshots resources (hash-ref ig 'version)))])
+                    (lambda (r)
+                      (define f (build-path run "output" (format "StructureDefinition-~a.json" (hash-ref r 'id))))
+                      (and (file-exists? f)
+                           (let ([published (call-with-input-file f read-json)])
+                             (if own (own published r) published)))))
                   (txcache-displays txcache) (txcache-value-sets txcache)
                   (lambda () search-parameters)
                   ;; a value set's codes: the server's answer the run kept, else expanded here
