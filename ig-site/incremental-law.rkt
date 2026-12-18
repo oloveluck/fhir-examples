@@ -55,6 +55,10 @@
    ;; an example's own value
    (list "example-value"
          (changed "Condition-eumfh-39-07-1" (lambda (j) (hash-set j 'onsetDateTime "2011-03-04"))))
+   ;; a patient's name: the narratives generated for the examples that refer to it show it
+   (list "referenced-name"
+         (changed "Patient-66033"
+                  (lambda (j) (hash-set j 'name (list (hasheq 'family "Lux-Renamed" 'given (list "Marie")))))))
    ;; an example claims another profile no longer
    (list "example-profile"
          (changed "Observation-ips-example-imaging-1" (lambda (j) (hash-remove j 'meta))))
