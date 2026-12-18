@@ -61,7 +61,7 @@
     [else (values #f #f)]))
 
 ;; own-snapshots : (listof Resource) string -> (SD SD -> SD)   the snapshot this toolkit generates for a
-;; profile of the guide (from SUSHI's differential, in the context the official run used: the
+;; profile or logical model of the guide (from SUSHI's differential, in the context the official run used: the
 ;; guide's own definitions at the guide's version, as the publisher stamps it, the extensions
 ;; package, the core), put in place of the published one
 (define (own-snapshots resources version)
@@ -86,7 +86,7 @@
          (string-append root "/" u)))
   (define made (make-hash))
   (lambda (published r)
-    (if (equal? (hash-ref r 'derivation #f) "constraint")
+    (if (member (hash-ref r 'derivation #f) '("constraint" "specialization"))
         (hash-set published 'snapshot
                   (hash-ref! made (hash-ref r 'id)
                              (lambda ()
@@ -184,8 +184,10 @@
                   (lambda () search-parameters)
                   ;; a value set's codes: the server's answer the run kept, else expanded here
                   (make-expander (txcache-expansions txcache) definitions)
-                  ;; a value set as expanded for its page: the server's answer the run kept
-                  (make-page-expander (txcache-expanded-value-sets txcache) definitions)
+                  ;; a value set as expanded for its page: the server's answer the run kept, else
+                  ;; composed from the answers for its includes, as the IG Publisher composes it
+                  (make-page-expander (txcache-expanded-value-sets txcache) definitions
+                                      #:parts (txcache-include-expansions txcache))
                   ;; the narrative written into a resource: the one the official run published (this
                   ;; toolkit does not generate narratives yet)
                   (lambda (r)
@@ -211,7 +213,7 @@
       (bump! k 'official n)
       (define o (hash-ref ours-by n #f))
       (cond
-        [(not o) (void)]
+        [(not o) (bump! k 'missing n)]
         [(equal? (string->bytes/utf-8 o) (official-bytes run (build-path includes n))) (bump! k 'same n)]
         [else (bump! k 'differ n)])))
   (define official-set (for/hash ([n (in-list official)]) (values n #t)))
@@ -232,6 +234,8 @@
     (define ds (reverse (hash-ref (hash-ref stats k (hash)) 'differ '())))
     (for ([d (in-list (take ds (min (if (null? only) 3 (length ds)) (length ds))))])
       (printf "    differs: ~a\n" d))
+    (for ([d (in-list (take (hash-ref (hash-ref stats k (hash)) 'missing '()) (min 3 (n k 'missing))))])
+      (printf "    not made: ~a\n" d))
     (for ([d (in-list (take (hash-ref (hash-ref stats k (hash)) 'ours-only '()) (min 3 (n k 'ours-only))))])
       (printf "    here only: ~a\n" d)))
   (when (null? only)
