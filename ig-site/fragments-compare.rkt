@@ -55,8 +55,10 @@
   (define started (current-inexact-milliseconds))
   ;; an official run's bytes hold its generator's slip: one table of tree images for the whole run
   ;; (fhir/site/table `current-tree-images`), so the resources are drawn in its order with one table
+  ;; (a unit's files of the pages themselves — `../<file>`: downloads, images — are no includes)
   (define ours (parameterize ([current-tree-images (make-hash)])
-                 (append* (map (lambda (r) (resource-fragments r s)) resources))))
+                 (filter (lambda (f) (not (regexp-match? #rx"^[.][.]/" (car f))))
+                         (append* (map (lambda (r) (resource-fragments r s)) resources)))))
   (define took (- (current-inexact-milliseconds) started))
   (define includes (build-path run "temp" "pages" "_includes"))
   (define prefixes (sort (for/list ([r (in-list resources)]) (format "~a-~a" (hash-ref r 'resourceType) (hash-ref r 'id)))
