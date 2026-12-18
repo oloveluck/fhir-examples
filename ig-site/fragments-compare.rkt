@@ -15,7 +15,9 @@
          (only-in fhir/site/snapshot published-snapshot snapshot-extensions) (only-in fhir/sd/sd-index current-sd-packages)
          (only-in fhir/package-set find-package)
          fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/expansions fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package
-         (only-in fhir/site/data package-paths) (only-in fhir/serialize/read-json read-fhir-json))
+         (only-in fhir/site/data package-paths) (only-in fhir/serialize/read-json read-fhir-json)
+         (only-in fhir/serialize/fast-json fast-read-json fast-bytes->jsexpr)
+         (only-in fhir/package-store package-entries package-entry-kind package-entry-url entry-bytes))
 
 ;; package-file-json : path string -> jsexpr|#f
 (define (package-file-json tgz name)
@@ -116,11 +118,13 @@
     (for/hash ([e (in-list (hash-ref (hash-ref guide 'definition) 'resource '()))]
                #:when (or (eq? (hash-ref e 'exampleBoolean #f) #t) (hash-ref e 'exampleCanonical #f)))
       (values (hash-ref (hash-ref e 'reference) 'reference) #t)))
+  ;; R5's resource types: its StructureDefinitions of kind `resource`, each named by its url's last
+  ;; step (read from the package store's index and the file's `kind`, none parsed)
   (define r5-types
-    (let-values ([(m rs ex) (read-package (spec-package-path "hl7.fhir.r5.core.tgz")
-                                          #:select (lambda (f) (regexp-match? #rx"^StructureDefinition-" f)))])
-      (for/hash ([e (in-list rs)] #:when (equal? (hash-ref (cdr e) 'kind #f) "resource"))
-        (values (hash-ref (cdr e) 'type) #t))))
+    (for/hash ([e (in-list (package-entries (spec-package-path "hl7.fhir.r5.core.tgz")))]
+               #:when (and (equal? (package-entry-kind e) "StructureDefinition") (package-entry-url e)
+                           (regexp-match? #rx#"\"kind\" *: *\"resource\"" (entry-bytes e))))
+      (values (last (string-split (package-entry-url e) "/")) #t)))
   (define config (call-with-input-file (build-path template "config.json") read-json))
   (define (example? r) (hash-ref examples (format "~a/~a" (hash-ref r 'resourceType) (hash-ref r 'id)) #f))
 ;; a package read from a directory the official run's cache holds (the versions it resolved:
@@ -132,7 +136,7 @@
                (call-with-input-file (build-path d "other" "spec.internals") read-json)
                (for/hash ([f (in-list (directory-list d #:build? #t))]
                           #:when (regexp-match? #rx"/(StructureDefinition|ValueSet|CodeSystem|OperationDefinition)-[^/]*[.]json$" (path->string f)))
-                 (define j (call-with-input-file f read-json))
+                 (define j (call-with-input-file f fast-read-json))
                  (values (hash-ref j 'url) j)))))
   (define cached (filter values (map cached-package '("hl7.fhir.uv.extensions.r4#5.3.0" "hl7.terminology.r4#7.5.0"
                                                      ;; IPA 1.1.0's (a dependency of IPS)
@@ -142,8 +146,11 @@
   (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
   (define core-manifest (package-file-json core "package/package.json"))
   (define core-sds
-    (let-values ([(m rs ex) (read-package core #:select (lambda (f) (regexp-match? #rx"^(StructureDefinition|ValueSet|CodeSystem)-" f)))])
-      (for/hash ([e (in-list rs)]) (values (hash-ref (cdr e) 'url) (cdr e)))))
+    (for/hash ([e (in-list (package-entries core))]
+               #:when (member (package-entry-kind e) '("StructureDefinition" "ValueSet" "CodeSystem"))
+               [j (in-value (fast-bytes->jsexpr (entry-bytes e)))]
+               #:when (hash? j))
+      (values (hash-ref j 'url) j)))
   (define definitions
     (definition-index resources ig
       #:packages (cons (list core-manifest (package-file-json core "other/spec.internals") core-sds) cached)))
@@ -155,7 +162,7 @@
     (define paths (package-paths manifest (call-with-input-file (build-path d "other" "spec.internals") read-json)))
     (for/list ([f (in-list (directory-list d #:build? #t))]
                #:when (regexp-match? #rx"/SearchParameter-[^/]*[.]json$" (path->string f)))
-      (define j (call-with-input-file f read-json))
+      (define j (call-with-input-file f fast-read-json))
       (list j (hash-ref paths (hash-ref j 'url) #f) (hash-ref manifest 'name))))
   (define search-parameters
     (append
