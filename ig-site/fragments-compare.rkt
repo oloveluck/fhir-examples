@@ -11,31 +11,9 @@
 ;;; The official files of kinds not made here are counted by kind (the census of what is left).
 ;;; With kinds named, only those are reported, and every difference of them is shown.
 
-(require racket/file racket/list racket/string json file/gunzip file/untar file/tar
-         (only-in fhir/site/snapshot published-snapshot snapshot-extensions) (only-in fhir/sd/sd-index current-sd-packages)
-         (only-in fhir/package-set find-package)
-         fhir/site/fragments fhir/site/fragment-features fhir/site/txcache fhir/site/expansions fhir/site/template (only-in fhir/site/stubs property) fhir/site/definitions fhir/spec-package fhir/package
-         (only-in fhir/site/data package-paths) (only-in fhir/serialize/read-json read-fhir-json)
-         (only-in fhir/serialize/fast-json fast-read-json fast-bytes->jsexpr)
-         (only-in fhir/package-store package-entries package-entry-kind package-entry-url entry-bytes))
-
-;; package-file-json : path string -> jsexpr|#f
-(define (package-file-json tgz name)
-  (define found #f)
-  (define-values (pin pout) (make-pipe (* 1024 1024)))
-  (thread (lambda () (call-with-input-file tgz (lambda (gz) (gunzip-through-ports gz pout))) (close-output-port pout)))
-  (untar pin #:handle-entry
-         (lambda (kind n content size attribs)
-           (define bs (if (eq? kind 'file) (read-bytes size content) #""))
-           (when (and (eq? kind 'file) (equal? (path->string n) name))
-             (set! found (bytes->jsexpr (regexp-replace #rx#"^\357\273\277" bs #""))))
-           '()))
-  found)
-
-(define (guide-resources run)
-  (for/list ([f (in-list (sort (directory-list (build-path run "fsh-generated" "resources") #:build? #t) path<?))]
-             #:when (regexp-match? #rx"[.]json$" (path->string f)))
-    (call-with-input-file f read-json)))
+(require racket/file racket/list racket/string
+         fhir/site/project fhir/site/fragments fhir/site/fragment-features
+         (only-in fhir/site/table current-tree-images))
 
 ;; official-bytes : path path -> bytes   an official fragment as compared: a table drawn with its
 ;; images inline names each tree image as `url(<the run's temp/pages>data:…)` (the generator puts
@@ -47,13 +25,6 @@
                                             #"(/[a-z][a-z])?data:")))
   (regexp-replace* leaked bs #"url(data:"))
 
-;; types-in : json -> (listof string)   every resourceType in a resource, its contained and entries
-(define (types-in j)
-  (cond [(hash? j) (append (let ([t (hash-ref j 'resourceType #f)]) (if (string? t) (list t) '()))
-                           (append* (map types-in (hash-values j))))]
-        [(list? j) (append* (map types-in j))]
-        [else '()]))
-
 ;; kind-of : string (listof string) -> (values string|#f string|#f)   an official fragment's
 ;; resource prefix ("Type-id") and kind, by the guide's resources (longest prefix first)
 (define (kind-of name prefixes)
@@ -61,43 +32,6 @@
   (cond
     [p (values p (pattern-kind (regexp-replace #rx"(-[a-z][a-z])?\\.xhtml$" (substring name (add1 (string-length p))) "")))]
     [else (values #f #f)]))
-
-;; own-snapshots : (listof Resource) string -> (SD SD -> SD)   the snapshot this toolkit generates for a
-;; profile or logical model of the guide (from SUSHI's differential, in the context the official run used: the
-;; guide's own definitions at the guide's version, as the publisher stamps it, the extensions
-;; package, the core), put in place of the published one
-(define (own-snapshots resources version)
-  (define dir (make-temporary-file "ips-own~a" 'directory))
-  (make-directory* (build-path dir "package"))
-  (call-with-output-file (build-path dir "package" "package.json")
-    (lambda (o) (write-json (hasheq 'name "guide.own" 'version "0.0.0" 'fhirVersions '("4.0.1")) o)))
-  (for ([r (in-list resources)] #:when (equal? (hash-ref r 'resourceType) "StructureDefinition"))
-    (call-with-output-file (build-path dir "package" (format "StructureDefinition-~a.json" (hash-ref r 'id)))
-      (lambda (o) (write-json (hash-set r 'version version) o))))
-  (define tgz (build-path dir "own.tgz"))
-  (parameterize ([current-directory dir]) (tar-gzip tgz "package"))
-  (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
-  (define context (list tgz (find-package "hl7.fhir.uv.extensions.r4" "5.3.0") core))
-  ;; the core specification's pages (its spec.internals' targets) and web root (its manifest's url)
-  (define root (hash-ref (package-file-json core "package/package.json") 'url))
-  (define pages (for/hash ([t (in-list (hash-ref (package-file-json core "other/spec.internals") 'targets '()))])
-                  (values (car (string-split t "#" #:trim? #f)) #t)))
-  (define (base-link u)
-    (and (not (regexp-match? #rx"^[A-Za-z][A-Za-z0-9+.-]*:" u))
-         (hash-ref pages (car (string-split u "#" #:trim? #f)) #f)
-         (string-append root "/" u)))
-  (define made (make-hash))
-  (lambda (published r)
-    (if (member (hash-ref r 'derivation #f) '("constraint" "specialization"))
-        (hash-set published 'snapshot
-                  (hash-ref! made (hash-ref r 'id)
-                             (lambda ()
-                               (parameterize ([current-sd-packages context])
-                                 (define sd (hash-set r 'version version))
-                                 (define exts (snapshot-extensions sd))
-                                 (define els (published-snapshot sd #:base-link base-link))
-                                 (if (null? exts) (hasheq 'element els) (hasheq 'extension exts 'element els))))))
-        published)))
 
 ;; pattern-kind : string -> string   a kind of a computed part named by its pattern
 ;; (`obligations-actor-Consumer` is `obligations-actor-<actor>`)
@@ -110,99 +44,19 @@
   (define args (vector->list (current-command-line-arguments)))
   (define run (car args))
   (define only (cdr args))
-  (define template (build-path run "template"))
-  (define ig (call-with-input-file (build-path template "onGenerate-ig-working.json") read-json))
-  (define resources (guide-resources run))
-  (define guide (for/first ([r (in-list resources)] #:when (equal? (hash-ref r 'resourceType) "ImplementationGuide")) r))
-  (define examples
-    (for/hash ([e (in-list (hash-ref (hash-ref guide 'definition) 'resource '()))]
-               #:when (or (eq? (hash-ref e 'exampleBoolean #f) #t) (hash-ref e 'exampleCanonical #f)))
-      (values (hash-ref (hash-ref e 'reference) 'reference) #t)))
-  ;; R5's resource types: its StructureDefinitions of kind `resource`, each named by its url's last
-  ;; step (read from the package store's index and the file's `kind`, none parsed)
-  (define r5-types
-    (for/hash ([e (in-list (package-entries (spec-package-path "hl7.fhir.r5.core.tgz")))]
-               #:when (and (equal? (package-entry-kind e) "StructureDefinition") (package-entry-url e)
-                           (regexp-match? #rx#"\"kind\" *: *\"resource\"" (entry-bytes e))))
-      (values (last (string-split (package-entry-url e) "/")) #t)))
-  (define config (call-with-input-file (build-path template "config.json") read-json))
-  (define (example? r) (hash-ref examples (format "~a/~a" (hash-ref r 'resourceType) (hash-ref r 'id)) #f))
-;; a package read from a directory the official run's cache holds (the versions it resolved:
-  ;; run-specific): its manifest, its spec.internals and its definitions by url
-  (define (cached-package name)
-    (define d (build-path (find-system-path 'home-dir) ".fhir" "packages" name "package"))
-    (and (directory-exists? d)
-         (list (call-with-input-file (build-path d "package.json") read-json)
-               (call-with-input-file (build-path d "other" "spec.internals") read-json)
-               (for/hash ([f (in-list (directory-list d #:build? #t))]
-                          #:when (regexp-match? #rx"/(StructureDefinition|ValueSet|CodeSystem|OperationDefinition)-[^/]*[.]json$" (path->string f)))
-                 (define j (call-with-input-file f fast-read-json))
-                 (values (hash-ref j 'url) j)))))
-  (define cached (filter values (map cached-package '("hl7.fhir.uv.extensions.r4#5.3.0" "hl7.terminology.r4#7.5.0"
-                                                     ;; IPA 1.1.0's (a dependency of IPS)
-                                                     "hl7.terminology.r4#6.2.0"
-                                                     ;; IPS's own dependency
-                                                     "hl7.fhir.uv.ipa#1.1.0"))))
-  (define core (spec-package-path "hl7.fhir.r4.core.tgz"))
-  (define core-manifest (package-file-json core "package/package.json"))
-  (define core-sds
-    (for/hash ([e (in-list (package-entries core))]
-               #:when (member (package-entry-kind e) '("StructureDefinition" "ValueSet" "CodeSystem"))
-               [j (in-value (fast-bytes->jsexpr (entry-bytes e)))]
-               #:when (hash? j))
-      (values (hash-ref j 'url) j)))
-  (define definitions
-    (definition-index resources ig
-      #:packages (cons (list core-manifest (package-file-json core "other/spec.internals") core-sds) cached)))
-  ;; every search parameter in the official run's context: the core's (no page), the extensions
-  ;; packages' (both versions it loaded: IPS's own and IPA's), the guide's own
-  (define (cached-search-parameters name)
-    (define d (build-path (find-system-path 'home-dir) ".fhir" "packages" name "package"))
-    (define manifest (call-with-input-file (build-path d "package.json") read-json))
-    (define paths (package-paths manifest (call-with-input-file (build-path d "other" "spec.internals") read-json)))
-    (for/list ([f (in-list (directory-list d #:build? #t))]
-               #:when (regexp-match? #rx"/SearchParameter-[^/]*[.]json$" (path->string f)))
-      (define j (call-with-input-file f fast-read-json))
-      (list j (hash-ref paths (hash-ref j 'url) #f) (hash-ref manifest 'name))))
-  (define search-parameters
-    (append
-     (for/list ([j (in-list resources)] #:when (equal? (hash-ref j 'resourceType) "SearchParameter"))
-       (list j (format "SearchParameter-~a.html" (hash-ref j 'id)) (hash-ref ig 'packageId)))
-     (let-values ([(m rs ex) (read-package core #:select (lambda (f) (regexp-match? #rx"^SearchParameter-" f)))])
-       (for/list ([e (in-list rs)]) (list (cdr e) #f (hash-ref core-manifest 'name))))
-     (append-map cached-search-parameters '("hl7.fhir.uv.extensions.r4#5.3.0" "hl7.fhir.uv.extensions.r4#5.2.0"))))
-  (define txcache (build-path run "input-cache" "txcache"))
-  (define s (site ig (hash-ref ig 'packageId) (hash-ref core-manifest 'url) "dev"
-                  example?
-                  (lambda (r) (for/and ([t (in-list (types-in r))]) (hash-ref r5-types t #f)))
-                  (ig-languages ig) definitions (hash-ref ig 'date "") resources
-                  ;; the official run writes every view; this toolkit's builds write JSON alone
-                  '("xml" "json" "ttl")
-                  (lambda (r name) (property (hash-ref config 'defaults) r (example? r) name))
-                  ;; the snapshot drawn: the one the official run published (its output); with
-                  ;; FRAGMENTS_SNAPSHOT=own, its snapshot is the one this toolkit generates
-                  (let ([own (and (equal? (getenv "FRAGMENTS_SNAPSHOT") "own") (own-snapshots resources (hash-ref ig 'version)))])
-                    (lambda (r)
-                      (define f (build-path run "output" (format "StructureDefinition-~a.json" (hash-ref r 'id))))
-                      (and (file-exists? f)
-                           (let ([published (call-with-input-file f fast-read-json)])
-                             (if own (own published r) published)))))
-                  (txcache-displays txcache) (txcache-value-sets txcache)
-                  (lambda () search-parameters)
-                  ;; a value set's codes: the server's answer the run kept, else expanded here
-                  (make-expander (txcache-expansions txcache) definitions)
-                  ;; a value set as expanded for its page: the server's answer the run kept, else
-                  ;; composed from the answers for its includes, as the IG Publisher composes it
-                  (make-page-expander (txcache-expanded-value-sets txcache) definitions
-                                      #:parts (txcache-include-expansions txcache))
-                  ;; the narrative written into a resource: the one the official run published (this
-                  ;; toolkit does not generate narratives yet)
-                  (lambda (r)
-                    (define f (build-path run "output" (format "~a-~a.json" (hash-ref r 'resourceType) (hash-ref r 'id))))
-                    (and (file-exists? f)
-                         (hash-ref (read-fhir-json (open-input-string (regexp-replace #rx"^\uFEFF" (file->string f) ""))) 'text #f)))))
+  ;; the snapshot drawn: the one the official run published (its output); with
+  ;; FRAGMENTS_SNAPSHOT=own, the one this toolkit generates. The official run writes every view
+  ;; (this toolkit's builds write JSON alone), so the pages' links name all three.
+  (define p (open-project run
+                          #:snapshots (if (equal? (getenv "FRAGMENTS_SNAPSHOT") "own") 'own 'published)
+                          #:formats '("xml" "json" "ttl")))
+  (define resources (project-resources p))
+  (define s (project-site p))
   (define started (current-inexact-milliseconds))
-  (define ours (append* (map (lambda (r) (resource-fragments r s)) resources)))
+  ;; an official run's bytes hold its generator's slip: one table of tree images for the whole run
+  ;; (fhir/site/table `current-tree-images`), so the resources are drawn in its order with one table
+  (define ours (parameterize ([current-tree-images (make-hash)])
+                 (append* (map (lambda (r) (resource-fragments r s)) resources))))
   (define took (- (current-inexact-milliseconds) started))
   (define includes (build-path run "temp" "pages" "_includes"))
   (define prefixes (sort (for/list ([r (in-list resources)]) (format "~a-~a" (hash-ref r 'resourceType) (hash-ref r 'id)))
