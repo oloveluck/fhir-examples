@@ -185,7 +185,7 @@
                     (lambda (r)
                       (define f (build-path run "output" (format "StructureDefinition-~a.json" (hash-ref r 'id))))
                       (and (file-exists? f)
-                           (let ([published (call-with-input-file f read-json)])
+                           (let ([published (call-with-input-file f fast-read-json)])
                              (if own (own published r) published)))))
                   (txcache-displays txcache) (txcache-value-sets txcache)
                   (lambda () search-parameters)
