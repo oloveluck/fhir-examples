@@ -1322,3 +1322,22 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
   guide's unstated obligations, version changes, trust in what the agent wrote) this experiment does
   not test. The audit's url rule flags a made-up identifier system in a developer's test record:
   read a flag before counting it.
+
+- **A guide's site held to the official IG Publisher** (2026-12-17/18; `ig-site/`; the fhir
+  repository's `docs/ig-publisher-plan.md` and its CLAUDE.md, "A guide's web site, built here").
+  The oracle is one official run of IPS 2.0.1 (IG Publisher 3.0.11; its `temp/pages` and
+  `output/`, not vendored: `baseline/` says how it was made and what it measured). Each harness
+  takes the run's directory and reads the guide through `fhir/site/project`, so what is compared
+  is what `raco fhir-site build` builds:
+  - `data-compare.rkt` (`_data/*.json`: 13 files the same), `stubs-compare.rkt` (1,316 page
+    stubs the same), `fragments-compare.rkt` (a census by kind, in a normal form; it gives the
+    build a run-wide tree-image table, as the publisher keeps one), `jekyll-compare.rkt` (the
+    official `temp/pages` rendered here against the official output), `snapshot-compare.rkt`,
+    `profile-tables-compare.rkt`.
+  - `incremental-law.rkt <run> <scratch> [edit …]`: THE LAW of an incremental build — for each
+    of fifteen edits the site built again is, file for file, the site built from nothing, and
+    with the edit undone the first site. It copies the run's resources beside links to the rest.
+  Method notes: after a struct of `fhir/site/project` or `build` changes, `raco make
+  ig-site/*.rkt` first; a law run's timings mean nothing while fhir-site's sources are being
+  edited (the engine's own files are part of a build's stamp: everything is made again); start a
+  whole law run detached (it takes about a minute an edit).
