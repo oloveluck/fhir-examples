@@ -1334,6 +1334,9 @@ procedures, no server), `bench.rkt` (the spec-driven benchmark: tasks, scoring, 
     build a run-wide tree-image table, as the publisher keeps one), `jekyll-compare.rkt` (the
     official `temp/pages` rendered here against the official output), `snapshot-compare.rkt`,
     `profile-tables-compare.rkt`.
+  - `xlsx-compare.rkt <official output> <our site> [n]`: the spreadsheets, workbook by workbook
+    (sheets, every cell, hidden rows and columns, styles, defined names); column widths reported
+    apart (POI's come from the publisher machine's font metrics, ours from Calibri's).
   - `incremental-law.rkt <run> <scratch> [edit …]`: THE LAW of an incremental build — for each
     of fifteen edits the site built again is, file for file, the site built from nothing, and
     with the edit undone the first site. It copies the run's resources beside links to the rest.
