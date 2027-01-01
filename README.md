@@ -1,5 +1,9 @@
 # fhir-examples
 
+[![CI](https://img.shields.io/github/actions/workflow/status/oloveluck/fhir-examples/docs.yml?branch=main&label=CI)](https://github.com/oloveluck/fhir-examples/actions/workflows/docs.yml)
+[![Documentation](https://img.shields.io/badge/read-documentation-blue)](https://oloveluck.github.io/fhir-examples/)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](https://github.com/oloveluck/fhir-examples/blob/main/LICENSE)
+
 Worked examples for [fhir](https://github.com/oloveluck/fhir), a toolkit of FHIR's languages for
 people and AI agents, and the measurements that hold the toolkit to the rest of the FHIR world.
 
