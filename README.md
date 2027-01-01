@@ -1,7 +1,6 @@
 # fhir-examples
 
 [![CI](https://img.shields.io/github/actions/workflow/status/oloveluck/fhir-examples/docs.yml?branch=main&label=CI)](https://github.com/oloveluck/fhir-examples/actions/workflows/docs.yml)
-[![raco pkg install fhir-examples](https://img.shields.io/badge/raco_pkg_install-fhir--examples-aa00ff)](https://pkgs.racket-lang.org/package/fhir-examples)
 [![Documentation](https://img.shields.io/badge/read-documentation-blue)](https://oloveluck.github.io/fhir-examples/)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](https://github.com/oloveluck/fhir-examples/blob/main/LICENSE)
 
