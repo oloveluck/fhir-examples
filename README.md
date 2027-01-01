@@ -1,57 +1,13 @@
 # fhir-examples
 
-Worked examples for [fhir](https://github.com/oloveluck/fhir), a toolkit of FHIR's languages for
-people and AI agents, and the measurements that hold the toolkit to the rest of the FHIR world.
+> Part of [fhir](https://github.com/oloveluck/fhir), health data interoperability as a set of small
+> languages, for people and AI agents: see the languages work together, and how well they work.
 
-## Principles
+Each FHIR language does one job: one says what valid data looks like, one converts records, one
+holds clinical rules. A real task needs several. Here are small programs that combine them, each
+run with one command, and the measurements behind what the toolkit claims.
 
-- **The specification is the source of truth.** The toolkit's behaviour is generated from
-  published packages and specifications; what this repository adds is the measurement, never
-  expectations typed by hand where a package or a reference already states them.
-- **Truth comes from someone else.** Published benchmarks, the reference implementations (HL7's
-  validator and FHIRPath engine, SUSHI, the CQL reference engine) and the content other people
-  published (guides, quality measures and their test cases). A third party's answers are
-  committed before the toolkit is asked.
-- **Every difference is read and named.** A first measurement is recorded unread; then each
-  difference is put under a cause — the toolkit's (fixed), the reference's, or the content's own.
-  Part of a set is held out and only counted, and recorded numbers are floors that only rise.
-- **Experiments are stated before they run.** A protocol says what would count as a result, and
-  results that show no difference are reported as plainly as those that do.
-
-## What is here
-
-| Directory | What it is |
-|---|---|
-| [`examples/`](examples/) | small programs: FHIR operations applied like functions, a form through a map, a profile and a rule, [a language derived from a guide](examples/guide-language/README.md) |
-| [`screening/`](screening/README.md) | one program written in seven of FHIR's languages |
-| [`notes-to-fhir/`](notes-to-fhir/README.md) | clinic notes turned into FHIR by a model and held to a specification |
-| [`ig-servers/`](ig-servers/README.md) | FHIR servers generated from published implementation guides, checked against them |
-| [`ecosystem/`](ecosystem/README.md) | Libraries, measures, forms, plans, decision support and subscriptions held to published guides and reference engines |
-| [`value-experiment/`](value-experiment/RESULTS.md) | controlled experiments: does the toolkit's route help an agent, and each engine against its reference implementation |
-| [`agent-bench/`](agent-bench/README.md) | agents on two published benchmarks, MedAgentBench and FHIR-AgentBench |
-| [`compare/`](compare/python/README.md) | the toolkit from Python, beside the other Python FHIR libraries; the CQL engine beside the other open-source CQL engines ([`compare/cql-engines/`](compare/cql-engines/RESULTS.md)) |
-| `bench.rkt` | a benchmark: a published profile written again from its description, scored |
-
-## Results, briefly
-
-- **Against the references:** HL7's validator and this one give the same verdict on 740 of 741
-  US Core cases; FHIRPath answers as HL7's engine does on 99.1% of held-out pairs, apart from
-  that engine's own departures from the specification; the FSH compiler and SUSHI agree on 2,799
-  of 2,802 texts.
-- **Agents:** MedAgentBench 300 of 300; FHIR-AgentBench 402 of 409 on the whole test split, three
-  times, in SQL over tables an agent defined on the FHIR store.
-- **The route as a whole:** under one harness, the toolkit's tools and plain REST with Python
-  were level, and most comparisons of the whole route showed no difference large enough to pass
-  the protocol's bar. The clearest result is about specifications: a system built from its
-  formal specification was right more often than one built from its English narrative (98.4%
-  against 93.0%).
-
-Every number, with its harness and write-up: **[MEASUREMENTS.md](MEASUREMENTS.md)**.
-
-## Try it
-
-Install the [fhir family](https://github.com/oloveluck/fhir#install), clone this repository beside
-it, add it with `raco pkg install --link --auto fhir-examples`, then:
+This one finds patients with high blood pressure. It is written in seven languages:
 
 ```
 $ racket screening/main.rkt
@@ -64,13 +20,48 @@ ann      2026-10-02  148       92        yes
 bo       2026-10-03  124       79        no
 ```
 
+## Install
+
+The examples are Racket programs, so the downloaded tools are not enough.
+[Build fhir from source](https://oloveluck.github.io/fhir/#(part._source)), then, in the folder that
+holds its repositories:
+
+```sh
+git clone https://github.com/oloveluck/fhir-examples.git
+raco pkg install --link --auto fhir-examples
+```
+
+Run the commands from inside `fhir-examples`.
+
+## Examples
+
+| Directory | What it shows |
+|---|---|
+| [`examples/`](examples/) | FHIR operations called like functions; a form taken through a map, a profile and a rule (the one to copy for your own); [a language made from a guide](examples/guide-language/README.md); [a server built from a guide by an agent](examples/build-school/README.md) |
+| [`screening/`](screening/README.md) | the program above, and the same program as a server |
+| [`notes-to-fhir/`](notes-to-fhir/README.md) | a model turns clinic notes into FHIR, and a specification decides whether it got them right |
+| [`ig-servers/`](ig-servers/README.md) | servers generated from six published guides, each checked against its guide |
+
+## Measurements
+
+| Directory | What it measures |
+|---|---|
+| [`compare/`](compare/) | the toolkit beside other [Python FHIR libraries](compare/python/README.md) and other [CQL engines](compare/cql-engines/RESULTS.md) |
+| [`ecosystem/`](ecosystem/README.md) | measures, forms, plans and decision support against published guides and reference engines |
+| [`agent-bench/`](agent-bench/README.md) | agents on two published benchmarks, MedAgentBench and FHIR-AgentBench |
+| [`value-experiment/`](value-experiment/RESULTS.md) | controlled experiments: does the toolkit help an agent, and where does it not |
+| `bench.rkt` | how well a model writes a published profile from its description |
+
+The right answers come from someone else: a published benchmark, a reference implementation, or the
+authors' own test cases. Results that show no difference are reported too.
+**[MEASUREMENTS.md](MEASUREMENTS.md)** lists every number with its harness.
+
 ## Documentation
 
-- [oloveluck.github.io/fhir-examples](https://oloveluck.github.io/fhir-examples/): the examples
-  walked through, smallest first.
-- [MEASUREMENTS.md](MEASUREMENTS.md): every measurement and where it lives.
-- [TESTING.md](TESTING.md): the tests and the benchmark's recorded results.
-- [CLAUDE.md](CLAUDE.md): how each part is built, in detail.
+**[oloveluck.github.io/fhir-examples](https://oloveluck.github.io/fhir-examples/)**: the examples
+walked through, smallest first, and the benchmarks.
 
-Part of the [fhir](https://github.com/oloveluck/fhir) family. License: MIT. The guides used as
-benchmark tasks keep their own licenses (mCODE: CC0-1.0).
+- How it is tested: [TESTING.md](TESTING.md).
+- How it is built: [CLAUDE.md](CLAUDE.md).
+
+License: MIT. The guides used as benchmark tasks keep their own licenses (mCODE: CC0-1.0).

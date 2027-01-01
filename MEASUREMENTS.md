@@ -1,11 +1,10 @@
 # Measurements
 
-Every number the toolkit's claims rest on, with where its harness, its runs and its misses are.
-Each was measured against a truth this repository did not write (a published benchmark, a
-reference implementation, the authors' own test cases), and where a set was read to fix what it
-showed, a held-out part was only counted. Back to the [README](README.md).
-
-Each has its harness here, its runs' results in the directory named, and its misses listed by cause.
+Every number the toolkit's claims rest on. Each was measured against a truth this repository did not
+write: a published benchmark, a reference implementation, or the authors' own test cases. Where a set
+was read to fix what it showed, a held-out part was only counted. The last column names the directory
+with the harness, the runs and the misses by cause. The [measurements
+page](https://oloveluck.github.io/fhir/measurements/) has the short version.
 
 | What is measured | Result | Where |
 |---|---|---|

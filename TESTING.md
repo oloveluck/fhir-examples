@@ -1,17 +1,22 @@
 # Testing fhir-examples
 
-Each example checks itself (`raco test`), and each example directory's README records its own
-results. This file covers the tests at the top level and the spec-driven benchmark.
+`raco test .` runs every example and every harness's own tests. Tests that need content which is not
+committed (guide packages, measure content, a reference engine) skip themselves with a note. Runs that
+need a model are recorded, not tested.
 
 ## Tests
 
 | Test | What it checks |
 |---|---|
 | `screening/main.rkt` (its `test` submodule) | the seven-language program runs and the seams between the languages hold |
+| `tests/intake-pipeline-test.rkt`, `examples/intake-pipeline/tests.rkt` | the form, map, profile and rule pipeline gives the right answer, and a mistake is reported at its line |
+| `examples/guide-language/guide-language-test.rkt` | a guide changed three ways breaks the program written in its language, at its line each time |
+| `tests/family-versions-test.rkt` | every command line of the family under R4, R5 and R6 |
 | `tests/intake-maps-test.rkt` | the intake-maps project checks clean, packs, and its map applies by canonical |
 | `tests/bench-r4-test.rkt` | the benchmark's baselines on mCODE TumorSize: the IG's own FSH (the compiler's ceiling) and an empty answer (0) |
 | `notes-to-fhir/replay-test.rkt` | the recorded notes-to-FHIR runs replay to the same scores without a model |
-| `ig-servers/verify-test.rkt` | the IG servers' recorded results hold as floors, for the IGs that have been fetched |
+| `ig-servers/verify-test.rkt`, `ig-servers/language-test.rkt` | the IG servers' recorded results hold as floors, and each guide's examples can be written in the language derived from it, for the guides that have been fetched |
+| `ecosystem/*-test.rkt` | each area of [`ecosystem/`](ecosystem/README.md) holds its recorded numbers as floors |
 
 ```sh
 raco test .
@@ -63,7 +68,7 @@ the IG's own FSH through this compiler.
 | CancerDiseaseStatus | 2 | 16/20 (14/20) | 0/3 | 0/1 |
 | ECOGPerformanceStatus | 1 | 6/8 (5/8) | 2/2 | 1/1 |
 
-These are the scores of 2026-11-03, with the compiler as it was that day. Two things have moved
+These are the scores of 2026-11-03, with the compiler as it was that day. Three things have moved
 since, so a recorded answer scored again today does not give the same numbers:
 
 - **The baseline rose.** The IG's own FSH through this compiler now agrees on every facet: 34/34,
@@ -74,8 +79,9 @@ since, so a recorded answer scored again today does not give the same numbers:
   published profile (`USCoreObservationSimple`, which already marks `status`, `code`, `subject` and
   `value[x]` must-support), so its `MS` rules no longer appear in its differential and it agrees on
   10/20 facets instead of 16/20. Fidelity compares differentials, so it rewards the published
-  Parent as well as the published constraints. TumorSize is still 30/34 and ECOG 7/8 (was 6/8);
-  each now also counts one `check` error, a duplicate example id the checker has reported since.
+  Parent as well as the published constraints. TumorSize is still 30/34 and ECOG 7/8 (was 6/8).
+- **The checker finds more.** TumorSize's answer now counts two `check` errors and the last answers to
+  the other two tasks one each, such as an example id the guide already uses.
 
 Every rejected example comes down to the code the published profile fixes (TumorSize: LOINC 21889-1,
 where the answer chose SNOMED 246116008), which the prompt does not state. CancerDiseaseStatus's first

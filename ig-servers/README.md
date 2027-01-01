@@ -26,17 +26,19 @@ raco test ig-servers/verify-test.rkt           # the recorded results as floors 
 
 ## Results
 
+A run on 2027-01-01. `results/` holds an earlier run, which `verify-test.rkt` holds as minimums.
+
 | IG | types | unmet | profiles | accepted | read back | search | includes | rejected |
 |---|---|---|---|---|---|---|---|---|
-| International Patient Access 1.1.0 | 11 | 0 | 15/15 | 15/15 | 15/15 | 56/56 | 19/19 | 61/61 |
-| AU Core 2.0.0 | 19 | 0 | 65/65 | 65/65 | 64/64 | 264/264 | 11/11 | 283/283 |
+| International Patient Access 1.1.0 | 11 | 0 | 15/15 | 15/15 | 15/15 | 60/60 | 19/19 | 61/61 |
+| AU Core 2.0.0 | 19 | 0 | 65/65 | 65/65 | 64/64 | 272/272 | 11/11 | 283/283 |
 | Da Vinci PDex Plan-Net 1.2.0 | 8 | 0 | 49/49 | 87/87 | 49/49 | 212/212 | 332/332 | 182/182 |
-| Da Vinci Drug Formulary 2.1.0 | 4 | 0 | 22/22 | 43/43 | 22/22 | 104/104 | 22/22 | 106/106 |
-| CARIN Blue Button 2.2.0 | 6 | 0 | 42/42 | 104/104 | 42/42 | 184/184 | 144/144 | 460/460 |
-| SDC 4.0.0 (form manager) | 7 | 13 | 36/36 | 80/80 | 35/35 | 29/29 | — | 158/158 |
+| Da Vinci Drug Formulary 2.1.0 | 4 | 0 | 22/22 | 43/43 | 22/22 | 134/134 | 22/22 | 106/106 |
+| CARIN Blue Button 2.2.0 | 6 | 0 | 42/42 | 104/104 | 42/42 | 188/188 | 144/144 | 460/460 |
+| SDC 4.0.0 (form manager) | 7 | 12 | 36/36 | 80/80 | 35/35 | 29/29 | — | 158/158 |
 
-SDC's 13: composite search parameters (`context-type-quantity`, `context-type-value`, SHOULD, on six
-types) and `Questionnaire/$assemble` (MAY) — neither is implemented. (*accepted* counts the IG's own
+SDC's 12 are composite search parameters, which are not implemented (`context-type-quantity` and
+`context-type-value`, SHOULD, on six types). (*accepted* counts the IG's own
 ValueSets and CodeSystems too; AU Core's Specimen allows no read, so it is not read back.)
 
 ## What it found

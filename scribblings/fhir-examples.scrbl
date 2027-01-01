@@ -8,20 +8,17 @@
 @title{fhir-examples}
 
 FHIR, the health-care standard for exchanging records, is written down in several small languages,
-each made for one job: one for saying what valid data looks like, one for converting a record from
-one shape to another, one for clinical rules, one for lists of codes, one for tables. A real task
-usually needs several of them at once, and it is not obvious from each language's own manual how
-they fit together.
+each made for one job: saying what valid data looks like, converting a record from one shape to
+another, clinical rules, lists of codes, tables. A real task usually needs several of them at once,
+and each language's own manual does not show how they fit together.
 
-This repository is worked examples of them fitting together, from a short program that applies a
-few FHIR operations to one written in seven languages. Every example is small enough to read in one
-sitting and runs with one command, and @tt{raco test} holds each to its expected results.
+These are worked examples of them fitting together, from a short program that applies a few FHIR
+operations to one written in seven languages. Each is small enough to read in one sitting and runs
+with one command.
 
-It also holds the measurements behind the toolkit's claims. In one, a language model is given the
-prose that describes a FHIR profile, asked to write the profile, and scored against the one HL7
-published. In another, an AI agent is given the questions and tasks of two benchmarks other
-people published about health records, and its answers are graded by those benchmarks' own
-graders.
+The repository also holds the measurements behind the toolkit's claims: how well a model writes a
+published profile, how an agent does on two published benchmarks, and how the tools compare with
+others (@secref["more"]).
 
 Part of the @hyperlink["https://oloveluck.github.io/fhir/"]{fhir} family of FHIR languages and tools.
 
@@ -41,26 +38,27 @@ start of your own: @secref["intake-pipeline"].}
 recorded runs replayed without a model: @secref["notes"].}
 @item{@bold{Check servers generated from published guides} against those guides: @secref["ig-servers"].}
 @item{@bold{Measure how well a model writes a profile from prose}: @secref["bench"].}
-@item{@bold{See how an agent does on two published benchmarks of health-record questions}, and
-what it costs in tokens: @secref["agent-bench"].}]
+@item{@bold{See how an agent does on two published benchmarks}, and what it costs in tokens:
+@secref["agent-bench"].}]
 
 @section[#:tag "start"]{Before you start}
 
-The examples are Racket programs, so they need Racket and the family's packages, not only the
-standalone tools. Install the family as its
-@hyperlink["https://oloveluck.github.io/fhir/"]{front page} describes, clone this repository beside
-the others, and add it:
+The examples are Racket programs, so they need Racket and the family's packages. The downloaded tools
+are not enough. @hyperlink["https://oloveluck.github.io/fhir/#(part._source)"]{Build the family from
+source}, then, in the folder that holds its repositories:
 
 @verbatim{
+git clone https://github.com/oloveluck/fhir-examples.git
 raco pkg install --link --auto fhir-examples
+cd fhir-examples
 }
 
-Every command on this page is run from the repository's directory. Most take three to five
-seconds.
+Every command on this page is run from inside @tt{fhir-examples}, unless it says otherwise. Where it
+writes @tt{fsh} or @tt{fml}, the downloaded tool and @tt{raco fsh} or @tt{raco fml} are the same
+command. Most commands take three to five seconds.
 
-Three things need more than Racket, and this page says so where they come up: the live run of
-@tt{notes-to-fhir} and the benchmark's @tt{run} call a language model, and @tt{ig-servers}
-downloads packages from the network. Everything else runs offline.
+Everything runs offline but three things: the live run of @tt{notes-to-fhir} and the benchmark's
+@tt{run} call a language model, and @tt{ig-servers} downloads packages.
 
 @section{The examples, smallest first}
 
@@ -138,30 +136,34 @@ The Patient is what the map made from the form. The last line is the rule's answ
 @tt{65 or older: false}.
 
 Now a mistake. Give it a form with no birth date and the program stops, because the profile
-requires one. The message does not only say what is missing. It points at the line of the map
-that should have written it, and says why that line wrote nothing:
+requires one. Copy @tt{qr.json} to @tt{no-birth-date.json} in the same folder, delete the item whose
+@tt{linkId} is @tt{birthDate}, and run it:
 
 @verbatim|{
+$ racket examples/intake-pipeline/main.rkt examples/intake-pipeline/no-birth-date.json
 the map's Patient is invalid against IntakePatient (http://example.org/StructureDefinition/intake-patient) (FHIR R5 (5.0.0)):
-  qr2patient.map:15:3: fml validate error: Patient.birthDate: minimum required = 1, but found 0 (the rule here wrote nothing: its source matched 2 items, but `where (linkId = 'birthDate')` held for none (the linkId there: name, gender))
+  examples/intake-pipeline/qr2patient.map:15:3: fml validate error: Patient.birthDate: minimum required = 1, but found 0 (the rule here wrote nothing: its source matched 2 items, but `where (linkId = 'birthDate')` held for none (the linkId there: name, gender))
 }|
+
+The message points at the line of the map that should have written the birth date, and says why that
+line wrote nothing.
 
 Each piece can also be checked on its own, before the program runs. From inside
 @tt{examples/intake-pipeline/}:
 
 @verbatim|{
-$ raco fsh check fsh
+$ fsh check fsh
 fsh check: 1 example, 0 with errors; 0 errors, 0 warnings
   canonical: http://example.org (default; a sushi-config.yaml beside the files sets it: `canonical: http://…`)
 
-$ raco fsh check fsh-invalid --context fsh
+$ fsh check fsh-invalid --context fsh
 fsh-invalid/bad.fsh:3:1: fsh validate error: instance intake-bad: Patient.birthDate: minimum required = 1, but found 0 (no rule of intake-bad writes `birthDate`) (constrained by profile IntakePatient at fsh/intake.fsh:9:3)
  3 | Instance: intake-bad
    | ^^^^^^^^^
 fsh check: 1 example, 1 with errors; 1 error, 0 warnings
 …
 
-$ raco fml check qr2patient.map
+$ fml check qr2patient.map
 qr2patient.map: 0 findings
 }|
 
@@ -185,7 +187,7 @@ a profile. The file ends with one example form. @tt{IntakeToBP.map} is the map f
 structure to the second.
 
 @verbatim{
-$ raco fsh check examples/intake-maps
+$ fsh check examples/intake-maps
 fsh check: 1 example, 0 with errors; 0 errors, 0 warnings
   canonical: http://example.org/intake (…/examples/intake-maps/sushi-config.yaml)
 }
@@ -197,17 +199,11 @@ accepts.
 The project can then be packed into one file, the form FHIR definitions are published in:
 
 @verbatim{
-$ raco fsh examples/intake-maps --pack intake.tgz
+$ fsh examples/intake-maps --pack intake.tgz
 fsh: packed 4 resource(s) into …/intake.tgz
-  StructureDefinition-IntakeForm.json
-  StructureDefinition-ScreeningBP.json
-  IntakeForm-instance.json
-  StructureMap-instance.json
-fsh: wrote 4 artifact(s) to examples/intake-maps/fsh-generated
 }
 
-(As the last line says, packing also writes the compiled JSON into a @tt{fsh-generated} folder
-beside the sources.) A program that has the package can ask for the map by its url and use it as a
+A program that has the package can ask for the map by its url and use it as a
 function. Given the example form, it answers the Observation, with the panel code, the patient, the
 time, and 120 and 80 as its two components:
 
@@ -381,20 +377,20 @@ from @tt{packages.fhir.org} into @tt{ig-servers/packages/}, and it rewrites the 
       (list @tt{racket ig-servers/main.rkt -v hl7.fhir.uv.ipa} "one guide, with every failure printed")
       (list @tt{raco test ig-servers/verify-test.rkt} "hold the recorded results as minimums, for the guides already downloaded; no network"))]
 
-The recorded results, from @tt{ig-servers/results/}:
+The results of a run on 2027-01-01:
 
 @tabular[#:style 'boxed #:sep @hspace[2]
 (list (list @bold{guide} @bold{types} @bold{unmet} @bold{accepted} @bold{read back} @bold{search} @bold{includes} @bold{refused})
-      (list "International Patient Access 1.1.0" "11" "0" "15/15" "15/15" "56/56" "19/19" "61/61")
-      (list "AU Core 2.0.0" "19" "0" "65/65" "64/64" "264/264" "11/11" "283/283")
+      (list "International Patient Access 1.1.0" "11" "0" "15/15" "15/15" "60/60" "19/19" "61/61")
+      (list "AU Core 2.0.0" "19" "0" "65/65" "64/64" "272/272" "11/11" "283/283")
       (list "Da Vinci PDex Plan-Net 1.2.0" "8" "0" "87/87" "49/49" "212/212" "332/332" "182/182")
-      (list "Da Vinci Drug Formulary 2.1.0" "4" "0" "43/43" "22/22" "104/104" "22/22" "106/106")
-      (list "CARIN Blue Button 2.2.0" "6" "0" "104/104" "42/42" "184/184" "144/144" "460/460")
-      (list "SDC 4.0.0 (form manager)" "7" "13" "80/80" "35/35" "29/29" "none" "158/158"))]
+      (list "Da Vinci Drug Formulary 2.1.0" "4" "0" "43/43" "22/22" "134/134" "22/22" "106/106")
+      (list "CARIN Blue Button 2.2.0" "6" "0" "104/104" "42/42" "188/188" "144/144" "460/460")
+      (list "SDC 4.0.0 (form manager)" "7" "12" "80/80" "35/35" "29/29" "none" "158/158"))]
 
 @bold{types} is how many kinds of record the server serves; @bold{unmet} is how many of the
-guide's requirements it does not meet. SDC's thirteen are two features that are not implemented:
-searches that combine two values, and one optional operation. The directory's @tt{README.md}
+guide's requirements it does not meet. SDC's twelve are one feature that is not implemented, searches
+that combine two values, on six types. The directory's @tt{README.md}
 explains each check and lists the five defects in the generator that this example found.
 
 @section[#:tag "bench"]{The benchmark}
@@ -511,10 +507,11 @@ model's recorded answers, so you can score one without calling a model:
 
 @verbatim|{
 $ raco spec-bench score task/ results/2026-11-03/TumorSize/round-1.fsh
-TumorSize: check errors 1 (1 in the candidate); profile compiled; fidelity 30/34 facets, 0 extra elements; accepts 0/2 published examples; 0/1 of its examples conform to the published profile
+TumorSize: check errors 2 (5 in the candidate); profile compiled; fidelity 30/34 facets, 0 extra elements; accepts 0/2 published examples; 0/1 of its examples conform to the published profile
   rejected: tumor-size-jenny-m: Observation.code value does not match required pattern {"coding":[{"code":"246116008","display":"Lesion size","system":"http://snomed.info/sct"}]}
   …
   rejected: candidate tumor-size-imaging-example: Observation.code value does not match required pattern {"coding":[{"code":"21889-1","system":"http://loinc.org"}]}
+…
 /input/fsh/zz-candidate.fsh:84:1: fsh compile error: instance: cancer-patient-eve-anyperson: the CancerPatient instance id `cancer-patient-eve-anyperson` is already used (/fsh/EX_Basic.fsh:107)
 …
 }|
@@ -523,8 +520,9 @@ This answer shows why there are four scores. Its rules agree with the published 
 34 points. But it accepts none of the guide's examples, and its own example fails the published
 profile. The first and last @tt{rejected} lines say why: for "tumor size" the model fixed a
 SNOMED CT code, and the guide's authors fixed a LOINC code. Nothing in the prose says which. A
-profile can be nearly right in shape and still turn away every real record over one code. (The
-one check error is an example patient whose id is already used in the guide.)
+profile can be nearly right in shape and still turn away every real record over one code. The two
+check errors are in its examples: a patient whose id the guide already uses, and a tumor with no
+identifier.
 
 @bold{5. Run a model.} This step calls a model, so it costs what the model costs:
 
@@ -552,15 +550,13 @@ answer is in @tt{results/2026-11-03/}. As scored that day:
       (list "CancerDiseaseStatus" "2" "16/20" "0/3" "0/1")
       (list "ECOGPerformanceStatus" "1" "6/8" "2/2" "1/1"))]
 
-As the repository's @tt{TESTING.md} records, every rejected example came down to a code the
+Every rejected example came down to a code the
 published profile fixes and the prompt does not state, and CancerDiseaseStatus's first answer had
 one error, which the second round fixed from the message.
 
-These are the numbers of that day. The compiler and the checker have changed since, so scoring
-the same recorded answers today gives somewhat different numbers: the guide's own text now scores
-full marks on all three profiles (34/34, 20/20 and 8/8; it was 28/34, 14/20 and 5/8 then), and the
-checker now reports an example whose id repeats one already in the guide, as step 4 above shows.
-Three tasks from one guide and one model are a demonstration of the method, not a ranking.
+Scored today, the same answers get 30/34, 10/20 and 7/8 on fidelity: the compiler and the checker
+have changed since, and @hyperlink["https://github.com/oloveluck/fhir-examples/blob/main/TESTING.md"]{TESTING.md}
+says how. The guide's own text scores full marks on all three. Three tasks from one guide and one model are a demonstration of the method, not a ranking.
 
 @section[#:tag "agent-bench"]{Agents on two published benchmarks}
 
@@ -626,19 +622,23 @@ by cause, in @tt{agent-bench/README.md} and @tt{agent-bench/results/}. The harne
 (the tools an agent is given, the checks on a query, the gate) have tests that need neither the
 data nor a model, and @tt{raco test} runs them.
 
-@section{For an AI agent}
+@section[#:tag "more"]{The other measurements}
 
-Three parts of this repository are about a model working with these tools: @secref["notes"],
-@secref["bench"] and @secref["agent-bench"]. The first two drive the model through a shell command
-and files, so any model with a command-line client can be used; the third runs an agent with
-tools. To work with the family as an agent yourself, see
-@hyperlink["https://oloveluck.github.io/fhir/fhir-mcp/index.html"]{fhir-mcp}, which gives an
-agent a workspace with the same languages and checks.
+@itemlist[
+@item{@hyperlink["https://github.com/oloveluck/fhir-examples/tree/main/compare"]{compare/}: the toolkit
+beside other Python FHIR libraries and other CQL engines.}
+@item{@hyperlink["https://github.com/oloveluck/fhir-examples/tree/main/ecosystem"]{ecosystem/}: measures,
+forms, plans and decision support against published guides and reference engines.}
+@item{@hyperlink["https://github.com/oloveluck/fhir-examples/blob/main/value-experiment/RESULTS.md"]{value-experiment/}:
+controlled experiments on whether the toolkit helps an agent.}]
+
+@hyperlink["https://github.com/oloveluck/fhir-examples/blob/main/MEASUREMENTS.md"]{MEASUREMENTS.md} lists
+every number with its harness. To work with the family as an agent yourself, see
+@hyperlink["https://oloveluck.github.io/fhir/fhir-mcp/index.html"]{fhir-mcp}.
 
 @section{Limits}
 
 @itemlist[
-@item{@bold{They need Racket.} The examples are programs, not files for the standalone tools.}
 @item{@bold{FHIR versions differ between examples.} The screening forms are FHIR R6; the pipelines
 validate in R5; the notes specification and every CQL rule are R4. The examples use only elements
 that are the same across those versions.}
@@ -693,26 +693,9 @@ what the fidelity score compares.}]
 
 @section{How it is tested}
 
-Each example checks itself. @tt{raco test .} in the repository runs all of the following:
-
-@itemlist[
-@item{@tt{screening/main.rkt}: the program's results, each place two languages meet (a map with a
-misspelt element must be reported at its line), the @tt{$screen} operation, and the server.}
-@item{@tt{examples/intake-pipeline/tests.rkt}: the profile's example passes, the invalid one fails
-at its line, the map's result fits the profile, and the answer changes on the 65th birthday.}
-@item{@tt{tests/intake-maps-test.rkt}: the project checks clean, packs, and its map works when
-asked for by url from the package.}
-@item{@tt{notes-to-fhir/replay-test.rkt}: the three recorded runs replay to the same scores, with
-no model.}
-@item{@tt{tests/bench-r4-test.rkt}: on mCODE's TumorSize, the prompt leaks no fixed code, the
-guide's own text scores at least 28 of 34 on fidelity with every example passing, and an empty
-answer scores 0.}
-@item{@tt{ig-servers/verify-test.rkt}: the recorded results hold as minimums, for the guides that
-have been downloaded; the rest are skipped.}]
-
-Runs that need a model are not tests; they are recorded, in @tt{results/},
-@tt{notes-to-fhir/results/} and @tt{agent-bench/results/}. The repository's @tt{TESTING.md} has the benchmark's method and
-recorded results.
+@tt{raco test .} runs every example and holds it to its expected results, the recorded model runs
+replayed without a model among them. It skips what needs content that has to be downloaded.
+@hyperlink["https://github.com/oloveluck/fhir-examples/blob/main/TESTING.md"]{TESTING.md} lists the tests.
 
 @section{Reference}
 
@@ -721,12 +704,14 @@ recorded results.
 @verbatim{
 raco spec-bench list <ig-dir>
 raco spec-bench make <ig-dir> <published-package> <Profile> <task-dir>
-raco spec-bench score <task-dir> (--oracle | --empty | <candidate.fsh>)
-raco spec-bench run <task-dir> --model '<shell command>' [--rounds n] [--timeout seconds]
+raco spec-bench score <task-dir> (--oracle | --empty | <candidate.fsh|.json>) [--format fsh|json]
+raco spec-bench run <task-dir> --model '<shell command>' [--rounds n] [--timeout seconds] [--format fsh|json] [--requirements]
 }
 
 @tt{<published-package>} is a path, a file name among the family's packages, or a package name
-(@tt{hl7.fhir.us.mcode-4.0.0}). @tt{--rounds} defaults to 3 and @tt{--timeout} to 1200 seconds.
+(@tt{hl7.fhir.us.mcode-4.0.0}). @tt{--rounds} defaults to 3 and @tt{--timeout} to 1200 seconds. With @tt{--format json} the answer is
+FHIR JSON instead of FSH. With @tt{--requirements} the prompt states every constraint in words, so the
+model only has to encode them.
 
 @subsection[#:style 'unnumbered]{@tt{fhir-examples/bench}}
 @defmodule[fhir-examples/bench]

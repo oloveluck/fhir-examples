@@ -1,7 +1,7 @@
 # US Core 8.0.0, built by Claude Code
 
 ```sh
-raco fhir fetch hl7.fhir.us.core 8.0.0     # its dependencies (us.nlm.vsac 0.23.0 is not on the registry)
+raco fhir fetch hl7.fhir.us.core 8.0.0     # with everything it depends on
 raco fhir-server build hl7.fhir.us.core-8.0.0.tgz -o app --timeout 3600 \
   --agent 'claude -p --model opus --effort high --permission-mode bypassPermissions --output-format json'
 ```

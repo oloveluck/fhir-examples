@@ -1,16 +1,12 @@
-# Language-oriented programming, with FHIR's languages
+# Screening: one program in seven of FHIR's languages
 
-FHIR is specified in several languages, each made for its job: FHIR Shorthand for profiles, the FHIR
-Mapping Language for transforms, CQL for clinical logic, VCL for value sets, SQL on FHIR for tabular
-views, a CapabilityStatement for what a server does, and FHIR resources themselves for data. Each
-usually needs its own tool, and gluing them together means files, command lines and formats in
-between.
+Which patients have high blood pressure? Some readings are on file, and more arrive on intake forms.
+The program needs a profile, a map, a value set, a clinical rule, a table and a server, and FHIR has
+a language for each.
 
-Language-oriented programming turns that around: give each language a `#lang`, and a file in it is an
-ordinary module. It is compiled, and checked in that language's terms, when the program that uses it
-compiles; it `provide`s values; and one program can `require` a profile, a map, a value set, a CQL
-library, a view and a server declaration the way it requires any other module, and combine them with
-plain Racket. This directory is one such program.
+Usually each language needs its own tool, with files, command lines and formats in between. Here
+each file is a Racket module. Its first line names its language, it is checked in that language's
+terms when the program is built, and the program requires it like any other module:
 
 ```racket
 (require (only-in "profile.fsh"    [compiled clinic])            ; FHIR Shorthand
@@ -27,7 +23,7 @@ plain Racket. This directory is one such program.
 | `forms.fhir6` | `#lang fhir/r6` | `->json`: the intake forms | data, checked against FHIR R6 at compile time |
 | `intake.fml` | FHIR Mapping Language | `transform`: form → Observation; `fml`: the map | a procedure, and a map to check |
 | `bp-panels.vcl` | VCL | `valueset` | input to `$expand` |
-| `screening.cql` | CQL | `evaluate`: the library over a patient's data | a procedure: define-name → value |
+| `screening.cql` | CQL | `evaluate`: the rule (highest systolic of 140 or more) over a patient's data | a procedure: define-name → value |
 | `readings.sof` | SQL on FHIR | `->json`: the ViewDefinition | input to the view engine |
 | `pipeline.rkt` | Racket | the composition: `intake-readings`, `screening`, `readings` | the program |
 | `app.rkt` | `#lang fhir/capability` | `app`: the composition as a FHIR server; `$screen`: the pipeline as an operation value | served over HTTP, `/metadata` derived; applied in-process |
@@ -56,10 +52,9 @@ bo       2026-10-03  124       79        no
 
 ## What a `#lang` gives each language
 
-- **A reader and a module language.** The reader parses the language (brag grammars ported from the
-  official ANTLR grammars where they exist); the module language turns the parse into Racket
-  definitions. Requiring `"screening.cql"` compiles CQL to ELM; requiring `"profile.fsh"` compiles FSH to
-  FHIR resources; requiring `"intake.fml"` lowers the map to its AST with real FHIRPath inside.
+- **A reader and a module language.** The reader parses and checks the file when the program is built;
+  the module language turns the result into Racket definitions: `"screening.cql"` holds the rule as ELM,
+  `"profile.fsh"` its FHIR resources, `"intake.fml"` the map.
 - **Errors are compile errors of this program**, positioned in the source file of that language:
   `file:line:col`, the line, a caret, in the same `fhir/diagnostic` shape for every language.
 - **One currency: FHIR.** Every module's values are FHIR resources (JSON) or procedures over them, so
@@ -99,25 +94,11 @@ as `$screen` — and the language *derives* the CapabilityStatement from the dec
 `/metadata` cannot drift from what runs. An inline declaration is also an operation *value*: `$screen`
 is defined, registered by its canonical and provided, so `main.rkt` applies it in-process
 (`($screen #:patient "ann")`, `(apply-operation "$screen" …)`) and a client POSTs to `/$screen`, through
-one handler. `racket screening/app.rkt` prints the CapabilityStatement; `raco fhir-server serve
-screening/app.rkt 8080` serves it; `raco test main.rkt` drives it through the router.
+one handler. `racket app.rkt` prints the CapabilityStatement, and `raco fhir-server serve app.rkt 8080`
+serves it.
 
-## The files
-
-- `profile.fsh` — `ScreeningBloodPressure` (an Observation: LOINC panel code, a subject, a time, a
-  systolic and a diastolic component in mm[Hg]), two patients, one clinic reading.
-- `forms.fhir6` — two QuestionnaireResponses (systolic / diastolic answers).
-- `intake.fml` — the map, targeting the profile by canonical; `cc` and `qty` build the coded and
-  quantity values.
-- `bp-panels.vcl` — `(http://loinc.org)(85354-9;55284-4)`.
-- `screening.cql` — `Readings` (by panel code), `Highest Systolic`, `Hypertensive` (≥ 140).
-- `readings.sof` — one row per reading: patient, date, systolic, diastolic (FHIRPath paths).
-- `pipeline.rkt` — the composition: the map checked against the structures, the forms mapped and
-  validated, the value set expanded, the rule and the view.
-- `app.rkt` — the composition as a FHIR server, and the pipeline as the operation `$screen`.
-- `main.rkt` — the program; `raco test main.rkt` checks its results, the seams, the operation in
-  process and the server.
+`raco test main.rkt` checks the results, the seams, the operation in process and the server.
 
 The same idea at the scale of a project rather than a program: `../examples/intake-maps/`, where
 structures (FSH) and the map between them (FML) are checked and packed as one package by
-`raco fsh check` and `raco fsh --pack`.
+`fsh check` and `fsh --pack`.

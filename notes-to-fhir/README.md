@@ -1,15 +1,18 @@
 # Clinic notes → FHIR that conforms to a spec
 
 A model reads a doctor's note in plain text and writes FHIR. The spec decides whether it is right: a
-small FHIR R4 Implementation Guide written in FSH (`ig/`), checked by the family's validator, with every
-problem fed back to the model by resource and path until the data conforms. The conforming data then
-flows on — here into the screening rule from [`../screening`](../screening) (a CQL library), unchanged.
+small FHIR R4 Implementation Guide written in FSH (`ig/`), checked by the family's validator. Every
+problem goes back to the model by resource and path until the data conforms. The data then goes into the
+screening rule from [`../screening`](../screening), unchanged.
 
 ```
 clinic note (text) ─► model ─► FHIR Bundle ─► check against the FSH profiles ─► conforms ─► CQL screening rule
                         ▲                            │
                         └── issues, by resource and path ◄──┘ (until none)
 ```
+
+From the repository's directory (a live run needs a model command; `claude -p` unless `--model` names
+another):
 
 ```sh
 racket notes-to-fhir/main.rkt                         # every note, live (claude -p), recorded under results/
@@ -61,8 +64,8 @@ extra).
   where the value set lists ingredients, and LOINC's official display for the panel where the profile
   pins "Blood pressure panel". The value-set issues it fixed from the feedback at once. The display it
   could not: the first brief run's feedback said "value does not match required pattern" without saying
-  which pattern. Naming the required value in that message (a change to the validator, made for this
-  example) is the difference between the two brief runs — every note then conformed in round 2.
+  which pattern. Naming the required value in that message is the difference between the two brief
+  runs: with it, every note conformed in round 2.
 - The CQL screening rule then runs over each patient's extracted data: Ng (152) and Chen (158) are
   hypertensive, Okafor (124) and Alvarez (118) are not.
 
