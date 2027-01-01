@@ -200,7 +200,7 @@ The project can then be packed into one file, the form FHIR definitions are publ
 
 @verbatim{
 $ fsh examples/intake-maps --pack intake.tgz
-fsh: packed 4 resource(s) into …/intake.tgz
+fsh: packed 4 resources into …/intake.tgz
 }
 
 A program that has the package can ask for the map by its url and use it as a
@@ -471,8 +471,8 @@ is built on it, so it can be taken out alone.
 
 @verbatim{
 $ raco spec-bench list ../fsh/tests/vendor/mcode-4.0.0
-MCODEPatientGroup	mcode-patient-group	1 examples
-MCODEPatientBundle	mcode-patient-bundle	1 examples
+MCODEPatientGroup	mcode-patient-group	1 example
+MCODEPatientBundle	mcode-patient-bundle	1 example
 Comorbidities	mcode-comorbidities	2 examples
 …
 TumorSize	mcode-tumor-size	2 examples
@@ -493,21 +493,21 @@ $ raco spec-bench make ../fsh/tests/vendor/mcode-4.0.0 hl7.fhir.us.mcode-4.0.0 T
 
 @verbatim{
 $ raco spec-bench score task/ --oracle
-TumorSize: check errors 0 (0 in the candidate); profile compiled; fidelity 34/34 facets, 0 extra elements; accepts 2/2 published examples; 2/2 of its examples conform to the published profile
+TumorSize: check errors 0 (the answer has 0 errors and warnings); profile compiled; fidelity 34/34 facets, 0 extra elements; accepts 2/2 published examples; 2/2 of its examples conform to the published profile
 
 $ raco spec-bench score task/ --empty
-TumorSize: check errors 0 (0 in the candidate); profile MISSING; fidelity 0/34 facets, 0 extra elements; accepts 0/2 published examples; 0/0 of its examples conform to the published profile
+TumorSize: check errors 0 (the answer has 0 errors and warnings); profile MISSING; fidelity 0/34 facets, 0 extra elements; accepts 0/2 published examples; 0/0 of its examples conform to the published profile
 }
 
-Each line has the four scores in order. Each of these steps takes ten to fifteen seconds, because
-the whole guide is compiled.
+Each line has the four scores in order. Each step compiles the whole guide, which
+takes a few seconds.
 
 @bold{4. Score an answer.} Any file of FHIR Shorthand can be scored. The repository keeps a
 model's recorded answers, so you can score one without calling a model:
 
 @verbatim|{
 $ raco spec-bench score task/ results/2026-11-03/TumorSize/round-1.fsh
-TumorSize: check errors 2 (5 in the candidate); profile compiled; fidelity 30/34 facets, 0 extra elements; accepts 0/2 published examples; 0/1 of its examples conform to the published profile
+TumorSize: check errors 2 (the answer has 5 errors and warnings); profile compiled; fidelity 30/34 facets, 0 extra elements; accepts 0/2 published examples; 0/1 of its examples conform to the published profile
   rejected: tumor-size-jenny-m: Observation.code value does not match required pattern {"coding":[{"code":"246116008","display":"Lesion size","system":"http://snomed.info/sct"}]}
   …
   rejected: candidate tumor-size-imaging-example: Observation.code value does not match required pattern {"coding":[{"code":"21889-1","system":"http://loinc.org"}]}
@@ -556,7 +556,8 @@ one error, which the second round fixed from the message.
 
 Scored today, the same answers get 30/34, 10/20 and 7/8 on fidelity: the compiler and the checker
 have changed since, and @hyperlink["https://github.com/oloveluck/fhir-examples/blob/main/TESTING.md"]{TESTING.md}
-says how. The guide's own text scores full marks on all three. Three tasks from one guide and one model are a demonstration of the method, not a ranking.
+says how. The guide's own text scores full marks on all three. Three tasks from one guide and one
+model show how the method works; they do not rank models.
 
 @section[#:tag "agent-bench"]{Agents on two published benchmarks}
 

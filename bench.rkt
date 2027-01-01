@@ -284,7 +284,8 @@
 
 ;; score-task : task-dir candidate [#:format] -> (hash …)
 ;; A Front is what a format's own checks make of a candidate: the artifacts (the IG's and the
-;; candidate's resources), the errors (all, and in the candidate), and their text for the next round.
+;; candidate's resources), the errors in all, the diagnostics (errors and warnings) in the
+;; candidate, and their text for the next round.
 ;; Everything after it is the same for both formats: what is scored is FHIR.
 (struct front (artifacts errors in-candidate text))
 

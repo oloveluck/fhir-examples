@@ -27,6 +27,11 @@
     [(list _ (or "fsh" "json") _ ...) (string->symbol (cadr (member "--format" args)))]
     [#f 'fsh]
     [_ (usage 2 "--format takes fsh or json")]))
+;; task-dir : string -> string   a folder `make` wrote, or a usage error that says so
+(define (task-dir dir)
+  (if (file-exists? (build-path dir "task.rktd"))
+      dir
+      (usage 2 (format "~a is not a task: it has no task.rktd (`raco spec-bench make` writes a task)" dir))))
 (define (without-format args)
   (match args
     [(list a ... "--format" _ b ...) (append a b)]
@@ -45,7 +50,7 @@
      (printf "~a~a: no answer (~a)\n" head timing
              (if (hash-ref s 'timed_out #f) "timed out" (format "exit ~a" (hash-ref s 'exit_code #f))))]
     [else
-     (printf "~a~a: check errors ~a (~a in the candidate); profile ~a; fidelity ~a facets, ~a extra elements; accepts ~a published examples; ~a of its examples conform to the published profile\n"
+     (printf "~a~a: check errors ~a (the answer has ~a errors and warnings); profile ~a; fidelity ~a facets, ~a extra elements; accepts ~a published examples; ~a of its examples conform to the published profile\n"
              head timing (hash-ref s 'check_errors) (hash-ref s 'candidate_diagnostics)
              (if (hash-ref s 'profile_compiled) "compiled" "MISSING")
              (frac 'fidelity) (hash-ref s 'extra_constrained_elements) (frac 'accepts_published_examples)
@@ -57,10 +62,10 @@
   (define fmt (format-of args))
   (match (without-format args)
     [(list "list" ig)
-     (for ([t (in-list (list-tasks ig))]) (printf "~a\t~a\t~a examples\n" (first t) (second t) (third t)))]
+     (for ([t (in-list (list-tasks ig))]) (printf "~a\t~a\t~a example~a\n" (first t) (second t) (third t) (if (eqv? (third t) 1) "" "s")))]
     [(list "make" ig published profile out)
      (printf "~a\n" (make-task! ig (published-package published) profile out))]
-    [(list "score" dir which)
+    [(list "score" (app task-dir dir) which)
      (define t (call-with-input-file (build-path dir "task.rktd") read))
      (define fsh (cond [(equal? which "--oracle") (if (eq? fmt 'json) (json-oracle dir) (hash-ref t 'oracle))]
                        [(equal? which "--empty") ""]
@@ -70,7 +75,7 @@
      (show-score s)
      (for ([r (in-list (hash-ref s 'rejections))]) (printf "  rejected: ~a\n" r))
      (unless (string=? (hash-ref s 'diagnostics_text) "") (display (hash-ref s 'diagnostics_text)))]
-    [(list "run" dir "--model" cmd more ...)
+    [(list "run" (app task-dir dir) "--model" cmd more ...)
      (define (opt name default)
        (let ([m (member name more)])
          (cond [(not m) default]

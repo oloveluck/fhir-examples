@@ -10,9 +10,9 @@ server does not enforce:
 - `$dose-count` returns how many doses a pupil has had.
 
 ```sh
-raco fhir-server build guide -o app \
+fhir-server build guide -o app \
   --agent 'claude -p --model sonnet --permission-mode bypassPermissions --output-format json'
-raco fhir-server serve app --port 0
+fhir-server serve app --port 0
 ```
 
 From inside a Claude Code cloud session, put
